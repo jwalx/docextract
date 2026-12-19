@@ -8,10 +8,12 @@
 //! Otherwise the page goes to OCR.
 
 mod image_source;
+mod tiff_source;
 #[cfg(feature = "pdfium")]
 mod pdf;
 
 pub use image_source::ImageSource;
+pub use tiff_source::TiffSource;
 #[cfg(feature = "pdfium")]
 pub use pdf::{PdfSource, PdfiumLib};
 

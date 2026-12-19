@@ -15,5 +15,7 @@ schemars.workspace = true
 async-trait.workspace = true
 pdfium-render = { workspace = true, optional = true }
 
+tiff.workspace = true
+
 [features]
 pdfium = ["dep:pdfium-render"]

@@ -9,3 +9,5 @@ license.workspace = true
 dx-contracts.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+dx-pagemap.workspace = true
+schemars.workspace = true

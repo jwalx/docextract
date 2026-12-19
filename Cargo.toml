@@ -99,8 +99,9 @@ uuid = { version = "1", features = ["v4", "serde"] }
 # Optional engines (behind cargo features).
 oar-ocr = { version = "0.12", default-features = false, features = ["simd"] }
 pdfium-render = "0.9"
-ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "download-binaries", "copy-dylibs", "tls-rustls"] }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
 ndarray = "0.17"
+tiff = "0.11"
 # dev
 insta = { version = "1", features = ["json", "yaml"] }
 proptest = "1"

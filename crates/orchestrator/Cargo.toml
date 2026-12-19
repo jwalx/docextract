@@ -37,3 +37,14 @@ thiserror.workspace = true
 uuid.workspace = true
 metrics.workspace = true
 figment.workspace = true
+schemars.workspace = true
+image.workspace = true
+base64.workspace = true
+
+[features]
+pdfium = ["dx-render/pdfium"]
+oar = ["dx-ocr/oar"]
+onnx = ["dx-layout/onnx"]
+
+[dev-dependencies]
+tempfile.workspace = true
