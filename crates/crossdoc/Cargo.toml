@@ -15,3 +15,7 @@ regex.workspace = true
 dx-verify.workspace = true
 dx-schema.workspace = true
 schemars.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+dx-contracts.workspace = true

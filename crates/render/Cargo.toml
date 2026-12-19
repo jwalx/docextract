@@ -13,3 +13,7 @@ image.workspace = true
 tracing.workspace = true
 schemars.workspace = true
 async-trait.workspace = true
+pdfium-render = { workspace = true, optional = true }
+
+[features]
+pdfium = ["dep:pdfium-render"]

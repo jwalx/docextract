@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/lab_report.json",
+  "title": "Laboratory report",
+  "type": "object",
+  "properties": {
+    "lab_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Laboratory"
+    },
+    "patient_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient"
+    },
+    "patient_date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DOB (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "medical_record_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "MRN"
+    },
+    "collection_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sample collected (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "report_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reported (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "ordering_physician": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Requested by"
+    },
+    "results": {
+      "type": "array",
+      "description": "Results",
+      "items": {
+        "type": "object",
+        "properties": {
+          "test_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Test"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Result value"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Unit"
+          },
+          "reference_range": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reference range as printed"
+          },
+          "flag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "H, L or null"
+          }
+        },
+        "required": [
+          "test_name",
+          "value",
+          "unit",
+          "reference_range",
+          "flag"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "lab_name",
+    "patient_name",
+    "patient_date_of_birth",
+    "medical_record_number",
+    "collection_date",
+    "report_date",
+    "ordering_physician",
+    "results"
+  ],
+  "additionalProperties": false
+}

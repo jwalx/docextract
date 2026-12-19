@@ -29,6 +29,9 @@ pub struct DocType {
     /// Short text snippets of real instances (added from corrections too).
     #[serde(default)]
     pub examples: Vec<String>,
+    /// Example page images, relative to the catalog file, for the look signal.
+    #[serde(default)]
+    pub thumbnails: Vec<PathBuf>,
 }
 
 impl DocType {
@@ -54,8 +57,18 @@ pub struct Catalog {
 }
 
 impl Catalog {
+    /// Parses a catalog: either `types: [...]` or a bare list of types.
     pub fn from_yaml(text: &str) -> StageResult<Self> {
-        let c: Catalog = serde_yaml::from_str(text).map_err(|e| StageError::InvalidInput(format!("catalog: {e}")))?;
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Form {
+            Wrapped { types: Vec<DocType> },
+            List(Vec<DocType>),
+        }
+        let types = match serde_yaml::from_str::<Form>(text).map_err(|e| StageError::InvalidInput(format!("catalog: {e}")))? {
+            Form::Wrapped { types } | Form::List(types) => types,
+        };
+        let c = Catalog { types, base_dir: PathBuf::new() };
         c.check()?;
         Ok(c)
     }

@@ -12,3 +12,9 @@ serde_json.workspace = true
 async-trait.workspace = true
 tracing.workspace = true
 image.workspace = true
+schemars.workspace = true
+ort = { workspace = true, optional = true }
+ndarray = { workspace = true, optional = true }
+
+[features]
+onnx = ["dep:ort", "dep:ndarray"]

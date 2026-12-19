@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/tax_summary.json",
+  "title": "Annual earnings and tax summary",
+  "type": "object",
+  "properties": {
+    "tax_year": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Tax year as printed, e.g. 2025 or 2025-26"
+    },
+    "employer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer"
+    },
+    "employer_tax_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer tax ref"
+    },
+    "employee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employee"
+    },
+    "employee_tax_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employee tax reference"
+    },
+    "total_gross_pay": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total gross pay"
+    },
+    "total_tax_withheld": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Income tax withheld"
+    },
+    "total_social_contributions": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Social / national insurance contributions"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    }
+  },
+  "required": [
+    "tax_year",
+    "employer_name",
+    "employer_tax_id",
+    "employee_name",
+    "employee_tax_reference",
+    "total_gross_pay",
+    "total_tax_withheld",
+    "total_social_contributions",
+    "currency"
+  ],
+  "additionalProperties": false
+}

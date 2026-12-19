@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/utility_bill.json",
+  "title": "Utility bill",
+  "type": "object",
+  "properties": {
+    "provider_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Utility provider"
+    },
+    "account_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer account number"
+    },
+    "customer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer name"
+    },
+    "service_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Service / supply address as one line"
+    },
+    "bill_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "billing_period_start": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Start of billing period (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "billing_period_end": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "End of billing period (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Payment due date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "amount_due": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total amount due"
+    },
+    "charges": {
+      "type": "array",
+      "description": "Itemised charges",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Charge description"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Amount"
+          }
+        },
+        "required": [
+          "description",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "provider_name",
+    "account_number",
+    "customer_name",
+    "service_address",
+    "bill_date",
+    "billing_period_start",
+    "billing_period_end",
+    "due_date",
+    "currency",
+    "amount_due",
+    "charges"
+  ],
+  "additionalProperties": false
+}

@@ -27,10 +27,30 @@ pub fn parse_path(p: &str) -> Option<Vec<Step>> {
     (!steps.is_empty()).then_some(steps)
 }
 
-/// Reads the value at a concrete path.
+/// Accepts JSON-Pointer-style paths too: `earnings/0/amount` becomes
+/// `earnings[0].amount`; dotted paths are returned unchanged.
+pub fn dotted(p: &str) -> String {
+    if !p.contains('/') {
+        return p.to_string();
+    }
+    let mut out = String::new();
+    for seg in p.trim_start_matches('/').split('/') {
+        if seg.chars().all(|c| c.is_ascii_digit()) && !seg.is_empty() {
+            out.push_str(&format!("[{seg}]"));
+        } else {
+            if !out.is_empty() {
+                out.push('.');
+            }
+            out.push_str(seg);
+        }
+    }
+    out
+}
+
+/// Reads the value at a concrete path (dotted or pointer style).
 pub fn get_at<'a>(data: &'a Value, path: &str) -> Option<&'a Value> {
     let mut cur = data;
-    for s in parse_path(path)? {
+    for s in parse_path(&dotted(path))? {
         cur = match s {
             Step::Key(k) => cur.get(&k)?,
             Step::Index(i) => cur.get(i)?,
@@ -77,24 +97,35 @@ pub fn set_at(data: &mut Value, path: &str, value: Value) -> bool {
     false
 }
 
-/// Values at a generic path (`line_items[].amount`), flattening arrays.
-pub fn values_at<'a>(data: &'a Value, generic: &str) -> Vec<&'a Value> {
+/// Values at a path that may mix generic (`[]`, all items) and concrete
+/// (`[0]`) indices, flattening arrays: `line_items[].amount`, `earnings[0].amount`.
+pub fn values_at<'a>(data: &'a Value, path: &str) -> Vec<&'a Value> {
     let mut cur: Vec<&Value> = vec![data];
-    for part in generic.split('.') {
-        let (key, arrays) = match part.find('[') {
-            Some(i) => (&part[..i], part[i..].matches("[]").count()),
-            None => (part, 0),
+    for part in path.split('.') {
+        let (key, rest) = match part.find('[') {
+            Some(i) => (&part[..i], &part[i..]),
+            None => (part, ""),
         };
         let mut next = Vec::new();
         for v in cur {
             let v = if key.is_empty() { Some(v) } else { v.get(key) };
-            if let Some(v) = v {
-                let mut level = vec![v];
-                for _ in 0..arrays {
-                    level = level.into_iter().filter_map(Value::as_array).flatten().collect();
-                }
-                next.extend(level);
+            let Some(v) = v else { continue };
+            let mut level = vec![v];
+            let mut r = rest;
+            while let Some(inner) = r.strip_prefix('[') {
+                let Some(end) = inner.find(']') else { break };
+                let idx = &inner[..end];
+                level = if idx.is_empty() {
+                    level.into_iter().filter_map(Value::as_array).flatten().collect()
+                } else {
+                    match idx.parse::<usize>() {
+                        Ok(i) => level.into_iter().filter_map(|x| x.get(i)).collect(),
+                        Err(_) => vec![],
+                    }
+                };
+                r = &inner[end + 1..];
             }
+            next.extend(level);
         }
         cur = next;
     }
@@ -117,5 +148,8 @@ mod tests {
         let vals: Vec<_> = values_at(&d, "items[].amount").into_iter().cloned().collect();
         assert_eq!(vals, vec![json!(2), json!(5)]);
         assert!(parse_path("a[x]").is_none());
+        assert_eq!(dotted("earnings/0/amount"), "earnings[0].amount");
+        assert_eq!(get_at(&d, "items/1/amount"), Some(&json!(5)));
+        assert_eq!(values_at(&d, "items[1].amount"), vec![&json!(5)]);
     }
 }

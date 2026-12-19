@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/delivery_note.json",
+  "title": "Delivery note",
+  "type": "object",
+  "properties": {
+    "delivery_note_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery note number"
+    },
+    "delivery_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery / dispatch date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "po_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "PO reference"
+    },
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier"
+    },
+    "recipient_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Deliver-to company"
+    },
+    "delivery_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery address"
+    },
+    "carrier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Carrier"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item code"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "quantity_ordered": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Ordered"
+          },
+          "quantity_delivered": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Delivered"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Unit"
+          }
+        },
+        "required": [
+          "item_code",
+          "description",
+          "quantity_ordered",
+          "quantity_delivered",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_packages": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of packages"
+    },
+    "received_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the person who signed for receipt"
+    }
+  },
+  "required": [
+    "delivery_note_number",
+    "delivery_date",
+    "po_reference",
+    "supplier_name",
+    "recipient_name",
+    "delivery_address",
+    "carrier",
+    "line_items",
+    "total_packages",
+    "received_by"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/medical_invoice.json",
+  "title": "Hospital itemised bill",
+  "type": "object",
+  "properties": {
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill / account number"
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "provider_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospital"
+    },
+    "provider_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospital address"
+    },
+    "provider_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Provider id"
+    },
+    "patient_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient"
+    },
+    "patient_date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient DOB (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "member_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurance member id"
+    },
+    "admission_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Admitted (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "discharge_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Discharged (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Charges",
+      "items": {
+        "type": "object",
+        "properties": {
+          "service_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date (ISO 8601 date, YYYY-MM-DD)",
+            "format": "date"
+          },
+          "service_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Code"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Amount"
+          }
+        },
+        "required": [
+          "service_date",
+          "service_code",
+          "description",
+          "quantity",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_charges": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total charges"
+    },
+    "amount_due": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Patient amount due"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    }
+  },
+  "required": [
+    "invoice_number",
+    "invoice_date",
+    "provider_name",
+    "provider_address",
+    "provider_id",
+    "patient_name",
+    "patient_date_of_birth",
+    "member_id",
+    "admission_date",
+    "discharge_date",
+    "line_items",
+    "total_charges",
+    "amount_due",
+    "currency"
+  ],
+  "additionalProperties": false
+}

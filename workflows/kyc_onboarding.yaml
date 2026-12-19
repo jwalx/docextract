@@ -1,0 +1,43 @@
+# Rules use DocExtract's rule language (see docs/workflows.md). Adapted from the test dataset's workflows.
+id: kyc_onboarding
+name: Customer onboarding (KYC)
+documents:
+- slot: identity
+  types:
+  - id_card
+  - passport
+  required: true
+  count: '1'
+- slot: proof_of_address
+  types:
+  - utility_bill
+  required: true
+  count: '1'
+- slot: bank_statement
+  types:
+  - bank_statement
+  required: true
+  count: '1'
+links:
+- concept: holder_name
+  kind: person
+  severity: high
+  fields:
+  - join:
+    - identity.given_names
+    - identity.surname
+  - proof_of_address.customer_name
+  - bank_statement.account_holder_name
+- concept: address
+  kind: address
+  fields:
+  - identity.address
+  - proof_of_address.service_address
+  - bank_statement.account_holder_address
+rules:
+- id: identity_not_expired
+  expr: d(identity.date_of_expiry) >= case_date
+- id: proof_of_address_recent
+  expr: days(proof_of_address.bill_date, case_date) <= 90
+- id: bank_statement_recent
+  expr: days(bank_statement.statement_period_end, case_date) <= 90

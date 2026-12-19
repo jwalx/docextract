@@ -204,7 +204,7 @@ impl Parser {
     }
 }
 
-const FUNCTIONS: &[&str] = &["sum", "count", "min", "max", "abs", "round", "exists", "len", "lower", "upper"];
+const FUNCTIONS: &[&str] = &["sum", "count", "min", "max", "abs", "round", "exists", "len", "lower", "upper", "d", "days", "all_found"];
 
 /// Parses a rule expression.
 pub fn parse(src: &str) -> Result<Expr, String> {
@@ -251,16 +251,12 @@ impl Eval<'_> {
             Expr::Null => V::Missing,
             Expr::Path(p) => {
                 self.fields.push(p.clone());
-                if p.contains("[]") {
-                    let generic = p.trim_end_matches("[]");
-                    let generic = if p.ends_with("[]") { format!("{generic}[]") } else { p.clone() };
-                    let vals = values_at(self.data, &generic);
-                    if p.ends_with("[]") {
-                        // A list of items: count them as present items.
-                        V::List(vals.iter().map(|v| if v.is_null() { V::Missing } else { V::Bool(true) }).collect())
-                    } else {
-                        V::List(vals.into_iter().map(from_json).collect())
-                    }
+                if p.ends_with("[]") {
+                    // A list of items: count them as present items.
+                    let vals = values_at(self.data, p);
+                    V::List(vals.iter().map(|v| if v.is_null() { V::Missing } else { V::Bool(true) }).collect())
+                } else if p.contains("[]") {
+                    V::List(values_at(self.data, p).into_iter().map(from_json).collect())
                 } else {
                     values_at(self.data, p).first().map(|v| from_json(v)).unwrap_or(V::Missing)
                 }
@@ -311,6 +307,18 @@ impl Eval<'_> {
             ("len", [V::Str(s)]) => V::Num(s.chars().count() as f64),
             ("len", [V::List(l)]) => V::Num(l.len() as f64),
             ("lower", [V::Str(s)]) => V::Str(s.to_lowercase()),
+            // d(x): a date as ISO text, so dates compare correctly.
+            ("d", [V::Str(s)]) => as_date(s).map(|d| V::Str(d.to_string())).unwrap_or(V::Missing),
+            // days(a, b): whole days from a to b.
+            ("days", [V::Str(a), V::Str(b)]) => match (as_date(a), as_date(b)) {
+                (Some(x), Some(y)) => V::Num((y - x).num_days() as f64),
+                _ => V::Missing,
+            },
+            // all_found(xs, ys, tol): every number in xs appears in ys within tol.
+            ("all_found", [xs, ys, V::Num(tol)]) => match (nums(xs), list_nums(ys)) {
+                (Some(a), b) if !a.is_empty() => V::Bool(a.iter().all(|x| b.iter().any(|y| (x - y).abs() <= *tol + 1e-9))),
+                _ => V::Missing,
+            },
             ("upper", [V::Str(s)]) => V::Str(s.to_uppercase()),
             _ => V::Missing,
         }
@@ -346,6 +354,19 @@ impl Eval<'_> {
             ("!=", Bool(x), Bool(y)) => Bool(x != y),
             _ => Missing,
         }
+    }
+}
+
+fn as_date(s: &str) -> Option<chrono::NaiveDate> {
+    crate::normalize::parse_date(s, crate::normalize::DateOrder::DayFirst).map(|(d, _)| d)
+}
+
+/// Numbers in a list, skipping missing entries.
+fn list_nums(v: &V) -> Vec<f64> {
+    match v {
+        V::List(l) => l.iter().filter_map(|x| if let V::Num(n) = x { Some(*n) } else { None }).collect(),
+        V::Num(n) => vec![*n],
+        _ => vec![],
     }
 }
 
@@ -397,6 +418,10 @@ mod tests {
         assert_eq!(ok("iban == 'X'"), Outcome::Skipped);
         assert_eq!(ok("round(total / 3, 2) == 43.33"), Outcome::Passed);
         assert_eq!(ok("!(total < 0) && max(line_items[].amount) == 100"), Outcome::Passed);
+        assert_eq!(ok("line_items[0].amount == 100"), Outcome::Passed);
+        assert_eq!(ok("days(invoice_date, due_date) == 30"), Outcome::Passed);
+        assert_eq!(ok("d(due_date) >= '2025-04-15'"), Outcome::Passed);
+        assert_eq!(ok("all_found(line_items[].amount, line_items[].amount, 0.01)"), Outcome::Passed);
     }
 
     #[test]

@@ -1,0 +1,92 @@
+# Rules use DocExtract's rule language (see docs/workflows.md). Adapted from the test dataset's workflows.
+id: loan_application
+name: Personal loan application (financial)
+documents:
+- slot: loan_application
+  types:
+  - loan_application
+  required: true
+  count: '1'
+- slot: payslip
+  types:
+  - payslip
+  required: true
+  count: 1..3
+- slot: bank_statement
+  types:
+  - bank_statement
+  required: true
+  count: '1'
+- slot: employment_letter
+  types:
+  - employment_letter
+  required: true
+  count: '1'
+- slot: tax_summary
+  types:
+  - tax_summary
+  required: false
+  count: 0..1
+- slot: identity
+  types:
+  - id_card
+  - passport
+  required: false
+  count: 0..1
+links:
+- concept: applicant_name
+  kind: person
+  severity: high
+  fields:
+  - loan_application.applicant_name
+  - payslip.employee_name
+  - bank_statement.account_holder_name
+  - employment_letter.employee_name
+  - tax_summary.employee_name
+  - join:
+    - identity.given_names
+    - identity.surname
+- concept: date_of_birth
+  kind: date
+  fields:
+  - loan_application.date_of_birth
+  - identity.date_of_birth
+- concept: employer_name
+  kind: organisation
+  fields:
+  - loan_application.employer_name
+  - payslip.employer_name
+  - employment_letter.employer_name
+  - tax_summary.employer_name
+- concept: job_title
+  kind: text
+  fields:
+  - loan_application.job_title
+  - employment_letter.job_title
+- concept: employment_start_date
+  kind: date
+  fields:
+  - loan_application.employment_start_date
+  - employment_letter.employment_start_date
+- concept: address
+  kind: address
+  fields:
+  - loan_application.address
+  - bank_statement.account_holder_address
+- concept: account_number
+  kind: identifier
+  severity: high
+  fields:
+  - loan_application.bank_account_number
+  - bank_statement.account_number
+- concept: monthly_income
+  kind: amount
+  tolerance: 2%
+  fields:
+  - loan_application.monthly_gross_income
+  - payslip.earnings/0/amount
+rules:
+- id: net_pay_credited
+  expr: all_found(payslip_all[].net_pay, bank_statement.transactions[].credit, 0.01)
+- id: salary_consistent
+  expr: abs(employment_letter.annual_salary / 12 - payslip.earnings[0].amount) <= 1

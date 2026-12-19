@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/invoice.json",
+  "title": "Supplier invoice",
+  "type": "object",
+  "properties": {
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice number"
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Due date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "po_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer purchase order reference"
+    },
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier"
+    },
+    "supplier_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier address"
+    },
+    "supplier_tax_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier VAT / tax id"
+    },
+    "buyer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer"
+    },
+    "buyer_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer address"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Invoice lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity"
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Unit price"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line total"
+          }
+        },
+        "required": [
+          "description",
+          "quantity",
+          "unit_price",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "subtotal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Subtotal"
+    },
+    "tax_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Tax"
+    },
+    "total": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Invoice total"
+    },
+    "bank_iban": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IBAN for payment"
+    },
+    "payment_terms": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Payment terms"
+    }
+  },
+  "required": [
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "po_reference",
+    "supplier_name",
+    "supplier_address",
+    "supplier_tax_id",
+    "buyer_name",
+    "buyer_address",
+    "currency",
+    "line_items",
+    "subtotal",
+    "tax_amount",
+    "total",
+    "bank_iban",
+    "payment_terms"
+  ],
+  "additionalProperties": false
+}

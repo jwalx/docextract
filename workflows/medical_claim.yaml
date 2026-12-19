@@ -1,0 +1,111 @@
+# Rules use DocExtract's rule language (see docs/workflows.md). Adapted from the test dataset's workflows.
+id: medical_claim
+name: Health insurance claim
+documents:
+- slot: claim_form
+  types:
+  - claim_form
+  required: true
+  count: '1'
+- slot: insurance_card
+  types:
+  - insurance_card
+  required: true
+  count: '1'
+- slot: medical_invoice
+  types:
+  - medical_invoice
+  required: true
+  count: '1'
+- slot: discharge_summary
+  types:
+  - discharge_summary
+  required: true
+  count: '1'
+- slot: lab_report
+  types:
+  - lab_report
+  required: false
+  count: 0..1
+- slot: prescription
+  types:
+  - prescription
+  required: false
+  count: 0..1
+links:
+- concept: patient_name
+  kind: person
+  severity: high
+  fields:
+  - claim_form.patient_name
+  - insurance_card.member_name
+  - medical_invoice.patient_name
+  - discharge_summary.patient_name
+  - lab_report.patient_name
+  - prescription.patient_name
+- concept: patient_dob
+  kind: date
+  fields:
+  - claim_form.patient_date_of_birth
+  - insurance_card.date_of_birth
+  - medical_invoice.patient_date_of_birth
+  - discharge_summary.patient_date_of_birth
+  - lab_report.patient_date_of_birth
+  - prescription.patient_date_of_birth
+- concept: member_id
+  kind: identifier
+  fields:
+  - claim_form.member_id
+  - insurance_card.member_id
+  - medical_invoice.member_id
+- concept: group_number
+  kind: identifier
+  fields:
+  - claim_form.group_number
+  - insurance_card.group_number
+- concept: provider_name
+  kind: organisation
+  fields:
+  - claim_form.provider_name
+  - medical_invoice.provider_name
+  - discharge_summary.hospital_name
+- concept: provider_id
+  kind: identifier
+  fields:
+  - claim_form.provider_id
+  - medical_invoice.provider_id
+- concept: admission_date
+  kind: date
+  fields:
+  - claim_form.admission_date
+  - medical_invoice.admission_date
+  - discharge_summary.admission_date
+- concept: discharge_date
+  kind: date
+  fields:
+  - claim_form.discharge_date
+  - medical_invoice.discharge_date
+  - discharge_summary.discharge_date
+- concept: primary_diagnosis
+  kind: identifier
+  fields:
+  - claim_form.diagnosis_codes/0
+  - discharge_summary.primary_diagnosis_code
+- concept: total_charges
+  kind: amount
+  tolerance: '0.01'
+  fields:
+  - claim_form.total_charges
+  - medical_invoice.total_charges
+- concept: mrn
+  kind: identifier
+  fields:
+  - discharge_summary.medical_record_number
+  - lab_report.medical_record_number
+rules:
+- id: discharge_after_admission
+  expr: d(claim_form.discharge_date) >= d(claim_form.admission_date)
+- id: coverage_effective
+  expr: d(insurance_card.effective_date) <= d(claim_form.admission_date)
+- id: services_sum_to_total
+  expr: abs(sum(claim_form.services[].charge) - claim_form.total_charges) <= 0.01

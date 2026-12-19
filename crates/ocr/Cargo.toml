@@ -12,3 +12,8 @@ serde_json.workspace = true
 async-trait.workspace = true
 tracing.workspace = true
 image.workspace = true
+schemars.workspace = true
+oar-ocr = { workspace = true, optional = true }
+
+[features]
+oar = ["dep:oar-ocr"]

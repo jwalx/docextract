@@ -11,56 +11,40 @@ mod store;
 pub use store::{Dialect, JobRecord, JobStatus, Store};
 
 use dx_contracts::*;
-use dx_crossdoc::{SlotDoc, Workflow, check_rules, check_shared, slot_status};
-use std::collections::BTreeMap;
+use dx_crossdoc::{CaseInput, Workflow, check_case};
 
-/// Builds the case result: assigns documents to slots by their type, checks
-/// slots, compares shared values and runs the workflow's rules.
-pub fn assemble(case_id: &str, wf: &Workflow, mut documents: Vec<CaseDocument>) -> CaseResult {
-    let mut assigned: BTreeMap<String, Vec<String>> = BTreeMap::new();
-    let mut unassigned = Vec::new();
-    for d in documents.iter_mut() {
-        let label = d
-            .result
-            .as_ref()
-            .and_then(|r| r.classification.as_ref())
-            .or(d.segment.classification.as_ref())
-            .map(|c| c.label.clone());
-        let slot = match (&d.slot, label) {
-            (Some(s), _) if wf.slots.iter().any(|x| &x.id == s) => Some(s.clone()),
-            (_, Some(l)) => wf.slot_for(&l, &assigned).map(|s| s.id.clone()),
-            _ => None,
-        };
-        match slot {
-            Some(s) => {
-                assigned.entry(s.clone()).or_default().push(d.id.clone());
-                d.slot = Some(s);
+/// Builds the case result from its documents: assigns them to the
+/// workflow's slots by type, compares shared values, runs the rules and sets
+/// the status (see [`dx_crossdoc`]).
+pub fn assemble(case_id: &str, wf: &Workflow, case_date: Option<&str>, mut documents: Vec<CaseDocument>) -> CaseResult {
+    let inputs: Vec<CaseInput> = documents
+        .iter()
+        .map(|d| {
+            let label = d
+                .result
+                .as_ref()
+                .and_then(|r| r.classification.as_ref())
+                .or(d.segment.classification.as_ref())
+                .map(|c| c.label.clone())
+                .unwrap_or_else(|| Classification::UNKNOWN.to_string());
+            CaseInput {
+                document_id: d.id.clone(),
+                label,
+                slot: d.slot.clone(),
+                data: d.result.as_ref().map(|r| r.data.clone()).unwrap_or(serde_json::Value::Null),
+                fields: d.result.as_ref().map(|r| r.fields.clone()).unwrap_or_default(),
             }
-            None => unassigned.push(d.id.clone()),
+        })
+        .collect();
+    let mut result = check_case(wf, case_id, case_date, &inputs);
+    for d in documents.iter_mut() {
+        if d.slot.is_none() {
+            let label = inputs.iter().find(|i| i.document_id == d.id).map(|i| i.label.as_str()).unwrap_or("");
+            d.slot = wf.slot_for(label).map(|s| s.slot.clone());
         }
     }
-    let slots = slot_status(wf, &assigned);
-    let slot_docs: Vec<SlotDoc<'_>> = documents
-        .iter()
-        .filter_map(|d| Some(SlotDoc { slot: d.slot.as_deref()?, document_id: &d.id, result: d.result.as_ref()? }))
-        .collect();
-    let flags = check_shared(wf, &slot_docs);
-    let rule_checks = check_rules(&wf.rules, &slot_docs);
-    let missing_required = slots.iter().any(|s| !s.ok);
-    let review = flags.iter().any(|f| {
-        matches!(f.status, FlagStatus::Mismatch | FlagStatus::PartialMatch | FlagStatus::NotComparable) && f.severity != Severity::Low
-            || (f.status != FlagStatus::Missing && !f.confirmed)
-    }) || rule_checks.iter().any(|r| !r.passed)
-        || documents.iter().any(|d| d.result.as_ref().is_none_or(|r| !r.needs_review.is_empty()))
-        || !unassigned.is_empty();
-    let status = if missing_required {
-        CaseStatus::Incomplete
-    } else if review {
-        CaseStatus::NeedsReview
-    } else {
-        CaseStatus::Complete
-    };
-    CaseResult { case_id: case_id.to_string(), workflow: wf.id.clone(), status, documents, slots, flags, rule_checks, unassigned }
+    result.documents = documents;
+    result
 }
 
 #[cfg(test)]

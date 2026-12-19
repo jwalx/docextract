@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/claim_form.json",
+  "title": "Health insurance claim form",
+  "type": "object",
+  "properties": {
+    "patient_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient name"
+    },
+    "patient_date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient date of birth (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "patient_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient address"
+    },
+    "member_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Member id"
+    },
+    "group_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Group number"
+    },
+    "insured_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Policy holder name"
+    },
+    "relationship_to_insured": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "self, spouse, child or other"
+    },
+    "provider_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospital / provider"
+    },
+    "provider_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Provider id"
+    },
+    "admission_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Admission date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "discharge_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Discharge date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "diagnosis_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ICD-10 diagnosis codes in printed order"
+    },
+    "services": {
+      "type": "array",
+      "description": "Services billed",
+      "items": {
+        "type": "object",
+        "properties": {
+          "service_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date of service (ISO 8601 date, YYYY-MM-DD)",
+            "format": "date"
+          },
+          "service_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Provider service code"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "charge": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Charge"
+          }
+        },
+        "required": [
+          "service_date",
+          "service_code",
+          "description",
+          "charge"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_charges": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total charges"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "signature_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date signed (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    }
+  },
+  "required": [
+    "patient_name",
+    "patient_date_of_birth",
+    "patient_address",
+    "member_id",
+    "group_number",
+    "insured_name",
+    "relationship_to_insured",
+    "provider_name",
+    "provider_id",
+    "admission_date",
+    "discharge_date",
+    "diagnosis_codes",
+    "services",
+    "total_charges",
+    "currency",
+    "signature_date"
+  ],
+  "additionalProperties": false
+}

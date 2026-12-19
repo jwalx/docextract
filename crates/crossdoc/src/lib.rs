@@ -1,158 +1,313 @@
 //! Cross-document checks for workflows.
 //!
-//! A workflow (vendor onboarding, a loan file, a shipment) needs several
-//! documents and names the values they must share: the PO number on the
-//! invoice and the purchase order, the consignee on the bill of lading and
-//! the packing list. This crate defines workflows and compares those shared
-//! values with comparison rules suited to each kind of value, producing
-//! `match`, `partial_match`, `mismatch`, `missing` or `not_comparable` flags.
+//! A workflow (KYC onboarding, a supplier three-way match, a medical claim)
+//! needs several documents and names the values they must share. This crate
+//! assigns documents to the workflow's slots, compares the shared values with
+//! rules suited to each kind of value, runs the workflow's rules, and decides
+//! the case status:
+//!
+//! * `incomplete` when a required slot is empty;
+//! * `needs_review` when a value disagrees, is missing or cannot be compared,
+//!   a rule fails, or an unknown or unexpected document is present;
+//! * `complete` otherwise (a partial match alone keeps a case complete).
 
-mod compare;
+mod normalize;
 mod workflow;
 
-pub use compare::{Comparison, compare_values, normalise_for};
-pub use workflow::{FieldKind, FieldRef, SharedField, Slot, Workflow};
+pub use normalize::{compare, display, fold_identifier, norm_identifier, norm_org, norm_person, norm_text, to_date, to_number};
+pub use workflow::{FieldKind, FieldSpec, Link, SlotDef, Tolerance, Workflow};
 
 use dx_contracts::*;
-use dx_schema::{RuleSpec, get_at};
-use serde_json::{Map, Value};
-use std::collections::BTreeMap;
+use dx_schema::get_at;
+use serde_json::{Map, Value, json};
+use std::collections::{BTreeMap, BTreeSet};
 
-/// A document's result as the cross-document check sees it.
-#[derive(Debug, Clone)]
-pub struct SlotDoc<'a> {
-    pub slot: &'a str,
-    pub document_id: &'a str,
-    pub result: &'a ExtractionResult,
-}
-
-/// Values below this confidence make a flag unconfirmed.
+/// Values read with less confidence than this leave a flag unconfirmed.
 pub const CONFIRM_MIN: f32 = 0.75;
 
-/// Compares every shared field across the documents filling the slots.
-pub fn check_shared(wf: &Workflow, docs: &[SlotDoc<'_>]) -> Vec<CrossDocFlag> {
-    let mut flags = Vec::new();
-    for sf in &wf.shared_fields {
-        let mut values = Vec::new();
-        let mut missing_slots = Vec::new();
-        for src in &sf.sources {
-            let in_slot: Vec<&SlotDoc> = docs.iter().filter(|d| d.slot == src.slot).collect();
-            if in_slot.is_empty() {
-                missing_slots.push(src.slot.clone());
-                continue;
+/// A classified, extracted document going into a case.
+#[derive(Debug, Clone)]
+pub struct CaseInput {
+    pub document_id: String,
+    /// Catalog type id, or `unknown`.
+    pub label: String,
+    /// Slot chosen by the caller, if any.
+    pub slot: Option<String>,
+    pub data: Value,
+    pub fields: BTreeMap<String, FieldResult>,
+}
+
+struct Doc<'a> {
+    input: &'a CaseInput,
+    slot: String,
+}
+
+/// Checks a case.
+pub fn check_case(wf: &Workflow, case_id: &str, case_date: Option<&str>, docs: &[CaseInput]) -> CaseResult {
+    let mut by_slot: BTreeMap<String, Vec<Doc>> = BTreeMap::new();
+    let mut completeness = Completeness::default();
+    for d in docs {
+        if d.label == Classification::UNKNOWN || d.label.is_empty() {
+            completeness.unknown_documents.push(d.document_id.clone());
+            continue;
+        }
+        let slot = d.slot.clone().filter(|s| wf.documents.iter().any(|x| &x.slot == s)).or_else(|| wf.slot_for(&d.label).map(|s| s.slot.clone()));
+        match slot {
+            Some(s) => by_slot.entry(s.clone()).or_default().push(Doc { input: d, slot: s }),
+            None => completeness.extra_documents.push(d.document_id.clone()),
+        }
+    }
+    let mut slots = BTreeMap::new();
+    for sd in &wf.documents {
+        let n = by_slot.get(&sd.slot).map(Vec::len).unwrap_or(0);
+        let state = if n == 0 {
+            if sd.required {
+                completeness.missing_required.push(sd.slot.clone());
+                SlotState::Missing
+            } else {
+                SlotState::NotProvided
             }
-            for d in in_slot {
-                let raw = get_at(&d.result.data, &src.field).cloned().unwrap_or(Value::Null);
-                let fr = d.result.fields.get(&src.field);
-                if raw.is_null() {
-                    missing_slots.push(format!("{} ({})", src.slot, d.document_id));
+        } else if sd.max().is_some_and(|m| n > m) {
+            SlotState::Duplicate
+        } else {
+            SlotState::Filled
+        };
+        slots.insert(sd.slot.clone(), state);
+    }
+    let flags: Vec<CrossDocFlag> = wf
+        .links
+        .iter()
+        .filter_map(|l| if l.kind == FieldKind::Table { check_table(l, &by_slot) } else { check_link(l, &by_slot) })
+        .collect();
+    let rules = eval_rules(wf, &by_slot, case_date);
+    let status = if !completeness.missing_required.is_empty() {
+        CaseStatus::Incomplete
+    } else if !completeness.unknown_documents.is_empty()
+        || !completeness.extra_documents.is_empty()
+        || flags.iter().any(|f| f.status.is_issue())
+        || rules.iter().any(|r| r.passed == Some(false))
+    {
+        CaseStatus::NeedsReview
+    } else {
+        CaseStatus::Complete
+    };
+    CaseResult {
+        case_id: case_id.to_string(),
+        workflow: wf.id.clone(),
+        case_date: case_date.map(str::to_string),
+        status,
+        slots,
+        completeness,
+        flags,
+        rules,
+        documents: vec![],
+    }
+}
+
+struct Val {
+    sv: SourceValue,
+    currency: Option<String>,
+}
+
+/// Every (document, label, present-in-schema, value) for a field reference.
+fn resolve(f: &FieldSpec, by_slot: &BTreeMap<String, Vec<Doc>>) -> Vec<Val> {
+    let slot = f.slot().to_string();
+    let mut out = Vec::new();
+    for d in by_slot.get(&slot).into_iter().flatten() {
+        let (field, value, fr) = match f {
+            FieldSpec::Path(p) => {
+                let path = dx_schema::dotted(p.split_once('.').map(|(_, r)| r).unwrap_or(""));
+                let path = path.as_str();
+                // A field the document's schema does not have is not compared.
+                let Some(v) = get_at(&d.input.data, path) else { continue };
+                (p.split_once('.').map(|(_, r)| r).unwrap_or("").to_string(), v.clone(), d.input.fields.get(path))
+            }
+            FieldSpec::Join { join } => {
+                let paths: Vec<&str> = join.iter().map(|p| p.split_once('.').map(|(_, r)| r).unwrap_or("")).collect();
+                if paths.iter().all(|p| get_at(&d.input.data, p).is_none()) {
+                    continue;
                 }
-                values.push(SourceValue {
-                    document: d.document_id.to_string(),
-                    field: format!("{}.{}", src.slot, src.field),
-                    page: fr.and_then(|f| f.page),
-                    block_id: fr.and_then(|f| f.block_id.clone()),
-                    bbox: fr.and_then(|f| f.bbox),
-                    normalised: normalise_for(sf.kind, &raw),
-                    raw,
-                    confidence: fr.map(|f| f.confidence).unwrap_or(0.0),
-                });
+                let parts: Vec<String> = paths
+                    .iter()
+                    .filter_map(|p| get_at(&d.input.data, p))
+                    .filter(|v| !v.is_null() && v.as_str() != Some(""))
+                    .map(|v| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string()))
+                    .collect();
+                let value = if parts.is_empty() { Value::Null } else { Value::String(parts.join(" ")) };
+                (paths.join("+"), value, paths.first().and_then(|p| d.input.fields.get(*p)))
+            }
+        };
+        out.push(Val {
+            sv: SourceValue {
+                document: d.input.document_id.clone(),
+                slot: d.slot.clone(),
+                field,
+                value,
+                page: fr.and_then(|f| f.page),
+                bbox: fr.and_then(|f| f.bbox),
+                confidence: fr.map(|f| f.confidence),
+            },
+            currency: d.input.data.get("currency").and_then(Value::as_str).map(str::to_string),
+        });
+    }
+    out
+}
+
+fn is_empty(v: &Value) -> bool {
+    v.is_null() || v.as_str() == Some("") || v.as_array().is_some_and(|a| a.is_empty())
+}
+
+fn check_link(l: &Link, by_slot: &BTreeMap<String, Vec<Doc>>) -> Option<CrossDocFlag> {
+    let values: Vec<Val> = l.fields.iter().flat_map(|f| resolve(f, by_slot)).collect();
+    if values.len() < 2 {
+        return None;
+    }
+    let present: Vec<&Val> = values.iter().filter(|v| !is_empty(&v.sv.value)).collect();
+    let missing: Vec<&Val> = values.iter().filter(|v| is_empty(&v.sv.value)).collect();
+    let mut worst = FlagStatus::Match;
+    let mut warnings = BTreeSet::new();
+    let mut odd = BTreeSet::new();
+    let cmp = |a: &Val, b: &Val| compare(l.kind, &a.sv.value, &b.sv.value, l.tolerance.as_ref(), a.currency.as_deref(), b.currency.as_deref());
+    for i in 0..present.len() {
+        for j in i + 1..present.len() {
+            let (st, w) = cmp(present[i], present[j]);
+            if let Some(w) = w {
+                warnings.insert(w.to_string());
+            }
+            if st == FlagStatus::Mismatch {
+                odd.insert(present[i].sv.document.clone());
+                odd.insert(present[j].sv.document.clone());
+            }
+            if st.rank() > worst.rank() {
+                worst = st;
             }
         }
-        let present: Vec<&SourceValue> = values.iter().filter(|v| !v.raw.is_null()).collect();
-        let (status, message) = if present.len() < 2 {
-            let msg = if missing_slots.is_empty() {
-                "fewer than two documents carry this value".to_string()
-            } else {
-                format!("no value from {}", missing_slots.join(", "))
-            };
-            (FlagStatus::Missing, msg)
-        } else {
-            // Compare every value with the first; the worst result wins.
-            let mut worst = Comparison::Match;
-            let mut detail = String::new();
-            for v in &present[1..] {
-                let c = compare_values(sf, &present[0].raw, &v.raw);
-                if c.rank() > worst.rank() {
-                    worst = c;
-                    detail = format!("{} has {} but {} has {}", present[0].field, present[0].raw, v.field, v.raw);
+    }
+    if !missing.is_empty() && FlagStatus::Missing.rank() > worst.rank() {
+        worst = FlagStatus::Missing;
+    }
+    // The odd one out: documents that disagree with the majority value.
+    if worst == FlagStatus::Mismatch && present.len() >= 3 {
+        let mut groups: Vec<Vec<&Val>> = Vec::new();
+        for x in &present {
+            match groups.iter_mut().find(|g| matches!(cmp(g[0], x).0, FlagStatus::Match | FlagStatus::PartialMatch)) {
+                Some(g) => g.push(x),
+                None => groups.push(vec![x]),
+            }
+        }
+        groups.sort_by_key(|g| std::cmp::Reverse(g.len()));
+        if groups.len() > 1 && groups[0].len() > groups[1].len() {
+            odd = groups[1..].iter().flatten().map(|x| x.sv.document.clone()).collect();
+        }
+    }
+    let confirmed = present.iter().all(|v| v.sv.confidence.is_none_or(|c| c >= CONFIRM_MIN));
+    Some(CrossDocFlag {
+        concept: l.concept.clone(),
+        kind: l.kind.as_str().into(),
+        status: worst,
+        severity: matches!(worst, FlagStatus::Mismatch | FlagStatus::Missing).then(|| l.severity.unwrap_or(l.kind.default_severity())),
+        confirmed,
+        warnings: warnings.into_iter().collect(),
+        disagreeing_documents: if worst == FlagStatus::Mismatch { odd.into_iter().collect() } else { vec![] },
+        missing_in: missing.iter().map(|v| v.sv.document.clone()).collect::<BTreeSet<_>>().into_iter().collect(),
+        values: values.into_iter().map(|v| v.sv).collect(),
+        rows: None,
+    })
+}
+
+fn check_table(l: &Link, by_slot: &BTreeMap<String, Vec<Doc>>) -> Option<CrossDocFlag> {
+    let mut tables: Vec<(String, String, Vec<Value>)> = Vec::new();
+    for f in &l.fields {
+        for v in resolve(f, by_slot) {
+            tables.push((v.sv.document.clone(), v.sv.slot.clone(), v.sv.value.as_array().cloned().unwrap_or_default()));
+        }
+    }
+    if tables.len() < 2 {
+        return None;
+    }
+    // key -> doc -> (slot, row)
+    let mut rows: Vec<(String, BTreeMap<String, (String, Value)>)> = Vec::new();
+    for (doc, slot, tab) in &tables {
+        let Some(key_col) = l.key.get(slot) else { continue };
+        for row in tab {
+            let k = row.get(key_col).map(|v| norm_text(v)).unwrap_or_default();
+            match rows.iter_mut().find(|(rk, _)| *rk == k) {
+                Some((_, m)) => {
+                    m.insert(doc.clone(), (slot.clone(), row.clone()));
+                }
+                None => rows.push((k, BTreeMap::from([(doc.clone(), (slot.clone(), row.clone()))]))),
+            }
+        }
+    }
+    let mut worst = FlagStatus::Match;
+    let mut row_results = Vec::new();
+    let mut missing_in = BTreeSet::new();
+    let mut disagreeing = BTreeSet::new();
+    for (k, per_doc) in &rows {
+        let mut status = FlagStatus::Match;
+        let missing: Vec<String> = tables.iter().filter(|(d, _, _)| !per_doc.contains_key(d)).map(|(d, _, _)| d.clone()).collect();
+        if !missing.is_empty() {
+            status = FlagStatus::Missing;
+            missing_in.extend(missing.iter().cloned());
+        }
+        let mut columns = Map::new();
+        for (col, per_slot) in &l.compare {
+            let vals: Vec<(String, Value)> = per_doc
+                .iter()
+                .filter_map(|(d, (s, row))| per_slot.get(s).and_then(|c| row.get(c)).filter(|v| !v.is_null()).map(|v| (d.clone(), v.clone())))
+                .collect();
+            let kind = if col.ends_with("code") { FieldKind::Identifier } else { FieldKind::Quantity };
+            let mut cst = FlagStatus::Match;
+            for i in 0..vals.len() {
+                for j in i + 1..vals.len() {
+                    if compare(kind, &vals[i].1, &vals[j].1, None, None, None).0 == FlagStatus::Mismatch {
+                        cst = FlagStatus::Mismatch;
+                    }
                 }
             }
-            let status = match worst {
-                Comparison::Match => FlagStatus::Match,
-                Comparison::Partial => FlagStatus::PartialMatch,
-                Comparison::Mismatch => FlagStatus::Mismatch,
-                Comparison::NotComparable => FlagStatus::NotComparable,
-            };
-            let msg = match status {
-                FlagStatus::Match => "values agree".to_string(),
-                FlagStatus::PartialMatch => format!("values are close but not identical: {detail}"),
-                _ => detail,
-            };
-            (status, msg)
-        };
-        let confirmed = present.iter().all(|v| v.confidence >= CONFIRM_MIN);
-        let severity = match status {
-            FlagStatus::Match => Severity::Low,
-            FlagStatus::PartialMatch => sf.severity.min_with(Severity::Medium),
-            FlagStatus::Missing if !sf.required => Severity::Low,
-            _ => sf.severity,
-        };
-        flags.push(CrossDocFlag { concept: sf.concept.clone(), status, severity, confirmed, values, message });
-    }
-    flags
-}
-
-/// Evaluates workflow rules over `{slot: data}` (first document per slot).
-pub fn check_rules(rules: &[RuleSpec], docs: &[SlotDoc<'_>]) -> Vec<RuleCheck> {
-    let mut ctx = Map::new();
-    for d in docs {
-        ctx.entry(d.slot.to_string()).or_insert_with(|| d.result.data.clone());
-    }
-    let data = Value::Object(ctx);
-    rules
-        .iter()
-        .filter_map(|r| match dx_verify::rules::evaluate(r, &data) {
-            Ok((dx_verify::rules::Outcome::Skipped, _)) => None,
-            Ok((o, fields)) => {
-                let passed = o == dx_verify::rules::Outcome::Passed;
-                Some(RuleCheck { rule: r.id.clone(), passed, fields, message: (!passed).then(|| r.message.clone().unwrap_or_else(|| r.expr.clone())) })
+            if cst == FlagStatus::Mismatch {
+                status = FlagStatus::Mismatch;
+                disagreeing.extend(vals.iter().map(|(d, _)| d.clone()));
             }
-            Err(e) => Some(RuleCheck { rule: r.id.clone(), passed: false, fields: vec![], message: Some(format!("rule error: {e}")) }),
-        })
-        .collect()
-}
-
-/// Which slots are filled, and whether each is satisfied.
-pub fn slot_status(wf: &Workflow, assigned: &BTreeMap<String, Vec<String>>) -> Vec<SlotStatus> {
-    wf.slots
-        .iter()
-        .map(|s| {
-            let filled = assigned.get(&s.id).cloned().unwrap_or_default();
-            let (ok, message) = if filled.is_empty() && s.required {
-                (false, format!("a {} is required", s.type_id))
-            } else if s.max.is_some_and(|m| filled.len() > m) {
-                (false, format!("at most {} allowed, {} given", s.max.unwrap_or(0), filled.len()))
-            } else {
-                (true, String::new())
-            };
-            SlotStatus { slot: s.id.clone(), type_id: s.type_id.clone(), required: s.required, filled, ok, message }
-        })
-        .collect()
-}
-
-trait SevExt {
-    fn min_with(self, other: Severity) -> Severity;
-}
-impl SevExt for Severity {
-    fn min_with(self, other: Severity) -> Severity {
-        let r = |s: Severity| match s {
-            Severity::Low => 0,
-            Severity::Medium => 1,
-            Severity::High => 2,
-        };
-        if r(self) <= r(other) { self } else { other }
+            columns.insert(col.clone(), json!({"status": cst, "values": vals.iter().map(|(d, v)| (d.clone(), v.clone())).collect::<Map<_, _>>()}));
+        }
+        if status.rank() > worst.rank() {
+            worst = status;
+        }
+        row_results.push(json!({"key": k, "status": status, "missing_in": missing, "columns": columns}));
     }
+    Some(CrossDocFlag {
+        concept: l.concept.clone(),
+        kind: "table".into(),
+        status: worst,
+        severity: matches!(worst, FlagStatus::Mismatch | FlagStatus::Missing).then(|| l.severity.unwrap_or(Severity::High)),
+        confirmed: true,
+        warnings: vec![],
+        disagreeing_documents: disagreeing.into_iter().collect(),
+        missing_in: missing_in.into_iter().collect(),
+        values: vec![],
+        rows: Some(row_results),
+    })
+}
+
+fn eval_rules(wf: &Workflow, by_slot: &BTreeMap<String, Vec<Doc>>, case_date: Option<&str>) -> Vec<RuleOutcome> {
+    let mut env = Map::new();
+    for sd in &wf.documents {
+        let docs = by_slot.get(&sd.slot);
+        env.insert(sd.slot.clone(), docs.and_then(|d| d.first()).map(|d| d.input.data.clone()).unwrap_or(Value::Null));
+        env.insert(format!("{}_all", sd.slot), Value::Array(docs.into_iter().flatten().map(|d| d.input.data.clone()).collect()));
+    }
+    env.insert("case_date".into(), case_date.map(|d| json!(d)).unwrap_or(Value::Null));
+    let data = Value::Object(env);
+    wf.rules
+        .iter()
+        .map(|r| match dx_verify::rules::evaluate(r, &data) {
+            Ok((dx_verify::rules::Outcome::Passed, _)) => RuleOutcome { rule: r.id.clone(), passed: Some(true), error: None, message: None },
+            Ok((dx_verify::rules::Outcome::Failed, _)) => RuleOutcome { rule: r.id.clone(), passed: Some(false), error: None, message: r.message.clone() },
+            Ok((dx_verify::rules::Outcome::Skipped, _)) => RuleOutcome { rule: r.id.clone(), passed: None, error: Some("missing value".into()), message: None },
+            Err(e) => RuleOutcome { rule: r.id.clone(), passed: None, error: Some(e), message: None },
+        })
+        .collect()
 }
 
 #[cfg(test)]

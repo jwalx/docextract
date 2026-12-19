@@ -35,23 +35,25 @@ fn doc(id: &str, r: ExtractionResult) -> CaseDocument {
 #[test]
 fn assembles_a_case() {
     let wf = Workflow::from_yaml(
-        "id: p2p\nname: P2P\nslots:\n  - {id: po, type: purchase_order}\n  - {id: invoice, type: invoice}\nshared_fields:\n  - {concept: po, kind: identifier, sources: [{slot: po, field: po_number}, {slot: invoice, field: po_number}]}\n",
+        "id: p2p\nname: P2P\ndocuments:\n  - {slot: po, types: [purchase_order]}\n  - {slot: invoice, types: [invoice]}\nlinks:\n  - {concept: po, kind: identifier, fields: [po.po_number, invoice.po_number]}\n",
     )
     .unwrap();
-    let only_invoice = assemble("c1", &wf, vec![doc("a", result("invoice", json!({"po_number": "PO-1"})))]);
+    let only_invoice = assemble("c1", &wf, None, vec![doc("a", result("invoice", json!({"po_number": "PO-1"})))]);
     assert_eq!(only_invoice.status, CaseStatus::Incomplete);
     let both = assemble(
         "c2",
         &wf,
+        None,
         vec![
             doc("a", result("invoice", json!({"po_number": "PO-1"}))),
             doc("b", result("purchase_order", json!({"po_number": "PO1"}))),
-            doc("c", result("passport", json!({}))),
+            doc("c", result("unknown", json!({}))),
         ],
     );
     assert_eq!(both.flags[0].status, FlagStatus::Match);
-    assert_eq!(both.unassigned, vec!["c".to_string()]);
+    assert_eq!(both.completeness.unknown_documents, vec!["c".to_string()]);
     assert_eq!(both.status, CaseStatus::NeedsReview);
+    assert_eq!(both.documents[1].slot.as_deref(), Some("po"));
 }
 
 #[tokio::test]

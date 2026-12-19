@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/goods_received_note.json",
+  "title": "Goods received note",
+  "type": "object",
+  "properties": {
+    "grn_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "GRN number"
+    },
+    "received_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date received (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "po_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "PO reference"
+    },
+    "delivery_note_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier delivery note number"
+    },
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier"
+    },
+    "warehouse": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Warehouse / site"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item code"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "quantity_received": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Received"
+          },
+          "quantity_rejected": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Rejected"
+          }
+        },
+        "required": [
+          "item_code",
+          "description",
+          "quantity_received",
+          "quantity_rejected"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "inspected_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Inspector name"
+    }
+  },
+  "required": [
+    "grn_number",
+    "received_date",
+    "po_reference",
+    "delivery_note_reference",
+    "supplier_name",
+    "warehouse",
+    "line_items",
+    "inspected_by"
+  ],
+  "additionalProperties": false
+}

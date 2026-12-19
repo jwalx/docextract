@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/employment_letter.json",
+  "title": "Employment verification letter",
+  "type": "object",
+  "properties": {
+    "employer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer"
+    },
+    "employer_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer address"
+    },
+    "letter_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Letter date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "employee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employee"
+    },
+    "job_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Job title"
+    },
+    "employment_start_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Start date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "employment_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "permanent full-time, part-time or fixed-term"
+    },
+    "annual_salary": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Annual gross salary"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "signatory_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Signed by"
+    },
+    "signatory_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Signatory's title"
+    }
+  },
+  "required": [
+    "employer_name",
+    "employer_address",
+    "letter_date",
+    "employee_name",
+    "job_title",
+    "employment_start_date",
+    "employment_type",
+    "annual_salary",
+    "currency",
+    "signatory_name",
+    "signatory_title"
+  ],
+  "additionalProperties": false
+}
