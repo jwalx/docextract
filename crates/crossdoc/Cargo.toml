@@ -13,3 +13,5 @@ serde_yaml.workspace = true
 strsim.workspace = true
 regex.workspace = true
 dx-verify.workspace = true
+dx-schema.workspace = true
+schemars.workspace = true

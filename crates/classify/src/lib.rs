@@ -1,1 +1,360 @@
-//! Type catalog, candidate retrieval, LLM decision, fit check and feedback
+//! Classification with LLM knowledge, in three steps:
+//!
+//! 1. **Candidates.** Three cheap, independent signals rank the catalog: text
+//!    embedding similarity to each type's profile and examples, BM25 over
+//!    keywords, and (optionally) page-look similarity. Ranks are fused with
+//!    reciprocal rank fusion; the top 5 plus their known look-alikes go on.
+//! 2. **Decision.** The LLM reads the page and the candidates' descriptions
+//!    and must answer, under a grammar, with one candidate id or `unknown`,
+//!    the line ids that prove it, the runner-up and why it is not that.
+//! 3. **Fit check.** After extraction, if few of the chosen type's key fields
+//!    are found but the runner-up's are, the label is swapped
+//!    (see [`apply_fit`]).
+//!
+//! New types need only a catalog entry, not training; corrections become
+//! examples that steer retrieval next time.
+
+mod bm25;
+mod catalog;
+
+pub use bm25::Bm25;
+pub use catalog::{Catalog, DocType};
+
+use dx_contracts::*;
+use dx_embed::{ImageEmbedder, TextEmbedder, cosine};
+use dx_llm::{ChatModel, ChatRequest, Message, parse_json_reply};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::sync::Arc;
+
+#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct ClassifyConfig {
+    pub top_k: usize,
+    /// Reciprocal rank fusion constant.
+    pub rrf_k: f32,
+    /// Skip the LLM when retrieval alone is this sure (quick mode only).
+    pub signals_only_margin: f32,
+    /// Below this, the label goes to review.
+    pub review_below: f32,
+    /// Fit below this confirms nothing and may swap to the runner-up.
+    pub min_fit: f32,
+    /// Characters of page text the LLM sees.
+    pub max_chars: usize,
+}
+
+impl Default for ClassifyConfig {
+    fn default() -> Self {
+        Self { top_k: 5, rrf_k: 60.0, signals_only_margin: 0.5, review_below: 0.7, min_fit: 0.6, max_chars: 6000 }
+    }
+}
+
+/// A prepared classifier: catalog plus pre-computed type embeddings.
+pub struct Classifier {
+    catalog: Catalog,
+    text: Arc<dyn TextEmbedder>,
+    look: Option<Arc<dyn ImageEmbedder>>,
+    llm: Arc<dyn ChatModel>,
+    cfg: ClassifyConfig,
+    /// Per type: profile vector and example vectors.
+    type_vecs: Vec<Vec<Vec<f32>>>,
+    /// Per type: thumbnails of examples, if any were registered.
+    look_vecs: Vec<Vec<Vec<f32>>>,
+    bm25: Bm25,
+}
+
+/// What the classifier sees of a document.
+#[derive(Debug, Clone, Default)]
+pub struct ClassifyInput {
+    /// Page text of the first page or two (with line ids).
+    pub text: String,
+    /// First page image, for the look signal.
+    pub thumbnail: Option<Vec<u8>>,
+    pub mode: Mode,
+}
+
+impl Classifier {
+    pub async fn new(
+        catalog: Catalog,
+        text: Arc<dyn TextEmbedder>,
+        look: Option<Arc<dyn ImageEmbedder>>,
+        llm: Arc<dyn ChatModel>,
+        cfg: ClassifyConfig,
+    ) -> StageResult<Self> {
+        let ctx = StageCtx::new("classifier-init");
+        let mut type_vecs = Vec::new();
+        for t in &catalog.types {
+            let mut texts = vec![t.profile()];
+            texts.extend(t.examples.iter().cloned());
+            type_vecs.push(text.embed(&texts, &ctx).await?);
+        }
+        let docs: Vec<String> = catalog
+            .types
+            .iter()
+            .map(|t| format!("{} {} {}", t.name, t.keywords.join(" "), t.key_fields.join(" ").replace('_', " ")))
+            .collect();
+        let bm25 = Bm25::new(&docs);
+        let look_vecs = vec![Vec::new(); catalog.types.len()];
+        Ok(Self { catalog, text, look, llm, cfg, type_vecs, look_vecs, bm25 })
+    }
+
+    pub fn catalog(&self) -> &Catalog {
+        &self.catalog
+    }
+
+    /// Registers an example thumbnail for the look signal.
+    pub fn add_look_example(&mut self, type_id: &str, image: &[u8]) -> StageResult<()> {
+        let look = self.look.as_ref().ok_or_else(|| StageError::Unsupported("no image embedder configured".into()))?;
+        let i = self.catalog.types.iter().position(|t| t.id == type_id).ok_or_else(|| StageError::InvalidInput(format!("unknown type {type_id}")))?;
+        self.look_vecs[i].push(look.embed_image(image)?);
+        Ok(())
+    }
+
+    /// Step 1: ranked candidates.
+    pub async fn candidates(&self, input: &ClassifyInput, ctx: &StageCtx) -> StageResult<Vec<Candidate>> {
+        let n = self.catalog.types.len();
+        if n == 0 {
+            return Ok(vec![]);
+        }
+        let plain = strip_ids(&input.text);
+        let q = self.text.embed(&[plain.chars().take(4000).collect()], ctx).await?.remove(0);
+        let text_scores: Vec<f32> = self
+            .type_vecs
+            .iter()
+            .map(|vs| vs.iter().map(|v| cosine(&q, v)).fold(f32::MIN, f32::max))
+            .collect();
+        let lower = plain.to_lowercase();
+        let kw_scores: Vec<f32> = self
+            .bm25
+            .scores(&plain)
+            .into_iter()
+            .zip(&self.catalog.types)
+            .map(|(s, t)| {
+                let neg = t.negative_keywords.iter().filter(|k| lower.contains(&k.to_lowercase())).count();
+                s - 2.0 * neg as f32
+            })
+            .collect();
+        let look_scores: Option<Vec<f32>> = match (&self.look, &input.thumbnail) {
+            (Some(l), Some(img)) if self.look_vecs.iter().any(|v| !v.is_empty()) => {
+                let q = l.embed_image(img)?;
+                Some(self.look_vecs.iter().map(|vs| vs.iter().map(|v| cosine(&q, v)).fold(f32::MIN, f32::max)).collect())
+            }
+            _ => None,
+        };
+        let tr = ranks(&text_scores);
+        let kr = ranks(&kw_scores);
+        let lr = look_scores.as_ref().map(|s| ranks(s));
+        let k = self.cfg.rrf_k;
+        let mut c: Vec<Candidate> = (0..n)
+            .map(|i| {
+                let mut score = 1.0 / (k + tr[i] as f32) + 1.0 / (k + kr[i] as f32);
+                if let Some(lr) = &lr {
+                    score += 1.0 / (k + lr[i] as f32);
+                }
+                Candidate {
+                    type_id: self.catalog.types[i].id.clone(),
+                    score,
+                    text_rank: Some(tr[i]),
+                    keyword_rank: Some(kr[i]),
+                    look_rank: lr.as_ref().map(|r| r[i]),
+                }
+            })
+            .collect();
+        c.sort_by(|a, b| b.score.total_cmp(&a.score));
+        Ok(c)
+    }
+
+    /// Steps 1 and 2.
+    pub async fn classify(&self, input: &ClassifyInput, ctx: &StageCtx) -> StageResult<Classification> {
+        let all = self.candidates(input, ctx).await?;
+        if all.is_empty() {
+            return Ok(unknown("the catalog is empty", vec![]));
+        }
+        let mut shortlist: Vec<Candidate> = all.iter().take(self.cfg.top_k).cloned().collect();
+        // Always offer the top type's look-alikes.
+        if let Some(t) = self.catalog.get(&shortlist[0].type_id) {
+            for c in &t.confusable_with {
+                if !shortlist.iter().any(|s| &s.type_id == c) {
+                    if let Some(x) = all.iter().find(|a| &a.type_id == c) {
+                        shortlist.push(x.clone());
+                    }
+                }
+            }
+        }
+
+        // Quick mode: skip the LLM when every signal agrees by a wide margin.
+        if input.mode == Mode::Quick && shortlist.len() > 1 {
+            let top = &shortlist[0];
+            let all_first = top.text_rank == Some(1) && top.keyword_rank == Some(1) && top.look_rank.is_none_or(|r| r == 1);
+            let margin = (top.score - shortlist[1].score) / top.score.max(1e-6);
+            let has_lookalike_near = self.catalog.get(&top.type_id).is_some_and(|t| !t.confusable_with.is_empty());
+            if all_first && margin >= self.cfg.signals_only_margin * 0.1 && !has_lookalike_near {
+                return Ok(Classification {
+                    label: top.type_id.clone(),
+                    confidence: 0.8,
+                    method: ClassMethod::Signals,
+                    evidence: vec![],
+                    reason: "every retrieval signal ranked this type first".into(),
+                    runner_up: Some(shortlist[1].type_id.clone()),
+                    candidates: shortlist,
+                    fit: None,
+                    needs_review: false,
+                });
+            }
+        }
+        self.decide(input, shortlist, ctx).await
+    }
+
+    async fn decide(&self, input: &ClassifyInput, shortlist: Vec<Candidate>, ctx: &StageCtx) -> StageResult<Classification> {
+        let ids: Vec<String> = shortlist.iter().map(|c| c.type_id.clone()).collect();
+        let mut options = String::new();
+        for id in &ids {
+            if let Some(t) = self.catalog.get(id) {
+                options.push_str(&format!("- {}: {}. {}", t.id, t.name, t.description));
+                if !t.key_fields.is_empty() {
+                    options.push_str(&format!(" Usually shows: {}.", t.key_fields.join(", ")));
+                }
+                if !t.confusable_with.is_empty() {
+                    options.push_str(&format!(" Not to be confused with: {}.", t.confusable_with.join(", ")));
+                }
+                options.push('\n');
+            }
+        }
+        let mut labels: Vec<Value> = ids.iter().map(|s| json!(s)).collect();
+        labels.push(json!(Classification::UNKNOWN));
+        let mut runner: Vec<Value> = labels.clone();
+        runner.push(Value::Null);
+        let schema = json!({
+            "type": "object",
+            "properties": {
+                "label": {"enum": labels},
+                "evidence": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+                "runner_up": {"enum": runner},
+                "why_not_runner_up": {"type": "string"},
+                "certainty": {"enum": ["high", "medium", "low"]}
+            },
+            "required": ["label", "evidence", "runner_up", "why_not_runner_up", "certainty"],
+            "additionalProperties": false
+        });
+        let text: String = input.text.chars().take(self.cfg.max_chars).collect();
+        let req = ChatRequest::new(
+            "classify",
+            vec![
+                Message::system(
+                    "You decide what kind of document a page belongs to. Choose one of the listed types, or `unknown` if none fits. \
+Decide from what the document is for and what it contains, not from single words. Give as evidence the ids in square brackets of the lines that prove your choice.",
+                ),
+                Message::user(format!("Types:\n{options}\nPage:\n{text}")),
+            ],
+        )
+        .with_schema(schema)
+        .with_max_tokens(400);
+        let r = self.llm.chat(req, ctx).await?;
+        let v = parse_json_reply(&r.content)?;
+        let label = v["label"].as_str().unwrap_or(Classification::UNKNOWN).to_string();
+        if label != Classification::UNKNOWN && !ids.contains(&label) {
+            return Err(StageError::InvalidOutput(format!("label {label} is not a candidate")));
+        }
+        let certainty = v["certainty"].as_str().unwrap_or("low");
+        let mut confidence: f32 = match certainty {
+            "high" => 0.92,
+            "medium" => 0.75,
+            _ => 0.5,
+        };
+        // The LLM picking retrieval's first choice is extra support.
+        if shortlist.first().is_some_and(|c| c.type_id == label) {
+            confidence = (confidence + 0.05).min(0.98);
+        }
+        let evidence: Vec<String> = v["evidence"]
+            .as_array()
+            .map(|a| a.iter().filter_map(Value::as_str).filter(|e| input.text.contains(&format!("[{e}]"))).map(str::to_string).collect())
+            .unwrap_or_default();
+        if evidence.is_empty() && label != Classification::UNKNOWN {
+            confidence *= 0.85;
+        }
+        Ok(Classification {
+            needs_review: confidence < self.cfg.review_below || label == Classification::UNKNOWN,
+            label,
+            confidence,
+            method: ClassMethod::Llm,
+            evidence,
+            reason: v["why_not_runner_up"].as_str().unwrap_or_default().to_string(),
+            runner_up: v["runner_up"].as_str().filter(|s| *s != Classification::UNKNOWN).map(str::to_string),
+            candidates: shortlist,
+            fit: None,
+        })
+    }
+}
+
+/// Step 3: the extraction-fit check. `fit` is the share of the chosen type's
+/// key fields that were found and grounded; `runner_up_fit` the same for the
+/// runner-up when it was tried. Returns true when the label changed.
+pub fn apply_fit(c: &mut Classification, fit: f32, runner_up_fit: Option<f32>, min_fit: f32) -> bool {
+    c.fit = Some(fit);
+    if fit >= min_fit {
+        c.confidence = (c.confidence + 0.1).min(0.99);
+        c.needs_review = c.confidence < 0.7;
+        return false;
+    }
+    if let (Some(r), Some(rf)) = (c.runner_up.clone(), runner_up_fit) {
+        if rf >= min_fit && rf > fit + 0.2 {
+            c.reason = format!("{} key fields matched {:.0}% against {:.0}% for {}", r, rf * 100.0, fit * 100.0, c.label);
+            c.runner_up = Some(std::mem::replace(&mut c.label, r));
+            c.method = ClassMethod::FitSwap;
+            c.fit = Some(rf);
+            c.confidence = 0.7;
+            c.needs_review = true;
+            return true;
+        }
+    }
+    c.confidence *= 0.8;
+    c.needs_review = true;
+    false
+}
+
+/// Share of key fields that have a value in `fields` with confidence ≥ 0.5.
+pub fn key_field_fit(key_fields: &[String], found: &std::collections::BTreeMap<String, FieldResult>) -> f32 {
+    if key_fields.is_empty() {
+        return 1.0;
+    }
+    let hit = key_fields
+        .iter()
+        .filter(|k| found.iter().any(|(p, f)| (p == *k || p.starts_with(&format!("{k}[")) || p.starts_with(&format!("{k}."))) && !f.is_null() && f.confidence >= 0.5))
+        .count();
+    hit as f32 / key_fields.len() as f32
+}
+
+pub fn unknown(reason: &str, candidates: Vec<Candidate>) -> Classification {
+    Classification {
+        label: Classification::UNKNOWN.into(),
+        confidence: 0.0,
+        method: ClassMethod::Llm,
+        evidence: vec![],
+        reason: reason.into(),
+        runner_up: None,
+        candidates,
+        fit: None,
+        needs_review: true,
+    }
+}
+
+/// 1-based ranks, highest score first; ties share the better rank.
+fn ranks(scores: &[f32]) -> Vec<u32> {
+    let mut idx: Vec<usize> = (0..scores.len()).collect();
+    idx.sort_by(|&a, &b| scores[b].total_cmp(&scores[a]));
+    let mut r = vec![0u32; scores.len()];
+    for (pos, &i) in idx.iter().enumerate() {
+        r[i] = if pos > 0 && scores[idx[pos - 1]] == scores[i] { r[idx[pos - 1]] } else { pos as u32 + 1 };
+    }
+    r
+}
+
+/// Removes `[B7.2]` prefixes so retrieval sees only the document's words.
+pub fn strip_ids(text: &str) -> String {
+    text.lines()
+        .map(|l| if l.starts_with('[') { l.split_once("] ").map(|(_, r)| r).unwrap_or(l) } else { l })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+#[cfg(test)]
+mod tests;

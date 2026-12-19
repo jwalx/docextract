@@ -658,13 +658,16 @@ dependencies = [
  "chrono",
  "dx-contracts",
  "dx-crossdoc",
+ "dx-schema",
  "dx-verify",
  "serde",
  "serde_json",
  "serde_yaml",
  "sqlx",
+ "tempfile",
  "thiserror",
  "tokio",
+ "tracing",
  "uuid",
 ]
 
@@ -678,9 +681,11 @@ dependencies = [
  "dx-llm",
  "parking_lot",
  "regex",
+ "schemars",
  "serde",
  "serde_json",
  "serde_yaml",
+ "tokio",
  "tracing",
 ]
 
@@ -702,8 +707,10 @@ name = "dx-crossdoc"
 version = "0.1.0"
 dependencies = [
  "dx-contracts",
+ "dx-schema",
  "dx-verify",
  "regex",
+ "schemars",
  "serde",
  "serde_json",
  "serde_yaml",
@@ -715,9 +722,13 @@ name = "dx-embed"
 version = "0.1.0"
 dependencies = [
  "async-trait",
+ "blake3",
  "dx-contracts",
+ "image",
+ "reqwest",
  "serde",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -797,6 +808,7 @@ version = "0.1.0"
 dependencies = [
  "dx-contracts",
  "dx-schema",
+ "dx-verify",
  "serde",
  "serde_json",
  "strsim",
@@ -886,9 +898,12 @@ dependencies = [
  "dx-llm",
  "dx-schema",
  "dx-verify",
+ "image",
+ "schemars",
  "serde",
  "serde_json",
  "strsim",
+ "tokio",
  "tracing",
 ]
 
@@ -942,8 +957,10 @@ dependencies = [
  "dx-embed",
  "dx-llm",
  "regex",
+ "schemars",
  "serde",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]

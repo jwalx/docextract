@@ -11,3 +11,4 @@ serde.workspace = true
 serde_json.workspace = true
 dx-schema.workspace = true
 strsim.workspace = true
+dx-verify.workspace = true

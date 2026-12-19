@@ -13,3 +13,7 @@ regex.workspace = true
 dx-embed.workspace = true
 dx-llm.workspace = true
 async-trait.workspace = true
+schemars.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

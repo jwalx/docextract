@@ -268,3 +268,17 @@ impl Stage for VerifyStage {
 
 #[cfg(test)]
 mod tests;
+
+/// Re-runs schema validation and rules after fields changed (for example
+/// after the second look), keeping each field's confidence but adding the
+/// failed-rule penalty to fields a rule now fails on.
+pub fn revalidate(schema: &CompiledSchema, result: &mut PageResult) {
+    let mut signals = HashMap::new();
+    let before: HashMap<String, usize> = result.fields.iter().map(|(k, f)| (k.clone(), f.issues.len())).collect();
+    let report = check(schema, &mut result.data, &mut result.fields, &mut signals);
+    for (k, f) in result.fields.iter_mut() {
+        let new_rule_failures = f.issues.iter().skip(before.get(k).copied().unwrap_or(0)).filter(|i| i.starts_with("rule ")).count();
+        f.confidence *= 0.7f32.powi(new_rule_failures as i32);
+    }
+    result.validation = report;
+}

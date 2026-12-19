@@ -18,3 +18,8 @@ dx-verify.workspace = true
 chrono.workspace = true
 thiserror.workspace = true
 async-trait.workspace = true
+dx-schema.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -16,3 +16,7 @@ dx-llm.workspace = true
 async-trait.workspace = true
 tracing.workspace = true
 parking_lot.workspace = true
+schemars.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
