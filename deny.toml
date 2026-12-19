@@ -1,10 +1,16 @@
 # cargo-deny: only permissive licences, no known vulnerabilities.
 [licenses]
-allow = ["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0", "MPL-2.0", "BSL-1.0", "CDLA-Permissive-2.0", "OpenSSL", "0BSD", "Unlicense"]
+allow = ["MIT", "MIT-0", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib", "CC0-1.0", "BSL-1.0", "CDLA-Permissive-2.0", "0BSD", "Unlicense"]
 confidence-threshold = 0.8
+unused-allowed-license = "allow"
 
 [advisories]
 yanked = "deny"
+ignore = [
+  # chrono is flagged as unmaintained (informational, no vulnerability). It is
+  # used only for timestamps on jobs and cases; moving to jiff is tracked work.
+  { id = "RUSTSEC-2026-0543", reason = "unmaintained notice only; migration to jiff planned" },
+]
 
 [bans]
 multiple-versions = "allow"

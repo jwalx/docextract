@@ -8,6 +8,8 @@
 //! * [`check_cases_on_gold`] runs the cross-document checker on gold data and
 //!   compares it with the expected case results (logic only, no models).
 
+pub mod oracle;
+
 use dx_contracts::{ExtractionResult, Mode, StageCtx};
 use dx_orchestrator::{Engine, ExtractRequest};
 use dx_verify::Calibrator;
@@ -179,6 +181,106 @@ fn write_err(out: &Path, r: &IndexRow, e: &str) -> (bool, u32) {
         serde_json::json!({"_error": 500, "_body": e}).to_string(),
     );
     (false, r.pages)
+}
+
+/// Per-page latencies: (variant, page, milliseconds).
+pub type Latencies = Vec<(String, u32, u64)>;
+
+/// Runs the pipeline over dataset files with the [`oracle`] reader in place
+/// of the extraction LLM. `make_engine` builds an engine around a model (so
+/// OCR, layout and PDF settings come from the caller). Writes predictions like
+/// [`predict`] and returns per-page latencies (ms) for the speed report.
+pub async fn predict_oracle<F>(
+    root: &Path,
+    out: &Path,
+    sel: &Selection,
+    concurrency: usize,
+    make_engine: F,
+) -> Result<(RunSummary, Vec<(String, u32, u64)>), String>
+where
+    F: Fn(Arc<dyn dx_llm::ChatModel>) -> Engine + Send + Sync + 'static,
+{
+    std::fs::create_dir_all(out).map_err(|e| e.to_string())?;
+    let mut rows = load_index(root, sel)?;
+    rows.retain(|r| r.label != "unknown" && r.label != "bundle" && r.gold.is_some());
+    let make = Arc::new(make_engine);
+    let started = Instant::now();
+    let results: Vec<(bool, u32, Latencies)> =
+        futures::stream::iter(rows)
+            .map(|r| {
+                let make = make.clone();
+                let root = root.to_path_buf();
+                let out = out.to_path_buf();
+                async move {
+                    let gold: Value = match std::fs::read_to_string(
+                        root.join(r.gold.as_deref().unwrap_or_default()),
+                    )
+                    .ok()
+                    .and_then(|t| serde_json::from_str(&t).ok())
+                    {
+                        Some(g) => g,
+                        None => return (false, r.pages, vec![]),
+                    };
+                    let engine = make(oracle::oracle_model(gold["fields"].clone()));
+                    let bytes = match std::fs::read(root.join(&r.file)) {
+                        Ok(b) => b,
+                        Err(e) => {
+                            let (ok, p) = write_err(&out, &r, &e.to_string());
+                            return (ok, p, vec![]);
+                        }
+                    };
+                    let schema: Option<Value> =
+                        std::fs::read_to_string(root.join(format!("schemas/{}.json", r.doc_type)))
+                            .ok()
+                            .and_then(|t| serde_json::from_str(&t).ok());
+                    let req = ExtractRequest {
+                        schema,
+                        mode: Some(Mode::Quick),
+                        ..Default::default()
+                    };
+                    let t = Instant::now();
+                    match engine
+                        .extract(
+                            bytes,
+                            r.file.rsplit('/').next(),
+                            &req,
+                            &StageCtx::new(r.doc_id.clone()),
+                        )
+                        .await
+                    {
+                        Ok(res) => {
+                            let ms = t.elapsed().as_millis() as u64;
+                            let per_page = ms / res.pages.len().max(1) as u64;
+                            let lat = res
+                                .pages
+                                .iter()
+                                .map(|_| (r.variant.clone(), 1u32, per_page))
+                                .collect();
+                            let mut v = serde_json::to_value(&res).unwrap_or_default();
+                            v["_client_latency_ms"] = serde_json::json!(ms);
+                            let _ = std::fs::write(
+                                out.join(format!("{}.json", stem(&r.file))),
+                                serde_json::to_vec(&v).unwrap_or_default(),
+                            );
+                            (true, r.pages, lat)
+                        }
+                        Err(e) => {
+                            let (ok, p) = write_err(&out, &r, &e.to_string());
+                            (ok, p, vec![])
+                        }
+                    }
+                }
+            })
+            .buffer_unordered(concurrency.max(1))
+            .collect()
+            .await;
+    let summary = RunSummary {
+        ok: results.iter().filter(|x| x.0).count(),
+        errors: results.iter().filter(|x| !x.0).count(),
+        pages: results.iter().map(|x| x.1 as u64).sum(),
+        seconds: started.elapsed().as_secs_f64(),
+    };
+    Ok((summary, results.into_iter().flat_map(|x| x.2).collect()))
 }
 
 /// Whether a predicted value counts as right against gold, by the dataset's

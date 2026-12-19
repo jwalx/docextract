@@ -1,0 +1,5194 @@
+{
+ "files_scored": 828,
+ "predictions_missing": 0,
+ "overall": {
+  "precision": 0.9701,
+  "recall": 0.9576,
+  "f1": 0.9638,
+  "tp": 30964,
+  "fp": 956,
+  "fn": 1370,
+  "exact_match_rate": 0.8791,
+  "null_correct": 10624
+ },
+ "document_exact_rate": 0.2911,
+ "schema_validity_rate": 0.971,
+ "grounding_iou50_rate": 0.4687,
+ "grounding_pairs": 30423,
+ "by": {
+  "doc_type": {
+   "air_waybill": {
+    "precision": 0.982,
+    "recall": 0.9111,
+    "f1": 0.9452,
+    "tp": 164,
+    "fp": 3,
+    "fn": 16,
+    "exact_match_rate": 0.8056,
+    "null_correct": 0
+   },
+   "bank_statement": {
+    "precision": 0.9806,
+    "recall": 0.9794,
+    "f1": 0.98,
+    "tp": 11968,
+    "fp": 237,
+    "fn": 252,
+    "exact_match_rate": 0.9782,
+    "null_correct": 10530
+   },
+   "bill_of_lading": {
+    "precision": 0.9538,
+    "recall": 0.9362,
+    "f1": 0.945,
+    "tp": 558,
+    "fp": 27,
+    "fn": 38,
+    "exact_match_rate": 0.8523,
+    "null_correct": 0
+   },
+   "certificate_of_origin": {
+    "precision": 0.9732,
+    "recall": 0.9593,
+    "f1": 0.9662,
+    "tp": 472,
+    "fp": 13,
+    "fn": 20,
+    "exact_match_rate": 0.7215,
+    "null_correct": 0
+   },
+   "claim_form": {
+    "precision": 0.9876,
+    "recall": 0.957,
+    "f1": 0.9721,
+    "tp": 1359,
+    "fp": 17,
+    "fn": 61,
+    "exact_match_rate": 0.9514,
+    "null_correct": 4
+   },
+   "commercial_invoice": {
+    "precision": 0.9745,
+    "recall": 0.9668,
+    "f1": 0.9706,
+    "tp": 1338,
+    "fp": 35,
+    "fn": 46,
+    "exact_match_rate": 0.8439,
+    "null_correct": 0
+   },
+   "delivery_note": {
+    "precision": 0.9475,
+    "recall": 0.9376,
+    "f1": 0.9425,
+    "tp": 1607,
+    "fp": 89,
+    "fn": 107,
+    "exact_match_rate": 0.5986,
+    "null_correct": 0
+   },
+   "discharge_summary": {
+    "precision": 0.9623,
+    "recall": 0.9578,
+    "f1": 0.9601,
+    "tp": 613,
+    "fp": 24,
+    "fn": 27,
+    "exact_match_rate": 0.9547,
+    "null_correct": 0
+   },
+   "employment_letter": {
+    "precision": 0.9733,
+    "recall": 0.8732,
+    "f1": 0.9206,
+    "tp": 365,
+    "fp": 10,
+    "fn": 53,
+    "exact_match_rate": 0.7895,
+    "null_correct": 0
+   },
+   "goods_received_note": {
+    "precision": 0.9834,
+    "recall": 0.9707,
+    "f1": 0.977,
+    "tp": 829,
+    "fp": 14,
+    "fn": 25,
+    "exact_match_rate": 0.5948,
+    "null_correct": 0
+   },
+   "id_card": {
+    "precision": 0.9448,
+    "recall": 0.9333,
+    "f1": 0.939,
+    "tp": 308,
+    "fp": 18,
+    "fn": 22,
+    "exact_match_rate": 0.9121,
+    "null_correct": 0
+   },
+   "insurance_card": {
+    "precision": 0.9964,
+    "recall": 0.9964,
+    "f1": 0.9964,
+    "tp": 279,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9964,
+    "null_correct": 0
+   },
+   "invoice": {
+    "precision": 0.9679,
+    "recall": 0.9586,
+    "f1": 0.9632,
+    "tp": 1808,
+    "fp": 60,
+    "fn": 78,
+    "exact_match_rate": 0.7641,
+    "null_correct": 2
+   },
+   "lab_report": {
+    "precision": 0.9222,
+    "recall": 0.8932,
+    "f1": 0.9075,
+    "tp": 1020,
+    "fp": 86,
+    "fn": 122,
+    "exact_match_rate": 0.8564,
+    "null_correct": 82
+   },
+   "loan_application": {
+    "precision": 0.9855,
+    "recall": 0.9144,
+    "f1": 0.9487,
+    "tp": 545,
+    "fp": 8,
+    "fn": 51,
+    "exact_match_rate": 0.8909,
+    "null_correct": 4
+   },
+   "medical_invoice": {
+    "precision": 0.9723,
+    "recall": 0.958,
+    "f1": 0.9651,
+    "tp": 1437,
+    "fp": 41,
+    "fn": 63,
+    "exact_match_rate": 0.818,
+    "null_correct": 0
+   },
+   "packing_list": {
+    "precision": 0.995,
+    "recall": 0.9901,
+    "f1": 0.9926,
+    "tp": 1000,
+    "fp": 5,
+    "fn": 10,
+    "exact_match_rate": 0.8792,
+    "null_correct": 2
+   },
+   "passport": {
+    "precision": 0.8481,
+    "recall": 0.8333,
+    "f1": 0.8406,
+    "tp": 240,
+    "fp": 43,
+    "fn": 48,
+    "exact_match_rate": 0.8299,
+    "null_correct": 0
+   },
+   "payslip": {
+    "precision": 0.9689,
+    "recall": 0.9547,
+    "f1": 0.9617,
+    "tp": 1558,
+    "fp": 50,
+    "fn": 74,
+    "exact_match_rate": 0.9277,
+    "null_correct": 0
+   },
+   "prescription": {
+    "precision": 0.9454,
+    "recall": 0.9301,
+    "f1": 0.9377,
+    "tp": 173,
+    "fp": 10,
+    "fn": 13,
+    "exact_match_rate": 0.8602,
+    "null_correct": 0
+   },
+   "purchase_order": {
+    "precision": 0.9479,
+    "recall": 0.9364,
+    "f1": 0.9421,
+    "tp": 2622,
+    "fp": 144,
+    "fn": 178,
+    "exact_match_rate": 0.8014,
+    "null_correct": 0
+   },
+   "tax_summary": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 126,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9683,
+    "null_correct": 0
+   },
+   "utility_bill": {
+    "precision": 0.9648,
+    "recall": 0.8984,
+    "f1": 0.9304,
+    "tp": 575,
+    "fp": 21,
+    "fn": 65,
+    "exact_match_rate": 0.8547,
+    "null_correct": 0
+   }
+  },
+  "variant": {
+   "clean_digital": {
+    "precision": 0.9825,
+    "recall": 0.973,
+    "f1": 0.9777,
+    "tp": 15731,
+    "fp": 280,
+    "fn": 436,
+    "exact_match_rate": 0.8942,
+    "null_correct": 5312
+   },
+   "clean_scan": {
+    "precision": 0.9697,
+    "recall": 0.961,
+    "f1": 0.9653,
+    "tp": 2144,
+    "fp": 67,
+    "fn": 87,
+    "exact_match_rate": 0.866,
+    "null_correct": 526
+   },
+   "fax": {
+    "precision": 0.9358,
+    "recall": 0.9188,
+    "f1": 0.9272,
+    "tp": 2389,
+    "fp": 164,
+    "fn": 211,
+    "exact_match_rate": 0.8331,
+    "null_correct": 565
+   },
+   "low_res": {
+    "precision": 0.9665,
+    "recall": 0.9576,
+    "f1": 0.962,
+    "tp": 2394,
+    "fp": 83,
+    "fn": 106,
+    "exact_match_rate": 0.8652,
+    "null_correct": 585
+   },
+   "noisy": {
+    "precision": 0.9461,
+    "recall": 0.9305,
+    "f1": 0.9382,
+    "tp": 2772,
+    "fp": 158,
+    "fn": 207,
+    "exact_match_rate": 0.8449,
+    "null_correct": 1288
+   },
+   "photo": {
+    "precision": 0.9405,
+    "recall": 0.9061,
+    "f1": 0.923,
+    "tp": 1390,
+    "fp": 88,
+    "fn": 144,
+    "exact_match_rate": 0.8123,
+    "null_correct": 27
+   },
+   "skew": {
+    "precision": 0.9728,
+    "recall": 0.9586,
+    "f1": 0.9656,
+    "tp": 4144,
+    "fp": 116,
+    "fn": 179,
+    "exact_match_rate": 0.9126,
+    "null_correct": 2321
+   }
+  },
+  "workflow": {
+   "export_shipment": {
+    "precision": 0.977,
+    "recall": 0.9645,
+    "f1": 0.9707,
+    "tp": 3532,
+    "fp": 83,
+    "fn": 130,
+    "exact_match_rate": 0.8367,
+    "null_correct": 2
+   },
+   "kyc_onboarding": {
+    "precision": 0.9773,
+    "recall": 0.9694,
+    "f1": 0.9734,
+    "tp": 7032,
+    "fp": 163,
+    "fn": 222,
+    "exact_match_rate": 0.9628,
+    "null_correct": 5254
+   },
+   "loan_application": {
+    "precision": 0.9748,
+    "recall": 0.9619,
+    "f1": 0.9683,
+    "tp": 8653,
+    "fp": 224,
+    "fn": 343,
+    "exact_match_rate": 0.9508,
+    "null_correct": 5280
+   },
+   "medical_claim": {
+    "precision": 0.9646,
+    "recall": 0.9445,
+    "f1": 0.9544,
+    "tp": 4881,
+    "fp": 179,
+    "fn": 287,
+    "exact_match_rate": 0.8913,
+    "null_correct": 86
+   },
+   "supplier_payment": {
+    "precision": 0.9572,
+    "recall": 0.9465,
+    "f1": 0.9518,
+    "tp": 6866,
+    "fp": 307,
+    "fn": 388,
+    "exact_match_rate": 0.7195,
+    "null_correct": 2
+   }
+  },
+  "layout": {
+   "A": {
+    "precision": 0.9698,
+    "recall": 0.9579,
+    "f1": 0.9638,
+    "tp": 8541,
+    "fp": 266,
+    "fn": 375,
+    "exact_match_rate": 0.8817,
+    "null_correct": 2284
+   },
+   "B": {
+    "precision": 0.974,
+    "recall": 0.9646,
+    "f1": 0.9693,
+    "tp": 11967,
+    "fp": 319,
+    "fn": 439,
+    "exact_match_rate": 0.8911,
+    "null_correct": 4640
+   },
+   "C": {
+    "precision": 0.9657,
+    "recall": 0.9495,
+    "f1": 0.9576,
+    "tp": 10456,
+    "fp": 371,
+    "fn": 556,
+    "exact_match_rate": 0.8636,
+    "null_correct": 3700
+   }
+  },
+  "unseen_layout": {
+   "A/B": {
+    "precision": 0.9723,
+    "recall": 0.9618,
+    "f1": 0.967,
+    "tp": 20508,
+    "fp": 585,
+    "fn": 814,
+    "exact_match_rate": 0.8872,
+    "null_correct": 6924
+   },
+   "C": {
+    "precision": 0.9657,
+    "recall": 0.9495,
+    "f1": 0.9576,
+    "tp": 10456,
+    "fp": 371,
+    "fn": 556,
+    "exact_match_rate": 0.8636,
+    "null_correct": 3700
+   }
+  },
+  "content_tag": {
+   "card": {
+    "precision": 0.9303,
+    "recall": 0.9209,
+    "f1": 0.9256,
+    "tp": 827,
+    "fp": 62,
+    "fn": 71,
+    "exact_match_rate": 0.912,
+    "null_correct": 0
+   },
+   "form": {
+    "precision": 0.9761,
+    "recall": 0.9495,
+    "f1": 0.9626,
+    "tp": 4609,
+    "fp": 113,
+    "fn": 245,
+    "exact_match_rate": 0.869,
+    "null_correct": 8
+   },
+   "handwriting": {
+    "precision": 0.9751,
+    "recall": 0.9497,
+    "f1": 0.9622,
+    "tp": 1491,
+    "fp": 38,
+    "fn": 79,
+    "exact_match_rate": 0.7752,
+    "null_correct": 2
+   },
+   "multi_page": {
+    "precision": 0.9814,
+    "recall": 0.9811,
+    "f1": 0.9812,
+    "tp": 7692,
+    "fp": 146,
+    "fn": 148,
+    "exact_match_rate": 0.9796,
+    "null_correct": 9540
+   },
+   "prose": {
+    "precision": 0.9664,
+    "recall": 0.9244,
+    "f1": 0.9449,
+    "tp": 978,
+    "fp": 34,
+    "fn": 80,
+    "exact_match_rate": 0.8894,
+    "null_correct": 0
+   },
+   "table": {
+    "precision": 0.9712,
+    "recall": 0.9615,
+    "f1": 0.9664,
+    "tp": 28206,
+    "fp": 836,
+    "fn": 1128,
+    "exact_match_rate": 0.8799,
+    "null_correct": 10620
+   }
+  }
+ },
+ "tables": {
+  "line_items": {
+   "gold_rows": 1518,
+   "pred_rows": 1518,
+   "matched_rows": 1518,
+   "exact_rows": 1294,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.8524
+  },
+  "goods": {
+   "gold_rows": 84,
+   "pred_rows": 84,
+   "matched_rows": 84,
+   "exact_rows": 81,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.9643
+  },
+  "charges": {
+   "gold_rows": 130,
+   "pred_rows": 130,
+   "matched_rows": 130,
+   "exact_rows": 130,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 1.0
+  },
+  "transactions": {
+   "gold_rows": 2836,
+   "pred_rows": 4374,
+   "matched_rows": 2836,
+   "exact_rows": 2677,
+   "row_recall": 1.0,
+   "row_precision": 0.6484,
+   "exact_row_rate": 0.9439
+  },
+  "earnings": {
+   "gold_rows": 96,
+   "pred_rows": 96,
+   "matched_rows": 96,
+   "exact_rows": 95,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.9896
+  },
+  "deductions": {
+   "gold_rows": 240,
+   "pred_rows": 240,
+   "matched_rows": 240,
+   "exact_rows": 238,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.9917
+  },
+  "services": {
+   "gold_rows": 196,
+   "pred_rows": 196,
+   "matched_rows": 196,
+   "exact_rows": 193,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.9847
+  },
+  "discharge_medications": {
+   "gold_rows": 62,
+   "pred_rows": 62,
+   "matched_rows": 62,
+   "exact_rows": 61,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.9839
+  },
+  "results": {
+   "gold_rows": 200,
+   "pred_rows": 200,
+   "matched_rows": 200,
+   "exact_rows": 103,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.515
+  },
+  "medications": {
+   "gold_rows": 22,
+   "pred_rows": 22,
+   "matched_rows": 22,
+   "exact_rows": 18,
+   "row_recall": 1.0,
+   "row_precision": 1.0,
+   "exact_row_rate": 0.8182
+  }
+ },
+ "per_field": {
+  "commercial_invoice": {
+   "consignee_address": {
+    "precision": 0.5429,
+    "recall": 0.475,
+    "f1": 0.5067,
+    "tp": 19,
+    "fp": 16,
+    "fn": 21,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "consignee_name": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "country_of_origin": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "exporter_address": {
+    "precision": 0.75,
+    "recall": 0.675,
+    "f1": 0.7105,
+    "tp": 27,
+    "fp": 9,
+    "fn": 13,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "exporter_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "exporter_tax_id": {
+    "precision": 0.925,
+    "recall": 0.925,
+    "f1": 0.925,
+    "tp": 37,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.925,
+    "null_correct": 0
+   },
+   "gross_weight_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "incoterm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "invoice_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "invoice_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/amount": {
+    "precision": 0.9919,
+    "recall": 0.9919,
+    "f1": 0.9919,
+    "tp": 123,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9919,
+    "null_correct": 0
+   },
+   "line_items[]/description": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 124,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9919,
+    "null_correct": 0
+   },
+   "line_items[]/hs_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 124,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/quantity": {
+    "precision": 0.9919,
+    "recall": 0.9919,
+    "f1": 0.9919,
+    "tp": 123,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/unit": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 124,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/unit_price": {
+    "precision": 0.9839,
+    "recall": 0.9839,
+    "f1": 0.9839,
+    "tp": 122,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9839,
+    "null_correct": 0
+   },
+   "net_weight_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "port_of_discharge": {
+    "precision": 0.925,
+    "recall": 0.925,
+    "f1": 0.925,
+    "tp": 37,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.925,
+    "null_correct": 0
+   },
+   "port_of_loading": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "total_amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_packages": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "packing_list": {
+   "consignee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "container_numbers[]": {
+    "precision": 1.0,
+    "recall": 0.9643,
+    "f1": 0.9818,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "exporter_name": {
+    "precision": 1.0,
+    "recall": 0.9167,
+    "f1": 0.9565,
+    "tp": 33,
+    "fp": 0,
+    "fn": 3,
+    "exact_match_rate": 0.9167,
+    "null_correct": 0
+   },
+   "invoice_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 34,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 2
+   },
+   "line_items[]/description": {
+    "precision": 0.9818,
+    "recall": 0.9818,
+    "f1": 0.9818,
+    "tp": 108,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9636,
+    "null_correct": 0
+   },
+   "line_items[]/gross_weight_kg": {
+    "precision": 0.9909,
+    "recall": 0.9909,
+    "f1": 0.9909,
+    "tp": 109,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9909,
+    "null_correct": 0
+   },
+   "line_items[]/hs_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 110,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/net_weight_kg": {
+    "precision": 0.9909,
+    "recall": 0.9909,
+    "f1": 0.9909,
+    "tp": 109,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9909,
+    "null_correct": 0
+   },
+   "line_items[]/packages": {
+    "precision": 1.0,
+    "recall": 0.9909,
+    "f1": 0.9954,
+    "tp": 109,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9909,
+    "null_correct": 0
+   },
+   "line_items[]/quantity": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 110,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "packing_list_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_gross_weight_kg": {
+    "precision": 0.9722,
+    "recall": 0.9722,
+    "f1": 0.9722,
+    "tp": 35,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9722,
+    "null_correct": 0
+   },
+   "total_net_weight_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_packages": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_volume_cbm": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "bill_of_lading": {
+   "bl_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "carrier_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "consignee_address": {
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571,
+    "tp": 24,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "consignee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "container_numbers[]": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_issue": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "description_of_goods": {
+    "precision": 0.7917,
+    "recall": 0.6786,
+    "f1": 0.7308,
+    "tp": 19,
+    "fp": 5,
+    "fn": 9,
+    "exact_match_rate": 0.5,
+    "null_correct": 0
+   },
+   "freight_terms": {
+    "precision": 0.9643,
+    "recall": 0.9643,
+    "f1": 0.9643,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "gross_weight_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "measurement_cbm": {
+    "precision": 0.9643,
+    "recall": 0.9643,
+    "f1": 0.9643,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "notify_party": {
+    "precision": 0.9643,
+    "recall": 0.9643,
+    "f1": 0.9643,
+    "tp": 27,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "number_of_originals": {
+    "precision": 1.0,
+    "recall": 0.9643,
+    "f1": 0.9818,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "port_of_discharge": {
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571,
+    "tp": 24,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.8214,
+    "null_correct": 0
+   },
+   "port_of_loading": {
+    "precision": 0.9231,
+    "recall": 0.8571,
+    "f1": 0.8889,
+    "tp": 24,
+    "fp": 2,
+    "fn": 4,
+    "exact_match_rate": 0.8571,
+    "null_correct": 0
+   },
+   "seal_numbers[]": {
+    "precision": 0.9688,
+    "recall": 0.9688,
+    "f1": 0.9688,
+    "tp": 31,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9688,
+    "null_correct": 0
+   },
+   "shipped_on_board_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "shipper_address": {
+    "precision": 0.76,
+    "recall": 0.6786,
+    "f1": 0.717,
+    "tp": 19,
+    "fp": 6,
+    "fn": 9,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "shipper_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_packages": {
+    "precision": 1.0,
+    "recall": 0.9643,
+    "f1": 0.9818,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "vessel_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "voyage_number": {
+    "precision": 0.9286,
+    "recall": 0.9286,
+    "f1": 0.9286,
+    "tp": 26,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9286,
+    "null_correct": 0
+   }
+  },
+  "certificate_of_origin": {
+   "certificate_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "consignee_address": {
+    "precision": 0.9,
+    "recall": 0.75,
+    "f1": 0.8182,
+    "tp": 18,
+    "fp": 2,
+    "fn": 6,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "consignee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "country_of_origin": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_issue": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "exporter_address": {
+    "precision": 0.619,
+    "recall": 0.5417,
+    "f1": 0.5778,
+    "tp": 13,
+    "fp": 8,
+    "fn": 11,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "exporter_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "goods[]/description": {
+    "precision": 0.9881,
+    "recall": 0.9881,
+    "f1": 0.9881,
+    "tp": 83,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9643,
+    "null_correct": 0
+   },
+   "goods[]/hs_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 84,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "goods[]/quantity": {
+    "precision": 0.9762,
+    "recall": 0.9762,
+    "f1": 0.9762,
+    "tp": 82,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "invoice_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "issuing_body": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9583,
+    "null_correct": 0
+   },
+   "transport_details": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9583,
+    "null_correct": 0
+   }
+  },
+  "air_waybill": {
+   "airport_of_departure": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9167,
+    "null_correct": 0
+   },
+   "airport_of_destination": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "awb_number": {
+    "precision": 1.0,
+    "recall": 0.25,
+    "f1": 0.4,
+    "tp": 3,
+    "fp": 0,
+    "fn": 9,
+    "exact_match_rate": 0.25,
+    "null_correct": 0
+   },
+   "chargeable_weight_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "consignee_address": {
+    "precision": 0.9,
+    "recall": 0.75,
+    "f1": 0.8182,
+    "tp": 9,
+    "fp": 1,
+    "fn": 3,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "consignee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_issue": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "flight_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "flight_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "gross_weight_kg": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "issuing_carrier": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "nature_of_goods": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9167,
+    "null_correct": 0
+   },
+   "shipper_address": {
+    "precision": 0.8,
+    "recall": 0.6667,
+    "f1": 0.7273,
+    "tp": 8,
+    "fp": 2,
+    "fn": 4,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "shipper_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_pieces": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "id_card": {
+   "address": {
+    "precision": 0.9667,
+    "recall": 0.9667,
+    "f1": 0.9667,
+    "tp": 29,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.8333,
+    "null_correct": 0
+   },
+   "date_of_birth": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_expiry": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_issue": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "document_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "given_names": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "issuing_authority": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9667,
+    "null_correct": 0
+   },
+   "nationality": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "place_of_birth": {
+    "precision": 0.4333,
+    "recall": 0.4333,
+    "f1": 0.4333,
+    "tp": 13,
+    "fp": 17,
+    "fn": 17,
+    "exact_match_rate": 0.4333,
+    "null_correct": 0
+   },
+   "sex": {
+    "precision": 1.0,
+    "recall": 0.8667,
+    "f1": 0.9286,
+    "tp": 26,
+    "fp": 0,
+    "fn": 4,
+    "exact_match_rate": 0.8333,
+    "null_correct": 0
+   },
+   "surname": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9667,
+    "null_correct": 0
+   }
+  },
+  "utility_bill": {
+   "account_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "amount_due": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "bill_date": {
+    "precision": 0.9474,
+    "recall": 0.9474,
+    "f1": 0.9474,
+    "tp": 36,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9474,
+    "null_correct": 0
+   },
+   "billing_period_end": {
+    "precision": 0.8947,
+    "recall": 0.8947,
+    "f1": 0.8947,
+    "tp": 34,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.8947,
+    "null_correct": 0
+   },
+   "billing_period_start": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "charges[]/amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 130,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "charges[]/description": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 130,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 38,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "customer_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9737,
+    "null_correct": 0
+   },
+   "due_date": {
+    "precision": 0.9474,
+    "recall": 0.9474,
+    "f1": 0.9474,
+    "tp": 36,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9474,
+    "null_correct": 0
+   },
+   "provider_name": {
+    "precision": 0.9091,
+    "recall": 0.7895,
+    "f1": 0.8451,
+    "tp": 30,
+    "fp": 3,
+    "fn": 8,
+    "exact_match_rate": 0.7895,
+    "null_correct": 0
+   },
+   "service_address": {
+    "precision": 0.7297,
+    "recall": 0.7105,
+    "f1": 0.72,
+    "tp": 27,
+    "fp": 10,
+    "fn": 11,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   }
+  },
+  "bank_statement": {
+   "account_holder_address": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 70,
+    "fn": 76,
+    "exact_match_rate": 0.0,
+    "null_correct": 4
+   },
+   "account_holder_name": {
+    "precision": 0.9875,
+    "recall": 0.9875,
+    "f1": 0.9875,
+    "tp": 79,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "account_number": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 78,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "bank_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "closing_balance": {
+    "precision": 0.9875,
+    "recall": 0.9875,
+    "f1": 0.9875,
+    "tp": 79,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "opening_balance": {
+    "precision": 0.9875,
+    "recall": 0.9875,
+    "f1": 0.9875,
+    "tp": 79,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "statement_period_end": {
+    "precision": 0.9625,
+    "recall": 0.9625,
+    "f1": 0.9625,
+    "tp": 77,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.9625,
+    "null_correct": 0
+   },
+   "statement_period_start": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 76,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "total_credits": {
+    "precision": 0.9875,
+    "recall": 0.9875,
+    "f1": 0.9875,
+    "tp": 79,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "total_debits": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "transactions[]/balance": {
+    "precision": 0.9728,
+    "recall": 0.9725,
+    "f1": 0.9727,
+    "tp": 2758,
+    "fp": 77,
+    "fn": 78,
+    "exact_match_rate": 0.9725,
+    "null_correct": 1538
+   },
+   "transactions[]/credit": {
+    "precision": 0.9956,
+    "recall": 0.9956,
+    "f1": 0.9956,
+    "tp": 679,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.9956,
+    "null_correct": 3692
+   },
+   "transactions[]/date": {
+    "precision": 0.9792,
+    "recall": 0.9771,
+    "f1": 0.9781,
+    "tp": 2771,
+    "fp": 59,
+    "fn": 65,
+    "exact_match_rate": 0.9771,
+    "null_correct": 1538
+   },
+   "transactions[]/debit": {
+    "precision": 0.9944,
+    "recall": 0.9944,
+    "f1": 0.9944,
+    "tp": 2142,
+    "fp": 12,
+    "fn": 12,
+    "exact_match_rate": 0.9944,
+    "null_correct": 2220
+   },
+   "transactions[]/description": {
+    "precision": 0.9989,
+    "recall": 0.9982,
+    "f1": 0.9986,
+    "tp": 2831,
+    "fp": 3,
+    "fn": 5,
+    "exact_match_rate": 0.9933,
+    "null_correct": 1538
+   }
+  },
+  "passport": {
+   "date_of_birth": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_expiry": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "date_of_issue": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "given_names": {
+    "precision": 0.8636,
+    "recall": 0.7917,
+    "f1": 0.8261,
+    "tp": 19,
+    "fp": 3,
+    "fn": 5,
+    "exact_match_rate": 0.75,
+    "null_correct": 0
+   },
+   "issuing_authority": {
+    "precision": 0.625,
+    "recall": 0.625,
+    "f1": 0.625,
+    "tp": 15,
+    "fp": 9,
+    "fn": 9,
+    "exact_match_rate": 0.625,
+    "null_correct": 0
+   },
+   "mrz_line1": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "tp": 12,
+    "fp": 12,
+    "fn": 12,
+    "exact_match_rate": 0.5,
+    "null_correct": 0
+   },
+   "mrz_line2": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "tp": 12,
+    "fp": 12,
+    "fn": 12,
+    "exact_match_rate": 0.5,
+    "null_correct": 0
+   },
+   "nationality": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "passport_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "place_of_birth": {
+    "precision": 0.7083,
+    "recall": 0.7083,
+    "f1": 0.7083,
+    "tp": 17,
+    "fp": 7,
+    "fn": 7,
+    "exact_match_rate": 0.7083,
+    "null_correct": 0
+   },
+   "sex": {
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "tp": 21,
+    "fp": 0,
+    "fn": 3,
+    "exact_match_rate": 0.875,
+    "null_correct": 0
+   },
+   "surname": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 24,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "payslip": {
+   "currency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "deductions[]/amount": {
+    "precision": 0.9958,
+    "recall": 0.9958,
+    "f1": 0.9958,
+    "tp": 239,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9958,
+    "null_correct": 0
+   },
+   "deductions[]/description": {
+    "precision": 0.9958,
+    "recall": 0.9958,
+    "f1": 0.9958,
+    "tp": 239,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "earnings[]/amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 96,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "earnings[]/description": {
+    "precision": 1.0,
+    "recall": 0.9896,
+    "f1": 0.9948,
+    "tp": 95,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9896,
+    "null_correct": 0
+   },
+   "employee_id": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "employer_address": {
+    "precision": 0.5429,
+    "recall": 0.475,
+    "f1": 0.5067,
+    "tp": 38,
+    "fp": 32,
+    "fn": 42,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "employer_name": {
+    "precision": 0.9718,
+    "recall": 0.8625,
+    "f1": 0.9139,
+    "tp": 69,
+    "fp": 2,
+    "fn": 11,
+    "exact_match_rate": 0.825,
+    "null_correct": 0
+   },
+   "gross_pay": {
+    "precision": 0.9875,
+    "recall": 0.9875,
+    "f1": 0.9875,
+    "tp": 79,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9875,
+    "null_correct": 0
+   },
+   "net_pay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "pay_date": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 78,
+    "fp": 0,
+    "fn": 2,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "pay_period_end": {
+    "precision": 0.9747,
+    "recall": 0.9625,
+    "f1": 0.9686,
+    "tp": 77,
+    "fp": 2,
+    "fn": 3,
+    "exact_match_rate": 0.9625,
+    "null_correct": 0
+   },
+   "pay_period_start": {
+    "precision": 0.8861,
+    "recall": 0.875,
+    "f1": 0.8805,
+    "tp": 70,
+    "fp": 9,
+    "fn": 10,
+    "exact_match_rate": 0.875,
+    "null_correct": 0
+   },
+   "total_deductions": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "ytd_gross": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 78,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   }
+  },
+  "employment_letter": {
+   "annual_salary": {
+    "precision": 0.9737,
+    "recall": 0.9737,
+    "f1": 0.9737,
+    "tp": 37,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.8158,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 38,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "employee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employer_address": {
+    "precision": 0.8056,
+    "recall": 0.7632,
+    "f1": 0.7838,
+    "tp": 29,
+    "fp": 7,
+    "fn": 9,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "employer_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employment_start_date": {
+    "precision": 1.0,
+    "recall": 0.9737,
+    "f1": 0.9867,
+    "tp": 37,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9737,
+    "null_correct": 0
+   },
+   "employment_type": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "job_title": {
+    "precision": 0.9444,
+    "recall": 0.8947,
+    "f1": 0.9189,
+    "tp": 34,
+    "fp": 2,
+    "fn": 4,
+    "exact_match_rate": 0.8947,
+    "null_correct": 0
+   },
+   "letter_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "signatory_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "signatory_title": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 38,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "loan_application": {
+   "address": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.825,
+    "null_correct": 0
+   },
+   "applicant_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "application_date": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "bank_account_number": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 39,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 40,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "date_of_birth": {
+    "precision": 0.9487,
+    "recall": 0.925,
+    "f1": 0.9367,
+    "tp": 37,
+    "fp": 2,
+    "fn": 3,
+    "exact_match_rate": 0.925,
+    "null_correct": 0
+   },
+   "email": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employer_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 4
+   },
+   "employment_start_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "job_title": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "loan_amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.8,
+    "null_correct": 0
+   },
+   "loan_purpose": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "loan_term_months": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "monthly_gross_income": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 39,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "phone": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "tax_summary": {
+   "currency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.7143,
+    "null_correct": 0
+   },
+   "employee_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employee_tax_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employer_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "employer_tax_id": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "tax_year": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_gross_pay": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_social_contributions": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_tax_withheld": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "insurance_card": {
+   "date_of_birth": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "effective_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "group_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "insurer_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "member_id": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "member_name": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 39,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "plan_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "claim_form": {
+   "admission_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 40,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "diagnosis_codes[]": {
+    "precision": 0.9125,
+    "recall": 0.9125,
+    "f1": 0.9125,
+    "tp": 73,
+    "fp": 7,
+    "fn": 7,
+    "exact_match_rate": 0.9125,
+    "null_correct": 0
+   },
+   "discharge_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "group_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 4
+   },
+   "insured_name": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "member_id": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "patient_address": {
+    "precision": 0.925,
+    "recall": 0.925,
+    "f1": 0.925,
+    "tp": 37,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.8,
+    "null_correct": 0
+   },
+   "patient_date_of_birth": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "patient_name": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "provider_id": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "provider_name": {
+    "precision": 0.9487,
+    "recall": 0.925,
+    "f1": 0.9367,
+    "tp": 37,
+    "fp": 2,
+    "fn": 3,
+    "exact_match_rate": 0.925,
+    "null_correct": 0
+   },
+   "relationship_to_insured": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "services[]/charge": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "services[]/description": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9847,
+    "null_correct": 0
+   },
+   "services[]/service_code": {
+    "precision": 0.9847,
+    "recall": 0.9847,
+    "f1": 0.9847,
+    "tp": 193,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.9847,
+    "null_correct": 0
+   },
+   "services[]/service_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "signature_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total_charges": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "medical_invoice": {
+   "admission_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "amount_due": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "discharge_date": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "invoice_date": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "invoice_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/description": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/quantity": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/service_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 196,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/service_date": {
+    "precision": 0.9592,
+    "recall": 0.9592,
+    "f1": 0.9592,
+    "tp": 188,
+    "fp": 8,
+    "fn": 8,
+    "exact_match_rate": 0.9592,
+    "null_correct": 0
+   },
+   "member_id": {
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75,
+    "tp": 30,
+    "fp": 10,
+    "fn": 10,
+    "exact_match_rate": 0.75,
+    "null_correct": 0
+   },
+   "patient_date_of_birth": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "patient_name": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 39,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "provider_address": {
+    "precision": 0.5,
+    "recall": 0.35,
+    "f1": 0.4118,
+    "tp": 14,
+    "fp": 14,
+    "fn": 26,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "provider_id": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "provider_name": {
+    "precision": 0.9355,
+    "recall": 0.725,
+    "f1": 0.8169,
+    "tp": 29,
+    "fp": 2,
+    "fn": 11,
+    "exact_match_rate": 0.725,
+    "null_correct": 0
+   },
+   "total_charges": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "discharge_summary": {
+   "admission_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "attending_physician": {
+    "precision": 0.9167,
+    "recall": 0.9167,
+    "f1": 0.9167,
+    "tp": 33,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.9167,
+    "null_correct": 0
+   },
+   "discharge_date": {
+    "precision": 1.0,
+    "recall": 0.9722,
+    "f1": 0.9859,
+    "tp": 35,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9722,
+    "null_correct": 0
+   },
+   "discharge_medications[]/instructions": {
+    "precision": 1.0,
+    "recall": 0.9839,
+    "f1": 0.9919,
+    "tp": 61,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9516,
+    "null_correct": 0
+   },
+   "discharge_medications[]/name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 62,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "discharge_medications[]/strength": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 62,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "follow_up": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "hospital_name": {
+    "precision": 0.9722,
+    "recall": 0.9722,
+    "f1": 0.9722,
+    "tp": 35,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9722,
+    "null_correct": 0
+   },
+   "medical_record_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "patient_date_of_birth": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "patient_name": {
+    "precision": 0.9722,
+    "recall": 0.9722,
+    "f1": 0.9722,
+    "tp": 35,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9722,
+    "null_correct": 0
+   },
+   "primary_diagnosis": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "primary_diagnosis_code": {
+    "precision": 0.5278,
+    "recall": 0.5278,
+    "f1": 0.5278,
+    "tp": 19,
+    "fp": 17,
+    "fn": 17,
+    "exact_match_rate": 0.5278,
+    "null_correct": 0
+   },
+   "procedures[]": {
+    "precision": 0.9833,
+    "recall": 0.9833,
+    "f1": 0.9833,
+    "tp": 59,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9833,
+    "null_correct": 0
+   },
+   "secondary_diagnosis_codes[]": {
+    "precision": 0.9697,
+    "recall": 0.9412,
+    "f1": 0.9552,
+    "tp": 32,
+    "fp": 1,
+    "fn": 2,
+    "exact_match_rate": 0.9412,
+    "null_correct": 0
+   }
+  },
+  "lab_report": {
+   "collection_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "lab_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "medical_record_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "ordering_physician": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9688,
+    "null_correct": 0
+   },
+   "patient_date_of_birth": {
+    "precision": 1.0,
+    "recall": 0.9688,
+    "f1": 0.9841,
+    "tp": 31,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9688,
+    "null_correct": 0
+   },
+   "patient_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "report_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 32,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "results[]/flag": {
+    "precision": 1.0,
+    "recall": 0.9407,
+    "f1": 0.9694,
+    "tp": 111,
+    "fp": 0,
+    "fn": 7,
+    "exact_match_rate": 0.9407,
+    "null_correct": 82
+   },
+   "results[]/reference_range": {
+    "precision": 0.8513,
+    "recall": 0.83,
+    "f1": 0.8405,
+    "tp": 166,
+    "fp": 29,
+    "fn": 34,
+    "exact_match_rate": 0.64,
+    "null_correct": 0
+   },
+   "results[]/test_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 200,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.995,
+    "null_correct": 0
+   },
+   "results[]/unit": {
+    "precision": 0.9663,
+    "recall": 0.86,
+    "f1": 0.9101,
+    "tp": 172,
+    "fp": 6,
+    "fn": 28,
+    "exact_match_rate": 0.85,
+    "null_correct": 0
+   },
+   "results[]/value": {
+    "precision": 0.7437,
+    "recall": 0.74,
+    "f1": 0.7419,
+    "tp": 148,
+    "fp": 51,
+    "fn": 52,
+    "exact_match_rate": 0.74,
+    "null_correct": 0
+   }
+  },
+  "prescription": {
+   "clinic_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "medications[]/instructions": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.8182,
+    "null_correct": 0
+   },
+   "medications[]/name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9545,
+    "null_correct": 0
+   },
+   "medications[]/quantity": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "medications[]/strength": {
+    "precision": 0.8182,
+    "recall": 0.8182,
+    "f1": 0.8182,
+    "tp": 18,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.5909,
+    "null_correct": 0
+   },
+   "patient_date_of_birth": {
+    "precision": 1.0,
+    "recall": 0.9286,
+    "f1": 0.963,
+    "tp": 13,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9286,
+    "null_correct": 0
+   },
+   "patient_name": {
+    "precision": 0.9286,
+    "recall": 0.9286,
+    "f1": 0.9286,
+    "tp": 13,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.7143,
+    "null_correct": 0
+   },
+   "prescriber_id": {
+    "precision": 0.7857,
+    "recall": 0.7857,
+    "f1": 0.7857,
+    "tp": 11,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.7857,
+    "null_correct": 0
+   },
+   "prescriber_name": {
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571,
+    "tp": 12,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.8571,
+    "null_correct": 0
+   },
+   "prescription_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "refills": {
+    "precision": 1.0,
+    "recall": 0.8571,
+    "f1": 0.9231,
+    "tp": 12,
+    "fp": 0,
+    "fn": 2,
+    "exact_match_rate": 0.8571,
+    "null_correct": 0
+   }
+  },
+  "purchase_order": {
+   "buyer_address": {
+    "precision": 0.4118,
+    "recall": 0.35,
+    "f1": 0.3784,
+    "tp": 14,
+    "fp": 20,
+    "fn": 26,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "buyer_name": {
+    "precision": 0.9062,
+    "recall": 0.725,
+    "f1": 0.8056,
+    "tp": 29,
+    "fp": 3,
+    "fn": 11,
+    "exact_match_rate": 0.7,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "delivery_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/amount": {
+    "precision": 0.9844,
+    "recall": 0.9844,
+    "f1": 0.9844,
+    "tp": 315,
+    "fp": 5,
+    "fn": 5,
+    "exact_match_rate": 0.9844,
+    "null_correct": 0
+   },
+   "line_items[]/description": {
+    "precision": 0.9969,
+    "recall": 0.9938,
+    "f1": 0.9953,
+    "tp": 318,
+    "fp": 1,
+    "fn": 2,
+    "exact_match_rate": 0.9938,
+    "null_correct": 0
+   },
+   "line_items[]/item_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 320,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/line_no": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 312,
+    "fp": 0,
+    "fn": 8,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "line_items[]/quantity": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 312,
+    "fp": 8,
+    "fn": 8,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/unit": {
+    "precision": 0.7625,
+    "recall": 0.7625,
+    "f1": 0.7625,
+    "tp": 244,
+    "fp": 76,
+    "fn": 76,
+    "exact_match_rate": 0.7625,
+    "null_correct": 0
+   },
+   "line_items[]/unit_price": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 320,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "order_date": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "payment_terms": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1": 0.8889,
+    "tp": 32,
+    "fp": 0,
+    "fn": 8,
+    "exact_match_rate": 0.725,
+    "null_correct": 0
+   },
+   "po_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "ship_to_address": {
+    "precision": 0.7568,
+    "recall": 0.7,
+    "f1": 0.7273,
+    "tp": 28,
+    "fp": 9,
+    "fn": 12,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "subtotal": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "supplier_address": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "tp": 20,
+    "fp": 20,
+    "fn": 20,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "supplier_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "supplier_tax_id": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "tax_amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "delivery_note": {
+   "carrier": {
+    "precision": 0.9722,
+    "recall": 0.9722,
+    "f1": 0.9722,
+    "tp": 35,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9722,
+    "null_correct": 0
+   },
+   "delivery_address": {
+    "precision": 0.8235,
+    "recall": 0.7778,
+    "f1": 0.8,
+    "tp": 28,
+    "fp": 6,
+    "fn": 8,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "delivery_date": {
+    "precision": 1.0,
+    "recall": 0.9444,
+    "f1": 0.9714,
+    "tp": 34,
+    "fp": 0,
+    "fn": 2,
+    "exact_match_rate": 0.9444,
+    "null_correct": 0
+   },
+   "delivery_note_number": {
+    "precision": 1.0,
+    "recall": 0.9722,
+    "f1": 0.9859,
+    "tp": 35,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9444,
+    "null_correct": 0
+   },
+   "line_items[]/description": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 278,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9892,
+    "null_correct": 0
+   },
+   "line_items[]/item_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 278,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/quantity_delivered": {
+    "precision": 0.9856,
+    "recall": 0.9856,
+    "f1": 0.9856,
+    "tp": 274,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/quantity_ordered": {
+    "precision": 0.9856,
+    "recall": 0.9856,
+    "f1": 0.9856,
+    "tp": 274,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/unit": {
+    "precision": 0.7374,
+    "recall": 0.7374,
+    "f1": 0.7374,
+    "tp": 205,
+    "fp": 73,
+    "fn": 73,
+    "exact_match_rate": 0.7374,
+    "null_correct": 0
+   },
+   "po_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "received_by": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "recipient_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 36,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "supplier_name": {
+    "precision": 0.9583,
+    "recall": 0.6389,
+    "f1": 0.7667,
+    "tp": 23,
+    "fp": 1,
+    "fn": 13,
+    "exact_match_rate": 0.6111,
+    "null_correct": 0
+   },
+   "total_packages": {
+    "precision": 1.0,
+    "recall": 0.9722,
+    "f1": 0.9859,
+    "tp": 35,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.9722,
+    "null_correct": 0
+   }
+  },
+  "invoice": {
+   "bank_iban": {
+    "precision": 0.95,
+    "recall": 0.95,
+    "f1": 0.95,
+    "tp": 38,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.95,
+    "null_correct": 0
+   },
+   "buyer_address": {
+    "precision": 0.8108,
+    "recall": 0.75,
+    "f1": 0.7792,
+    "tp": 30,
+    "fp": 7,
+    "fn": 10,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "buyer_name": {
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "tp": 39,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.975,
+    "null_correct": 0
+   },
+   "currency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "due_date": {
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875,
+    "tp": 35,
+    "fp": 5,
+    "fn": 5,
+    "exact_match_rate": 0.875,
+    "null_correct": 0
+   },
+   "invoice_date": {
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9,
+    "tp": 36,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.9,
+    "null_correct": 0
+   },
+   "invoice_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/amount": {
+    "precision": 0.9969,
+    "recall": 0.9969,
+    "f1": 0.9969,
+    "tp": 321,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9969,
+    "null_correct": 0
+   },
+   "line_items[]/description": {
+    "precision": 0.9813,
+    "recall": 0.9783,
+    "f1": 0.9798,
+    "tp": 315,
+    "fp": 6,
+    "fn": 7,
+    "exact_match_rate": 0.9596,
+    "null_correct": 0
+   },
+   "line_items[]/quantity": {
+    "precision": 0.9719,
+    "recall": 0.9658,
+    "f1": 0.9688,
+    "tp": 311,
+    "fp": 9,
+    "fn": 11,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/unit_price": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 322,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "payment_terms": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1": 0.9873,
+    "tp": 39,
+    "fp": 0,
+    "fn": 1,
+    "exact_match_rate": 0.925,
+    "null_correct": 0
+   },
+   "po_reference": {
+    "precision": 0.9737,
+    "recall": 0.9737,
+    "f1": 0.9737,
+    "tp": 37,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9737,
+    "null_correct": 2
+   },
+   "subtotal": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "supplier_address": {
+    "precision": 0.4595,
+    "recall": 0.425,
+    "f1": 0.4416,
+    "tp": 17,
+    "fp": 20,
+    "fn": 23,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "supplier_name": {
+    "precision": 0.9688,
+    "recall": 0.775,
+    "f1": 0.8611,
+    "tp": 31,
+    "fp": 1,
+    "fn": 9,
+    "exact_match_rate": 0.75,
+    "null_correct": 0
+   },
+   "supplier_tax_id": {
+    "precision": 0.925,
+    "recall": 0.925,
+    "f1": 0.925,
+    "tp": 37,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.925,
+    "null_correct": 0
+   },
+   "tax_amount": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "total": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  },
+  "goods_received_note": {
+   "delivery_note_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "grn_number": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "inspected_by": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 0.9615,
+    "null_correct": 0
+   },
+   "line_items[]/description": {
+    "precision": 0.9759,
+    "recall": 0.9643,
+    "f1": 0.9701,
+    "tp": 162,
+    "fp": 4,
+    "fn": 6,
+    "exact_match_rate": 0.9583,
+    "null_correct": 0
+   },
+   "line_items[]/item_code": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 168,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "line_items[]/quantity_received": {
+    "precision": 0.9524,
+    "recall": 0.9524,
+    "f1": 0.9524,
+    "tp": 160,
+    "fp": 8,
+    "fn": 8,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "line_items[]/quantity_rejected": {
+    "precision": 1.0,
+    "recall": 0.9464,
+    "f1": 0.9725,
+    "tp": 159,
+    "fp": 0,
+    "fn": 9,
+    "exact_match_rate": 0.0,
+    "null_correct": 0
+   },
+   "po_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "received_date": {
+    "precision": 0.9231,
+    "recall": 0.9231,
+    "f1": 0.9231,
+    "tp": 24,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9231,
+    "null_correct": 0
+   },
+   "supplier_name": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   },
+   "warehouse": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
+    "null_correct": 0
+   }
+  }
+ },
+ "errors_sample": [
+  {
+   "file": "data/documents/export_shipment/FRT-0002-01-commercial_invoice.pdf",
+   "path": "consignee_address",
+   "gold": "148 Willow Terrace, Flat 29, Singapore 185864, Singapore",
+   "pred": "148 Willow Terrace Singapore (SGSIN) Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0002-01-commercial_invoice__skew.pdf",
+   "path": "exporter_address",
+   "gold": "156 Old Mill Street, Flat 34, Dubai PO Box 51120, United Arab Emirates",
+   "pred": "156 Old Mill Street Dubai PO Box 51120 Port of loading United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0002-01-commercial_invoice__skew.pdf",
+   "path": "consignee_address",
+   "gold": "148 Willow Terrace, Flat 29, Singapore 185864, Singapore",
+   "pred": "Flat 29 Singapore 185864 Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0002-01-commercial_invoice__skew.pdf",
+   "path": "port_of_discharge",
+   "gold": "Singapore (SGSIN)",
+   "pred": "Singapore HS"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0002-03-bill_of_lading__clean_scan.pdf",
+   "path": "shipper_address",
+   "gold": "156 Old Mill Street, Flat 34, Dubai PO Box 51120, United Arab Emirates",
+   "pred": "156 Old Mill Street Number of original B/Ls United Arab Emirates 3"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-01-commercial_invoice.pdf",
+   "path": "consignee_address",
+   "gold": "31 Station Approach, Unit 9B, Cardiff QX5 8PA, United Kingdom",
+   "pred": "31 Station Approach Unit 9B Cardiff QX5 8PA Country of"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-01-commercial_invoice__low_res.pdf",
+   "path": "exporter_address",
+   "gold": "109 Station Approach, Unit 20C, Leipzig 53637, Germany",
+   "pred": "109 Station Approach Unit 20C Germany Leipzig 53637 Tax"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-01-commercial_invoice__low_res.pdf",
+   "path": "exporter_tax_id",
+   "gold": "DE438905943",
+   "pred": "ID:DE438905943"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-03-bill_of_lading__noisy.pdf",
+   "path": "port_of_discharge",
+   "gold": "Felixstowe (GBFXT)",
+   "pred": "Felixstowe Port"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-03-bill_of_lading__noisy.pdf",
+   "path": "description_of_goods",
+   "gold": "100 PCS SMARTPHONES, 128 GB HS 851713; 500 PCS COTTON T-SHIRTS, KNITTED HS 610910; 120 PCS ROASTED COFFEE BEANS, 1 KG BAG HS 090121",
+   "pred": "100 PCS SMARTPHONES, 128 GB HS 851713: 500 298.08 1,003 PCS ROASTED COFFEE BEANS, 1 KG BAG HS 090121"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-03-bill_of_lading__noisy.pdf",
+   "path": "measurement_cbm",
+   "gold": 1.003,
+   "pred": 1003.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0004-04-certificate_of_origin__skew.pdf",
+   "path": "goods/2/description",
+   "gold": "Roasted coffee beans, 1 kg bag",
+   "pred": "Roasted coffee beans, 1 certifies kg bag"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0005-01-commercial_invoice__fax.tif",
+   "path": "exporter_address",
+   "gold": "148 Lantern Court, Pune 742777, India",
+   "pred": "148 Lantern Court India"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0005-01-commercial_invoice__fax.tif",
+   "path": "consignee_address",
+   "gold": "210 Thistle Gardens, Unit 9B, Cardiff ZX7 7SF, United Kingdom",
+   "pred": "210 Thistle Gardens Cardiff ZX7 7SF Unit 9B India"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0005-02-packing_list__fax.tif",
+   "path": "line_items/1/description",
+   "gold": "Brake pad sets for vehicles",
+   "pred": "pad sets for 128 vehicles"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0005-02-packing_list__fax.tif",
+   "path": "line_items/0/description",
+   "gold": "Smartphones, 128 GB",
+   "pred": "Smartphones, pad"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0005-03-bill_of_lading__low_res.pdf",
+   "path": "shipper_address",
+   "gold": "148 Lantern Court, Pune 742777, India",
+   "pred": "148 Lantern Court India"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0006-01-commercial_invoice.pdf",
+   "path": "consignee_address",
+   "gold": "130 Foundry Street, Flat 20, Singapore 188270, Singapore",
+   "pred": "130 Foundry Street Singapore (SGSIN) Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0006-01-commercial_invoice__photo.jpg",
+   "path": "exporter_address",
+   "gold": "22 Juniper Lane, Unit 9A, Pune 583987, India",
+   "pred": "Juniper Lane 9A India Pune 583987 USD"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0006-01-commercial_invoice__photo.jpg",
+   "path": "consignee_address",
+   "gold": "130 Foundry Street, Flat 20, Singapore 188270, Singapore",
+   "pred": "130 Foundry Street Singapore 188270 India 51.74"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0006-03-bill_of_lading__fax.tif",
+   "path": "consignee_address",
+   "gold": "126 Maple Avenue, Singapore 556939, Singapore",
+   "pred": "354S PREPAID Singapore 556939 Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0006-03-bill_of_lading__fax.tif",
+   "path": "notify_party",
+   "gold": "Riverstone Global Forwarding Pte Ltd",
+   "pred": "party Global Forwarding Pte Ltd"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0006-03-bill_of_lading__fax.tif",
+   "path": "port_of_discharge",
+   "gold": "Singapore (SGSIN)",
+   "pred": "Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0007-04-certificate_of_origin.pdf",
+   "path": "exporter_address",
+   "gold": "89 Old Mill Street, Unit 3A, Sharjah PO Box 87438, United Arab Emirates",
+   "pred": "Old Mill Street 3. Country of origin Sharjah PO Box 87438 United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0007-04-certificate_of_origin__low_res.pdf",
+   "path": "exporter_address",
+   "gold": "89 Old Mill Street, Unit 3A, Sharjah PO Box 87438, United Arab Emirates",
+   "pred": "89 Old Mill Street 3. Cuuntry of urigin United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0008-01-commercial_invoice__skew.pdf",
+   "path": "exporter_address",
+   "gold": "173 Meadowbank Road, Unit 19C, Norwich QX4 7NZ, United Kingdom",
+   "pred": "173 Meadowbank Road Norwich QX4 7NZ Unit 19C"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0008-01-commercial_invoice__skew.pdf",
+   "path": "consignee_address",
+   "gold": "134 Quarry Hill, Abu Dhabi PO Box 62562, United Arab Emirates",
+   "pred": "134 Quarry Hill United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0010-01-commercial_invoice__low_res.pdf",
+   "path": "exporter_tax_id",
+   "gold": "DE794313186",
+   "pred": "ID:DE794313186"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0010-01-commercial_invoice__low_res.pdf",
+   "path": "consignee_address",
+   "gold": "19 Lighthouse Close, Singapore 612502, Singapore",
+   "pred": "19 Lighthouse Close Singapore 612502 Germany"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0010-03-bill_of_lading__photo.jpg",
+   "path": "shipper_address",
+   "gold": "137 Meadowbank Road, Flat 17, Leipzig 47129, Germany",
+   "pred": "137 Meadowbank Road Leipzig 47129"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0010-03-bill_of_lading__photo.jpg",
+   "path": "consignee_address",
+   "gold": "19 Lighthouse Close, Singapore 612502, Singapore",
+   "pred": "Pte Ltd Singapore 612502 Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0010-03-bill_of_lading__photo.jpg",
+   "path": "port_of_discharge",
+   "gold": "Singapore (SGSIN)",
+   "pred": "Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0011-03-air_waybill__fax.tif",
+   "path": "shipper_address",
+   "gold": "31 Foundry Street, Unit 6A, Coimbatore 308041, India",
+   "pred": "31 Foundry Street Coimbatore 308041"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0011-03-air_waybill__fax.tif",
+   "path": "consignee_address",
+   "gold": "197 Kingfisher Drive, Abu Dhabi PO Box 24573, United Arab Emirates",
+   "pred": "197 Kingfisher Drive United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0012-02-bill_of_lading__clean_scan.pdf",
+   "path": "description_of_goods",
+   "gold": "200 PCS STEEL PADLOCKS HS 830140; 240 PCS CERAMIC LAB CRUCIBLES HS 690912",
+   "pred": "PCS STEEL PADLOCKS HS 830140; 102.48 0.374 240 PCS CERAMIC LAB CRUCIBLES HS 690912"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0014-03-bill_of_lading__noisy.pdf",
+   "path": "shipper_address",
+   "gold": "146 Granary Row, Unit 14C, Freiburg 50424, Germany",
+   "pred": "146 Granary Row Unit 14C Germany"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0014-03-bill_of_lading__noisy.pdf",
+   "path": "description_of_goods",
+   "gold": "200 PCS FOLDING CARTONS, CORRUGATED HS 481920",
+   "pred": "200 PCS FOLDING CARTONS. PACKAGES CORRUGATED HS481920"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0014-04-certificate_of_origin__skew.pdf",
+   "path": "exporter_address",
+   "gold": "146 Granary Row, Unit 14C, Freiburg 50424, Germany",
+   "pred": "146 Granary Row Freiburg 50424"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0016-01-commercial_invoice__low_res.pdf",
+   "path": "consignee_address",
+   "gold": "238 Kingfisher Drive, Flat 2, Kassel 40202, Germany",
+   "pred": "238 Kingfisher Drive Flat 2 Germany"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0016-03-bill_of_lading.pdf",
+   "path": "shipper_address",
+   "gold": "223 Sycamore Grove, Unit 14B, Singapore 595612, Singapore",
+   "pred": "Sycamore Grove Number of original B/Ls Singapore 595612 Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0016-03-bill_of_lading__low_res.pdf",
+   "path": "voyage_number",
+   "gold": "282S",
+   "pred": "2825"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0018-01-commercial_invoice.pdf",
+   "path": "consignee_address",
+   "gold": "102 Beacon Parade, Flat 13, Sharjah PO Box 82590, United Arab Emirates",
+   "pred": "102 Beacon Parade Sharjah PO Box 82590 Country of origin United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0018-01-commercial_invoice__photo.jpg",
+   "path": "exporter_address",
+   "gold": "192 Kingfisher Drive, Unit 14C, Singapore 815722, Singapore",
+   "pred": "192 Kingfisher Drive Singapore (SGSIN) Amount"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0018-01-commercial_invoice__photo.jpg",
+   "path": "consignee_address",
+   "gold": "102 Beacon Parade, Flat 13, Sharjah PO Box 82590, United Arab Emirates",
+   "pred": "102 Beacon Parade Sharjah PO Box 82590 HS code 120 PCS"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0018-02-bill_of_lading__photo.jpg",
+   "path": "consignee_address",
+   "gold": "102 Beacon Parade, Flat 13, Sharjah PO Box 82590, United Arab Emirates",
+   "pred": "102 Beacon Parade Sharjah PO Box 82590 MV UTOPIA BAY 218N"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0018-02-bill_of_lading__photo.jpg",
+   "path": "port_of_loading",
+   "gold": "Singapore (SGSIN)",
+   "pred": "Singapore Unit"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0018-03-certificate_of_origin__fax.tif",
+   "path": "exporter_address",
+   "gold": "192 Kingfisher Drive, Unit 14C, Singapore 815722, Singapore",
+   "pred": "192 Kingfisher Drive Silverline Exports Pte Ltd Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0019-04-certificate_of_origin__photo.jpg",
+   "path": "exporter_address",
+   "gold": "99 Meadowbank Road, Norwich XY8 5GQ, United Kingdom",
+   "pred": "99 Meadowbank Road United Kingdom"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0020-01-commercial_invoice__skew.pdf",
+   "path": "exporter_tax_id",
+   "gold": "TRN 523951394054505",
+   "pred": "523951394054505"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0020-01-commercial_invoice__skew.pdf",
+   "path": "port_of_discharge",
+   "gold": "Frankfurt (FRA)",
+   "pred": "Frankfurt Port"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0020-04-certificate_of_origin.pdf",
+   "path": "exporter_address",
+   "gold": "26 Beacon Parade, Flat 4, Abu Dhabi PO Box 34027, United Arab Emirates",
+   "pred": "Abu Dhabi PO Box 34027 United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0020-04-certificate_of_origin__clean_scan.pdf",
+   "path": "exporter_address",
+   "gold": "26 Beacon Parade, Flat 4, Abu Dhabi PO Box 34027, United Arab Emirates",
+   "pred": "Abu Dhabi PO Box 34027 United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0020-04-certificate_of_origin__clean_scan.pdf",
+   "path": "consignee_address",
+   "gold": "14 Copperfield Place, Unit 17C, Omaha, NE 39983, United States",
+   "pred": "14 Copperfield Place Unit 17C NE 39983 Omaha United States"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0021-01-commercial_invoice__noisy.pdf",
+   "path": "consignee_address",
+   "gold": "79 Thistle Gardens, Bristol QX1 9GG, United Kingdom",
+   "pred": "79 Thistle Gardens United Kingdom"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0021-01-commercial_invoice__noisy.pdf",
+   "path": "line_items/1/quantity",
+   "gold": 100,
+   "pred": 1200.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0022-01-commercial_invoice.pdf",
+   "path": "consignee_address",
+   "gold": "143 Juniper Lane, Unit 3A, Singapore 364834, Singapore",
+   "pred": "143 Juniper Lane Singapore (SGSIN) Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0022-01-commercial_invoice__low_res.pdf",
+   "path": "consignee_address",
+   "gold": "143 Juniper Lane, Unit 3A, Singapore 364834, Singapore",
+   "pred": "143 Juniper Lane Singapore (SGSIN) Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0022-02-packing_list__skew.pdf",
+   "path": "container_numbers/0",
+   "gold": "SPCU5217551",
+   "pred": null
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0022-03-bill_of_lading__skew.pdf",
+   "path": "shipper_address",
+   "gold": "174 Foundry Street, Norwich XY7 7NY, United Kingdom",
+   "pred": "174 Foundry Street United Kingdom"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0022-03-bill_of_lading__skew.pdf",
+   "path": "port_of_loading",
+   "gold": "Felixstowe (GBFXT)",
+   "pred": "Felixstowe of"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0022-03-bill_of_lading__skew.pdf",
+   "path": "port_of_discharge",
+   "gold": "Singapore (SGSIN)",
+   "pred": "Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif",
+   "path": "exporter_address",
+   "gold": "172 Sycamore Grove, Leipzig 21617, Germany",
+   "pred": "172 Sycamore Grove Leipzig Tax"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif",
+   "path": "consignee_address",
+   "gold": "49 Sycamore Grove, Singapore 726445, Singapore",
+   "pred": "49 Sycamore Grove Singapore 5.250.00 Wooden"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif",
+   "path": "line_items/3/unit_price",
+   "gold": 150.31,
+   "pred": 15031.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif",
+   "path": "line_items/2/amount",
+   "gold": 5250.0,
+   "pred": 525000.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif",
+   "path": "line_items/1/unit_price",
+   "gold": 65.69,
+   "pred": 6569.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-02-packing_list__noisy.pdf",
+   "path": "line_items/2/gross_weight_kg",
+   "gold": 300.0,
+   "pred": 30000.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-02-packing_list__noisy.pdf",
+   "path": "line_items/1/net_weight_kg",
+   "gold": 80.0,
+   "pred": 8000.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-02-packing_list__noisy.pdf",
+   "path": "total_gross_weight_kg",
+   "gold": 5137.2,
+   "pred": 513720.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-03-bill_of_lading__noisy.pdf",
+   "path": "seal_numbers/0",
+   "gold": "SL4607109",
+   "pred": null
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin.pdf",
+   "path": "goods/2/quantity",
+   "gold": 1000,
+   "pred": 1.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin__skew.pdf",
+   "path": "consignee_address",
+   "gold": "49 Sycamore Grove, Singapore 726445, Singapore",
+   "pred": "Pte Ltd Singapore 726445 Singapore"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin__skew.pdf",
+   "path": "goods/2/quantity",
+   "gold": 1000,
+   "pred": 1.0
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0024-01-commercial_invoice__photo.jpg",
+   "path": "exporter_address",
+   "gold": "4 Lighthouse Close, Unit 17B, Bremen 18077, Germany",
+   "pred": "ID: 4 Lighthouse Close Bremen 18077 Germany"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0024-01-commercial_invoice__photo.jpg",
+   "path": "consignee_address",
+   "gold": "178 Maple Avenue, Dubai PO Box 6544, United Arab Emirates",
+   "pred": "178 Maple Avenue United Arab Emirates"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0024-01-commercial_invoice__photo.jpg",
+   "path": "port_of_discharge",
+   "gold": "Mumbai (BOM)",
+   "pred": "Mumbai of"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0024-03-air_waybill__noisy.pdf",
+   "path": "shipper_address",
+   "gold": "4 Lighthouse Close, Unit 17B, Bremen 18077, Germany",
+   "pred": "4 Lighthouse Close Unit 178 Germany"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0025-03-bill_of_lading__low_res.pdf",
+   "path": "description_of_goods",
+   "gold": "50 PCS WOODEN OFFICE DESKS HS 940360; 500 PCS FOLDING CARTONS, CORRUGATED HS 481920; 120 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140; 50 PCS PLASTIC STORAGE CRATES HS 392690",
+   "pred": "42 CORRUGATED HS 481920; 120 PCS 940360; 500 PCS FOLDING CARTONS. LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140: 50 PCS PLASTIC STORAGE CRATES HS 392690"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0025-04-certificate_of_origin__noisy.pdf",
+   "path": "exporter_address",
+   "gold": "113 Station Approach, Cardiff QX1 6AQ, United Kingdom",
+   "pred": "113 Station Approach Cardiff QX1 6AQ 4. Transport"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0026-01-commercial_invoice__skew.pdf",
+   "path": "exporter_address",
+   "gold": "82 Riverside Walk, Cardiff ZX5 4UD, United Kingdom",
+   "pred": "82 Riverside Walk United Kingdom"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif",
+   "path": "consignee_address",
+   "gold": "161 Maple Avenue, Unit 6A, Tucson, AZ 72298, United States",
+   "pred": "161 Maple Avenue Tucson Unit 6A Vnited States"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif",
+   "path": "voyage_number",
+   "gold": "530S",
+   "pred": "5305"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif",
+   "path": "description_of_goods",
+   "gold": "50 PCS PLASTIC STORAGE CRATES HS 392690; 240 PCS LEATHER ANKLE BOOTS HS 640399; 1000 PCS FOLDING CARTONS, CORRUGATED HS 481920; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1200 PCS STEEL PADLOCKS HS 830140",
+   "pred": "PACKAGES 392690; 240 PCS LEATHER ANKLE CARTONS, CORRUGATED HS 481920: 1000 PCS LAPTOP COMPUTERS,14INCH HS 847130; 1200 PCS STEEL PADLOCKS HS830140"
+  },
+  {
+   "file": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif",
+   "path": "freight_terms",
+   "gold": "COLLECT",
+   "pred": "COLLECTET"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0002-02-utility_bill__skew.pdf",
+   "path": "service_address",
+   "gold": "118 Foundry Street, Bristol XY9 7WD, United Kingdom",
+   "pred": "118 Foundry Street United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0002-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "91 Foundry Street, Bristol XY9 7WD, United Kingdom",
+   "pred": "91 Foundry Street Bristol XY9 7WD United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0002-03-bank_statement__skew.pdf",
+   "path": "account_holder_address",
+   "gold": "91 Foundry Street, Bristol XY9 7WD, United Kingdom",
+   "pred": "91 Foundry Street United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "152 Meadowbank Road, Kochi 529514, India",
+   "pred": "152 Meadowbank Road Kochi 529514 India"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "account_holder_address",
+   "gold": "152 Meadowbank Road, Kochi 529514, India",
+   "pred": "152 Meadowbank Road India"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "closing_balance",
+   "gold": -8063.91,
+   "pred": 8063.91
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "transactions/36/balance",
+   "gold": -3709.45,
+   "pred": -370945.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "transactions/35/balance",
+   "gold": -3856.55,
+   "pred": -385655.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "transactions/29/balance",
+   "gold": -2188.69,
+   "pred": -218869.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "transactions/19/balance",
+   "gold": -1492.59,
+   "pred": 149259.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf",
+   "path": "transactions/6/balance",
+   "gold": 1779.92,
+   "pred": 177992.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-01-id_card.pdf",
+   "path": "place_of_birth",
+   "gold": "Port Meridian",
+   "pred": "Meridian"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-01-id_card__skew.pdf",
+   "path": "place_of_birth",
+   "gold": "Port Meridian",
+   "pred": "Meridian"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-02-utility_bill.pdf",
+   "path": "bill_date",
+   "gold": "2026-03-02",
+   "pred": "2026-02-03"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-02-utility_bill__low_res.pdf",
+   "path": "bill_date",
+   "gold": "2026-03-02",
+   "pred": "2026-02-03"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States",
+   "pred": "Kingfisher Drive Unit 12C Omaha Statement to NE 20428 United States"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "account_holder_address",
+   "gold": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States",
+   "pred": "18 Kingfisher Drive Omaha 12C NE 20428 United States"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/47/balance",
+   "gold": -6128.58,
+   "pred": -612858.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/45/balance",
+   "gold": -6286.26,
+   "pred": -628626.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/38/date",
+   "gold": "2026-10-16",
+   "pred": "2026-10-06"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/37/date",
+   "gold": "2026-10-14",
+   "pred": "2026-10-24"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/34/balance",
+   "gold": -4571.91,
+   "pred": 4571.91
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/27/balance",
+   "gold": -2469.52,
+   "pred": 2469.52
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/26/balance",
+   "gold": -2560.85,
+   "pred": -256085.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/25/balance",
+   "gold": -2507.22,
+   "pred": -250722.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/17/balance",
+   "gold": -49.64,
+   "pred": 49.64
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif",
+   "path": "transactions/0/balance",
+   "gold": 2748.92,
+   "pred": 274892.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0006-02-utility_bill__fax.tif",
+   "path": "service_address",
+   "gold": "37 Sycamore Grove, Leeds ZX2 1BU, United Kingdom",
+   "pred": "37 Sycamore Grove United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0006-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "37 Sycamore Grove, Leeds ZX2 1BU, United Kingdom",
+   "pred": "37 Sycamore Grove Leeds ZX2 1BU United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0008-01-id_card.pdf",
+   "path": "place_of_birth",
+   "gold": "Utopia City",
+   "pred": "UTOPIA"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0008-01-id_card__photo.jpg",
+   "path": "place_of_birth",
+   "gold": "Utopia City",
+   "pred": "UTOPIA"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0008-01-id_card__photo.jpg",
+   "path": "address",
+   "gold": "76 Lantern Court, Singapore 685111, Singapore",
+   "pred": "Address Court, Singapore 685111, Singapore"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0008-02-utility_bill__clean_scan.pdf",
+   "path": "provider_name",
+   "gold": "Saffron Power & Gas Pte Ltd",
+   "pred": "Saffron Power & Gas 86 Cedar"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0008-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "76 Lantern Court, Singapore 685111, Singapore",
+   "pred": "76 Lantern Court Singapore 685111 Singapore"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0008-03-bank_statement__skew.pdf",
+   "path": "account_holder_address",
+   "gold": "76 Lantern Court, Singapore 685111, Singapore",
+   "pred": "76 Lantern Court Singapore Opening"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-01-id_card.pdf",
+   "path": "place_of_birth",
+   "gold": "New Harbour",
+   "pred": "Harbour"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-01-id_card__clean_scan.pdf",
+   "path": "place_of_birth",
+   "gold": "New Harbour",
+   "pred": "Harbour"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-02-utility_bill__skew.pdf",
+   "path": "service_address",
+   "gold": "22 Cedar Crescent, Unit 12B, Singapore 475010, Singapore",
+   "pred": "22 Cedar Crescent Singapore 475010 Rania Maria"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "opening_balance",
+   "gold": 5364.21,
+   "pred": 55364.21
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "total_credits",
+   "gold": 401.21,
+   "pred": 5401.21
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "transactions/20/date",
+   "gold": "2026-06-01",
+   "pred": "2026-06-14"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "transactions/18/description",
+   "gold": "CARD PAYMENT GROCER",
+   "pred": "PAYMENT GROCER"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "transactions/16/date",
+   "gold": "2026-05-11",
+   "pred": "2026-05-31"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "transactions/14/balance",
+   "gold": 1689.62,
+   "pred": 168962.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "transactions/10/balance",
+   "gold": 2729.54,
+   "pred": 272954.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf",
+   "path": "transactions/3/date",
+   "gold": "2026-04-02",
+   "pred": "2026-04-12"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0010-01-id_card.pdf",
+   "path": "place_of_birth",
+   "gold": "Port Meridian",
+   "pred": "Meridian"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0010-01-id_card__skew.pdf",
+   "path": "place_of_birth",
+   "gold": "Port Meridian",
+   "pred": "Meridian"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0010-02-utility_bill__noisy.pdf",
+   "path": "service_address",
+   "gold": "219 Station Approach, Freiburg 89206, Germany",
+   "pred": "219 Station Approach Germany"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0010-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "219 Station Approach, Freiburg 89206, Germany",
+   "pred": "219 Station Approach Freiburg 89206 Germany"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0010-03-bank_statement__low_res.pdf",
+   "path": "account_holder_address",
+   "gold": "219 Station Approach, Freiburg 89206, Germany",
+   "pred": "219 Station Approach Freiburg 89206 Germany"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0010-03-bank_statement__low_res.pdf",
+   "path": "account_number",
+   "gold": "GB16SPEC55425234984104",
+   "pred": "GB16SPEC5542S234984104"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-01-id_card.pdf",
+   "path": "place_of_birth",
+   "gold": "Utopia City",
+   "pred": "UTOPIA"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany",
+   "pred": "206 Old Mill Street Flat 6 Leipzig 10717 Germany"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif",
+   "path": "transactions/23/balance",
+   "gold": 1035.34,
+   "pred": 103534.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif",
+   "path": "transactions/19/credit",
+   "gold": 96.45,
+   "pred": 9645.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif",
+   "path": "transactions/14/debit",
+   "gold": 40.39,
+   "pred": 4039.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif",
+   "path": "transactions/13/credit",
+   "gold": 57.28,
+   "pred": 5728.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif",
+   "path": "transactions/7/balance",
+   "gold": 4480.25,
+   "pred": 448025.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf",
+   "path": "issuing_authority",
+   "gold": "Utopia Passport Office (specimen)",
+   "pred": "CIM Passport Office (specimen)"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf",
+   "path": "mrz_line1",
+   "gold": "P<UTOROSSI<<OLIVIA<DEVI<<<<<<<<<<<<<<<<<<<<<",
+   "pred": "P<UT0R0SSI<<0LIVIA<DEVI<<<<<<<<<<<<<<<<<<<<<"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf",
+   "path": "mrz_line2",
+   "gold": "HD95573038UTO9002144<3509102<<<<<<<<<<<<<<04",
+   "pred": "HD95573038UT09002144<3509102<<<<<<<<<<<<<<04"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0012-02-utility_bill__fax.tif",
+   "path": "service_address",
+   "gold": "70 Station Approach, Cardiff QX2 6NN, United Kingdom",
+   "pred": "70 Station Approach United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0012-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "70 Station Approach, Cardiff QX2 6NN, United Kingdom",
+   "pred": "70 Station Approach Cardiff QX2 6NN United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0012-03-bank_statement__skew.pdf",
+   "path": "account_holder_address",
+   "gold": "70 Station Approach, Cardiff QX2 6NN, United Kingdom",
+   "pred": "70 Station Approach United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-01-passport__noisy.pdf",
+   "path": "mrz_line1",
+   "gold": "P<UTOCASTELLANO<<TAMSIN<<<<<<<<<<<<<<<<<<<<<",
+   "pred": "P<UT0CASTELLAN0<<TAMSIN<<<<<<<<<<<<<<<<<<<<<"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-01-passport__noisy.pdf",
+   "path": "mrz_line2",
+   "gold": "BD20527406UTO6912060M3006117<<<<<<<<<<<<<<06",
+   "pred": "8D20527406UT06912060M3006117<<<<<<<<<<<<<<06"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill.pdf",
+   "path": "billing_period_end",
+   "gold": "2025-09-12",
+   "pred": "2025-12-09"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill.pdf",
+   "path": "due_date",
+   "gold": "2025-10-06",
+   "pred": "2025-06-10"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill__photo.jpg",
+   "path": "service_address",
+   "gold": "100 Willow Terrace, Flat 34, Boise, ID 73433, United States",
+   "pred": "100 Willow Terrace Boise United States"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill__photo.jpg",
+   "path": "billing_period_end",
+   "gold": "2025-09-12",
+   "pred": "2025-12-09"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill__photo.jpg",
+   "path": "due_date",
+   "gold": "2025-10-06",
+   "pred": "2025-06-10"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "100 Willow Terrace, Flat 34, Boise, ID 73433, United States",
+   "pred": "100 Willow Terrace Flat 34 Boise ID 73433 United States"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0013-03-bank_statement__clean_scan.pdf",
+   "path": "account_holder_address",
+   "gold": "100 Willow Terrace, Flat 34, Boise, ID 73433, United States",
+   "pred": "100 Willow Terrace Boise Statement to United States"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-02-utility_bill__skew.pdf",
+   "path": "service_address",
+   "gold": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates",
+   "pred": "36 Thistle Gardens United Arab Emirates"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-02-utility_bill__skew.pdf",
+   "path": "billing_period_end",
+   "gold": "2026-09-04",
+   "pred": "2026-09-07"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates",
+   "pred": "36 Thistle Gardens Abu Dhabi PO Box 5773 United Arab Emirates"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "account_holder_name",
+   "gold": "Wanjiru Maria Iyer",
+   "pred": "Wanjiru Maria lyer"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "account_holder_address",
+   "gold": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates",
+   "pred": "36 Thistle Gardens Abu Dhabi PO Box 5773 United Arab Emirates"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/40/balance",
+   "gold": -7791.55,
+   "pred": 779155.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/36/balance",
+   "gold": -6886.23,
+   "pred": -688623.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/35/debit",
+   "gold": 1355.38,
+   "pred": 135538.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/34/balance",
+   "gold": -5375.99,
+   "pred": -537599.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/33/balance",
+   "gold": -5188.59,
+   "pred": -518859.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/29/balance",
+   "gold": -5091.14,
+   "pred": -509114.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/24/balance",
+   "gold": -4344.94,
+   "pred": 4344.94
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/23/balance",
+   "gold": -3703.32,
+   "pred": -370332.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/22/balance",
+   "gold": -3493.91,
+   "pred": -349391.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/21/balance",
+   "gold": -3198.98,
+   "pred": -319898.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/20/balance",
+   "gold": -2960.08,
+   "pred": -296008.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/13/balance",
+   "gold": -1706.91,
+   "pred": -170691.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf",
+   "path": "transactions/10/balance",
+   "gold": -1416.17,
+   "pred": -141617.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf",
+   "path": "place_of_birth",
+   "gold": "New Harbour",
+   "pred": "Harbour"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf",
+   "path": "issuing_authority",
+   "gold": "Utopia Passport Office (specimen)",
+   "pred": "Passport Office (specimen)"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf",
+   "path": "mrz_line1",
+   "gold": "P<UTOGALLAGHER<<INES<<<<<<<<<<<<<<<<<<<<<<<<",
+   "pred": "P<UT0GALLAGHER<<INES<<<<<<<<<<<<<<<<<<<<<<<<"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf",
+   "path": "mrz_line2",
+   "gold": "BH57270119UTO6905152F3208209<<<<<<<<<<<<<<04",
+   "pred": "BH57270119UT06905152F3208209<<<<<<<<<<<<<<04"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "41 Foundry Street, Singapore 161193, Singapore",
+   "pred": "41 Foundry Street Singapore 161193 Singapore"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement__low_res.pdf",
+   "path": "account_holder_address",
+   "gold": "41 Foundry Street, Singapore 161193, Singapore",
+   "pred": "41 Foundry Street Singapore Singapore"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement__low_res.pdf",
+   "path": "transactions/35/balance",
+   "gold": -2776.15,
+   "pred": 2776.15
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement__low_res.pdf",
+   "path": "transactions/33/balance",
+   "gold": -1449.79,
+   "pred": -144979.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg",
+   "path": "place_of_birth",
+   "gold": "Utopia City",
+   "pred": "UTOPIA"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg",
+   "path": "issuing_authority",
+   "gold": "Utopia Passport Office (specimen)",
+   "pred": "CIM City Passport Office (specimen)"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg",
+   "path": "mrz_line1",
+   "gold": "P<UTOAGARWAL<<YARA<MARIA<<<<<<<<<<<<<<<<<<<<",
+   "pred": "P<UT0AGARWAL<<YARA<MARIA<<<<<<<<<<<<<<<<<<<<"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg",
+   "path": "mrz_line2",
+   "gold": "JE67163136UTO8304221M3203318<<<<<<<<<<<<<<08",
+   "pred": "JE67163136UT08304221M3203318<<<<<<<<<<<<<<08"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
+   "path": "place_of_birth",
+   "gold": "Utopia City",
+   "pred": "UTOPIA"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
+   "path": "issuing_authority",
+   "gold": "Utopia Passport Office (specimen)",
+   "pred": "CIM City Passport Office (specimen)"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
+   "path": "mrz_line1",
+   "gold": "P<UTOUNDERWOOD<<VERA<DEVI<<<<<<<<<<<<<<<<<<<",
+   "pred": "P<UT0UNDERW00D<<VERA<DEVI<<<<<<<<<<<<<<<<<<<"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
+   "path": "mrz_line2",
+   "gold": "BJ87374407UTO8009250<2804017<<<<<<<<<<<<<<06",
+   "pred": "BJ87374407UT08009250<2804017<<<<<<<<<<<<<<06"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-02-utility_bill__fax.tif",
+   "path": "provider_name",
+   "gold": "Redwood Power & Gas Limited",
+   "pred": "Redwood Power & Gas Station Limited"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-02-utility_bill__fax.tif",
+   "path": "service_address",
+   "gold": "33 Cedar Cres, Unit 2A, Leeds QX6 1EH, United Kingdom",
+   "pred": "33 Cedar Cres Unit 2A United Kingdom"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0018-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "33 Cedar Crescent, Unit 2A, Leeds QX6 1EH, United Kingdom",
+   "pred": "33 Cedar Crescent Unit 2A Leeds QX6 1EH Statement to"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0020-01-passport__noisy.pdf",
+   "path": "mrz_line1",
+   "gold": "P<UTOQUINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<",
+   "pred": "P<UT00UINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0020-01-passport__noisy.pdf",
+   "path": "mrz_line2",
+   "gold": "GA40525639UTO8605180<2912143<<<<<<<<<<<<<<06",
+   "pred": "GA40525639UT08605180<2912143<<<<<<<<<<<<<<06"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0020-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "164 Lighthouse Close, Flat 34, Singapore 603472, Singapore",
+   "pred": "164 Lighthouse Close Flat 34 Singapore 603472 Statement"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0020-03-bank_statement__skew.pdf",
+   "path": "account_holder_address",
+   "gold": "164 Lighthouse Close, Flat 34, Singapore 603472, Singapore",
+   "pred": "164 Lighthouse Close Singapore 02/10/2026"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-01-passport__low_res.pdf",
+   "path": "given_names",
+   "gold": "AMARA ROSE",
+   "pred": "AMARA Date"
+  }
+ ]
+}

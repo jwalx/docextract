@@ -27,7 +27,15 @@ pub struct EngineConfig {
     pub llm_model: String,
     pub llm_slots: usize,
     pub llm_api_key: Option<String>,
-    /// Vision model for the second look (open set: Qwen3-VL).
+    /// Sent as `chat_template_kwargs.enable_thinking`. Qwen3.5 thinks by
+    /// default; extraction wants direct, grammar-forced answers, so false.
+    pub llm_thinking: bool,
+    /// The text model also reads images (Qwen3.5 is natively multimodal and
+    /// the server is started with `--mmproj`): use it for the second look
+    /// when no separate `vlm_url` is set, so one model serves both roles.
+    pub llm_vision: bool,
+    /// Separate vision model for the second look, for example
+    /// PaddleOCR-VL-1.6 or GLM-OCR; overrides `llm_vision`.
     pub vlm_url: Option<String>,
     pub vlm_model: String,
     pub vlm_slots: usize,
@@ -64,11 +72,13 @@ impl Default for EngineConfig {
             document_timeout_secs: 3600,
             cpu_workers: 0,
             llm_url: "http://127.0.0.1:8081".into(),
-            llm_model: "qwen3-4b-instruct".into(),
+            llm_model: "qwen3.5-4b".into(),
             llm_slots: 2,
             llm_api_key: None,
+            llm_thinking: false,
+            llm_vision: true,
             vlm_url: None,
-            vlm_model: "qwen3-vl-4b-instruct".into(),
+            vlm_model: "paddleocr-vl-1.6".into(),
             vlm_slots: 1,
             ocria_url: None,
             ocria_model: "ocria".into(),

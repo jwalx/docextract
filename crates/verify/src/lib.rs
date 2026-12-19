@@ -64,13 +64,39 @@ pub fn verify_page(
     let mut fields: BTreeMap<String, FieldResult> = BTreeMap::new();
     let mut signals: HashMap<String, Signals> = HashMap::new();
     let mut groundings: HashMap<String, Grounding> = HashMap::new();
+    // Numbers like 1,003 or 1.200 are read in the page's own decimal style
+    // when the page shows it elsewhere (1.234,56 or 12,50).
+    let page_text: String = page
+        .blocks
+        .iter()
+        .flat_map(|b| b.lines.iter().map(|l| l.text.as_str()))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let comma_decimal = normalize::decimal_comma(&page_text);
 
     for d in &drafts.fields {
         let leaf = schema.leaf_for(&d.path);
         let (kind, format) = leaf
             .map(|l| (l.kind.as_str(), l.format.as_deref()))
             .unwrap_or(("string", None));
-        let n = normalize(&d.value, kind, format, opts.date_order);
+        let numeric =
+            matches!(kind, "number" | "integer") || matches!(format, Some("amount" | "percent"));
+        let styled = match (&d.value, comma_decimal) {
+            (Value::String(t), Some(style)) if numeric => {
+                normalize::apply_decimal_style(t, style).map(Value::String)
+            }
+            _ => None,
+        };
+        let mut n = normalize(
+            styled.as_ref().unwrap_or(&d.value),
+            kind,
+            format,
+            opts.date_order,
+        );
+        if styled.is_some() && n.issue.is_none() {
+            // Settled by the page's own numbers.
+            n.ambiguous = false;
+        }
         let mut issues = Vec::new();
         let value = if let Some(why) = &n.issue {
             issues.push(why.clone());

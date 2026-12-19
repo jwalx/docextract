@@ -16,7 +16,9 @@ are command-line flags with environment equivalents.
 | `DX_CPU_WORKERS` | cores | threads for render, OCR and layout |
 | `DX_LLM_URL`, `DX_LLM_MODEL`, `DX_LLM_SLOTS` | `http://127.0.0.1:8081`, …, `2` | text model server; slots = its `--parallel` |
 | `DX_LLM_API_KEY` | | sent to model servers that need one |
-| `DX_VLM_URL`, `DX_VLM_MODEL`, `DX_VLM_SLOTS` | unset | vision model; unset turns the second look off |
+| `DX_LLM_THINKING` | `false` | sent as `chat_template_kwargs.enable_thinking`; Qwen3.5 thinks unless told not to |
+| `DX_LLM_VISION` | `true` | the text model (Qwen3.5, started with `--mmproj`) also does the second look |
+| `DX_VLM_URL`, `DX_VLM_MODEL`, `DX_VLM_SLOTS` | unset, `paddleocr-vl-1.6`, `1` | separate reader for the second look; with neither this nor `DX_LLM_VISION` the second look is off |
 | `DX_OCRIA_URL`, `DX_OCRIA_MODEL` | unset | with `DX_MODEL_SET=ocria` |
 | `DX_EMBED_URL`, `DX_EMBED_MODEL`, `DX_EMBED_DIMS` | unset | embeddings; unset uses the built-in hashing embedder |
 | `DX_OCR_MODEL_DIR` | unset | `det.onnx`, `rec.onnx`, `dict.txt` |
@@ -44,12 +46,12 @@ are command-line flags with environment equivalents.
 ## Sizing on CPU
 
 Estimates, not measurements (measure with `dataset/eval/bench_speed.py`):
-- The text model dominates. Qwen3-4B Q4_K_M on 8 modern cores generates on the order of 10–20 tokens/s per slot; a
+- The text model dominates. Qwen3.5-4B Q4_K_M on 8 modern cores generates on the order of 10–20 tokens/s per slot; a
   page with 20–40 fields needs a few hundred output tokens, so roughly half a minute to a minute per page in
   accurate mode, more with second looks.
 - Throughput scales with model slots and replicas, not API workers. Give the text model most cores
   (`--threads`), use 2 slots per server, and add replicas (Kubernetes) for more pages per minute.
-- `quick` mode skips second looks; a smaller text model (Qwen3-1.7B) trades accuracy for speed.
+- `quick` mode skips second looks; Qwen3.5-2B (`LLM_SIZE=2B`) trades accuracy for speed; Qwen3.5-9B does the opposite.
 - The page cache makes resubmitted files and repeated pages (cover sheets, terms pages) free.
 
 ## Security

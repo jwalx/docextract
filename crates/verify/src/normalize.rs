@@ -123,6 +123,65 @@ pub fn collapse(s: &str) -> String {
 
 /// Parses a printed amount: `1,234.56`, `1.234,56`, `(120.00)`, `120.00-`,
 /// `$ 1 234`, `₹1,20,000.00`, `12.5%`.
+/// Which decimal mark a page uses, judged from numbers that can only be read
+/// one way (`1.234,56`, `12,50`, `1,234.56`, `12.50`). `None` when the page
+/// gives no evidence either way.
+pub fn decimal_comma(text: &str) -> Option<bool> {
+    let (mut comma, mut dot) = (0u32, 0u32);
+    for tok in text.split_whitespace() {
+        let t = tok.trim_matches(|c: char| !c.is_ascii_digit());
+        if t.is_empty()
+            || !t
+                .chars()
+                .all(|c| c.is_ascii_digit() || c == '.' || c == ',')
+        {
+            continue;
+        }
+        let dots = t.matches('.').count();
+        let commas = t.matches(',').count();
+        let tail = |sep: char| t.len() - t.rfind(sep).unwrap() - 1;
+        match (dots, commas) {
+            (0, 0) => {}
+            (d, c) if d > 0 && c > 0 => {
+                if t.rfind(',') > t.rfind('.') {
+                    comma += 1
+                } else {
+                    dot += 1
+                }
+            }
+            (0, 1) if (1..=2).contains(&tail(',')) => comma += 1,
+            (1, 0) if (1..=2).contains(&tail('.')) => dot += 1,
+            (d, 0) if d > 1 && t.split('.').skip(1).all(|g| g.len() == 3) => comma += 1,
+            (0, c) if c > 1 && t.split(',').skip(1).all(|g| g.len() == 3) => dot += 1,
+            _ => {}
+        }
+    }
+    match comma.cmp(&dot) {
+        std::cmp::Ordering::Greater => Some(true),
+        std::cmp::Ordering::Less => Some(false),
+        std::cmp::Ordering::Equal => None,
+    }
+}
+
+/// Rewrites a number written with one ambiguous separator (`1,003`,
+/// `1.200`) in the page's own style, so the general parser reads it right.
+/// Returns `None` when the text is not such a number.
+pub fn apply_decimal_style(s: &str, comma_decimal: bool) -> Option<String> {
+    let first = s.find(|c: char| c.is_ascii_digit())?;
+    let last = s.rfind(|c: char| c.is_ascii_digit())?;
+    let core = &s[first..=last];
+    let dots = core.matches('.').count();
+    let commas = core.matches(',').count();
+    let fixed = match (dots, commas, comma_decimal) {
+        (0, 1, true) => core.replace(',', "."),
+        (1, 0, true) => core.replace('.', ""),
+        (0, 1, false) => core.replace(',', ""),
+        (1, 0, false) => core.to_string(),
+        _ => return None,
+    };
+    Some(format!("{}{}{}", &s[..first], fixed, &s[last + 1..]))
+}
+
 pub fn parse_amount(s: &str) -> Option<(f64, bool)> {
     let t = s.trim();
     // The number runs from the first digit to the last; anything around it
@@ -399,6 +458,27 @@ fn phone(s: &str) -> Normalized {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn page_decimal_style() {
+        assert_eq!(
+            decimal_comma("Total 1.234,56 EUR Freight 12,50"),
+            Some(true)
+        );
+        assert_eq!(
+            decimal_comma("Total 1,234.56 USD Freight 12.50"),
+            Some(false)
+        );
+        assert_eq!(decimal_comma("Invoice 2024 date 15.03.2024"), None);
+        assert_eq!(apply_decimal_style("1,003", true).as_deref(), Some("1.003"));
+        assert_eq!(
+            apply_decimal_style("1.200 kg", true).as_deref(),
+            Some("1200 kg")
+        );
+        assert_eq!(apply_decimal_style("1,200", false).as_deref(), Some("1200"));
+        assert_eq!(apply_decimal_style("1.234,56", true), None);
+        assert_eq!(parse_amount("1.003").map(|x| x.0), Some(1.003));
+    }
 
     #[test]
     fn amounts() {

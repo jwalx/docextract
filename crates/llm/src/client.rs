@@ -17,6 +17,10 @@ pub struct LlamaServerConfig {
     /// Whether the server was started with a vision projector (`--mmproj`).
     #[serde(default)]
     pub vision: bool,
+    /// When set, sent as `chat_template_kwargs.enable_thinking` (llama.cpp,
+    /// vLLM). Qwen3.5 thinks unless told not to.
+    #[serde(default)]
+    pub thinking: Option<bool>,
     /// Per-request timeout.
     #[serde(default = "default_timeout")]
     pub timeout_secs: u64,
@@ -87,6 +91,9 @@ impl LlamaServer {
                 "type": "json_schema",
                 "json_schema": {"name": "output", "strict": true, "schema": schema},
             });
+        }
+        if let Some(t) = self.cfg.thinking {
+            body["chat_template_kwargs"] = json!({"enable_thinking": t});
         }
         if req.logprobs {
             body["logprobs"] = json!(true);
@@ -245,6 +252,7 @@ mod tests {
         async fn handler(Json(body): Json<Value>) -> Json<Value> {
             assert_eq!(body["response_format"]["type"], "json_schema");
             assert_eq!(body["logprobs"], true);
+            assert_eq!(body["chat_template_kwargs"]["enable_thinking"], false);
             Json(json!({
                 "choices": [{"message": {"content": "{\"a\":1}"}, "finish_reason": "stop",
                   "logprobs": {"content": [{"token": "{\"", "logprob": -0.01}]}}],
@@ -260,6 +268,7 @@ mod tests {
             model: "test".into(),
             api_key: None,
             vision: false,
+            thinking: Some(false),
             timeout_secs: 5,
         })
         .unwrap();
@@ -279,6 +288,7 @@ mod tests {
             model: "text-only".into(),
             api_key: None,
             vision: false,
+            thinking: None,
             timeout_secs: 1,
         })
         .unwrap();

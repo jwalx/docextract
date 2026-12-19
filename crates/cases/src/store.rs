@@ -126,7 +126,7 @@ impl Store {
                 .map_err(db)?;
         }
         for m in MIGRATIONS {
-            sqlx::query(m).execute(&pool).await.map_err(db)?;
+            sqlx::query(*m).execute(&pool).await.map_err(db)?;
         }
         Ok(Self { pool, dialect })
     }

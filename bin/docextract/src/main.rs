@@ -153,6 +153,27 @@ enum EvalCmd {
         #[arg(long, default_value_t = 2)]
         concurrency: usize,
     },
+    /// Run the real pipeline with an oracle in place of the extraction LLM
+    /// (reads the page text as the LLM would and answers with the best span).
+    /// Measures everything except the language model; never a substitute for
+    /// real-model accuracy.
+    Oracle {
+        #[arg(long, default_value = "dataset")]
+        dataset: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value = "test")]
+        split: String,
+        #[arg(long)]
+        variant: Option<String>,
+        #[arg(long)]
+        limit: Option<usize>,
+        #[arg(long, default_value_t = 1)]
+        concurrency: usize,
+        /// Write per-page latencies and throughput here.
+        #[arg(long)]
+        speed_out: Option<PathBuf>,
+    },
     /// Fit confidence calibration from predictions on the dev split.
     Calibrate {
         #[arg(long, default_value = "dataset")]
@@ -511,6 +532,87 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
                 dataset.display(),
                 out.display()
             );
+        }
+        EvalCmd::Oracle {
+            dataset,
+            out,
+            split,
+            variant,
+            limit,
+            concurrency,
+            speed_out,
+        } => {
+            let mut c = EngineConfig::load(Some(cfg)).map_err(|e| anyhow!(e))?;
+            if !c.catalog.exists() {
+                c.catalog = dataset.join("catalog/types.yaml");
+            }
+            c.cache_pages = 0;
+            let (base, report) = build_engine(c.clone()).await?;
+            eprintln!(
+                "ocr: {}, layout: {}, extraction model: oracle stand-in",
+                report.ocr, report.layout
+            );
+            let ocr = base.models.ocr.clone();
+            let layout = base.models.layout.clone();
+            let make = move |llm: Arc<dyn dx_llm::ChatModel>| {
+                let models = dx_orchestrator::Models {
+                    ocr: ocr.clone(),
+                    layout: layout.clone(),
+                    extractor: dx_extract::Extractor::new(llm, Default::default()),
+                    rereader: None,
+                    classifier: None,
+                    splitter: None,
+                };
+                dx_orchestrator::Engine::new(c.clone(), models)
+            };
+            let sel = dx_eval::Selection {
+                split: Some(split),
+                variant,
+                workflow: None,
+                include_bundles: false,
+                limit,
+            };
+            let (s, lat) = dx_eval::predict_oracle(&dataset, &out, &sel, concurrency, make)
+                .await
+                .map_err(|e| anyhow!(e))?;
+            let pct = |v: &[u64], q: f64| -> u64 {
+                if v.is_empty() {
+                    return 0;
+                }
+                let i = ((v.len() as f64 - 1.0) * q).round() as usize;
+                v[i]
+            };
+            let mut all: Vec<u64> = lat.iter().map(|x| x.2).collect();
+            all.sort_unstable();
+            let mut by: std::collections::BTreeMap<String, Vec<u64>> = Default::default();
+            for (v, _, ms) in &lat {
+                by.entry(v.clone()).or_default().push(*ms);
+            }
+            let by_variant: serde_json::Map<String, serde_json::Value> = by
+                .into_iter()
+                .map(|(k, mut v)| {
+                    v.sort_unstable();
+                    let j = serde_json::json!({"pages": v.len(), "p50_ms": pct(&v, 0.5), "p95_ms": pct(&v, 0.95)});
+                    (k, j)
+                })
+                .collect();
+            let speed = serde_json::json!({
+                "documents_ok": s.ok,
+                "errors": s.errors,
+                "pages": s.pages,
+                "seconds": s.seconds,
+                "concurrency": concurrency,
+                "pages_per_second": if s.seconds > 0.0 { s.pages as f64 / s.seconds } else { 0.0 },
+                "page_ms": {"p50": pct(&all, 0.5), "p90": pct(&all, 0.9), "p95": pct(&all, 0.95), "p99": pct(&all, 0.99)},
+                "by_variant": by_variant,
+                "ocr": report.ocr,
+                "layout": report.layout,
+                "extraction_model": "oracle stand-in",
+            });
+            println!("{}", serde_json::to_string_pretty(&speed)?);
+            if let Some(p) = speed_out {
+                std::fs::write(&p, serde_json::to_vec_pretty(&speed)?)?;
+            }
         }
         EvalCmd::Calibrate {
             dataset,

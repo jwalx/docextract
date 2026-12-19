@@ -31,12 +31,14 @@ fn llama(
     key: Option<String>,
     vision: bool,
     slots: usize,
+    thinking: Option<bool>,
 ) -> StageResult<Arc<dyn ChatModel>> {
     let m = LlamaServer::new(LlamaServerConfig {
         url: url.into(),
         model: model.into(),
         api_key: key,
         vision,
+        thinking,
         timeout_secs: 600,
     })?;
     Ok(Arc::new(Limited::new(m, slots)))
@@ -51,8 +53,9 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
         &cfg.llm_url,
         &cfg.llm_model,
         cfg.llm_api_key.clone(),
-        false,
+        cfg.llm_vision,
         cfg.llm_slots,
+        Some(cfg.llm_thinking),
     )?;
 
     let (vision, vision_name) = match cfg.model_set {
@@ -68,6 +71,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
                     cfg.llm_api_key.clone(),
                     true,
                     cfg.vlm_slots,
+                    None,
                 )?),
                 Some(cfg.ocria_model.clone()),
             )
@@ -80,8 +84,23 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
                     cfg.llm_api_key.clone(),
                     true,
                     cfg.vlm_slots,
+                    Some(false),
                 )?),
                 Some(cfg.vlm_model.clone()),
+            ),
+            None if cfg.llm_vision => (
+                // One multimodal model for both roles: saves the RAM of a
+                // second model. Its own slot limit keeps crops from starving
+                // extraction.
+                Some(llama(
+                    &cfg.llm_url,
+                    &cfg.llm_model,
+                    cfg.llm_api_key.clone(),
+                    true,
+                    cfg.vlm_slots,
+                    Some(cfg.llm_thinking),
+                )?),
+                Some(format!("{} (text model, vision)", cfg.llm_model)),
             ),
             None => {
                 notes.push(

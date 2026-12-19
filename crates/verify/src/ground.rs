@@ -28,6 +28,8 @@ struct Source {
     bbox: BBox,
     conf: f32,
     layout: f32,
+    /// Words of a line, for a box around just the value.
+    words: Vec<(String, BBox)>,
 }
 
 fn sources(page: &PageModel) -> Vec<Source> {
@@ -41,6 +43,7 @@ fn sources(page: &PageModel) -> Vec<Source> {
                 bbox: l.bbox,
                 conf: l.mean_confidence(),
                 layout: b.layout_score,
+                words: l.words.iter().map(|w| (w.text.clone(), w.bbox)).collect(),
             });
         }
         if let Some(t) = &b.table {
@@ -57,6 +60,7 @@ fn sources(page: &PageModel) -> Vec<Source> {
                     bbox: c.bbox,
                     conf,
                     layout: b.layout_score,
+                    words: Vec::new(),
                 });
             }
         }
@@ -174,6 +178,45 @@ fn string_score(value: &str, text: &str) -> f32 {
     best as f32
 }
 
+/// The box of the shortest run of words in a line that matches the value as
+/// well as the whole line does, so a value that shares its line with a label
+/// or another column gets its own box.
+fn tight_box(
+    words: &[(String, BBox)],
+    value: &Value,
+    line_score: f32,
+    order: DateOrder,
+) -> Option<BBox> {
+    if words.len() < 2 || line_score <= 0.0 {
+        return None;
+    }
+    let n = words.len().min(64);
+    let mut best: Option<(f32, usize, usize, usize)> = None;
+    for i in 0..n {
+        let mut text = String::new();
+        for (j, (w, _)) in words.iter().enumerate().take(n).skip(i) {
+            if j > i {
+                text.push(' ');
+            }
+            text.push_str(w);
+            let sc = match_score(value, &text, order);
+            if sc + 0.02 < line_score {
+                continue;
+            }
+            let len = j - i + 1;
+            let better = match best {
+                None => true,
+                Some((bs, _, _, bl)) => sc > bs + 0.02 || ((sc - bs).abs() <= 0.02 && len < bl),
+            };
+            if better {
+                best = Some((sc, i, j, len));
+            }
+        }
+    }
+    let (_, i, j, _) = best?;
+    BBox::union_all(words[i..=j].iter().map(|w| &w.1))
+}
+
 /// Grounds a value: first against the lines the model cited, then, if those
 /// do not hold it, against the whole page.
 pub fn ground(page: &PageModel, value: &Value, cited: &[String], order: DateOrder) -> Grounding {
@@ -188,11 +231,15 @@ pub fn ground(page: &PageModel, value: &Value, cited: &[String], order: DateOrde
             .collect::<Vec<_>>()
             .join(" ");
         let score = match_score(value, &text, order);
+        let bbox = match srcs.as_slice() {
+            [one] => tight_box(&one.words, value, score, order).or(Some(one.bbox)),
+            _ => BBox::union_all(srcs.iter().map(|s| &s.bbox)),
+        };
         Grounding {
             score,
             line_ids: srcs.iter().map(|s| s.id.clone()).collect(),
             block_id: srcs.first().map(|s| s.block.clone()),
-            bbox: BBox::union_all(srcs.iter().map(|s| &s.bbox)),
+            bbox,
             raw_text: Some(collapse(&text)),
             ocr_conf: srcs.iter().map(|s| s.conf).sum::<f32>() / srcs.len().max(1) as f32,
             layout_score: srcs.iter().map(|s| s.layout).sum::<f32>() / srcs.len().max(1) as f32,

@@ -1,4 +1,4 @@
-# Optional: use LlamaIndex OCRia as the vision model instead of Qwen3-VL.
+# Optional: use LlamaIndex OCRia as the vision model instead of Qwen3.5-4B's own vision.
 # OCRia's licence requires a commercial agreement with LlamaIndex for
 # document-extraction products, whatever your revenue. Check before enabling.
 #   docker compose -f docker-compose.yml -f docker-compose.ocria.yml up -d

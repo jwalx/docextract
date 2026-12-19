@@ -13,7 +13,7 @@ points, which come from fonts without a Unicode map), and text spread over the p
 scanned page with an OCR'd stamp). Otherwise the page goes to OCR. Images always go to OCR.
 
 ## 3. OCR
-PP-OCR (detection + recognition) through `oar-ocr` on ONNX Runtime. Each recognised line becomes words with boxes in
+PP-OCRv6 (detection + recognition; small by default, medium for the most accuracy) through `oar-ocr` on ONNX Runtime. Each recognised line becomes words with boxes in
 page points and the line's confidence; word boxes come from the engine when available.
 
 ## 4. Layout (optional)
@@ -52,7 +52,7 @@ Open table continues, columns: Description | Qty | Amount
 ## 7. Extract
 Your schema is compiled into a **cited schema**: every leaf becomes `{"value": <type or null>, "src": [ids]}`, every
 property is required and no others are allowed, and only keywords llama.cpp's grammar handles are kept (types,
-enum, const, date formats). The LLM (Qwen3-4B-Instruct by default) is forced into it by grammar-constrained
+enum, const, date formats). The LLM (Qwen3.5-4B by default, thinking off) is forced into it by grammar-constrained
 decoding, at temperature 0, with log-probabilities on. The prompt is short and concrete: use only this page, cite
 ids, null when absent, copy identifiers exactly, one entry per printed row, never cite the carried-over context.
 Pages longer than `max_window_tokens` are split at block boundaries into overlapping windows; answers are merged
@@ -77,7 +77,7 @@ For every value:
 
 ## 9. Second look (accurate mode)
 Fields below `review_threshold` (0.75) with a location, at most 6 crops per page, are cropped from the page image
-with a margin, upscaled so small print is readable, and transcribed by the vision model (Qwen3-VL-4B). The text
+with a margin, upscaled so small print is readable, and transcribed by a vision model (by default Qwen3.5-4B itself, which is natively multimodal; PaddleOCR-VL-1.6 can be set as a separate reader). The text
 model then re-extracts just those fields from the transcription. Reconciliation:
 - same value → confidence raised by noisy-OR (both readings would have to be wrong), method `text_and_reread`;
 - different value that the transcription clearly supports while the first reading was weakly grounded → replaced,
