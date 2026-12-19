@@ -78,16 +78,14 @@ pub fn check_text_layer(
             "{bad} unreadable characters (font without a Unicode map)"
         ));
     }
-    if let Some(u) = BBox::union_all(words.iter().map(|w| &w.bbox)) {
-        if page_height > 0.0
-            && u.height() / page_height < rules.min_vertical_spread
-            && words.len() > 3
-        {
-            reasons.push(
-                "text is confined to a thin strip (likely a scan with a stamp or header only)"
-                    .into(),
-            );
-        }
+    if let Some(u) = BBox::union_all(words.iter().map(|w| &w.bbox))
+        && page_height > 0.0
+        && u.height() / page_height < rules.min_vertical_spread
+        && words.len() > 3
+    {
+        reasons.push(
+            "text is confined to a thin strip (likely a scan with a stamp or header only)".into(),
+        );
     }
     (reasons.is_empty(), reasons)
 }
@@ -98,10 +96,10 @@ pub fn chars_to_words(chars: &[(char, BBox)]) -> Vec<Word> {
     let mut text = String::new();
     let mut bbox: Option<BBox> = None;
     let flush = |text: &mut String, bbox: &mut Option<BBox>, words: &mut Vec<Word>| {
-        if let Some(b) = bbox.take() {
-            if !text.trim().is_empty() {
-                words.push(Word::new(text.trim().to_string(), b));
-            }
+        if let Some(b) = bbox.take()
+            && !text.trim().is_empty()
+        {
+            words.push(Word::new(text.trim().to_string(), b));
         }
         text.clear();
     };

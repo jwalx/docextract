@@ -205,10 +205,10 @@ pub fn ground(page: &PageModel, value: &Value, cited: &[String], order: DateOrde
     } else {
         Some(pick(cited_srcs, true))
     };
-    if let Some(g) = &from_cited {
-        if g.score >= 0.9 {
-            return g.clone();
-        }
+    if let Some(g) = &from_cited
+        && g.score >= 0.9
+    {
+        return g.clone();
     }
     // Page-wide search: best single source.
     let best = all

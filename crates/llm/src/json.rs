@@ -12,12 +12,11 @@ pub fn parse_json_reply(content: &str) -> StageResult<Value> {
     }
     let start = t.find(['{', '[']);
     let end = t.rfind(['}', ']']);
-    if let (Some(s), Some(e)) = (start, end) {
-        if e > s {
-            if let Ok(v) = serde_json::from_str(&t[s..=e]) {
-                return Ok(v);
-            }
-        }
+    if let (Some(s), Some(e)) = (start, end)
+        && e > s
+        && let Ok(v) = serde_json::from_str(&t[s..=e])
+    {
+        return Ok(v);
     }
     Err(StageError::InvalidOutput(format!(
         "model reply is not JSON: {}",

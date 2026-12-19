@@ -276,12 +276,11 @@ pub fn compare(
             _ => (NotComparable, Some("unparseable_date")),
         },
         FieldKind::Amount | FieldKind::Quantity => {
-            if kind == FieldKind::Amount {
-                if let (Some(x), Some(y)) = (cur_a, cur_b) {
-                    if !x.eq_ignore_ascii_case(y) {
-                        return (NotComparable, Some("currency_differs"));
-                    }
-                }
+            if kind == FieldKind::Amount
+                && let (Some(x), Some(y)) = (cur_a, cur_b)
+                && !x.eq_ignore_ascii_case(y)
+            {
+                return (NotComparable, Some("currency_differs"));
             }
             match (to_number(a), to_number(b)) {
                 (Some(x), Some(y)) => {

@@ -290,6 +290,9 @@ fn check_link(l: &Link, by_slot: &BTreeMap<String, Vec<Doc>>) -> Option<CrossDoc
     })
 }
 
+/// Rows of one table key, per document: (slot, row).
+type RowsByDoc = BTreeMap<String, (String, Value)>;
+
 fn check_table(l: &Link, by_slot: &BTreeMap<String, Vec<Doc>>) -> Option<CrossDocFlag> {
     let mut tables: Vec<(String, String, Vec<Value>)> = Vec::new();
     for f in &l.fields {
@@ -304,14 +307,14 @@ fn check_table(l: &Link, by_slot: &BTreeMap<String, Vec<Doc>>) -> Option<CrossDo
     if tables.len() < 2 {
         return None;
     }
-    // key -> doc -> (slot, row)
-    let mut rows: Vec<(String, BTreeMap<String, (String, Value)>)> = Vec::new();
+    // key -> document -> (slot, row)
+    let mut rows: Vec<(String, RowsByDoc)> = Vec::new();
     for (doc, slot, tab) in &tables {
         let Some(key_col) = l.key.get(slot) else {
             continue;
         };
         for row in tab {
-            let k = row.get(key_col).map(|v| norm_text(v)).unwrap_or_default();
+            let k = row.get(key_col).map(norm_text).unwrap_or_default();
             match rows.iter_mut().find(|(rk, _)| *rk == k) {
                 Some((_, m)) => {
                     m.insert(doc.clone(), (slot.clone(), row.clone()));

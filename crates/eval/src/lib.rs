@@ -110,7 +110,7 @@ pub async fn predict(
         rows.retain(|r| r.label != "unknown" && r.label != "bundle");
     }
     let started = Instant::now();
-    let results: Vec<(bool, u32)> = futures::stream::iter(rows.into_iter())
+    let results: Vec<(bool, u32)> = futures::stream::iter(rows)
         .map(|r| {
             let engine = engine.clone();
             let root = root.to_path_buf();

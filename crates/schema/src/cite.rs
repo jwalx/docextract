@@ -61,21 +61,20 @@ fn scalar(s: &Value) -> Value {
         }
     }
     // Date formats are safe and help the grammar; others are validated later.
-    if t == "string" {
-        if let Some(f) = s.get("format").and_then(Value::as_str) {
-            if matches!(f, "date" | "time" | "date-time") {
-                out.insert("format".into(), Value::String(f.into()));
-            }
-        }
+    if t == "string"
+        && let Some(f) = s.get("format").and_then(Value::as_str)
+        && matches!(f, "date" | "time" | "date-time")
+    {
+        out.insert("format".into(), Value::String(f.into()));
     }
     Value::Object(out)
 }
 
 fn nullable(mut s: Value) -> Value {
-    if let Some(enum_vals) = s.get_mut("enum").and_then(Value::as_array_mut) {
-        if !enum_vals.contains(&Value::Null) {
-            enum_vals.push(Value::Null);
-        }
+    if let Some(enum_vals) = s.get_mut("enum").and_then(Value::as_array_mut)
+        && !enum_vals.contains(&Value::Null)
+    {
+        enum_vals.push(Value::Null);
     }
     let t = s["type"].clone();
     s["type"] = json!([t, "null"]);

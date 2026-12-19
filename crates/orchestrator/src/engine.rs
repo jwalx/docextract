@@ -402,23 +402,24 @@ impl Engine {
         }
         timings.insert("verify".into(), ms(t));
 
-        if mode == Mode::Accurate && !weak.is_empty() {
-            if let Some(rr) = &self.models.rereader {
-                let t = Instant::now();
-                // Re-render at crop resolution only when needed.
-                let raster = PageRaster {
-                    bytes: p.png.clone(),
-                    scale: 1.0 / p.px_to_pt,
-                };
-                match rr.reread(&mut result, &weak, &raster, schema, ctx).await {
-                    Ok(_) => revalidate(schema, &mut result),
-                    Err(e) if !matches!(e, StageError::Cancelled) => {
-                        result.warnings.push(format!("second look skipped: {e}"))
-                    }
-                    Err(e) => return Err(e),
+        if mode == Mode::Accurate
+            && !weak.is_empty()
+            && let Some(rr) = &self.models.rereader
+        {
+            let t = Instant::now();
+            // Re-render at crop resolution only when needed.
+            let raster = PageRaster {
+                bytes: p.png.clone(),
+                scale: 1.0 / p.px_to_pt,
+            };
+            match rr.reread(&mut result, &weak, &raster, schema, ctx).await {
+                Ok(_) => revalidate(schema, &mut result),
+                Err(e) if !matches!(e, StageError::Cancelled) => {
+                    result.warnings.push(format!("second look skipped: {e}"))
                 }
-                timings.insert("reread".into(), ms(t));
+                Err(e) => return Err(e),
             }
+            timings.insert("reread".into(), ms(t));
         }
         result.warnings.extend(p.model.warnings.iter().cloned());
         result.timings_ms = timings;
@@ -550,10 +551,10 @@ impl Engine {
                 }
             }
         }
-        if results.is_empty() {
-            if let Some(s) = summaries.first() {
-                return Err(StageError::ModelUnavailable(s.warnings.join("; ")));
-            }
+        if results.is_empty()
+            && let Some(s) = summaries.first()
+        {
+            return Err(StageError::ModelUnavailable(s.warnings.join("; ")));
         }
         let merged = dx_merge::merge(schema, &results, self.cfg.review_threshold);
         timings.insert("total".into(), ms(started));
@@ -688,35 +689,35 @@ impl Engine {
                 let fit = key_field_fit(&key_fields, &result.fields);
                 let mut runner_fit = None;
                 let mut runner_result = None;
-                if fit < 0.6 {
-                    if let Some(r) = c.runner_up.clone() {
-                        let rs = self.schema_for_type(&r)?;
-                        let rr = self
-                            .extract_pages(
-                                &cls.document_id,
-                                src.clone(),
-                                &seg.pages,
-                                &rs,
-                                Some(&r),
-                                mode,
-                                ctx,
-                            )
-                            .await?;
-                        let rk = self
-                            .models
-                            .classifier
-                            .as_ref()
-                            .and_then(|k| k.catalog().get(&r))
-                            .map(|t| t.key_fields.clone())
-                            .unwrap_or_default();
-                        runner_fit = Some(key_field_fit(&rk, &rr.fields));
-                        runner_result = Some(rr);
-                    }
+                if fit < 0.6
+                    && let Some(r) = c.runner_up.clone()
+                {
+                    let rs = self.schema_for_type(&r)?;
+                    let rr = self
+                        .extract_pages(
+                            &cls.document_id,
+                            src.clone(),
+                            &seg.pages,
+                            &rs,
+                            Some(&r),
+                            mode,
+                            ctx,
+                        )
+                        .await?;
+                    let rk = self
+                        .models
+                        .classifier
+                        .as_ref()
+                        .and_then(|k| k.catalog().get(&r))
+                        .map(|t| t.key_fields.clone())
+                        .unwrap_or_default();
+                    runner_fit = Some(key_field_fit(&rk, &rr.fields));
+                    runner_result = Some(rr);
                 }
-                if apply_fit(&mut c, fit, runner_fit, 0.6) {
-                    if let Some(rr) = runner_result {
-                        result = rr;
-                    }
+                if apply_fit(&mut c, fit, runner_fit, 0.6)
+                    && let Some(rr) = runner_result
+                {
+                    result = rr;
                 }
             }
             result.classification = Some(c.clone());

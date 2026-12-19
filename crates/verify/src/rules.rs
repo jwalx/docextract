@@ -122,11 +122,11 @@ impl Parser {
         t
     }
     fn eat_op(&mut self, ops: &[&'static str]) -> Option<&'static str> {
-        if let Some(Tok::Op(o)) = self.peek() {
-            if let Some(f) = ops.iter().find(|x| *x == o) {
-                self.pos += 1;
-                return Some(f);
-            }
+        if let Some(Tok::Op(o)) = self.peek()
+            && let Some(f) = ops.iter().find(|x| *x == o)
+        {
+            self.pos += 1;
+            return Some(f);
         }
         None
     }

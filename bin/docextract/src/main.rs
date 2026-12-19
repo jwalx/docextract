@@ -268,7 +268,7 @@ async fn main() -> Result<()> {
             let e = engine(&cli.config).await?;
             let schema = schema
                 .map(|p| -> Result<serde_json::Value> {
-                    Ok(serde_yaml_free(&std::fs::read_to_string(&p)?)?)
+                    serde_yaml_free(&std::fs::read_to_string(&p)?)
                 })
                 .transpose()?;
             let (bytes, name) = read_file(&file)?;

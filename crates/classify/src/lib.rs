@@ -225,10 +225,10 @@ impl Classifier {
         // Always offer the top type's look-alikes.
         if let Some(t) = self.catalog.get(&shortlist[0].type_id) {
             for c in &t.confusable_with {
-                if !shortlist.iter().any(|s| &s.type_id == c) {
-                    if let Some(x) = all.iter().find(|a| &a.type_id == c) {
-                        shortlist.push(x.clone());
-                    }
+                if !shortlist.iter().any(|s| &s.type_id == c)
+                    && let Some(x) = all.iter().find(|a| &a.type_id == c)
+                {
+                    shortlist.push(x.clone());
                 }
             }
         }
@@ -382,22 +382,23 @@ pub fn apply_fit(
         c.needs_review = c.confidence < 0.7;
         return false;
     }
-    if let (Some(r), Some(rf)) = (c.runner_up.clone(), runner_up_fit) {
-        if rf >= min_fit && rf > fit + 0.2 {
-            c.reason = format!(
-                "{} key fields matched {:.0}% against {:.0}% for {}",
-                r,
-                rf * 100.0,
-                fit * 100.0,
-                c.label
-            );
-            c.runner_up = Some(std::mem::replace(&mut c.label, r));
-            c.method = ClassMethod::FitSwap;
-            c.fit = Some(rf);
-            c.confidence = 0.7;
-            c.needs_review = true;
-            return true;
-        }
+    if let (Some(r), Some(rf)) = (c.runner_up.clone(), runner_up_fit)
+        && rf >= min_fit
+        && rf > fit + 0.2
+    {
+        c.reason = format!(
+            "{} key fields matched {:.0}% against {:.0}% for {}",
+            r,
+            rf * 100.0,
+            fit * 100.0,
+            c.label
+        );
+        c.runner_up = Some(std::mem::replace(&mut c.label, r));
+        c.method = ClassMethod::FitSwap;
+        c.fit = Some(rf);
+        c.confidence = 0.7;
+        c.needs_review = true;
+        return true;
     }
     c.confidence *= 0.8;
     c.needs_review = true;

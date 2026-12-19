@@ -36,10 +36,10 @@ impl StageCtx {
         if self.cancel.is_cancelled() {
             return Err(StageError::Cancelled);
         }
-        if let Some(d) = self.deadline {
-            if Instant::now() >= d {
-                return Err(StageError::Timeout(0));
-            }
+        if let Some(d) = self.deadline
+            && Instant::now() >= d
+        {
+            return Err(StageError::Timeout(0));
         }
         Ok(())
     }

@@ -27,14 +27,14 @@ pub fn line_to_words(text: &str, line: BBox, conf: f32, word_boxes: Option<&[BBo
     if parts.is_empty() {
         return vec![];
     }
-    if let Some(wb) = word_boxes {
-        if wb.len() == parts.len() {
-            return parts
-                .iter()
-                .zip(wb)
-                .map(|(t, b)| Word::ocr(*t, *b, conf))
-                .collect();
-        }
+    if let Some(wb) = word_boxes
+        && wb.len() == parts.len()
+    {
+        return parts
+            .iter()
+            .zip(wb)
+            .map(|(t, b)| Word::ocr(*t, *b, conf))
+            .collect();
     }
     let total: usize = parts.iter().map(|p| p.chars().count()).sum::<usize>() + parts.len() - 1;
     let unit = line.width() / total.max(1) as f32;

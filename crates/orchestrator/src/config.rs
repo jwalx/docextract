@@ -92,10 +92,10 @@ impl EngineConfig {
         use figment::Figment;
         use figment::providers::{Env, Format, Serialized, Toml};
         let mut f = Figment::from(Serialized::defaults(EngineConfig::default()));
-        if let Some(p) = path {
-            if p.exists() {
-                f = f.merge(Toml::file(p));
-            }
+        if let Some(p) = path
+            && p.exists()
+        {
+            f = f.merge(Toml::file(p));
         }
         f.merge(Env::prefixed("DX_").ignore(&["API_KEYS", "DATABASE_URL", "BIND", "LOG"]))
             .extract()

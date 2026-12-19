@@ -107,7 +107,7 @@ fn not_text() -> Normalized {
 }
 
 fn text(v: &Value) -> Option<String> {
-    v.as_str().map(|s| collapse(s))
+    v.as_str().map(collapse)
 }
 
 /// Trims and collapses runs of whitespace.

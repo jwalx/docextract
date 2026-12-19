@@ -147,10 +147,10 @@ impl Store {
         idem: Option<&str>,
         request: &serde_json::Value,
     ) -> StageResult<(JobRecord, bool)> {
-        if let Some(k) = idem {
-            if let Some(j) = self.job_by_key(tenant, k).await? {
-                return Ok((j, false));
-            }
+        if let Some(k) = idem
+            && let Some(j) = self.job_by_key(tenant, k).await?
+        {
+            return Ok((j, false));
         }
         let id = uuid::Uuid::new_v4().to_string();
         let t = now();

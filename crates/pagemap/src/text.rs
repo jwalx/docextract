@@ -10,21 +10,21 @@ use std::fmt::Write;
 /// first, marked as context so it is never cited.
 pub fn write_page_text(page: &PageModel, carry_in: Option<&CarryOver>) -> PageText {
     let mut out = String::new();
-    if let Some(c) = carry_in {
-        if c.last_heading.is_some() || c.open_table.is_some() {
-            out.push_str("<context from previous page, do not cite>\n");
-            if let Some(h) = &c.last_heading {
-                let _ = writeln!(out, "Section: {h}");
-            }
-            if let Some(t) = &c.open_table {
-                let _ = writeln!(
-                    out,
-                    "Open table continues, columns: {}",
-                    t.header.join(" | ")
-                );
-            }
-            out.push_str("</context>\n\n");
+    if let Some(c) = carry_in
+        && (c.last_heading.is_some() || c.open_table.is_some())
+    {
+        out.push_str("<context from previous page, do not cite>\n");
+        if let Some(h) = &c.last_heading {
+            let _ = writeln!(out, "Section: {h}");
         }
+        if let Some(t) = &c.open_table {
+            let _ = writeln!(
+                out,
+                "Open table continues, columns: {}",
+                t.header.join(" | ")
+            );
+        }
+        out.push_str("</context>\n\n");
     }
     let _ = writeln!(out, "# Page {}", page.number);
     for b in page.blocks.iter().filter(|b| !b.kind.is_furniture()) {
