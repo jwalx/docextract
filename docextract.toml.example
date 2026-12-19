@@ -1,0 +1,13 @@
+# Copy to docextract.toml. Environment variables (DX_*) override these.
+mode = "accurate"
+model_set = "open"
+review_threshold = 0.75
+render_dpi = 200.0
+llm_url = "http://127.0.0.1:8081"
+llm_slots = 2
+vlm_url = "http://127.0.0.1:8082"
+embed_url = "http://127.0.0.1:8083"
+ocr_model_dir = "models/ocr"
+layout_model = "models/layout/heron.onnx"
+catalog = "catalog/types.yaml"
+workflows_dir = "workflows"

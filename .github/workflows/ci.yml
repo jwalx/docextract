@@ -35,7 +35,10 @@ jobs:
       - run: pip install -r dataset/requirements.txt
       - name: Scorers give 1.0 on gold
         working-directory: dataset
-        run: python eval/oracle.py --help >/dev/null && python -m py_compile eval/*.py
+        run: |
+          python eval/make_fake_predictions.py --out /tmp/gold --noise 0 >/dev/null
+          python eval/score_extraction.py --pred /tmp/gold --split dev,test | head -2
+          python eval/score_cases.py --pred /tmp/gold/cases --split dev,test | head -1
 
   audit:
     runs-on: ubuntu-latest

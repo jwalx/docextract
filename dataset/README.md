@@ -1,5 +1,10 @@
 # DocExtract test dataset
 
+> **In the DocExtract repository** this folder carries the gold data, cases, index, generator, scorers and download
+> scripts. The rendered documents are not committed: run `bash get_documents.sh` to regenerate them (same seed, same
+> content; see `docs/evaluation.md`). Use the workflows in the repository's `workflows/` folder with DocExtract:
+> they are these workflows with the rules written in DocExtract's rule language.
+
 A labelled test set for DocExtract (CPU, page-by-page document to strict JSON) covering five workflows: KYC onboarding,
 logistics (supplier three-way match), medical insurance claims, freight forwarding (export shipments) and financial
 (personal loan applications). It measures field extraction, classification (including "unknown"), document splitting,

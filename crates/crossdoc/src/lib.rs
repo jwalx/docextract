@@ -146,7 +146,7 @@ fn resolve(f: &FieldSpec, by_slot: &BTreeMap<String, Vec<Doc>>) -> Vec<Val> {
                 (
                     p.split_once('.').map(|(_, r)| r).unwrap_or("").to_string(),
                     v.clone(),
-                    d.input.fields.get(path),
+                    field_of(d.input, path),
                 )
             }
             FieldSpec::Join { join } => {
@@ -175,7 +175,7 @@ fn resolve(f: &FieldSpec, by_slot: &BTreeMap<String, Vec<Doc>>) -> Vec<Val> {
                 (
                     paths.join("+"),
                     value,
-                    paths.first().and_then(|p| d.input.fields.get(*p)),
+                    paths.first().and_then(|p| field_of(d.input, p)),
                 )
             }
         };
@@ -198,6 +198,14 @@ fn resolve(f: &FieldSpec, by_slot: &BTreeMap<String, Vec<Doc>>) -> Vec<Val> {
         });
     }
     out
+}
+
+/// A document's field result, keyed in either path style.
+fn field_of<'a>(d: &'a CaseInput, path: &str) -> Option<&'a FieldResult> {
+    d.fields
+        .get(path)
+        .or_else(|| d.fields.get(&dx_schema::pointer(path)))
+        .or_else(|| d.fields.get(&dx_schema::dotted(path)))
 }
 
 fn is_empty(v: &Value) -> bool {

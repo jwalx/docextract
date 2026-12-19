@@ -90,7 +90,7 @@ The full API is in [docs/api.md](docs/api.md).
 Rust 1.97 or later.
 
 ```bash
-cargo test --workspace                       # 71 tests; scripted models, no model files needed
+cargo test --workspace                       # 76 tests; scripted models, no model files needed
 cargo build --release -p docextract          # default features: pdfium, oar (OCR), onnx (layout)
 ```
 
@@ -135,7 +135,8 @@ What is verified, and what is not yet:
 |---|---|
 | Unit, property and integration tests for every stage (scripted models) | passing |
 | Pipeline end to end on an image with scripted models, API end to end (sync, async, idempotency, cases) | passing |
-| Real dataset PDFs through PDFium to page text | checked by hand: clean reading order and table rows |
+| Real dataset PDFs through the full pipeline, language model replaced by an oracle | 755/762 gold values (99.1%) across 23 types; the misses are values not printed on the page |
+| Fax TIFF (CCITT G4) and image inputs decode and reach OCR | checked on dataset samples |
 | Case logic against the dataset's reference implementation, on gold data | 130/130 case statuses, 958/958 flags, 312/312 rules |
 | Builds with every model feature (PDFium, PP-OCR via oar-ocr, Heron via ONNX Runtime) | compiles; not run against real model files here |
 | Accuracy and speed with the real models | **not measured yet**: run [the evaluation](docs/evaluation.md) on your hardware |

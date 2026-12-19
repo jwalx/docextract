@@ -558,11 +558,24 @@ impl Engine {
         }
         let merged = dx_merge::merge(schema, &results, self.cfg.review_threshold);
         timings.insert("total".into(), ms(started));
+        // Results key fields by JSON-Pointer-style paths (`line_items/0/amount`).
+        let fields = merged
+            .fields
+            .into_iter()
+            .map(|(k, mut f)| {
+                f.path = dx_schema::pointer(&f.path);
+                (dx_schema::pointer(&k), f)
+            })
+            .collect();
         Ok(ExtractionResult {
             document_id: doc_id.to_string(),
             data: merged.data,
-            fields: merged.fields,
-            needs_review: merged.needs_review,
+            fields,
+            needs_review: merged
+                .needs_review
+                .iter()
+                .map(|p| dx_schema::pointer(p))
+                .collect(),
             validation: merged.validation,
             classification: None,
             pages: summaries,

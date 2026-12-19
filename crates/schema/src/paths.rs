@@ -47,6 +47,17 @@ pub fn dotted(p: &str) -> String {
     out
 }
 
+/// `line_items[0].amount` → `line_items/0/amount` (the JSON-Pointer style
+/// used for field keys in results, without the leading slash).
+pub fn pointer(p: &str) -> String {
+    if p.contains('/') {
+        return p.to_string();
+    }
+    p.replace("][", "/")
+        .replace(['[', '.'], "/")
+        .replace(']', "")
+}
+
 /// Reads the value at a concrete path (dotted or pointer style).
 pub fn get_at<'a>(data: &'a Value, path: &str) -> Option<&'a Value> {
     let mut cur = data;
@@ -161,6 +172,9 @@ mod tests {
         assert_eq!(vals, vec![json!(2), json!(5)]);
         assert!(parse_path("a[x]").is_none());
         assert_eq!(dotted("earnings/0/amount"), "earnings[0].amount");
+        assert_eq!(pointer("line_items[2].amount"), "line_items/2/amount");
+        assert_eq!(pointer("vendor.name"), "vendor/name");
+        assert_eq!(dotted(&pointer("a[1][2].b")), "a[1][2].b");
         assert_eq!(get_at(&d, "items/1/amount"), Some(&json!(5)));
         assert_eq!(values_at(&d, "items[1].amount"), vec![&json!(5)]);
     }

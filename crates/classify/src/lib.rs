@@ -417,7 +417,10 @@ pub fn key_field_fit(
         .iter()
         .filter(|k| {
             found.iter().any(|(p, f)| {
-                (p == *k || p.starts_with(&format!("{k}[")) || p.starts_with(&format!("{k}.")))
+                (p == *k
+                    || p.starts_with(&format!("{k}["))
+                    || p.starts_with(&format!("{k}."))
+                    || p.starts_with(&format!("{k}/")))
                     && !f.is_null()
                     && f.confidence >= 0.5
             })

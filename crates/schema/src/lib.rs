@@ -18,7 +18,7 @@ mod rules;
 
 pub use cite::{cite_schema, uncite};
 pub use leaves::{Leaf, LeafKind, collect_leaves, schema_type};
-pub use paths::{Step, dotted, get_at, parse_path, set_at, values_at};
+pub use paths::{Step, dotted, get_at, parse_path, pointer, set_at, values_at};
 pub use rules::RuleSpec;
 
 use dx_contracts::{StageError, StageResult};

@@ -19,3 +19,6 @@ tiff.workspace = true
 
 [features]
 pdfium = ["dep:pdfium-render"]
+
+[dev-dependencies]
+image.workspace = true
