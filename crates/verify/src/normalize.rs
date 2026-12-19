@@ -85,8 +85,14 @@ pub fn normalize(raw: &Value, kind: &str, format: Option<&str>, order: DateOrder
         ("list", _) => match raw {
             Value::Array(a) => Normalized::ok(Value::Array(
                 a.iter()
+                    // Tolerate items wrapped as {"value": ...} by a model that over-cites.
+                    .map(|v| v.get("value").filter(|_| v.is_object()).unwrap_or(v))
                     .filter(|v| !v.is_null())
-                    .map(|v| v.as_str().map(|s| json!(collapse(s))).unwrap_or(v.clone()))
+                    .map(|v| {
+                        v.as_str()
+                            .map(|s| json!(collapse(s).trim_end_matches([',', ';']).to_string()))
+                            .unwrap_or(v.clone())
+                    })
                     .collect(),
             )),
             Value::String(s) => Normalized::ok(Value::Array(
@@ -119,17 +125,19 @@ pub fn collapse(s: &str) -> String {
 /// `$ 1 234`, `₹1,20,000.00`, `12.5%`.
 pub fn parse_amount(s: &str) -> Option<(f64, bool)> {
     let t = s.trim();
-    let negative = (t.starts_with('(') && t.ends_with(')'))
-        || t.ends_with('-')
-        || t.starts_with('-')
-        || t.starts_with("−");
-    let digits: String = t
+    // The number runs from the first digit to the last; anything around it
+    // (currency, "Rs.", a closing full stop) is not part of it.
+    let first = t.find(|c: char| c.is_ascii_digit())?;
+    let last = t.rfind(|c: char| c.is_ascii_digit())?;
+    let before = &t[..first];
+    let after = &t[last + 1..];
+    let negative = before.contains(['-', '−'])
+        || after.trim_start().starts_with('-')
+        || (before.contains('(') && after.contains(')'));
+    let digits: String = t[first..=last]
         .chars()
         .filter(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '\''))
         .collect();
-    if !digits.chars().any(|c| c.is_ascii_digit()) {
-        return None;
-    }
     let dots = digits.matches('.').count();
     let commas = digits.matches(',').count();
     let mut ambiguous = false;
@@ -402,6 +410,10 @@ mod tests {
         assert_eq!(parse_amount("12,5"), Some((12.5, false)));
         assert_eq!(parse_amount("CHF 1'234.50"), Some((1234.5, false)));
         assert_eq!(parse_amount("n/a"), None);
+        assert_eq!(parse_amount("S$-389.87"), Some((-389.87, false)));
+        assert_eq!(parse_amount("₹17,75,000.00."), Some((1775000.0, false)));
+        assert_eq!(parse_amount("Rs. 1,250.50"), Some((1250.5, false)));
+        assert_eq!(parse_amount("120.00-"), Some((-120.0, false)));
     }
 
     #[test]

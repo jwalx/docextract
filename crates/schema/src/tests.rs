@@ -121,3 +121,15 @@ fn rejects_bad_schemas() {
     );
     assert!(CompiledSchema::compile(&json!({"type": "object", "properties": {}})).is_err());
 }
+
+#[test]
+fn required_but_nullable_is_not_required_for_review() {
+    let c = CompiledSchema::compile(
+        &json!({"type": "object", "required": ["a", "b"], "properties": {
+        "a": {"type": ["string", "null"]}, "b": {"type": "string"}}}),
+    )
+    .unwrap();
+    assert!(!c.leaves[0].required);
+    assert!(c.leaves[1].required);
+    assert!(c.validate(&json!({"a": null, "b": "x"})).is_empty());
+}

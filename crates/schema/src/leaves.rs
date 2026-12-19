@@ -111,7 +111,24 @@ fn walk(s: &Value, path: &str, required: bool, repeated: bool, out: &mut Vec<Lea
     }
 }
 
+/// Whether a schema node accepts null (`"type": [..., "null"]` or an
+/// `anyOf`/`oneOf` branch of type null).
+pub fn nullable(s: &Value) -> bool {
+    match s.get("type") {
+        Some(Value::Array(ts)) => ts.iter().any(|t| t == "null"),
+        Some(Value::String(t)) => t == "null",
+        _ => s
+            .get("anyOf")
+            .or_else(|| s.get("oneOf"))
+            .and_then(Value::as_array)
+            .is_some_and(|a| a.iter().any(nullable)),
+    }
+}
+
 fn leaf(s: &Value, path: &str, kind: LeafKind, required: bool, repeated: bool) -> Leaf {
+    // A required key whose type allows null may be absent from the page:
+    // it must be present in the output, but a null is not a missing value.
+    let required = required && !nullable(s);
     let str_of = |k: &str| s.get(k).and_then(Value::as_str).map(str::to_string);
     Leaf {
         path: path.to_string(),

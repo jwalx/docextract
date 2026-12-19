@@ -21,3 +21,8 @@ chrono.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
+dx-orchestrator = { workspace = true, features = ["pdfium"] }
+dx-llm.workspace = true
+dx-ocr.workspace = true
+dx-layout.workspace = true
+dx-extract.workspace = true
