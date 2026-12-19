@@ -1,0 +1,248 @@
+//! Extract: one page of text in, draft values with citations out.
+//!
+//! The LLM reads the page text (every line prefixed with its id) and the
+//! field guide, and must answer in the cited schema: grammar-constrained
+//! decoding makes the reply valid JSON of the right shape every time. Long
+//! pages are split into overlapping windows whose answers are merged; where
+//! windows disagree on a value the field is marked for the confidence penalty.
+
+mod prompt;
+
+pub use prompt::{SYSTEM_PROMPT, user_prompt};
+
+use dx_contracts::*;
+use dx_llm::{ChatModel, ChatRequest, Message, parse_json_reply, span_probability};
+use dx_schema::CompiledSchema;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use std::sync::Arc;
+
+/// What the document is, for the prompt.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
+pub struct TypeHint {
+    pub name: String,
+    #[serde(default)]
+    pub description: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct ExtractConfig {
+    /// Page text above this many tokens is split into windows.
+    pub max_window_tokens: usize,
+    /// Upper bound on the reply length.
+    pub max_output_tokens: u32,
+    /// Retries when the model is unavailable or the reply is unusable.
+    pub retries: u32,
+}
+
+impl Default for ExtractConfig {
+    fn default() -> Self {
+        Self { max_window_tokens: 6000, max_output_tokens: 3072, retries: 1 }
+    }
+}
+
+/// Draft values for one page plus the fields on which windows disagreed.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
+pub struct ExtractOutput {
+    pub drafts: DraftFields,
+    #[serde(default)]
+    pub disagreements: Vec<String>,
+    #[serde(default)]
+    pub windows: u32,
+    #[serde(default)]
+    pub prompt_tokens: u32,
+    #[serde(default)]
+    pub completion_tokens: u32,
+}
+
+/// The extractor: a model plus settings.
+#[derive(Clone)]
+pub struct Extractor {
+    model: Arc<dyn ChatModel>,
+    cfg: ExtractConfig,
+}
+
+impl Extractor {
+    pub fn new(model: Arc<dyn ChatModel>, cfg: ExtractConfig) -> Self {
+        Self { model, cfg }
+    }
+
+    pub fn model_name(&self) -> &str {
+        self.model.name()
+    }
+
+    /// Extracts one page.
+    pub async fn extract(&self, text: &PageText, schema: &CompiledSchema, hint: &TypeHint, ctx: &StageCtx) -> StageResult<ExtractOutput> {
+        let windows = split_windows(&text.text, self.cfg.max_window_tokens);
+        let mut replies = Vec::with_capacity(windows.len());
+        let mut out = ExtractOutput { windows: windows.len() as u32, ..Default::default() };
+        for (i, w) in windows.iter().enumerate() {
+            ctx.check()?;
+            let note = (windows.len() > 1).then(|| format!("This is part {} of {} of the page.", i + 1, windows.len()));
+            let (reply, content, logprobs, pt, ct) = self.call(w, schema, hint, note.as_deref(), ctx).await?;
+            out.prompt_tokens += pt;
+            out.completion_tokens += ct;
+            replies.push((reply, content, logprobs));
+        }
+        let mut merged = Value::Null;
+        for (r, _, _) in &replies {
+            merged = merge_cited(merged, r.clone(), "", &mut out.disagreements);
+        }
+        let (_, mut fields) = schema.uncite(&merged);
+        // Token probability of each value, from the window that produced it.
+        for f in fields.iter_mut().filter(|f| !f.value.is_null()) {
+            let needle = match &f.value {
+                Value::String(s) => serde_json::to_string(s).unwrap_or_default().trim_matches('"').to_string(),
+                other => other.to_string(),
+            };
+            f.token_prob = replies.iter().find_map(|(_, c, lp)| span_probability(c, lp, &needle));
+        }
+        out.drafts = DraftFields { page: text.page, fields, raw: merged };
+        Ok(out)
+    }
+
+    async fn call(
+        &self,
+        page_text: &str,
+        schema: &CompiledSchema,
+        hint: &TypeHint,
+        note: Option<&str>,
+        ctx: &StageCtx,
+    ) -> StageResult<(Value, String, Vec<dx_llm::TokenLogprob>, u32, u32)> {
+        let req = ChatRequest::new(
+            "extract",
+            vec![Message::system(SYSTEM_PROMPT), Message::user(user_prompt(hint, &schema.field_guide(), page_text, note))],
+        )
+        .with_schema(schema.cited.clone())
+        .with_logprobs()
+        .with_max_tokens(self.cfg.max_output_tokens);
+        let mut last = None;
+        for attempt in 0..=self.cfg.retries {
+            match self.model.chat(req.clone(), ctx).await {
+                Ok(r) => match parse_json_reply(&r.content) {
+                    Ok(v) if v.is_object() => return Ok((v, r.content, r.logprobs, r.prompt_tokens, r.completion_tokens)),
+                    Ok(_) => last = Some(StageError::InvalidOutput("reply is not an object".into())),
+                    Err(e) => last = Some(e),
+                },
+                Err(e) if e.is_retryable() => last = Some(e),
+                Err(e) => return Err(e),
+            }
+            tracing::warn!(attempt, "extraction call failed; retrying");
+        }
+        Err(last.unwrap_or_else(|| StageError::Internal("no attempt made".into())))
+    }
+}
+
+/// Splits page text into windows at block boundaries (blank lines). The
+/// header and any carried-over context are repeated in every window, and
+/// each window overlaps the previous one by one block.
+pub fn split_windows(text: &str, max_tokens: usize) -> Vec<String> {
+    if text.chars().count().div_ceil(4) <= max_tokens {
+        return vec![text.to_string()];
+    }
+    let mut parts: Vec<&str> = text.split("\n\n").collect();
+    let mut preamble = Vec::new();
+    while let Some(p) = parts.first() {
+        if p.starts_with("<context") || p.starts_with("# Page") {
+            preamble.push(*p);
+            parts.remove(0);
+        } else {
+            break;
+        }
+    }
+    let pre = preamble.join("\n\n");
+    let budget = max_tokens.saturating_sub(pre.len() / 4).max(256) * 4;
+    let mut windows = Vec::new();
+    let mut cur: Vec<&str> = Vec::new();
+    let mut size = 0;
+    for p in parts {
+        if size + p.len() > budget && !cur.is_empty() {
+            windows.push(format!("{pre}\n\n{}", cur.join("\n\n")));
+            let last = *cur.last().expect("non-empty");
+            cur = vec![last];
+            size = last.len();
+        }
+        cur.push(p);
+        size += p.len() + 2;
+    }
+    if !cur.is_empty() {
+        windows.push(format!("{pre}\n\n{}", cur.join("\n\n")));
+    }
+    windows
+}
+
+/// Merges two cited replies: arrays are concatenated (dropping items the
+/// overlap repeated), the first non-null leaf wins, and differing non-null
+/// leaves are recorded as disagreements.
+fn merge_cited(a: Value, b: Value, path: &str, dis: &mut Vec<String>) -> Value {
+    match (a, b) {
+        (Value::Null, b) => b,
+        (a, Value::Null) => a,
+        (Value::Object(ma), Value::Object(mb)) if ma.contains_key("value") && mb.contains_key("value") => {
+            let (va, vb) = (&ma["value"], &mb["value"]);
+            if va.is_null() {
+                Value::Object(mb)
+            } else {
+                if !vb.is_null() && va != vb {
+                    dis.push(path.to_string());
+                }
+                Value::Object(ma)
+            }
+        }
+        (Value::Object(mut ma), Value::Object(mb)) => {
+            for (k, vb) in mb {
+                let p = if path.is_empty() { k.clone() } else { format!("{path}.{k}") };
+                let va = ma.remove(&k).unwrap_or(Value::Null);
+                ma.insert(k, merge_cited(va, vb, &p, dis));
+            }
+            Value::Object(ma)
+        }
+        (Value::Array(mut xa), Value::Array(xb)) => {
+            for item in xb {
+                let key = item_key(&item);
+                if !xa.iter().any(|x| item_key(x) == key) {
+                    xa.push(item);
+                }
+            }
+            Value::Array(xa)
+        }
+        (a, _) => a,
+    }
+}
+
+/// Identity of an array item for de-duplication: its values without citations.
+fn item_key(v: &Value) -> Value {
+    match v {
+        Value::Object(m) if m.contains_key("value") && m.contains_key("src") => m["value"].clone(),
+        Value::Object(m) => Value::Object(m.iter().map(|(k, v)| (k.clone(), item_key(v))).collect::<Map<_, _>>()),
+        other => other.clone(),
+    }
+}
+
+/// Input of the `extract` stage when run on its own.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct ExtractInput {
+    pub text: PageText,
+    pub schema: Value,
+    #[serde(default)]
+    pub hint: TypeHint,
+}
+
+/// The `extract` stage.
+pub struct ExtractStage(pub Extractor);
+
+#[async_trait::async_trait]
+impl Stage for ExtractStage {
+    type Input = ExtractInput;
+    type Output = ExtractOutput;
+    const NAME: &'static str = "extract";
+    const VERSION: u32 = 1;
+    async fn run(&self, input: ExtractInput, ctx: &StageCtx) -> StageResult<ExtractOutput> {
+        let schema = CompiledSchema::compile(&input.schema)?;
+        self.0.extract(&input.text, &schema, &input.hint, ctx).await
+    }
+}
+
+#[cfg(test)]
+mod tests;

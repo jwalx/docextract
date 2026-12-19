@@ -1,0 +1,19 @@
+[package]
+name = "dx-extract"
+description = "Per-page schema-guided extraction with forced JSON"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+dx-llm.workspace = true
+dx-schema.workspace = true
+async-trait.workspace = true
+tracing.workspace = true
+schemars.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

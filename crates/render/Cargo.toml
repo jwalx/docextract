@@ -1,0 +1,15 @@
+[package]
+name = "dx-render"
+description = "PDF text layer, text-layer quality check, page rendering and image utilities"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+tracing.workspace = true
+schemars.workspace = true
+async-trait.workspace = true

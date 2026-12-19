@@ -1,0 +1,16 @@
+[package]
+name = "dx-ingest"
+description = "File type detection, hashing, page counting and Office conversion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+schemars.workspace = true
+async-trait.workspace = true
+tempfile.workspace = true

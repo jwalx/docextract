@@ -1,0 +1,11 @@
+/target
+*.onnx
+*.gguf
+/models/
+/.cache/
+/data/
+.env
+__pycache__/
+*.pyc
+.venv/
+/tools/**/out/

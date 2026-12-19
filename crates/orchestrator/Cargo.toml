@@ -1,0 +1,39 @@
+[package]
+name = "dx-orchestrator"
+description = "Stage wiring, scheduler, cache, retries, timeouts and tracing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+dx-ingest.workspace = true
+dx-render.workspace = true
+dx-ocr.workspace = true
+dx-layout.workspace = true
+dx-tables.workspace = true
+dx-pagemap.workspace = true
+dx-embed.workspace = true
+dx-llm.workspace = true
+dx-schema.workspace = true
+dx-split.workspace = true
+dx-classify.workspace = true
+dx-extract.workspace = true
+dx-verify.workspace = true
+dx-reread.workspace = true
+dx-merge.workspace = true
+dx-crossdoc.workspace = true
+dx-cases.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+moka.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+metrics.workspace = true
+figment.workspace = true

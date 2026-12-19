@@ -1,0 +1,15 @@
+[package]
+name = "dx-schema"
+description = "Schema compiler: grammar-safe output schema, validator, field guide, rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+jsonschema.workspace = true
+thiserror.workspace = true
+schemars.workspace = true
+serde_yaml.workspace = true

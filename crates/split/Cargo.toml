@@ -1,0 +1,15 @@
+[package]
+name = "dx-split"
+description = "Splitting a file into documents by page boundary scoring"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+dx-embed.workspace = true
+dx-llm.workspace = true
+async-trait.workspace = true

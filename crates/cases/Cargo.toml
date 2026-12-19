@@ -1,0 +1,20 @@
+[package]
+name = "dx-cases"
+description = "Workflows, slots, completeness and the case store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+dx-crossdoc.workspace = true
+dx-verify.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true

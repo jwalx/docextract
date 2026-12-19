@@ -1,0 +1,18 @@
+[package]
+name = "dx-reread"
+description = "Second look: crops, vision re-read, re-extraction and reconciliation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+dx-llm.workspace = true
+dx-schema.workspace = true
+dx-extract.workspace = true
+dx-verify.workspace = true
+async-trait.workspace = true
+tracing.workspace = true
+strsim.workspace = true

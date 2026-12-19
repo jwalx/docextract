@@ -1,0 +1,112 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/contracts",
+    "crates/ingest",
+    "crates/render",
+    "crates/ocr",
+    "crates/layout",
+    "crates/tables",
+    "crates/pagemap",
+    "crates/embed",
+    "crates/llm",
+    "crates/schema",
+    "crates/split",
+    "crates/classify",
+    "crates/extract",
+    "crates/verify",
+    "crates/reread",
+    "crates/merge",
+    "crates/crossdoc",
+    "crates/cases",
+    "crates/orchestrator",
+    "crates/server",
+    "crates/eval",
+    "crates/testkit",
+    "bin/docextract",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/jwalx/docextract"
+authors = ["DocExtract contributors"]
+
+[workspace.dependencies]
+# internal
+dx-contracts = { path = "crates/contracts" }
+dx-ingest = { path = "crates/ingest" }
+dx-render = { path = "crates/render" }
+dx-ocr = { path = "crates/ocr" }
+dx-layout = { path = "crates/layout" }
+dx-tables = { path = "crates/tables" }
+dx-pagemap = { path = "crates/pagemap" }
+dx-embed = { path = "crates/embed" }
+dx-llm = { path = "crates/llm" }
+dx-schema = { path = "crates/schema" }
+dx-split = { path = "crates/split" }
+dx-classify = { path = "crates/classify" }
+dx-extract = { path = "crates/extract" }
+dx-verify = { path = "crates/verify" }
+dx-reread = { path = "crates/reread" }
+dx-merge = { path = "crates/merge" }
+dx-crossdoc = { path = "crates/crossdoc" }
+dx-cases = { path = "crates/cases" }
+dx-orchestrator = { path = "crates/orchestrator" }
+dx-server = { path = "crates/server" }
+dx-eval = { path = "crates/eval" }
+dx-testkit = { path = "crates/testkit" }
+
+# external
+anyhow = "1"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["macros", "multipart"] }
+base64 = "0.22"
+blake3 = "1"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+figment = { version = "0.10", features = ["env", "toml"] }
+futures = "0.3"
+governor = "0.10"
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "webp", "bmp"] }
+jsonschema = { version = "0.66", default-features = false }
+metrics = "0.24"
+metrics-exporter-prometheus = { version = "0.17", default-features = false }
+moka = { version = "0.12", features = ["future"] }
+parking_lot = "0.12"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rust_decimal = { version = "1", features = ["serde-with-float"] }
+schemars = { version = "1", features = ["chrono04"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "postgres", "any", "migrate"] }
+strsim = "0.11"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+tower = { version = "0.5", features = ["util", "limit", "timeout"] }
+tower-http = { version = "0.6", features = ["trace", "request-id", "limit", "cors", "timeout", "util"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+# dev
+insta = { version = "1", features = ["json", "yaml"] }
+proptest = "1"
+tempfile = "3"
+criterion = { version = "0.5", default-features = false }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.dev.package."*"]
+opt-level = 1

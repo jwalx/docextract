@@ -1,0 +1,15 @@
+[package]
+name = "dx-crossdoc"
+description = "Shared-field links, normalised comparison and cross-document flags"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+strsim.workspace = true
+regex.workspace = true
+dx-verify.workspace = true
