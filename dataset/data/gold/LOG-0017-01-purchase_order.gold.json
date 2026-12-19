@@ -1,0 +1,457 @@
+{
+ "document_id": "LOG-0017-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0017",
+ "slot": "purchase_order",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-3657",
+  "order_date": "2026-10-24",
+  "buyer_name": "Riverstone Consulting AG",
+  "buyer_address": "60 Old Mill Street, Flat 9, Kassel 35092, Germany",
+  "supplier_name": "Saffron Packaging GmbH",
+  "supplier_address": "87 Cedar Crescent, Leipzig 51930, Germany",
+  "supplier_tax_id": "DE545145736",
+  "ship_to_address": "169 Orchard Way, Leipzig 95724, Germany",
+  "delivery_date": "2026-11-04",
+  "payment_terms": "Net 30",
+  "currency": "EUR",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-54947",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 20,
+    "unit": "pack",
+    "unit_price": 4.97,
+    "amount": 99.4
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-73021",
+    "description": "Label rolls 100x150 mm",
+    "quantity": 50,
+    "unit": "roll",
+    "unit_price": 14.54,
+    "amount": 727.0
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-49257",
+    "description": "Hi-vis vest, size L",
+    "quantity": 40,
+    "unit": "each",
+    "unit_price": 6.59,
+    "amount": 263.6
+   }
+  ],
+  "subtotal": 1090.0,
+  "tax_amount": 207.1,
+  "total": 1297.1
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    396.8,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Riverstone Consulting AG"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    494.5,
+    35.4,
+    555.3,
+    69.7
+   ],
+   "raw_text": "60 Old Mill Street Flat 9 Kassel 35092 Germany"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    115.8,
+    107.3
+   ],
+   "raw_text": "PO-2026-3657"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    275.1,
+    107.3
+   ],
+   "raw_text": "24.10.2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    450.1,
+    107.3
+   ],
+   "raw_text": "04.11.2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    173.9,
+    148.3
+   ],
+   "raw_text": "Saffron Packaging GmbH"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    119.2,
+    182.0
+   ],
+   "raw_text": "87 Cedar Crescent Leipzig 51930 Germany"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    100.1,
+    184.2,
+    160.7,
+    193.0
+   ],
+   "raw_text": "DE545145736"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    139.2,
+    384.6,
+    170.0
+   ],
+   "raw_text": "169 Orchard Way Leipzig 95724 Germany"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    232.2,
+    53.7,
+    241.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    232.2,
+    112.3,
+    241.0
+   ],
+   "raw_text": "SKU-54947"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    232.2,
+    266.7,
+    241.0
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    232.2,
+    361.0,
+    241.0
+   ],
+   "raw_text": "20"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    232.2,
+    387.2,
+    241.0
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    450.1,
+    232.2,
+    469.0,
+    241.0
+   ],
+   "raw_text": "4.97"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    232.2,
+    552.0,
+    241.0
+   ],
+   "raw_text": "99.40"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    247.1,
+    53.7,
+    255.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    247.1,
+    112.3,
+    255.9
+   ],
+   "raw_text": "SKU-73021"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    247.1,
+    229.9,
+    255.9
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    247.1,
+    361.0,
+    255.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    247.1,
+    380.4,
+    255.9
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    247.1,
+    469.0,
+    255.9
+   ],
+   "raw_text": "14.54"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    247.1,
+    552.0,
+    255.9
+   ],
+   "raw_text": "727.00"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    261.9,
+    53.7,
+    270.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    261.9,
+    112.3,
+    270.8
+   ],
+   "raw_text": "SKU-49257"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    261.9,
+    200.7,
+    270.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    261.9,
+    361.0,
+    270.8
+   ],
+   "raw_text": "40"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    261.9,
+    387.5,
+    270.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    450.1,
+    261.9,
+    469.0,
+    270.8
+   ],
+   "raw_text": "6.59"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    261.9,
+    552.0,
+    270.8
+   ],
+   "raw_text": "263.60"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    507.5,
+    282.3,
+    553.3,
+    291.7
+   ],
+   "raw_text": "€1,090.00"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    296.3,
+    553.3,
+    305.7
+   ],
+   "raw_text": "€207.10"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    499.8,
+    309.9,
+    553.3,
+    319.8
+   ],
+   "raw_text": "€1,297.10"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    334.7,
+    138.4,
+    343.5
+   ],
+   "raw_text": "Net 30"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    350.7,
+    127.5,
+    359.5
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0017-01-purchase_order.pdf",
+  "fax": "data/documents/supplier_payment/LOG-0017-01-purchase_order__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1702,
+    "height": 2373,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777192,
+      0.057032,
+      0.162826
+     ],
+     [
+      -0.057032,
+      2.777192,
+      34.226008
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

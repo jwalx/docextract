@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0016-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0016",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Lumen Retail Group LLC",
+  "employer_address": "219 Sycamore Grove, Dubai PO Box 95800, United Arab Emirates",
+  "employee_name": "Grace James Eze",
+  "employee_id": "E56752",
+  "pay_period_start": "2026-06-01",
+  "pay_period_end": "2026-06-30",
+  "pay_date": "2026-06-28",
+  "currency": "AED",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 31816.67
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 5821.8
+   },
+   {
+    "description": "Social insurance",
+    "amount": 2184.35
+   },
+   {
+    "description": "Pension",
+    "amount": 1590.83
+   }
+  ],
+  "gross_pay": 31816.67,
+  "total_deductions": 9596.98,
+  "net_pay": 22219.69,
+  "ytd_gross": 190900.02
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    202.6,
+    82.9
+   ],
+   "raw_text": "Lumen Retail Group LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    131.0,
+    118.0
+   ],
+   "raw_text": "219 Sycamore Grove Dubai PO Box 95800 United Arab Emirates"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    539.0,
+    82.0
+   ],
+   "raw_text": "Grace James Eze"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    495.7,
+    95.0
+   ],
+   "raw_text": "E56752"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    513.8,
+    108.0
+   ],
+   "raw_text": "28/06/2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    149.0,
+    145.0
+   ],
+   "raw_text": "01/06/2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    161.0,
+    136.2,
+    210.0,
+    145.0
+   ],
+   "raw_text": "30/06/2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    177.2,
+    93.9,
+    186.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    243.7,
+    177.2,
+    287.0,
+    186.0
+   ],
+   "raw_text": "31,816.67"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    177.2,
+    355.6,
+    186.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    177.2,
+    552.0,
+    186.0
+   ],
+   "raw_text": "5,821.80"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    192.1,
+    377.5,
+    200.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    192.1,
+    552.0,
+    200.9
+   ],
+   "raw_text": "2,184.35"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    206.9,
+    341.1,
+    215.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    206.9,
+    552.0,
+    215.8
+   ],
+   "raw_text": "1,590.83"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    222.6,
+    225.3,
+    290.0,
+    234.7
+   ],
+   "raw_text": "AED 31,816.67"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    493.3,
+    225.3,
+    555.0,
+    234.7
+   ],
+   "raw_text": "AED 9,596.98"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    457.1,
+    249.7,
+    548.0,
+    261.1
+   ],
+   "raw_text": "AED 22,219.69"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    251.7,
+    209.1,
+    260.5
+   ],
+   "raw_text": "AED 190,900.02"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    267.7,
+    107.7,
+    276.5
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0016-01-payslip.pdf",
+  "fax": "data/documents/loan_application/FIN-0016-01-payslip__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1682,
+    "height": 2359,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777588,
+      -0.032474,
+      27.728821
+     ],
+     [
+      0.032474,
+      2.777588,
+      0.411691
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,737 @@
+{
+ "document_id": "LOG-0018-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0018",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-12095",
+  "invoice_date": "2026-10-16",
+  "due_date": "2026-11-15",
+  "po_reference": "PO-2026-2815",
+  "supplier_name": "Vantage Components Pte Ltd",
+  "supplier_address": "120 Sycamore Grove, Singapore 580895, Singapore",
+  "supplier_tax_id": "201676807C",
+  "buyer_name": "Northwind Engineering Pte Ltd",
+  "buyer_address": "11 Kingfisher Drive, Flat 34, Singapore 698087, Singapore",
+  "currency": "SGD",
+  "line_items": [
+   {
+    "description": "Safety helmet, white",
+    "quantity": 50,
+    "unit_price": 10.01,
+    "amount": 500.5
+   },
+   {
+    "description": "LED panel light 600x600",
+    "quantity": 2,
+    "unit_price": 44.1,
+    "amount": 88.2
+   },
+   {
+    "description": "Extension lead, 4-way",
+    "quantity": 12,
+    "unit_price": 15.86,
+    "amount": 190.32
+   },
+   {
+    "description": "Printer toner, black",
+    "quantity": 4,
+    "unit_price": 78.49,
+    "amount": 313.96
+   },
+   {
+    "description": "Label rolls 100x150 mm",
+    "quantity": 2,
+    "unit_price": 16.17,
+    "amount": 32.34
+   },
+   {
+    "description": "Hi-vis vest, size L",
+    "quantity": 100,
+    "unit_price": 4.11,
+    "amount": 411.0
+   },
+   {
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 10,
+    "unit_price": 9.48,
+    "amount": 94.8
+   },
+   {
+    "description": "Hand sanitiser 5 L",
+    "quantity": 12,
+    "unit_price": 19.34,
+    "amount": 232.08
+   },
+   {
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 2,
+    "unit_price": 27.34,
+    "amount": 54.68
+   },
+   {
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 2,
+    "unit_price": 4.43,
+    "amount": 8.86
+   },
+   {
+    "description": "Expedited delivery surcharge",
+    "quantity": 1,
+    "unit_price": 115.6,
+    "amount": 115.6
+   }
+  ],
+  "subtotal": 2042.34,
+  "tax_amount": 183.81,
+  "total": 2226.15,
+  "bank_iban": "GB88SPEC74390914786402",
+  "payment_terms": "Net 30"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    185.0,
+    82.9
+   ],
+   "raw_text": "Vantage Components Pte Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    111.5,
+    118.0
+   ],
+   "raw_text": "120 Sycamore Grove Singapore 580895 Singapore"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    517.1,
+    82.0
+   ],
+   "raw_text": "INV-2026-12095"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    502.0,
+    95.0
+   ],
+   "raw_text": "16/10/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    502.0,
+    108.0
+   ],
+   "raw_text": "15/11/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    112.2,
+    510.2,
+    121.0
+   ],
+   "raw_text": "PO-2026-2815"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    65.4,
+    137.2,
+    108.7,
+    146.0
+   ],
+   "raw_text": "201676807C"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    166.4,
+    161.3,
+    176.3
+   ],
+   "raw_text": "Northwind Engineering Pte Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    179.2,
+    105.0,
+    221.0
+   ],
+   "raw_text": "11 Kingfisher Drive Flat 34 Singapore 698087 Singapore"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    260.2,
+    114.5,
+    269.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    363.4,
+    260.2,
+    372.0,
+    269.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    260.2,
+    457.0,
+    269.0
+   ],
+   "raw_text": "10.01"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    260.2,
+    552.0,
+    269.0
+   ],
+   "raw_text": "500.50"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.1,
+    125.6,
+    283.9
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    367.7,
+    275.1,
+    372.0,
+    283.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    275.1,
+    457.0,
+    283.9
+   ],
+   "raw_text": "44.10"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    275.1,
+    552.0,
+    283.9
+   ],
+   "raw_text": "88.20"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.9,
+    118.2,
+    298.8
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    363.4,
+    289.9,
+    372.0,
+    298.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    289.9,
+    457.0,
+    298.8
+   ],
+   "raw_text": "15.86"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    289.9,
+    552.0,
+    298.8
+   ],
+   "raw_text": "190.32"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    304.8,
+    109.7,
+    313.7
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    367.7,
+    304.8,
+    372.0,
+    313.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    304.8,
+    457.0,
+    313.7
+   ],
+   "raw_text": "78.49"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    304.8,
+    552.0,
+    313.7
+   ],
+   "raw_text": "313.96"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    319.7,
+    124.8,
+    328.5
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    367.7,
+    319.7,
+    372.0,
+    328.5
+   ],
+   "raw_text": "2"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    319.7,
+    457.0,
+    328.5
+   ],
+   "raw_text": "16.17"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    319.7,
+    552.0,
+    328.5
+   ],
+   "raw_text": "32.34"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    334.6,
+    100.5,
+    343.4
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    359.1,
+    334.6,
+    372.0,
+    343.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    441.9,
+    334.6,
+    457.0,
+    343.4
+   ],
+   "raw_text": "4.11"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    334.6,
+    552.0,
+    343.4
+   ],
+   "raw_text": "411.00"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    349.4,
+    144.5,
+    358.3
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    363.4,
+    349.4,
+    372.0,
+    358.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    441.9,
+    349.4,
+    457.0,
+    358.3
+   ],
+   "raw_text": "9.48"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    349.4,
+    552.0,
+    358.3
+   ],
+   "raw_text": "94.80"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    364.3,
+    104.1,
+    373.2
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    363.4,
+    364.3,
+    372.0,
+    373.2
+   ],
+   "raw_text": "12"
+  },
+  "line_items/7/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    364.3,
+    457.0,
+    373.2
+   ],
+   "raw_text": "19.34"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    364.3,
+    552.0,
+    373.2
+   ],
+   "raw_text": "232.08"
+  },
+  "line_items/8/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    379.2,
+    184.9,
+    388.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/8/quantity": {
+   "page": 1,
+   "bbox": [
+    367.7,
+    379.2,
+    372.0,
+    388.0
+   ],
+   "raw_text": "2"
+  },
+  "line_items/8/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    379.2,
+    457.0,
+    388.0
+   ],
+   "raw_text": "27.34"
+  },
+  "line_items/8/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    379.2,
+    552.0,
+    388.0
+   ],
+   "raw_text": "54.68"
+  },
+  "line_items/9/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    394.1,
+    153.8,
+    402.9
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/9/quantity": {
+   "page": 1,
+   "bbox": [
+    367.7,
+    394.1,
+    372.0,
+    402.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/9/unit_price": {
+   "page": 1,
+   "bbox": [
+    441.9,
+    394.1,
+    457.0,
+    402.9
+   ],
+   "raw_text": "4.43"
+  },
+  "line_items/9/amount": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    394.1,
+    552.0,
+    402.9
+   ],
+   "raw_text": "8.86"
+  },
+  "line_items/10/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    408.9,
+    142.9,
+    417.8
+   ],
+   "raw_text": "Expedited delivery surcharge"
+  },
+  "line_items/10/quantity": {
+   "page": 1,
+   "bbox": [
+    367.7,
+    408.9,
+    372.0,
+    417.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/10/unit_price": {
+   "page": 1,
+   "bbox": [
+    433.3,
+    408.9,
+    457.0,
+    417.8
+   ],
+   "raw_text": "115.60"
+  },
+  "line_items/10/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    408.9,
+    552.0,
+    417.8
+   ],
+   "raw_text": "115.60"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    504.0,
+    429.3,
+    553.3,
+    438.7
+   ],
+   "raw_text": "SGD 2,042.34"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    510.8,
+    443.3,
+    553.3,
+    452.7
+   ],
+   "raw_text": "SGD 183.81"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    500.7,
+    456.9,
+    553.3,
+    466.8
+   ],
+   "raw_text": "SGD 2,226.15"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    479.7,
+    103.1,
+    488.5
+   ],
+   "raw_text": "Net 30"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    492.7,
+    200.9,
+    501.5
+   ],
+   "raw_text": "GB88SPEC74390914786402"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    505.7,
+    109.5,
+    514.5
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0018-03-invoice.pdf",
+  "photo": "data/documents/supplier_payment/LOG-0018-03-invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.953944,
+      -0.215545,
+      284.891616
+     ],
+     [
+      0.139395,
+      1.844566,
+      133.730408
+     ],
+     [
+      7.4e-05,
+      -0.000134,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

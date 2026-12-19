@@ -1,0 +1,317 @@
+{
+ "document_id": "FRT-0023-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0023",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-774715",
+  "exporter_name": "Harborview Imports AG",
+  "exporter_address": "172 Sycamore Grove, Leipzig 21617, Germany",
+  "consignee_name": "Vantage Exports Pte Ltd",
+  "consignee_address": "49 Sycamore Grove, Singapore 726445, Singapore",
+  "country_of_origin": "Germany",
+  "transport_details": "By sea from Hamburg (DEHAM) to Singapore (SGSIN)",
+  "invoice_reference": "EXP/2026/3515",
+  "goods": [
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 500
+   },
+   {
+    "description": "Power supply units, 650 W",
+    "hs_code": "850440",
+    "quantity": 50
+   },
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 1000
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 120
+   }
+  ],
+  "issuing_body": "Utopia Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-07-14"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    222.9,
+    50.8,
+    372.4,
+    60.2
+   ],
+   "raw_text": "Utopia Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    131.2,
+    92.0
+   ],
+   "raw_text": "Harborview Imports AG"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    109.0,
+    122.4
+   ],
+   "raw_text": "172 Sycamore Grove Leipzig 21617 Germany"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-774715"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    338.8,
+    127.9
+   ],
+   "raw_text": "Germany"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    131.4,
+    162.0
+   ],
+   "raw_text": "Vantage Exports Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    105.0,
+    192.4
+   ],
+   "raw_text": "49 Sycamore Grove Singapore 726445 Singapore"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    482.7,
+    160.4
+   ],
+   "raw_text": "By sea from Hamburg (DEHAM) to Singapore (SGSIN)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/3515"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    110.3,
+    249.0
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "392690"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "500"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    131.3,
+    263.9
+   ],
+   "raw_text": "Power supply units, 650 W"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "850440"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    547.5,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "50"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    88.3,
+    278.8
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "830140"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "1.000"
+  },
+  "goods/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    284.8,
+    110.8,
+    293.7
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "goods/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    284.8,
+    364.5,
+    293.7
+   ],
+   "raw_text": "940360"
+  },
+  "goods/3/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    284.8,
+    556.0,
+    293.7
+   ],
+   "raw_text": "120"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    357.3,
+    151.5,
+    366.7
+   ],
+   "raw_text": "14.07.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin.pdf",
+  "skew": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1878,
+    "height": 2491,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.764256,
+      -0.273749,
+      231.279611
+     ],
+     [
+      0.273749,
+      2.764256,
+      0.192367
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

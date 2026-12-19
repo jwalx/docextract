@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0023-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0023",
+ "slot": "identity",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "AA2130449",
+  "surname": "UEDA",
+  "given_names": "PAVEL PAUL",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1971-02-09",
+  "sex": "X",
+  "place_of_birth": "Port Meridian",
+  "date_of_issue": "2018-11-08",
+  "date_of_expiry": "2028-11-05",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOUEDA<<PAVEL<PAUL<<<<<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "AA21304497UTO7102095<2811051<<<<<<<<<<<<<<00"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    240.9,
+    43.7
+   ],
+   "raw_text": "AA2130449"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    121.7,
+    61.2
+   ],
+   "raw_text": "UEDA"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    142.4,
+    78.7
+   ],
+   "raw_text": "PAVEL PAUL"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    219.8,
+    96.2
+   ],
+   "raw_text": "X"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    145.0,
+    113.7
+   ],
+   "raw_text": "09-FEB-1971"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    261.6,
+    113.7
+   ],
+   "raw_text": "Port Meridian"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    147.3,
+    131.2
+   ],
+   "raw_text": "08-NOV-2018"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    147.3,
+    148.7
+   ],
+   "raw_text": "05-NOV-2028"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOUEDA<<PAVEL<PAUL<<<<<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "AA21304497UTO7102095<2811051<<<<<<<<<<<<<<00"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0023-01-passport.pdf",
+  "photo": "data/documents/kyc_onboarding/KYC-0023-01-passport__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 914,
+    "height": 695,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.542841,
+      -0.389971,
+      139.311973
+     ],
+     [
+      0.290069,
+      2.114087,
+      61.484723
+     ],
+     [
+      0.000633,
+      -0.000314,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

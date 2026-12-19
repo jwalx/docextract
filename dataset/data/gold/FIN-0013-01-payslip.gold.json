@@ -1,0 +1,320 @@
+{
+ "document_id": "FIN-0013-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0013",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Harborview Consulting Ltd",
+  "employer_address": "86 Granary Row, Flat 1, Cardiff XY1 3EH, United Kingdom",
+  "employee_name": "Bilal Kumar Garibaldi",
+  "employee_id": "E23927",
+  "pay_period_start": "2026-09-01",
+  "pay_period_end": "2026-09-30",
+  "pay_date": "2026-09-28",
+  "currency": "GBP",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 4000.0
+   },
+   {
+    "description": "Overtime",
+    "amount": 332.59
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 684.96
+   },
+   {
+    "description": "Social insurance",
+    "amount": 277.98
+   },
+   {
+    "description": "Pension",
+    "amount": 216.63
+   }
+  ],
+  "gross_pay": 4332.59,
+  "total_deductions": 1179.57,
+  "net_pay": 3153.02,
+  "ytd_gross": 38993.31
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    194.3,
+    59.4
+   ],
+   "raw_text": "Harborview Consulting Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    95.9,
+    107.0
+   ],
+   "raw_text": "86 Granary Row Flat 1 Cardiff XY1 3EH United Kingdom"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    482.9,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Bilal Kumar Garibaldi"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    529.6,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E23927"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    515.6,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "2026-09-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    139.7,
+    135.0
+   ],
+   "raw_text": "2026-09-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    126.2,
+    191.3,
+    135.0
+   ],
+   "raw_text": "2026-09-30"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    82.7,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    256.9,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "4,000.00"
+  },
+  "earnings/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    182.1,
+    75.5,
+    190.9
+   ],
+   "raw_text": "Overtime"
+  },
+  "earnings/1/amount": {
+   "page": 1,
+   "bbox": [
+    263.3,
+    182.1,
+    287.0,
+    190.9
+   ],
+   "raw_text": "332.59"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.2,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "684.96"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.4,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "277.98"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    335.3,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "216.63"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    253.6,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "£4,332.59"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    518.6,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "£1,179.57"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    503.2,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "£3,153.02"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    178.7,
+    250.5
+   ],
+   "raw_text": "£38,993.31"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    104.4,
+    266.5
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0013-01-payslip.pdf",
+  "fax": "data/documents/loan_application/FIN-0013-01-payslip__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1704,
+    "height": 2375,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777171,
+      -0.058053,
+      49.621903
+     ],
+     [
+      0.058053,
+      2.777171,
+      0.972023
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

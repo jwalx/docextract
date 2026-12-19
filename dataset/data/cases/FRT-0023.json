@@ -1,0 +1,473 @@
+{
+ "case_id": "FRT-0023",
+ "workflow": "export_shipment",
+ "case_date": "2026-08-04",
+ "split": "test",
+ "scenario": "unknown_doc",
+ "scenario_notes": [
+  {
+   "kind": "unknown_doc",
+   "intent": "unknown_document"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FRT-0023-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0023-01-commercial_invoice.pdf",
+    "fax": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif"
+   },
+   "gold": "data/gold/FRT-0023-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0023-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0023-02-packing_list.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0023-02-packing_list__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0023-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0023-03-bill_of_lading",
+   "slot": "transport_document",
+   "expected_label": "bill_of_lading",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0023-03-bill_of_lading.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0023-03-bill_of_lading__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0023-03-bill_of_lading.gold.json"
+  },
+  {
+   "doc_id": "FRT-0023-04-certificate_of_origin",
+   "slot": "certificate_of_origin",
+   "expected_label": "certificate_of_origin",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin.pdf",
+    "skew": "data/documents/export_shipment/FRT-0023-04-certificate_of_origin__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0023-04-certificate_of_origin.gold.json"
+  },
+  {
+   "doc_id": "FRT-0023-05-unknown",
+   "slot": null,
+   "expected_label": "unknown",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0023-05-unknown.pdf",
+    "skew": "data/documents/export_shipment/FRT-0023-05-unknown__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0023-05-unknown.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [
+    "FRT-0023-05-unknown"
+   ],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Harborview Imports AG"
+     },
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Harborview Imports AG"
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Harborview Imports AG"
+     },
+     {
+      "document": "FRT-0023-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "exporter_name",
+      "value": "Harborview Imports AG"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Vantage Exports Pte Ltd"
+     },
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Vantage Exports Pte Ltd"
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Vantage Exports Pte Ltd"
+     },
+     {
+      "document": "FRT-0023-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "consignee_name",
+      "value": "Vantage Exports Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/3515"
+     },
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/3515"
+     },
+     {
+      "document": "FRT-0023-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "invoice_reference",
+      "value": "EXP/2026/3515"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 66
+     },
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 66
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "total_packages",
+      "value": 66
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 5137.2
+     },
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 5137.2
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 5137.2
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 4720.0
+     },
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 4720.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Hamburg (DEHAM)"
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_loading",
+      "value": "Hamburg (DEHAM)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Singapore (SGSIN)"
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_discharge",
+      "value": "Singapore (SGSIN)"
+     }
+    ]
+   },
+   {
+    "concept": "containers",
+    "kind": "identifier_set",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-02-packing_list",
+      "slot": "packing_list",
+      "field": "container_numbers",
+      "value": [
+       "MRDU8805545"
+      ]
+     },
+     {
+      "document": "FRT-0023-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "container_numbers",
+      "value": [
+       "MRDU8805545"
+      ]
+     }
+    ]
+   },
+   {
+    "concept": "country_of_origin",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0023-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "country_of_origin",
+      "value": "Germany"
+     },
+     {
+      "document": "FRT-0023-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "country_of_origin",
+      "value": "Germany"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "plastic storage crates",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": 500,
+         "FRT-0023-02-packing_list": 500,
+         "FRT-0023-04-certificate_of_origin": 500
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": "392690",
+         "FRT-0023-02-packing_list": "392690",
+         "FRT-0023-04-certificate_of_origin": "392690"
+        }
+       }
+      }
+     },
+     {
+      "key": "power supply units, 650 w",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": 50,
+         "FRT-0023-02-packing_list": 50,
+         "FRT-0023-04-certificate_of_origin": 50
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": "850440",
+         "FRT-0023-02-packing_list": "850440",
+         "FRT-0023-04-certificate_of_origin": "850440"
+        }
+       }
+      }
+     },
+     {
+      "key": "steel padlocks",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": 1000,
+         "FRT-0023-02-packing_list": 1000,
+         "FRT-0023-04-certificate_of_origin": 1000
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": "830140",
+         "FRT-0023-02-packing_list": "830140",
+         "FRT-0023-04-certificate_of_origin": "830140"
+        }
+       }
+      }
+     },
+     {
+      "key": "wooden office desks",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": 120,
+         "FRT-0023-02-packing_list": 120,
+         "FRT-0023-04-certificate_of_origin": 120
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0023-01-commercial_invoice": "940360",
+         "FRT-0023-02-packing_list": "940360",
+         "FRT-0023-04-certificate_of_origin": "940360"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

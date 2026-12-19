@@ -1,0 +1,492 @@
+{
+ "document_id": "MED-0025-04-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0025",
+ "slot": "lab_report",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "lab_name": "Specimen Diagnostics",
+  "patient_name": "Amara James Deshpande",
+  "patient_date_of_birth": "1971-12-06",
+  "medical_record_number": "MRN2089520",
+  "collection_date": "2026-08-12",
+  "report_date": "2026-08-13",
+  "ordering_physician": "Dr Tamsin Hale",
+  "results": [
+   {
+    "test_name": "White cell count",
+    "value": 10.2,
+    "unit": "x10^9/L",
+    "reference_range": "4 - 11",
+    "flag": null
+   },
+   {
+    "test_name": "Sodium",
+    "value": 146.8,
+    "unit": "mmol/L",
+    "reference_range": "135 - 145",
+    "flag": "H"
+   },
+   {
+    "test_name": "Creatinine",
+    "value": 70.4,
+    "unit": "umol/L",
+    "reference_range": "60 - 110",
+    "flag": null
+   },
+   {
+    "test_name": "Haemoglobin",
+    "value": 13.2,
+    "unit": "g/dL",
+    "reference_range": "13 - 17",
+    "flag": null
+   },
+   {
+    "test_name": "Potassium",
+    "value": 4.5,
+    "unit": "mmol/L",
+    "reference_range": "3.5 - 5.1",
+    "flag": null
+   },
+   {
+    "test_name": "HbA1c",
+    "value": 8.8,
+    "unit": "%",
+    "reference_range": "4 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "Platelets",
+    "value": 388.0,
+    "unit": "x10^9/L",
+    "reference_range": "150 - 400",
+    "flag": null
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    201.2,
+    53.1
+   ],
+   "raw_text": "Specimen Diagnostics"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    233.3,
+    80.0
+   ],
+   "raw_text": "Amara James Deshpande"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    435.0,
+    80.0
+   ],
+   "raw_text": "06/12/1971"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    183.5,
+    96.0
+   ],
+   "raw_text": "MRN2089520"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    451.5,
+    96.0
+   ],
+   "raw_text": "Dr Tamsin Hale"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    175.0,
+    112.0
+   ],
+   "raw_text": "12/08/2026"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    435.0,
+    112.0
+   ],
+   "raw_text": "13/08/2026"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    111.7,
+    167.0
+   ],
+   "raw_text": "White cell count"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    263.1,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "10.2"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    324.0,
+    167.0
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    392.7,
+    167.0
+   ],
+   "raw_text": "4 - 11"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    75.0,
+    181.9
+   ],
+   "raw_text": "Sodium"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "147"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    319.7,
+    181.9
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    408.9,
+    181.9
+   ],
+   "raw_text": "135 - 145"
+  },
+  "results/1/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    173.1,
+    528.2,
+    181.9
+   ],
+   "raw_text": "H"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    86.9,
+    196.8
+   ],
+   "raw_text": "Creatinine"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    263.1,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "70.4"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    316.8,
+    196.8
+   ],
+   "raw_text": "umol/L"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    403.5,
+    196.8
+   ],
+   "raw_text": "60 - 110"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    99.4,
+    211.7
+   ],
+   "raw_text": "Haemoglobin"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    263.1,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "13.2"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    306.4,
+    211.7
+   ],
+   "raw_text": "g/dL"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    398.1,
+    211.7
+   ],
+   "raw_text": "13 - 17"
+  },
+  "results/4/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.7,
+    86.8,
+    226.5
+   ],
+   "raw_text": "Potassium"
+  },
+  "results/4/value": {
+   "page": 1,
+   "bbox": [
+    268.5,
+    217.7,
+    282.0,
+    226.5
+   ],
+   "raw_text": "4.5"
+  },
+  "results/4/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    217.7,
+    319.7,
+    226.5
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/4/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    217.7,
+    403.5,
+    226.5
+   ],
+   "raw_text": "3.5 - 5.1"
+  },
+  "results/5/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    232.6,
+    70.7,
+    241.4
+   ],
+   "raw_text": "HbA1c"
+  },
+  "results/5/value": {
+   "page": 1,
+   "bbox": [
+    268.5,
+    232.6,
+    282.0,
+    241.4
+   ],
+   "raw_text": "8.8"
+  },
+  "results/5/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    232.6,
+    296.1,
+    241.4
+   ],
+   "raw_text": "%"
+  },
+  "results/5/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    232.6,
+    395.4,
+    241.4
+   ],
+   "raw_text": "4 - 5.6"
+  },
+  "results/5/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    232.6,
+    528.2,
+    241.4
+   ],
+   "raw_text": "H"
+  },
+  "results/6/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.4,
+    79.6,
+    256.3
+   ],
+   "raw_text": "Platelets"
+  },
+  "results/6/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    247.4,
+    282.0,
+    256.3
+   ],
+   "raw_text": "388"
+  },
+  "results/6/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    247.4,
+    324.0,
+    256.3
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/6/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    247.4,
+    408.9,
+    256.3
+   ],
+   "raw_text": "150 - 400"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0025-04-lab_report.pdf",
+  "photo": "data/documents/medical_claim/MED-0025-04-lab_report__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.685371,
+      -0.01413,
+      333.116959
+     ],
+     [
+      -0.084054,
+      2.157428,
+      178.350311
+     ],
+     [
+      -9.6e-05,
+      3.9e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

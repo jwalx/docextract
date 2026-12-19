@@ -62,7 +62,9 @@ pub fn get_at<'a>(data: &'a Value, path: &str) -> Option<&'a Value> {
 /// Writes a value at a concrete path, creating objects and padding arrays
 /// with empty objects as needed.
 pub fn set_at(data: &mut Value, path: &str, value: Value) -> bool {
-    let Some(steps) = parse_path(path) else { return false };
+    let Some(steps) = parse_path(path) else {
+        return false;
+    };
     let mut cur = data;
     for (i, s) in steps.iter().enumerate() {
         let last = i + 1 == steps.len();
@@ -116,7 +118,11 @@ pub fn values_at<'a>(data: &'a Value, path: &str) -> Vec<&'a Value> {
                 let Some(end) = inner.find(']') else { break };
                 let idx = &inner[..end];
                 level = if idx.is_empty() {
-                    level.into_iter().filter_map(Value::as_array).flatten().collect()
+                    level
+                        .into_iter()
+                        .filter_map(Value::as_array)
+                        .flatten()
+                        .collect()
                 } else {
                     match idx.parse::<usize>() {
                         Ok(i) => level.into_iter().filter_map(|x| x.get(i)).collect(),
@@ -142,10 +148,16 @@ mod tests {
         let mut d = json!({});
         assert!(set_at(&mut d, "items[1].amount", json!(5)));
         assert!(set_at(&mut d, "vendor.name", json!("Acme")));
-        assert_eq!(d, json!({"items": [{}, {"amount": 5}], "vendor": {"name": "Acme"}}));
+        assert_eq!(
+            d,
+            json!({"items": [{}, {"amount": 5}], "vendor": {"name": "Acme"}})
+        );
         assert_eq!(get_at(&d, "items[1].amount"), Some(&json!(5)));
         set_at(&mut d, "items[0].amount", json!(2));
-        let vals: Vec<_> = values_at(&d, "items[].amount").into_iter().cloned().collect();
+        let vals: Vec<_> = values_at(&d, "items[].amount")
+            .into_iter()
+            .cloned()
+            .collect();
         assert_eq!(vals, vec![json!(2), json!(5)]);
         assert!(parse_path("a[x]").is_none());
         assert_eq!(dotted("earnings/0/amount"), "earnings[0].amount");

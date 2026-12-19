@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0007-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0007",
+ "slot": "proof_of_address",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Quayside Energy GmbH",
+  "account_number": "AC503953504",
+  "customer_name": "Daniela James Xu",
+  "service_address": "239 Sycamore Grove, Flat 31, Leipzig 14808, Germany",
+  "bill_date": "2026-01-19",
+  "billing_period_start": "2025-10-20",
+  "billing_period_end": "2026-01-16",
+  "due_date": "2026-02-09",
+  "currency": "EUR",
+  "amount_due": 383.49,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 350.63
+   },
+   {
+    "description": "Standing charge",
+    "amount": 14.6
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 18.26
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    166.7,
+    82.9
+   ],
+   "raw_text": "Quayside Energy GmbH"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    510.8,
+    82.0
+   ],
+   "raw_text": "AC503953504"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    503.3,
+    95.0
+   ],
+   "raw_text": "19 Jan 2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.5,
+    108.0
+   ],
+   "raw_text": "9 Feb 2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    113.4,
+    170.3
+   ],
+   "raw_text": "Daniela James Xu"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    112.2,
+    215.0
+   ],
+   "raw_text": "239 Sycamore Grove Flat 31 Leipzig 14808 Germany"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    98.0,
+    230.8,
+    142.5,
+    240.2
+   ],
+   "raw_text": "20 Oct 2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    160.5,
+    230.8,
+    204.0,
+    240.2
+   ],
+   "raw_text": "16 Jan 2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    130.8,
+    287.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    524.4,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "€350,63"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    98.0,
+    301.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "€14,60"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    82.2,
+    316.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "€18,26"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    511.5,
+    337.7,
+    547.3,
+    349.1
+   ],
+   "raw_text": "€383,49"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0007-02-utility_bill.pdf",
+  "photo": "data/documents/kyc_onboarding/KYC-0007-02-utility_bill__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.895751,
+      -0.022104,
+      168.909382
+     ],
+     [
+      -0.167887,
+      1.755258,
+      209.008464
+     ],
+     [
+      -4.7e-05,
+      -0.000143,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

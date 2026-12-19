@@ -1,0 +1,472 @@
+{
+ "case_id": "LOG-0018",
+ "workflow": "supplier_payment",
+ "case_date": "2026-10-30",
+ "split": "test",
+ "scenario": "total_over_tolerance",
+ "scenario_notes": [
+  {
+   "kind": "total_over_tolerance",
+   "intent": "mismatch",
+   "concept": "order_total",
+   "slot": "invoice"
+  },
+  {
+   "kind": "total_over_tolerance",
+   "intent": "missing",
+   "concept": "items",
+   "slot": "invoice",
+   "row": "Expedited delivery surcharge"
+  },
+  {
+   "kind": "total_over_tolerance",
+   "intent": "rule_fail",
+   "rule": "invoice_within_po_total"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "LOG-0018-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0018-01-purchase_order.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0018-01-purchase_order__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0018-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0018-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0018-02-delivery_note.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0018-02-delivery_note__fax.tif"
+   },
+   "gold": "data/gold/LOG-0018-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0018-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0018-03-invoice.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0018-03-invoice__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0018-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0018-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Vantage Components Pte Ltd"
+     },
+     {
+      "document": "LOG-0018-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Vantage Components Pte Ltd"
+     },
+     {
+      "document": "LOG-0018-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Vantage Components Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0018-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "201676807C"
+     },
+     {
+      "document": "LOG-0018-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "201676807C"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0018-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-2815"
+     },
+     {
+      "document": "LOG-0018-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-2815"
+     },
+     {
+      "document": "LOG-0018-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-2815"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0018-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "219 Meadowbank Road, Unit 4B, Singapore 172074, Singapore"
+     },
+     {
+      "document": "LOG-0018-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "219 Meadowbank Road, Unit 4B, Singapore 172074, Singapore"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0018-01-purchase_order",
+     "LOG-0018-03-invoice"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0018-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 2100.15
+     },
+     {
+      "document": "LOG-0018-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 2226.15
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "missing",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "LOG-0018-01-purchase_order",
+     "LOG-0018-02-delivery_note"
+    ],
+    "rows": [
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 50,
+         "LOG-0018-03-invoice": 50,
+         "LOG-0018-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 10.01,
+         "LOG-0018-03-invoice": 10.01
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 2,
+         "LOG-0018-03-invoice": 2,
+         "LOG-0018-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 44.1,
+         "LOG-0018-03-invoice": 44.1
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 12,
+         "LOG-0018-03-invoice": 12,
+         "LOG-0018-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 15.86,
+         "LOG-0018-03-invoice": 15.86
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 4,
+         "LOG-0018-03-invoice": 4,
+         "LOG-0018-02-delivery_note": 4
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 78.49,
+         "LOG-0018-03-invoice": 78.49
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 2,
+         "LOG-0018-03-invoice": 2,
+         "LOG-0018-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 16.17,
+         "LOG-0018-03-invoice": 16.17
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 100,
+         "LOG-0018-03-invoice": 100,
+         "LOG-0018-02-delivery_note": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 4.11,
+         "LOG-0018-03-invoice": 4.11
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 10,
+         "LOG-0018-03-invoice": 10,
+         "LOG-0018-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 9.48,
+         "LOG-0018-03-invoice": 9.48
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 12,
+         "LOG-0018-03-invoice": 12,
+         "LOG-0018-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 19.34,
+         "LOG-0018-03-invoice": 19.34
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 2,
+         "LOG-0018-03-invoice": 2,
+         "LOG-0018-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 27.34,
+         "LOG-0018-03-invoice": 27.34
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 2,
+         "LOG-0018-03-invoice": 2,
+         "LOG-0018-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-01-purchase_order": 4.43,
+         "LOG-0018-03-invoice": 4.43
+        }
+       }
+      }
+     },
+     {
+      "key": "expedited delivery surcharge",
+      "status": "missing",
+      "missing_in": [
+       "LOG-0018-01-purchase_order",
+       "LOG-0018-02-delivery_note"
+      ],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0018-03-invoice": 1
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0018-03-invoice": 115.6
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": false
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "document_id": "MED-0007-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0007",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Leila Jean Jovanović",
+  "patient_date_of_birth": "1995-04-10",
+  "patient_address": "133 Meadowbank Road, Unit 8B, Cardiff ZX7 7WL, United Kingdom",
+  "member_id": "SPH70341352",
+  "group_number": "GRP-5611",
+  "insured_name": "Leila Jean Jovanović",
+  "relationship_to_insured": "self",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_id": "PRV-354845",
+  "admission_date": "2026-07-28",
+  "discharge_date": "2026-07-30",
+  "diagnosis_codes": [
+   "K35.80"
+  ],
+  "services": [
+   {
+    "service_date": "2026-07-28",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 128.1
+   },
+   {
+    "service_date": "2026-07-28",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 22.28
+   },
+   {
+    "service_date": "2026-07-29",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 295.18
+   }
+  ],
+  "total_charges": 445.56,
+  "currency": "GBP",
+  "signature_date": "2026-08-27"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    141.6,
+    109.4
+   ],
+   "raw_text": "Leila Jean Jovanović"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    346.1,
+    109.4
+   ],
+   "raw_text": "10/04/1995"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    493.0,
+    109.4
+   ],
+   "raw_text": "SPH70341352"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    360.9,
+    143.4
+   ],
+   "raw_text": "133 Meadowbank Road, Unit 8B, Cardiff ZX7 7WL, United Kingdom"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    130.9,
+    475.1,
+    143.4
+   ],
+   "raw_text": "GRP-5611"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    141.6,
+    177.4
+   ],
+   "raw_text": "Leila Jean Jovanović"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    178.1,
+    225.4
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    357.7,
+    225.4
+   ],
+   "raw_text": "PRV-354845"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    94.4,
+    259.4
+   ],
+   "raw_text": "28/07/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    222.9,
+    259.4
+   ],
+   "raw_text": "30/07/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    331.4,
+    259.4
+   ],
+   "raw_text": "K35.80"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    94.4,
+    312.9
+   ],
+   "raw_text": "28/07/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    171.4,
+    312.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    305.4,
+    312.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    525.3,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "128.10"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    94.4,
+    332.9
+   ],
+   "raw_text": "28/07/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    172.5,
+    332.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    354.7,
+    332.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    526.2,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "22.28"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    93.5,
+    352.9
+   ],
+   "raw_text": "29/07/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    167.3,
+    352.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    305.0,
+    352.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    523.8,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "295.18"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    382.9,
+    410.6,
+    395.4
+   ],
+   "raw_text": "445.56"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    382.9,
+    94.4,
+    395.4
+   ],
+   "raw_text": "27/08/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0007-02-claim_form.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0007-02-claim_form__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

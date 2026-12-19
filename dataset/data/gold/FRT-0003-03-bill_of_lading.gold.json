@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0003-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0003",
+ "slot": "transport_document",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "SPCL625049637",
+  "shipper_name": "Harborview Manufacturing PLC",
+  "shipper_address": "140 Cedar Crescent, Unit 12B, Bristol XY3 6YJ, United Kingdom",
+  "consignee_name": "Vantage Apparel Pte Ltd",
+  "consignee_address": "2 Foundry Street, Singapore 766145, Singapore",
+  "notify_party": "Windmill Shipping Pte Ltd",
+  "carrier_name": "Specimen Container Line",
+  "vessel_name": "MV MERIDIAN DAWN",
+  "voyage_number": "669W",
+  "port_of_loading": "Felixstowe (GBFXT)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "container_numbers": [
+   "MRDU1786572"
+  ],
+  "seal_numbers": [
+   "SL8028300"
+  ],
+  "description_of_goods": "500 PCS SMARTPHONES, 128 GB HS 851713",
+  "total_packages": 25,
+  "gross_weight_kg": 177.0,
+  "measurement_cbm": 0.93,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-01-18",
+  "date_of_issue": "2026-01-18",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    392.6,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Specimen Container Line"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    184.2,
+    98.0
+   ],
+   "raw_text": "Harborview Manufacturing PLC"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    114.6,
+    138.4
+   ],
+   "raw_text": "140 Cedar Crescent Unit 12B Bristol XY3 6YJ United Kingdom"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    392.1,
+    100.1
+   ],
+   "raw_text": "SPCL625049637"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    476.3,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    152.9,
+    164.0
+   ],
+   "raw_text": "Vantage Apparel Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    108.6,
+    194.4
+   ],
+   "raw_text": "2 Foundry Street Singapore 766145 Singapore"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    417.3,
+    163.7
+   ],
+   "raw_text": "Windmill Shipping Pte Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    116.8,
+    228.4
+   ],
+   "raw_text": "MV MERIDIAN DAWN"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    191.0,
+    228.4
+   ],
+   "raw_text": "669W"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    379.4,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    509.5,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    94.1,
+    271.9
+   ],
+   "raw_text": "MRDU1786572"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL8028300"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    205.4,
+    272.0
+   ],
+   "raw_text": "25"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    420.1,
+    281.9
+   ],
+   "raw_text": "500 PCS SMARTPHONES, 128 GB HS 851713"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    481.3,
+    272.0
+   ],
+   "raw_text": "177.00"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    540.1,
+    272.0
+   ],
+   "raw_text": "0.930"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    85.9,
+    427.7
+   ],
+   "raw_text": "18/01/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    264.3,
+    427.7
+   ],
+   "raw_text": "18/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0003-03-bill_of_lading.pdf",
+  "skew": "data/documents/export_shipment/FRT-0003-03-bill_of_lading__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1730,
+    "height": 2393,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.776296,
+      0.09073,
+      0.242101
+     ],
+     [
+      -0.09073,
+      2.776296,
+      54.636162
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0005-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0005",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "provider_name": "Starling Broadband Corp.",
+  "account_number": "AC533113273",
+  "customer_name": "Chen Maria Rossi",
+  "service_address": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States",
+  "bill_date": "2026-03-02",
+  "billing_period_start": "2025-11-30",
+  "billing_period_end": "2026-02-27",
+  "due_date": "2026-03-23",
+  "currency": "USD",
+  "amount_due": 74.45,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 64.03
+   },
+   {
+    "description": "Standing charge",
+    "amount": 12.16
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -5.29
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 3.55
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    414.3,
+    19.2,
+    572.0,
+    30.6
+   ],
+   "raw_text": "Starling Broadband Corp."
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    113.8,
+    107.3
+   ],
+   "raw_text": "AC533113273"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    274.8,
+    107.3
+   ],
+   "raw_text": "03/02/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    449.8,
+    107.3
+   ],
+   "raw_text": "03/23/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    132.2,
+    148.3
+   ],
+   "raw_text": "Chen Maria Rossi"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    121.5,
+    204.0
+   ],
+   "raw_text": "18 Kingfisher Drive Unit 12C Omaha NE 20428 United States"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    219.8,
+    166.5,
+    229.2
+   ],
+   "raw_text": "11/30/2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    219.8,
+    236.4,
+    229.2
+   ],
+   "raw_text": "02/27/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.2,
+    151.8,
+    276.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    506.8,
+    267.2,
+    552.0,
+    276.0
+   ],
+   "raw_text": "USD 64.03"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.1,
+    113.0,
+    290.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    506.8,
+    282.1,
+    552.0,
+    290.9
+   ],
+   "raw_text": "USD 12.16"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.9,
+    158.3,
+    305.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    509.1,
+    296.9,
+    552.0,
+    305.8
+   ],
+   "raw_text": "USD -5.29"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    311.8,
+    87.3,
+    320.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    512.2,
+    311.8,
+    552.0,
+    320.7
+   ],
+   "raw_text": "USD 3.55"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    499.4,
+    341.6,
+    564.0,
+    353.0
+   ],
+   "raw_text": "USD 74.45"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0005-02-utility_bill.pdf",
+  "low_res": "data/documents/kyc_onboarding/KYC-0005-02-utility_bill__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 816,
+    "height": 1056,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

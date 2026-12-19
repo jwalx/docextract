@@ -1,0 +1,323 @@
+{
+ "document_id": "LOG-0024-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0024",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-36786",
+  "invoice_date": "2026-02-12",
+  "due_date": "2026-03-14",
+  "po_reference": "PO-2026-4893",
+  "supplier_name": "Starling Textiles Ltd",
+  "supplier_address": "140 Lantern Court, Flat 2, Norwich QX7 1TL, United Kingdom",
+  "supplier_tax_id": "GB203 5222 66",
+  "buyer_name": "Bluecrest Software Ltd",
+  "buyer_address": "109 Sycamore Grove, Bristol XY9 5FD, United Kingdom",
+  "currency": "GBP",
+  "line_items": [
+   {
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 50,
+    "unit_price": 27.28,
+    "amount": 1364.0
+   },
+   {
+    "description": "Printer toner, black",
+    "quantity": 25,
+    "unit_price": 57.27,
+    "amount": 1431.75
+   }
+  ],
+  "subtotal": 2795.75,
+  "tax_amount": 559.15,
+  "total": 3354.9,
+  "bank_iban": "GB46SPEC15654240580304",
+  "payment_terms": "Net 60"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    465.9,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Starling Textiles Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    503.7,
+    35.4,
+    555.3,
+    69.7
+   ],
+   "raw_text": "140 Lantern Court Flat 2 Norwich QX7 1TL United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    103.6,
+    107.3
+   ],
+   "raw_text": "INV-2026-36786"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    261.7,
+    107.3
+   ],
+   "raw_text": "12/02/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    436.7,
+    107.3
+   ],
+   "raw_text": "14/03/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    40,
+    123.4,
+    95.8,
+    133.3
+   ],
+   "raw_text": "PO-2026-4893"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    58.1,
+    147.2,
+    110.7,
+    156.0
+   ],
+   "raw_text": "GB203 5222 66"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    176.4,
+    129.3,
+    186.3
+   ],
+   "raw_text": "Bluecrest Software Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    189.2,
+    111.5,
+    220.0
+   ],
+   "raw_text": "109 Sycamore Grove Bristol XY9 5FD United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    259.2,
+    184.9,
+    268.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    363.4,
+    259.2,
+    372.0,
+    268.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    259.2,
+    457.0,
+    268.0
+   ],
+   "raw_text": "27.28"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    259.2,
+    552.0,
+    268.0
+   ],
+   "raw_text": "1,364.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.1,
+    109.7,
+    282.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    363.4,
+    274.1,
+    372.0,
+    282.9
+   ],
+   "raw_text": "25"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.6,
+    274.1,
+    457.0,
+    282.9
+   ],
+   "raw_text": "57.27"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    274.1,
+    552.0,
+    282.9
+   ],
+   "raw_text": "1,431.75"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    504.1,
+    294.4,
+    553.3,
+    303.8
+   ],
+   "raw_text": "GBP 2,795.75"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    510.9,
+    308.4,
+    553.3,
+    317.8
+   ],
+   "raw_text": "GBP 559.15"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    500.8,
+    322.0,
+    553.3,
+    331.9
+   ],
+   "raw_text": "GBP 3,354.90"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    344.8,
+    103.1,
+    353.7
+   ],
+   "raw_text": "Net 60"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    357.8,
+    200.9,
+    366.7
+   ],
+   "raw_text": "GB46SPEC15654240580304"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    370.8,
+    109.4,
+    379.7
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0024-03-invoice.pdf",
+  "photo": "data/documents/supplier_payment/LOG-0024-03-invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.876507,
+      0.126221,
+      162.429777
+     ],
+     [
+      -0.281988,
+      2.012637,
+      284.542635
+     ],
+     [
+      -0.000204,
+      6e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

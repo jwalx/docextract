@@ -1,0 +1,451 @@
+{
+ "document_id": "LOG-0007-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0007",
+ "slot": "delivery",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN724326",
+  "delivery_date": "2026-06-05",
+  "po_reference": "PO-2026-7669",
+  "supplier_name": "Oakmont Electrical Wholesale Inc.",
+  "recipient_name": "Windmill Engineering LLC",
+  "delivery_address": "213 Sycamore Grove, Flat 30, Raleigh, NC 47884, United States",
+  "carrier": "Starling Cargo Inc.",
+  "line_items": [
+   {
+    "item_code": "SKU-98050",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 4,
+    "quantity_delivered": 4,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-81466",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-12871",
+    "description": "Hi-vis vest, size L",
+    "quantity_ordered": 20,
+    "quantity_delivered": 20,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-97735",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-72503",
+    "description": "Extension lead, 4-way",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "each"
+   }
+  ],
+  "total_packages": 19,
+  "received_by": "Mei Maria Abernathy"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    270.9,
+    82.9
+   ],
+   "raw_text": "Oakmont Electrical Wholesale Inc."
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    477,
+    73.2,
+    526.7,
+    82.0
+   ],
+   "raw_text": "DN724326"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    477,
+    86.2,
+    531.4,
+    95.0
+   ],
+   "raw_text": "2026-06-05"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    477,
+    99.2,
+    544.8,
+    108.0
+   ],
+   "raw_text": "PO-2026-7669"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    177.1,
+    170.3
+   ],
+   "raw_text": "Windmill Engineering LLC"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    129.7,
+    226.0
+   ],
+   "raw_text": "213 Sycamore Grove Flat 30 Raleigh NC 47884 United States"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    204.2,
+    450.8,
+    213.0
+   ],
+   "raw_text": "Starling Cargo Inc."
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.2,
+    90.3,
+    276.0
+   ],
+   "raw_text": "SKU-98050"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    267.2,
+    239.5,
+    276.0
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    267.2,
+    412.0,
+    276.0
+   ],
+   "raw_text": "4"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    267.2,
+    482.0,
+    276.0
+   ],
+   "raw_text": "4"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    267.2,
+    504.0,
+    276.0
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.1,
+    90.3,
+    290.9
+   ],
+   "raw_text": "SKU-81466"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    282.1,
+    226.3,
+    290.9
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    282.1,
+    412.0,
+    290.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    282.1,
+    482.0,
+    290.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    282.1,
+    503.6,
+    290.9
+   ],
+   "raw_text": "box"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.9,
+    90.3,
+    305.8
+   ],
+   "raw_text": "SKU-12871"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    296.9,
+    186.7,
+    305.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    296.9,
+    412.0,
+    305.8
+   ],
+   "raw_text": "20"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    296.9,
+    482.0,
+    305.8
+   ],
+   "raw_text": "20"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    296.9,
+    508.5,
+    305.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    311.8,
+    90.3,
+    320.7
+   ],
+   "raw_text": "SKU-97735"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    311.8,
+    291.0,
+    320.7
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    311.8,
+    412.0,
+    320.7
+   ],
+   "raw_text": "2"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    311.8,
+    482.0,
+    320.7
+   ],
+   "raw_text": "2"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    311.8,
+    503.6,
+    320.7
+   ],
+   "raw_text": "box"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    326.7,
+    90.3,
+    335.5
+   ],
+   "raw_text": "SKU-72503"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    326.7,
+    206.7,
+    335.5
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/4/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    395.8,
+    326.7,
+    412.0,
+    335.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    465.8,
+    326.7,
+    482.0,
+    335.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    326.7,
+    508.5,
+    335.5
+   ],
+   "raw_text": "each"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    349.1,
+    136.5,
+    358.4
+   ],
+   "raw_text": "19"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    387.1,
+    289.4,
+    396.4
+   ],
+   "raw_text": "Mei Maria Abernathy"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0007-02-delivery_note.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0007-02-delivery_note__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1700,
+    "height": 2200,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

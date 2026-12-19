@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0017-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0017",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Ironbark Consulting AG",
+  "employer_address": "86 Maple Avenue, Mainz 26751, Germany",
+  "letter_date": "2026-03-02",
+  "employee_name": "Rosa Lee Deshpande",
+  "job_title": "Data Analyst",
+  "employment_start_date": "2017-01-18",
+  "employment_type": "fixed-term",
+  "annual_salary": 41400.0,
+  "currency": "EUR",
+  "signatory_name": "Rania Paul Valdivia",
+  "signatory_title": "Payroll Officer"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    199.2,
+    59.6
+   ],
+   "raw_text": "Ironbark Consulting AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    104.5,
+    96.2
+   ],
+   "raw_text": "86 Maple Avenue Mainz 26751 Germany"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    89.0,
+    137.5
+   ],
+   "raw_text": "2 Mar 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    232.4,
+    191.5
+   ],
+   "raw_text": "Rosa Lee Deshpande"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    180.6,
+    505.7,
+    191.5
+   ],
+   "raw_text": "Data Analyst"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    180.6,
+    543.0,
+    206.4
+   ],
+   "raw_text": "18 Jan 2017."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    166.6,
+    195.5,
+    210.9,
+    206.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    371.8,
+    195.5,
+    440.1,
+    206.4
+   ],
+   "raw_text": "EUR 41,400.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    130.4,
+    353.2
+   ],
+   "raw_text": "Rania Paul Valdivia"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    103.3,
+    367.2
+   ],
+   "raw_text": "Payroll Officer"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0017-04-employment_letter.pdf",
+  "low_res": "data/documents/loan_application/FIN-0017-04-employment_letter__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

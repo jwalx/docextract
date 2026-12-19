@@ -1,0 +1,380 @@
+{
+ "document_id": "MED-0023-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0023",
+ "slot": "medical_invoice",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB4618503",
+  "invoice_date": "2026-05-26",
+  "provider_name": "Northgate Community Hospital",
+  "provider_address": "54 Cedar Crescent, Unit 11B, Kochi 624292, India",
+  "provider_id": "PRV-885114",
+  "patient_name": "Pavel Ali Tanaka",
+  "patient_date_of_birth": "1995-01-05",
+  "member_id": "SPH79490120",
+  "admission_date": "2026-05-23",
+  "discharge_date": "2026-05-25",
+  "line_items": [
+   {
+    "service_date": "2026-05-23",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 33.35
+   },
+   {
+    "service_date": "2026-05-23",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 2,
+    "amount": 1503.82
+   },
+   {
+    "service_date": "2026-05-24",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 42.24
+   }
+  ],
+  "total_charges": 1579.41,
+  "amount_due": 789.7,
+  "currency": "INR"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    221.6,
+    59.4
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    102.9,
+    107.0
+   ],
+   "raw_text": "54 Cedar Crescent Unit 11B Kochi 624292 India"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    515.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "HB4618503"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "26/05/2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    513.0,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PRV-885114"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    200.8,
+    137.0
+   ],
+   "raw_text": "Pavel Ali Tanaka"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    446.0,
+    137.0
+   ],
+   "raw_text": "05/01/1995"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    193.1,
+    152.0
+   ],
+   "raw_text": "SPH79490120"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    446.0,
+    152.0
+   ],
+   "raw_text": "23/05/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    186.0,
+    167.0
+   ],
+   "raw_text": "25/05/2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    84.0,
+    217.0
+   ],
+   "raw_text": "23/05/2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    148.1,
+    217.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    210.3,
+    217.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "33.35"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    84.0,
+    231.9
+   ],
+   "raw_text": "23/05/2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    148.1,
+    231.9
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    296.4,
+    231.9
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "1,503.82"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    84.0,
+    246.8
+   ],
+   "raw_text": "24/05/2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    148.1,
+    246.8
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    254.1,
+    246.8
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "42.24"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    506.4,
+    258.3,
+    553.3,
+    267.7
+   ],
+   "raw_text": "INR 1,579.41"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    510.4,
+    271.9,
+    553.3,
+    281.8
+   ],
+   "raw_text": "INR 789.70"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    258.7,
+    102.2,
+    267.5
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0023-03-medical_invoice.pdf",
+  "fax": "data/documents/medical_claim/MED-0023-03-medical_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1700,
+    "height": 2371,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777257,
+      -0.053785,
+      45.799457
+     ],
+     [
+      0.053785,
+      2.777257,
+      0.206477
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

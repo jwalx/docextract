@@ -1,0 +1,615 @@
+{
+ "document_id": "LOG-0007-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0007",
+ "slot": "purchase_order",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "po_number": "PO-2026-7669",
+  "order_date": "2026-05-28",
+  "buyer_name": "Windmill Engineering LLC",
+  "buyer_address": "92 Sycamore Grove, Columbus, OH 93843, United States",
+  "supplier_name": "Oakmont Electrical Wholesale Inc.",
+  "supplier_address": "111 Meadowbank Road, Columbus, OH 78856, United States",
+  "supplier_tax_id": "99-3876227",
+  "ship_to_address": "213 Sycamore Grove, Flat 30, Raleigh, NC 47884, United States",
+  "delivery_date": "2026-06-16",
+  "payment_terms": "30 days from invoice",
+  "currency": "USD",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-98050",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 4,
+    "unit": "bag",
+    "unit_price": 11.29,
+    "amount": 45.16
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-81466",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 12,
+    "unit": "box",
+    "unit_price": 6.29,
+    "amount": 75.48
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-12871",
+    "description": "Hi-vis vest, size L",
+    "quantity": 20,
+    "unit": "each",
+    "unit_price": 6.48,
+    "amount": 129.6
+   },
+   {
+    "line_no": 4,
+    "item_code": "SKU-97735",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 2,
+    "unit": "box",
+    "unit_price": 29.66,
+    "amount": 59.32
+   },
+   {
+    "line_no": 5,
+    "item_code": "SKU-72503",
+    "description": "Extension lead, 4-way",
+    "quantity": 100,
+    "unit": "each",
+    "unit_price": 13.18,
+    "amount": 1318.0
+   }
+  ],
+  "subtotal": 1627.56,
+  "tax_amount": 118.0,
+  "total": 1745.56
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    187.0,
+    59.4
+   ],
+   "raw_text": "Windmill Engineering LLC"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    107.2,
+    107.0
+   ],
+   "raw_text": "92 Sycamore Grove Columbus OH 93843 United States"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    71.2,
+    572.0,
+    80.0
+   ],
+   "raw_text": "PO-2026-7669"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    531.0,
+    84.2,
+    572.0,
+    93.0
+   ],
+   "raw_text": "05/28/2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    531.0,
+    97.2,
+    572.0,
+    106.0
+   ],
+   "raw_text": "06/16/2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    174.7,
+    149.3
+   ],
+   "raw_text": "Oakmont Electrical Wholesale Inc."
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    121.9,
+    194.0
+   ],
+   "raw_text": "111 Meadowbank Road Columbus OH 78856 United States"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    68.8,
+    196.2,
+    110.2,
+    205.0
+   ],
+   "raw_text": "99-3876227"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    140.2,
+    381.5,
+    193.0
+   ],
+   "raw_text": "213 Sycamore Grove Flat 30 Raleigh NC 47884 United States"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    244.2,
+    53.2,
+    253.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    244.2,
+    102.9,
+    253.0
+   ],
+   "raw_text": "SKU-98050"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    244.2,
+    228.5,
+    253.0
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    356.7,
+    244.2,
+    361.0,
+    253.0
+   ],
+   "raw_text": "4"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    244.2,
+    379.5,
+    253.0
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    244.2,
+    469.0,
+    253.0
+   ],
+   "raw_text": "11.29"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    244.2,
+    552.0,
+    253.0
+   ],
+   "raw_text": "45.16"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    259.1,
+    53.2,
+    267.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    259.1,
+    102.9,
+    267.9
+   ],
+   "raw_text": "SKU-81466"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    259.1,
+    218.2,
+    267.9
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    352.4,
+    259.1,
+    361.0,
+    267.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    259.1,
+    379.6,
+    267.9
+   ],
+   "raw_text": "box"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    453.9,
+    259.1,
+    469.0,
+    267.9
+   ],
+   "raw_text": "6.29"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    259.1,
+    552.0,
+    267.9
+   ],
+   "raw_text": "75.48"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    273.9,
+    53.2,
+    282.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    273.9,
+    102.9,
+    282.8
+   ],
+   "raw_text": "SKU-12871"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    273.9,
+    184.5,
+    282.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    352.4,
+    273.9,
+    361.0,
+    282.8
+   ],
+   "raw_text": "20"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    273.9,
+    383.4,
+    282.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    453.9,
+    273.9,
+    469.0,
+    282.8
+   ],
+   "raw_text": "6.48"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    273.9,
+    552.0,
+    282.8
+   ],
+   "raw_text": "129.60"
+  },
+  "line_items/3/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    288.8,
+    53.2,
+    297.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    288.8,
+    102.9,
+    297.7
+   ],
+   "raw_text": "SKU-97735"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    288.8,
+    268.9,
+    297.7
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    356.7,
+    288.8,
+    361.0,
+    297.7
+   ],
+   "raw_text": "2"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    288.8,
+    379.6,
+    297.7
+   ],
+   "raw_text": "box"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    288.8,
+    469.0,
+    297.7
+   ],
+   "raw_text": "29.66"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    288.8,
+    552.0,
+    297.7
+   ],
+   "raw_text": "59.32"
+  },
+  "line_items/4/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    303.7,
+    53.2,
+    312.5
+   ],
+   "raw_text": "5"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    303.7,
+    102.9,
+    312.5
+   ],
+   "raw_text": "SKU-72503"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    303.7,
+    202.2,
+    312.5
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    348.1,
+    303.7,
+    361.0,
+    312.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    303.7,
+    383.4,
+    312.5
+   ],
+   "raw_text": "each"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    303.7,
+    469.0,
+    312.5
+   ],
+   "raw_text": "13.18"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    303.7,
+    552.0,
+    312.5
+   ],
+   "raw_text": "1,318.00"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    520.6,
+    324.1,
+    570.0,
+    333.4
+   ],
+   "raw_text": "USD 1,627.56"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    527.4,
+    338.1,
+    570.0,
+    347.4
+   ],
+   "raw_text": "USD 118.00"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    517.3,
+    351.6,
+    570.0,
+    361.5
+   ],
+   "raw_text": "USD 1,745.56"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    376.4,
+    181.4,
+    385.3
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    392.4,
+    124.6,
+    401.3
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0007-01-purchase_order.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0007-01-purchase_order__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1700,
+    "height": 2200,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

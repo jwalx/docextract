@@ -1,0 +1,295 @@
+{
+ "case_id": "FIN-0009",
+ "workflow": "loan_application",
+ "case_date": "2026-03-13",
+ "split": "test",
+ "scenario": "missing_field",
+ "scenario_notes": [
+  {
+   "kind": "missing_field",
+   "intent": "missing",
+   "concept": "employer_name",
+   "slot": "loan_application"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FIN-0009-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0009-01-payslip.pdf",
+    "low_res": "data/documents/loan_application/FIN-0009-01-payslip__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0009-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0009-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0009-02-payslip.pdf",
+    "fax": "data/documents/loan_application/FIN-0009-02-payslip__fax.tif"
+   },
+   "gold": "data/gold/FIN-0009-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0009-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0009-03-bank_statement.pdf",
+    "noisy": "data/documents/loan_application/FIN-0009-03-bank_statement__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0009-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0009-04-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0009-04-employment_letter.pdf",
+    "noisy": "data/documents/loan_application/FIN-0009-04-employment_letter__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0009-04-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0009-05-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0009-05-loan_application.pdf",
+    "noisy": "data/documents/loan_application/FIN-0009-05-loan_application__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0009-05-loan_application.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "not_provided",
+   "identity": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Hana Jean Hosseini"
+     },
+     {
+      "document": "FIN-0009-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Hana Jean Hosseini"
+     },
+     {
+      "document": "FIN-0009-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Hana Jean Hosseini"
+     },
+     {
+      "document": "FIN-0009-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Hana Jean Hosseini"
+     },
+     {
+      "document": "FIN-0009-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Hana Jean Hosseini"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "missing",
+    "severity": "low",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "FIN-0009-05-loan_application"
+    ],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": null
+     },
+     {
+      "document": "FIN-0009-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ashgrove Retail Group GmbH"
+     },
+     {
+      "document": "FIN-0009-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ashgrove Retail Group GmbH"
+     },
+     {
+      "document": "FIN-0009-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Ashgrove Retail Group GmbH"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Project Coordinator"
+     },
+     {
+      "document": "FIN-0009-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Project Coordinator"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2018-11-21"
+     },
+     {
+      "document": "FIN-0009-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2018-11-21"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "52 Granary Row, Mainz 64956, Germany"
+     },
+     {
+      "document": "FIN-0009-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "52 Granary Row, Mainz 64956, Germany"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB14SPEC44040018632296"
+     },
+     {
+      "document": "FIN-0009-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB14SPEC44040018632296"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0009-05-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 6233.33
+     },
+     {
+      "document": "FIN-0009-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 6233.33
+     },
+     {
+      "document": "FIN-0009-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 6233.33
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

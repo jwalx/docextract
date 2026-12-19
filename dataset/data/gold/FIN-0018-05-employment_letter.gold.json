@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0018-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0018",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Kestrel Retail Group FZE",
+  "employer_address": "48 Kingfisher Drive, Unit 19B, Sharjah PO Box 38909, United Arab Emirates",
+  "letter_date": "2026-02-17",
+  "employee_name": "Priya Devi Quinlan",
+  "job_title": "Project Coordinator",
+  "employment_start_date": "2022-04-18",
+  "employment_type": "permanent full-time",
+  "annual_salary": 138000.0,
+  "currency": "AED",
+  "signatory_name": "Wanjiru Jean Eriksen",
+  "signatory_title": "Payroll Officer"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    207.9,
+    59.6
+   ],
+   "raw_text": "Kestrel Retail Group FZE"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    123.3,
+    107.2
+   ],
+   "raw_text": "48 Kingfisher Drive Unit 19B Sharjah PO Box 38909 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    92.5,
+    148.5
+   ],
+   "raw_text": "17 Feb 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    225.5,
+    202.5
+   ],
+   "raw_text": "Priya Devi Quinlan"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    449.7,
+    191.6,
+    532.8,
+    202.5
+   ],
+   "raw_text": "Project Coordinator"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    206.5,
+    119.9,
+    217.4
+   ],
+   "raw_text": "18 Apr 2022."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    206.2,
+    206.5,
+    289.9,
+    217.4
+   ],
+   "raw_text": "permanent full-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    450.8,
+    206.5,
+    524.9,
+    217.4
+   ],
+   "raw_text": "AED 138,000.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    139.8,
+    364.2
+   ],
+   "raw_text": "Wanjiru Jean Eriksen"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    103.3,
+    378.2
+   ],
+   "raw_text": "Payroll Officer"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0018-05-employment_letter.pdf",
+  "fax": "data/documents/loan_application/FIN-0018-05-employment_letter__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1674,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777686,
+      -0.022568,
+      19.528742
+     ],
+     [
+      0.022568,
+      2.777686,
+      0.319745
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

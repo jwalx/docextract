@@ -1,0 +1,494 @@
+{
+ "document_id": "MED-0012-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0012",
+ "slot": "medical_invoice",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB1078304",
+  "invoice_date": "2026-07-14",
+  "provider_name": "Northgate Community Hospital",
+  "provider_address": "69 Kingfisher Drive, Cardiff XY9 5UW, United Kingdom",
+  "provider_id": "PRV-276262",
+  "patient_name": "Grace Mensah",
+  "patient_date_of_birth": "1989-05-12",
+  "member_id": "SPH31361903",
+  "admission_date": "2026-07-09",
+  "discharge_date": "2026-07-12",
+  "line_items": [
+   {
+    "service_date": "2026-07-09",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 39.64
+   },
+   {
+    "service_date": "2026-07-09",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 38.71
+   },
+   {
+    "service_date": "2026-07-10",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "quantity": 1,
+    "amount": 165.87
+   },
+   {
+    "service_date": "2026-07-11",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 634.76
+   },
+   {
+    "service_date": "2026-07-11",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 3,
+    "amount": 2006.04
+   }
+  ],
+  "total_charges": 2885.02,
+  "amount_due": 288.5,
+  "currency": "GBP"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    195.7,
+    82.9
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    105.0,
+    118.0
+   ],
+   "raw_text": "69 Kingfisher Drive Cardiff XY9 5UW United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    500.6,
+    82.0
+   ],
+   "raw_text": "HB1078304"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.9,
+    95.0
+   ],
+   "raw_text": "2026-07-14"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    503.1,
+    108.0
+   ],
+   "raw_text": "PRV-276262"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    138.2,
+    195.0,
+    147.0
+   ],
+   "raw_text": "Grace Mensah"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    138.2,
+    444.7,
+    147.0
+   ],
+   "raw_text": "1989-05-12"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    153.2,
+    193.1,
+    162.0
+   ],
+   "raw_text": "SPH31361903"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    153.2,
+    444.7,
+    162.0
+   ],
+   "raw_text": "2026-07-09"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    168.2,
+    184.7,
+    177.0
+   ],
+   "raw_text": "2026-07-12"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    218.2,
+    82.7,
+    227.0
+   ],
+   "raw_text": "2026-07-09"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    218.2,
+    148.1,
+    227.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    218.2,
+    210.3,
+    227.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    218.2,
+    456.0,
+    227.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    218.2,
+    552.0,
+    227.0
+   ],
+   "raw_text": "39.64"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    233.1,
+    82.7,
+    241.9
+   ],
+   "raw_text": "2026-07-09"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    233.1,
+    148.1,
+    241.9
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    233.1,
+    254.1,
+    241.9
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    233.1,
+    456.0,
+    241.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    233.1,
+    552.0,
+    241.9
+   ],
+   "raw_text": "38.71"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.9,
+    82.7,
+    256.8
+   ],
+   "raw_text": "2026-07-10"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    247.9,
+    148.1,
+    256.8
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    247.9,
+    253.9,
+    256.8
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    247.9,
+    456.0,
+    256.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    247.9,
+    552.0,
+    256.8
+   ],
+   "raw_text": "165.87"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    262.8,
+    82.7,
+    271.7
+   ],
+   "raw_text": "2026-07-11"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    262.8,
+    148.1,
+    271.7
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    262.8,
+    274.4,
+    271.7
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    262.8,
+    456.0,
+    271.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    262.8,
+    552.0,
+    271.7
+   ],
+   "raw_text": "634.76"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    277.7,
+    82.7,
+    286.5
+   ],
+   "raw_text": "2026-07-11"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    277.7,
+    148.1,
+    286.5
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    277.7,
+    296.4,
+    286.5
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    277.7,
+    456.0,
+    286.5
+   ],
+   "raw_text": "3"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    277.7,
+    552.0,
+    286.5
+   ],
+   "raw_text": "2,006.04"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    504.1,
+    298.1,
+    553.3,
+    307.4
+   ],
+   "raw_text": "GBP 2,885.02"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    508.1,
+    311.6,
+    553.3,
+    321.5
+   ],
+   "raw_text": "GBP 288.50"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    298.4,
+    104.4,
+    307.3
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0012-03-medical_invoice.pdf",
+  "photo": "data/documents/medical_claim/MED-0012-03-medical_invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.960377,
+      0.099942,
+      247.024986
+     ],
+     [
+      -0.189541,
+      2.514707,
+      213.829578
+     ],
+     [
+      -0.000151,
+      0.000223,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

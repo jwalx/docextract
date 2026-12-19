@@ -1,0 +1,418 @@
+{
+ "document_id": "MED-0024-05-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0024",
+ "slot": "lab_report",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "long_us",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "lab_name": "Meridian Pathology Lab",
+  "patient_name": "Sven Ali Moreau",
+  "patient_date_of_birth": "1959-08-30",
+  "medical_record_number": "MRN9540404",
+  "collection_date": "2026-04-20",
+  "report_date": "2026-04-21",
+  "ordering_physician": "Dr Ishaan Okoye",
+  "results": [
+   {
+    "test_name": "Glucose (fasting)",
+    "value": 8.1,
+    "unit": "mmol/L",
+    "reference_range": "3.9 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "Platelets",
+    "value": 437.7,
+    "unit": "x10^9/L",
+    "reference_range": "150 - 400",
+    "flag": "H"
+   },
+   {
+    "test_name": "C-reactive protein",
+    "value": 61.6,
+    "unit": "mg/L",
+    "reference_range": "0 - 5",
+    "flag": "H"
+   },
+   {
+    "test_name": "Haemoglobin",
+    "value": 11.6,
+    "unit": "g/dL",
+    "reference_range": "13 - 17",
+    "flag": "L"
+   },
+   {
+    "test_name": "Potassium",
+    "value": 3.7,
+    "unit": "mmol/L",
+    "reference_range": "3.5 - 5.1",
+    "flag": null
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    168.4,
+    53.1
+   ],
+   "raw_text": "Meridian Pathology Lab"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    182.6,
+    80.0
+   ],
+   "raw_text": "Sven Ali Moreau"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    431.2,
+    80.0
+   ],
+   "raw_text": "Aug 30, 1959"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    173.5,
+    96.0
+   ],
+   "raw_text": "MRN9540404"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    442.6,
+    96.0
+   ],
+   "raw_text": "Dr Ishaan Okoye"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    170.2,
+    112.0
+   ],
+   "raw_text": "Apr 20, 2026"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    430.2,
+    112.0
+   ],
+   "raw_text": "Apr 21, 2026"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    100.7,
+    167.0
+   ],
+   "raw_text": "Glucose (fasting)"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    271.2,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "8.1"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    314.9,
+    167.0
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    396.0,
+    167.0
+   ],
+   "raw_text": "3.9 - 5.6"
+  },
+  "results/0/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    158.2,
+    527.6,
+    167.0
+   ],
+   "raw_text": "H"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    72.8,
+    181.9
+   ],
+   "raw_text": "Platelets"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    269.1,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "438"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    315.7,
+    181.9
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    400.3,
+    181.9
+   ],
+   "raw_text": "150 - 400"
+  },
+  "results/1/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    173.1,
+    527.6,
+    181.9
+   ],
+   "raw_text": "H"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    105.2,
+    196.8
+   ],
+   "raw_text": "C-reactive protein"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "61.6"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    305.6,
+    196.8
+   ],
+   "raw_text": "mg/L"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    383.1,
+    196.8
+   ],
+   "raw_text": "0 - 5"
+  },
+  "results/2/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    187.9,
+    527.6,
+    196.8
+   ],
+   "raw_text": "H"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    89.2,
+    211.7
+   ],
+   "raw_text": "Haemoglobin"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "11.6"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    303.3,
+    211.7
+   ],
+   "raw_text": "g/dL"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    391.7,
+    211.7
+   ],
+   "raw_text": "13 - 17"
+  },
+  "results/3/flag": {
+   "page": 1,
+   "bbox": [
+    523.2,
+    202.8,
+    526.8,
+    211.7
+   ],
+   "raw_text": "L"
+  },
+  "results/4/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.7,
+    78.6,
+    226.5
+   ],
+   "raw_text": "Potassium"
+  },
+  "results/4/value": {
+   "page": 1,
+   "bbox": [
+    271.2,
+    217.7,
+    282.0,
+    226.5
+   ],
+   "raw_text": "3.7"
+  },
+  "results/4/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    217.7,
+    314.9,
+    226.5
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/4/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    217.7,
+    396.0,
+    226.5
+   ],
+   "raw_text": "3.5 - 5.1"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0024-05-lab_report.pdf",
+  "fax": "data/documents/medical_claim/MED-0024-05-lab_report__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1714,
+    "height": 2212,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777723,
+      0.017396,
+      0.127994
+     ],
+     [
+      -0.017396,
+      2.777723,
+      11.344636
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

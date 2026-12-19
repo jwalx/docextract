@@ -1,0 +1,139 @@
+{
+ "case_id": "KYC-0025",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-06-10",
+ "split": "test",
+ "scenario": "unknown_doc",
+ "scenario_notes": [
+  {
+   "kind": "unknown_doc",
+   "intent": "unknown_document"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "KYC-0025-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0025-01-passport.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0025-01-passport__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0025-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0025-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0025-02-utility_bill.pdf",
+    "fax": "data/documents/kyc_onboarding/KYC-0025-02-utility_bill__fax.tif"
+   },
+   "gold": "data/gold/KYC-0025-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0025-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0025-03-bank_statement.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0025-03-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0025-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "KYC-0025-04-unknown",
+   "slot": null,
+   "expected_label": "unknown",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0025-04-unknown.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0025-04-unknown__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0025-04-unknown.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [
+    "KYC-0025-04-unknown"
+   ],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0025-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "ZOFIA ALI AGARWAL"
+     },
+     {
+      "document": "KYC-0025-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Zofia Ali Agarwal"
+     },
+     {
+      "document": "KYC-0025-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Zofia Ali Agarwal"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0025-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "62 Thistle Gardens, Kochi 714263, India"
+     },
+     {
+      "document": "KYC-0025-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "62 Thistle Gardens, Kochi 714263, India"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

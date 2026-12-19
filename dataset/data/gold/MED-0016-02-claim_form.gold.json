@@ -1,0 +1,501 @@
+{
+ "document_id": "MED-0016-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0016",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Pavel James Agarwal",
+  "patient_date_of_birth": "1987-02-02",
+  "patient_address": "145 Station Approach, Flat 15, Dubai PO Box 95535, United Arab Emirates",
+  "member_id": "UMH61439080",
+  "group_number": "GRP-9746",
+  "insured_name": "Pavel James Agarwal",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-268784",
+  "admission_date": "2026-03-11",
+  "discharge_date": "2026-03-12",
+  "diagnosis_codes": [
+   "K35.80"
+  ],
+  "services": [
+   {
+    "service_date": "2026-03-11",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 28.05
+   },
+   {
+    "service_date": "2026-03-11",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 156.73
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 194.36
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 41.8
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 1172.6
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 301.56
+   }
+  ],
+  "total_charges": 1895.1,
+  "currency": "AED",
+  "signature_date": "2026-03-25"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    121.5,
+    105.7
+   ],
+   "raw_text": "Pavel James Agarwal"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    342.1,
+    105.7
+   ],
+   "raw_text": "2 Feb 1987"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    487.5,
+    105.7
+   ],
+   "raw_text": "UMH61439080"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    318.5,
+    135.7
+   ],
+   "raw_text": "145 Station Approach, Flat 15, Dubai PO Box 95535, United Arab Emirates"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    469.0,
+    135.7
+   ],
+   "raw_text": "GRP-9746"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    121.5,
+    165.7
+   ],
+   "raw_text": "Pavel James Agarwal"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.6,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    115.7,
+    209.7
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    349.1,
+    209.7
+   ],
+   "raw_text": "PRV-268784"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    90.5,
+    239.7
+   ],
+   "raw_text": "11 Mar 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    219.3,
+    239.7
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    328.4,
+    239.7
+   ],
+   "raw_text": "K35.80"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    86.9,
+    287.0
+   ],
+   "raw_text": "11 Mar 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    159.4,
+    287.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    227.9,
+    287.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "28.05"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    86.9,
+    301.9
+   ],
+   "raw_text": "11 Mar 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    159.4,
+    301.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    273.3,
+    301.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "156.73"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    86.9,
+    316.8
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    159.4,
+    316.8
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    267.1,
+    316.8
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "194.36"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    322.8,
+    86.9,
+    331.7
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    322.8,
+    159.4,
+    331.7
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    322.8,
+    268.5,
+    331.7
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    322.8,
+    552.0,
+    331.7
+   ],
+   "raw_text": "41.80"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    337.7,
+    86.9,
+    346.5
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    337.7,
+    159.4,
+    346.5
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    337.7,
+    308.7,
+    346.5
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    337.7,
+    552.0,
+    346.5
+   ],
+   "raw_text": "1,172.60"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    352.6,
+    86.9,
+    361.4
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    352.6,
+    159.4,
+    361.4
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    352.6,
+    288.8,
+    361.4
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    352.6,
+    552.0,
+    361.4
+   ],
+   "raw_text": "301.56"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    386.4,
+    410.8,
+    395.8
+   ],
+   "raw_text": "1,895.10"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    386.4,
+    90.5,
+    395.8
+   ],
+   "raw_text": "25 Mar 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0016-02-claim_form.pdf",
+  "low_res": "data/documents/medical_claim/MED-0016-02-claim_form__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

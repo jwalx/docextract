@@ -1,0 +1,94 @@
+id: supplier_payment
+name: Supplier payment (three-way match) - logistics
+documents:
+- slot: purchase_order
+  types:
+  - purchase_order
+  required: true
+  count: '1'
+- slot: invoice
+  types:
+  - invoice
+  required: true
+  count: '1'
+- slot: delivery
+  types:
+  - delivery_note
+  required: true
+  count: '1'
+- slot: grn
+  types:
+  - goods_received_note
+  required: false
+  count: 0..1
+links:
+- concept: supplier_name
+  kind: organisation
+  fields:
+  - purchase_order.supplier_name
+  - invoice.supplier_name
+  - delivery.supplier_name
+  - grn.supplier_name
+- concept: supplier_tax_id
+  kind: identifier
+  fields:
+  - purchase_order.supplier_tax_id
+  - invoice.supplier_tax_id
+- concept: po_number
+  kind: identifier
+  fields:
+  - purchase_order.po_number
+  - invoice.po_reference
+  - delivery.po_reference
+  - grn.po_reference
+- concept: delivery_note_number
+  kind: identifier
+  fields:
+  - delivery.delivery_note_number
+  - grn.delivery_note_reference
+- concept: delivery_address
+  kind: address
+  fields:
+  - purchase_order.ship_to_address
+  - delivery.delivery_address
+- concept: order_total
+  kind: amount
+  tolerance: 0.5%
+  fields:
+  - purchase_order.total
+  - invoice.total
+- concept: items
+  kind: table
+  fields:
+  - purchase_order.line_items
+  - invoice.line_items
+  - delivery.line_items
+  key:
+    purchase_order: description
+    invoice: description
+    delivery: description
+  compare:
+    quantity:
+      purchase_order: quantity
+      invoice: quantity
+      delivery: quantity_delivered
+    unit_price:
+      purchase_order: unit_price
+      invoice: unit_price
+- concept: received_items
+  kind: table
+  fields:
+  - delivery.line_items
+  - grn.line_items
+  key:
+    delivery: item_code
+    grn: item_code
+  compare:
+    quantity:
+      delivery: quantity_delivered
+      grn: quantity_received
+rules:
+- id: invoice_within_po_total
+  expr: invoice.total <= purchase_order.total * 1.02
+- id: invoice_after_order
+  expr: d(invoice.invoice_date) >= d(purchase_order.order_date)

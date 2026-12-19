@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0003-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0003",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Bluecrest Health Plan",
+  "member_name": "Chen Anne Dubois",
+  "member_id": "UMH73271274",
+  "group_number": "GRP-1100",
+  "plan_name": "Premier Health",
+  "date_of_birth": "1984-01-20",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    113.8,
+    21.0
+   ],
+   "raw_text": "Bluecrest Health Plan"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    136.1,
+    45.7
+   ],
+   "raw_text": "Chen Anne Dubois"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    121.1,
+    59.7
+   ],
+   "raw_text": "UMH73271274"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-1100"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    116.1,
+    87.7
+   ],
+   "raw_text": "Premier Health"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    105.2,
+    101.7
+   ],
+   "raw_text": "20 Jan 1984"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    100.6,
+    115.7
+   ],
+   "raw_text": "1 Jan 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0003-01-insurance_card.pdf",
+  "skew": "data/documents/medical_claim/MED-0003-01-insurance_card__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 705,
+    "height": 475,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77007,
+      -0.206793,
+      31.756214
+     ],
+     [
+      0.206793,
+      2.77007,
+      0.464299
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "document_id": "FIN-0008-07-id_card",
+ "doc_type": "id_card",
+ "label": "id_card",
+ "workflow": "loan_application",
+ "case_id": "FIN-0008",
+ "slot": "identity",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "document_number": "UT82B931428",
+  "surname": "MENSAH",
+  "given_names": "Kavya Rose",
+  "date_of_birth": "1985-06-01",
+  "sex": "M",
+  "nationality": "Utopian",
+  "place_of_birth": "New Harbour",
+  "address": "170 Station Approach, Sharjah PO Box 48327, United Arab Emirates",
+  "date_of_issue": "2024-07-29",
+  "date_of_expiry": "2034-07-27",
+  "issuing_authority": "Civil Registry of Utopia (specimen)"
+ },
+ "schema": "schemas/id_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "page": 1,
+   "bbox": [
+    66,
+    37.7,
+    95.1,
+    43.9
+   ],
+   "raw_text": "MENSAH"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    66,
+    51.7,
+    101.0,
+    57.9
+   ],
+   "raw_text": "Kavya Rose"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    66,
+    65.7,
+    100.6,
+    71.9
+   ],
+   "raw_text": "01/06/1985"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    162,
+    65.7,
+    167.2,
+    71.9
+   ],
+   "raw_text": "M"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    66,
+    79.7,
+    89.4,
+    85.9
+   ],
+   "raw_text": "Utopian"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    162,
+    79.7,
+    201.4,
+    85.9
+   ],
+   "raw_text": "New Harbour"
+  },
+  "document_number": {
+   "page": 1,
+   "bbox": [
+    66,
+    93.7,
+    112.9,
+    99.9
+   ],
+   "raw_text": "UT82B931428"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    162,
+    93.7,
+    196.6,
+    99.9
+   ],
+   "raw_text": "29/07/2024"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    66,
+    107.7,
+    100.6,
+    113.9
+   ],
+   "raw_text": "27/07/2034"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    8,
+    123.5,
+    178.4,
+    128.7
+   ],
+   "raw_text": "170 Station Approach, Sharjah PO Box 48327, United Arab Emirates"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    8,
+    136.5,
+    94.8,
+    141.7
+   ],
+   "raw_text": "Civil Registry of Utopia (specimen)"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0008-07-id_card.pdf",
+  "photo": "data/documents/loan_application/FIN-0008-07-id_card__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 627,
+    "height": 439,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.104124,
+      -0.230052,
+      67.876066
+     ],
+     [
+      0.125065,
+      1.939454,
+      39.605035
+     ],
+     [
+      0.000288,
+      -0.000557,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

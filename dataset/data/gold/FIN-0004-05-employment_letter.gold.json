@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0004-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0004",
+ "slot": "employment_letter",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Ashgrove Retail Group LLC",
+  "employer_address": "170 Thistle Gardens, Unit 3A, Abu Dhabi PO Box 6565, United Arab Emirates",
+  "letter_date": "2026-01-31",
+  "employee_name": "Aditya Paul Jovanović",
+  "job_title": "Nurse Practitioner",
+  "employment_start_date": "2017-05-19",
+  "employment_type": "permanent part-time",
+  "annual_salary": 432400.0,
+  "currency": "AED",
+  "signatory_name": "Daniela Lee Pellegrini",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    223.8,
+    59.6
+   ],
+   "raw_text": "Ashgrove Retail Group LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    131.0,
+    107.2
+   ],
+   "raw_text": "170 Thistle Gardens Unit 3A Abu Dhabi PO Box 6565 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    90.7,
+    148.5
+   ],
+   "raw_text": "31 Jan 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    238.9,
+    202.5
+   ],
+   "raw_text": "Aditya Paul Jovanović"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    474.8,
+    191.6,
+    551.5,
+    202.5
+   ],
+   "raw_text": "Nurse Practitioner"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    206.5,
+    122.8,
+    217.4
+   ],
+   "raw_text": "19 May 2017."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    209.1,
+    206.5,
+    294.6,
+    217.4
+   ],
+   "raw_text": "permanent part-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    455.5,
+    206.5,
+    529.6,
+    217.4
+   ],
+   "raw_text": "AED 432,400.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    139.1,
+    364.2
+   ],
+   "raw_text": "Daniela Lee Pellegrini"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    104.7,
+    378.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0004-05-employment_letter.pdf",
+  "low_res": "data/documents/loan_application/FIN-0004-05-employment_letter__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

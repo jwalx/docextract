@@ -1,0 +1,481 @@
+{
+ "case_id": "LOG-0022",
+ "workflow": "supplier_payment",
+ "case_date": "2026-03-27",
+ "split": "test",
+ "scenario": "qty_short",
+ "scenario_notes": [
+  {
+   "kind": "qty_short",
+   "intent": "mismatch",
+   "concept": "items",
+   "slot": "delivery",
+   "row": "Cable ties 300 mm (pack of 100)"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "LOG-0022-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0022-01-purchase_order.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0022-01-purchase_order__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0022-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0022-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0022-02-delivery_note.pdf",
+    "noisy": "data/documents/supplier_payment/LOG-0022-02-delivery_note__noisy.pdf"
+   },
+   "gold": "data/gold/LOG-0022-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0022-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0022-03-invoice.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0022-03-invoice__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0022-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0022-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Pinecone Office Solutions Pvt Ltd"
+     },
+     {
+      "document": "LOG-0022-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Pinecone Office Solutions Pvt Ltd"
+     },
+     {
+      "document": "LOG-0022-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Pinecone Office Solutions Pvt Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0022-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "09NKPFC4875R1Z7"
+     },
+     {
+      "document": "LOG-0022-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "09NKPFC4875R1Z7"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0022-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-2816"
+     },
+     {
+      "document": "LOG-0022-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-2816"
+     },
+     {
+      "document": "LOG-0022-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-2816"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0022-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "81 Lighthouse Close, Jaipur 231912, India"
+     },
+     {
+      "document": "LOG-0022-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "81 Lighthouse Close, Jaipur 231912, India"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0022-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 8925.59
+     },
+     {
+      "document": "LOG-0022-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 8925.59
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0022-01-purchase_order",
+     "LOG-0022-02-delivery_note",
+     "LOG-0022-03-invoice"
+    ],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 100,
+         "LOG-0022-03-invoice": 100,
+         "LOG-0022-02-delivery_note": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 44.84,
+         "LOG-0022-03-invoice": 44.84
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 2,
+         "LOG-0022-03-invoice": 2,
+         "LOG-0022-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 6.19,
+         "LOG-0022-03-invoice": 6.19
+        }
+       }
+      }
+     },
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 50,
+         "LOG-0022-03-invoice": 50,
+         "LOG-0022-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 12.81,
+         "LOG-0022-03-invoice": 12.81
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "mismatch",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "mismatch",
+        "values": {
+         "LOG-0022-01-purchase_order": 4,
+         "LOG-0022-03-invoice": 4,
+         "LOG-0022-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 5.69,
+         "LOG-0022-03-invoice": 5.69
+        }
+       }
+      }
+     },
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 12,
+         "LOG-0022-03-invoice": 12,
+         "LOG-0022-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 13.82,
+         "LOG-0022-03-invoice": 13.82
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 2,
+         "LOG-0022-03-invoice": 2,
+         "LOG-0022-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 29.56,
+         "LOG-0022-03-invoice": 29.56
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 50,
+         "LOG-0022-03-invoice": 50,
+         "LOG-0022-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 18.61,
+         "LOG-0022-03-invoice": 18.61
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 20,
+         "LOG-0022-03-invoice": 20,
+         "LOG-0022-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 13.23,
+         "LOG-0022-03-invoice": 13.23
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 20,
+         "LOG-0022-03-invoice": 20,
+         "LOG-0022-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 26.43,
+         "LOG-0022-03-invoice": 26.43
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 2,
+         "LOG-0022-03-invoice": 2,
+         "LOG-0022-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 9.94,
+         "LOG-0022-03-invoice": 9.94
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 5,
+         "LOG-0022-03-invoice": 5,
+         "LOG-0022-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 47.84,
+         "LOG-0022-03-invoice": 47.84
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 12,
+         "LOG-0022-03-invoice": 12,
+         "LOG-0022-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0022-01-purchase_order": 16.39,
+         "LOG-0022-03-invoice": 16.39
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

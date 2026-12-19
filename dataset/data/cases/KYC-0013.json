@@ -1,0 +1,128 @@
+{
+ "case_id": "KYC-0013",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-03-21",
+ "split": "test",
+ "scenario": "old_proof_of_address",
+ "scenario_notes": [
+  {
+   "kind": "old_proof_of_address",
+   "intent": "rule_fail",
+   "rule": "proof_of_address_recent"
+  }
+ ],
+ "country": "US",
+ "documents": [
+  {
+   "doc_id": "KYC-0013-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0013-01-passport.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0013-01-passport__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0013-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0013-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0013-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0013-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0013-03-bank_statement.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0013-03-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0013-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0013-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "TAMSIN CASTELLANO"
+     },
+     {
+      "document": "KYC-0013-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Tamsin Castellano"
+     },
+     {
+      "document": "KYC-0013-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Tamsin Castellano"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0013-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "100 Willow Terrace, Flat 34, Boise, ID 73433, United States"
+     },
+     {
+      "document": "KYC-0013-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "100 Willow Terrace, Flat 34, Boise, ID 73433, United States"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": false
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

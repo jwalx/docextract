@@ -1,0 +1,190 @@
+{
+ "document_id": "MED-0010-05-prescription",
+ "doc_type": "prescription",
+ "label": "prescription",
+ "workflow": "medical_claim",
+ "case_id": "MED-0010",
+ "slot": "prescription",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "clinic_name": "Northgate Community Hospital",
+  "prescriber_name": "Dr Emeka Hale",
+  "prescriber_id": "PRV-107999",
+  "patient_name": "Rosa Jean Halvorsen",
+  "patient_date_of_birth": "1964-02-24",
+  "prescription_date": "2026-08-09",
+  "medications": [
+   {
+    "name": "Paracetamol",
+    "strength": "500 mg tablet",
+    "instructions": "1-2 tablets every 6 hours as needed, max 8 per day",
+    "quantity": 32
+   }
+  ],
+  "refills": 0
+ },
+ "schema": "schemas/prescription.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "prescription"
+  }
+ ],
+ "fields": {
+  "clinic_name": {
+   "page": 1,
+   "bbox": [
+    30,
+    30.4,
+    192.7,
+    42.9
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "prescriber_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    49.2,
+    132.9,
+    58.0
+   ],
+   "raw_text": "Dr Emeka Hale"
+  },
+  "prescriber_id": {
+   "page": 1,
+   "bbox": [
+    92,
+    62.2,
+    136.9,
+    71.0
+   ],
+   "raw_text": "PRV-107999"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    96.8,
+    155.5,
+    106.2
+   ],
+   "raw_text": "Rosa Jean Halvorsen"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    80,
+    111.8,
+    121.0,
+    121.2
+   ],
+   "raw_text": "24/02/1964"
+  },
+  "prescription_date": {
+   "page": 1,
+   "bbox": [
+    80,
+    126.8,
+    121.0,
+    136.2
+   ],
+   "raw_text": "09/08/2026"
+  },
+  "medications/0/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    181.8,
+    84.5,
+    191.2
+   ],
+   "raw_text": "Paracetamol"
+  },
+  "medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    92.5,
+    181.8,
+    142.0,
+    191.2
+   ],
+   "raw_text": "500 mg tablet"
+  },
+  "medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    194.4,
+    258.2,
+    203.8
+   ],
+   "raw_text": "1-2 tablets every 6 hours as needed, max 8 per day"
+  },
+  "medications/0/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    206.1,
+    85.0,
+    215.5
+   ],
+   "raw_text": "32"
+  },
+  "refills": {
+   "page": 1,
+   "bbox": [
+    70,
+    230.1,
+    74.5,
+    239.5
+   ],
+   "raw_text": "0"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0010-05-prescription.pdf",
+  "skew": "data/documents/medical_claim/MED-0010-05-prescription__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1271,
+    "height": 1725,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.772062,
+      0.178108,
+      0.206515
+     ],
+     [
+      -0.178108,
+      2.772062,
+      75.114016
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

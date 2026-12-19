@@ -1,0 +1,185 @@
+{
+ "document_id": "KYC-0007-01-id_card",
+ "doc_type": "id_card",
+ "label": "id_card",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0007",
+ "slot": "identity",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "document_number": "UT66C606047",
+  "surname": "XU",
+  "given_names": "Daniela James",
+  "date_of_birth": "1981-07-01",
+  "sex": "X",
+  "nationality": "Utopian",
+  "place_of_birth": "Lakeside",
+  "address": "239 Sycamore Grove, Flat 31, Leipzig 14808, Germany",
+  "date_of_issue": "2022-10-22",
+  "date_of_expiry": "2032-10-19",
+  "issuing_authority": "Civil Registry of Utopia (specimen)"
+ },
+ "schema": "schemas/id_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "page": 1,
+   "bbox": [
+    66,
+    37.7,
+    75.5,
+    43.9
+   ],
+   "raw_text": "XU"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    66,
+    51.7,
+    108.8,
+    57.9
+   ],
+   "raw_text": "Daniela James"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    66,
+    65.7,
+    100.9,
+    71.9
+   ],
+   "raw_text": "1981-07-01"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    162,
+    65.7,
+    166.1,
+    71.9
+   ],
+   "raw_text": "X"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    66,
+    79.7,
+    89.4,
+    85.9
+   ],
+   "raw_text": "Utopian"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    162,
+    79.7,
+    188.5,
+    85.9
+   ],
+   "raw_text": "Lakeside"
+  },
+  "document_number": {
+   "page": 1,
+   "bbox": [
+    66,
+    93.7,
+    112.8,
+    99.9
+   ],
+   "raw_text": "UT66C606047"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    162,
+    93.7,
+    196.9,
+    99.9
+   ],
+   "raw_text": "2022-10-22"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    66,
+    107.7,
+    100.9,
+    113.9
+   ],
+   "raw_text": "2032-10-19"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    8,
+    123.5,
+    145.7,
+    128.7
+   ],
+   "raw_text": "239 Sycamore Grove, Flat 31, Leipzig 14808, Germany"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    8,
+    136.5,
+    94.8,
+    141.7
+   ],
+   "raw_text": "Civil Registry of Utopia (specimen)"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0007-01-id_card.pdf",
+  "low_res": "data/documents/kyc_onboarding/KYC-0007-01-id_card__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 324,
+    "height": 204,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

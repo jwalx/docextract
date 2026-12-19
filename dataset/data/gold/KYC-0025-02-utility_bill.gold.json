@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0025-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0025",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Tidewater Broadband Pvt Ltd",
+  "account_number": "AC682054088",
+  "customer_name": "Zofia Ali Agarwal",
+  "service_address": "62 Thistle Gardens, Kochi 714263, India",
+  "bill_date": "2026-05-30",
+  "billing_period_start": "2026-02-27",
+  "billing_period_end": "2026-05-27",
+  "due_date": "2026-06-20",
+  "currency": "INR",
+  "amount_due": 351.02,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 304.75
+   },
+   {
+    "description": "Standing charge",
+    "amount": 29.55
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 16.72
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    373.2,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Tidewater Broadband Pvt Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    113.8,
+    107.3
+   ],
+   "raw_text": "AC682054088"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    274.8,
+    107.3
+   ],
+   "raw_text": "30/05/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    449.8,
+    107.3
+   ],
+   "raw_text": "20/06/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    131.4,
+    148.3
+   ],
+   "raw_text": "Zofia Ali Agarwal"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    120.2,
+    182.0
+   ],
+   "raw_text": "62 Thistle Gardens Kochi 714263 India"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    197.8,
+    166.5,
+    207.2
+   ],
+   "raw_text": "27/02/2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    197.8,
+    236.4,
+    207.2
+   ],
+   "raw_text": "27/05/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    245.2,
+    151.8,
+    254.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    504.8,
+    245.2,
+    552.0,
+    254.0
+   ],
+   "raw_text": "INR 304.75"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    260.1,
+    113.0,
+    268.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    510.2,
+    260.1,
+    552.0,
+    268.9
+   ],
+   "raw_text": "INR 29.55"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.9,
+    87.3,
+    283.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    510.2,
+    274.9,
+    552.0,
+    283.8
+   ],
+   "raw_text": "INR 16.72"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    479.2,
+    304.7,
+    547.3,
+    316.1
+   ],
+   "raw_text": "INR 351.02"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0025-02-utility_bill.pdf",
+  "fax": "data/documents/kyc_onboarding/KYC-0025-02-utility_bill__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1702,
+    "height": 2373,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777213,
+      -0.056007,
+      47.748077
+     ],
+     [
+      0.056007,
+      2.777213,
+      0.563409
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -9,7 +9,10 @@ pub struct LineGroup {
 
 impl LineGroup {
     fn new(w: Word) -> Self {
-        LineGroup { bbox: w.bbox, words: vec![w] }
+        LineGroup {
+            bbox: w.bbox,
+            words: vec![w],
+        }
     }
 
     fn push(&mut self, w: Word) {
@@ -53,7 +56,13 @@ impl LineGroup {
     pub fn into_line(self, id: String) -> Line {
         let key_value = self.is_key_value();
         let text = self.text();
-        Line { id, text, bbox: self.bbox, words: self.words, key_value }
+        Line {
+            id,
+            text,
+            bbox: self.bbox,
+            words: self.words,
+            key_value,
+        }
     }
 }
 
@@ -75,8 +84,18 @@ pub fn group_lines(mut words: Vec<Word>) -> Vec<LineGroup> {
             .rev()
             .take(8)
             .filter(|l| l.bbox.v_overlap(&w.bbox) >= 0.5)
-            .filter(|l| !l.words.iter().any(|x| x.bbox.intersection(&w.bbox).is_some_and(|i| i.width() > w.bbox.width() * 0.5)))
-            .max_by(|a, b| a.bbox.v_overlap(&w.bbox).total_cmp(&b.bbox.v_overlap(&w.bbox)));
+            .filter(|l| {
+                !l.words.iter().any(|x| {
+                    x.bbox
+                        .intersection(&w.bbox)
+                        .is_some_and(|i| i.width() > w.bbox.width() * 0.5)
+                })
+            })
+            .max_by(|a, b| {
+                a.bbox
+                    .v_overlap(&w.bbox)
+                    .total_cmp(&b.bbox.v_overlap(&w.bbox))
+            });
         match best {
             Some(l) => l.push(w),
             None => lines.push(LineGroup::new(w)),
@@ -85,6 +104,11 @@ pub fn group_lines(mut words: Vec<Word>) -> Vec<LineGroup> {
     for l in lines.iter_mut() {
         l.words.sort_by(|a, b| a.bbox.x0.total_cmp(&b.bbox.x0));
     }
-    lines.sort_by(|a, b| a.bbox.y0.total_cmp(&b.bbox.y0).then(a.bbox.x0.total_cmp(&b.bbox.x0)));
+    lines.sort_by(|a, b| {
+        a.bbox
+            .y0
+            .total_cmp(&b.bbox.y0)
+            .then(a.bbox.x0.total_cmp(&b.bbox.x0))
+    });
     lines
 }

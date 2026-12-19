@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0001-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0001",
+ "slot": "employment_letter",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Pinecone Healthcare Services Pvt Ltd",
+  "employer_address": "123 Quarry Hill, Unit 6C, Coimbatore 618877, India",
+  "letter_date": "2026-08-29",
+  "employee_name": "Vera Anne Quinlan",
+  "job_title": "Data Analyst",
+  "employment_start_date": "2022-12-05",
+  "employment_type": "permanent full-time",
+  "annual_salary": 1775000,
+  "currency": "INR",
+  "signatory_name": "Ishaan Rose Garibaldi",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    280.8,
+    59.6
+   ],
+   "raw_text": "Pinecone Healthcare Services Pvt Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    111.7,
+    107.2
+   ],
+   "raw_text": "123 Quarry Hill Unit 6C Coimbatore 618877 India"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    94.8,
+    148.5
+   ],
+   "raw_text": "29 Aug 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    226.0,
+    202.5
+   ],
+   "raw_text": "Vera Anne Quinlan"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    500.1,
+    191.6,
+    555.2,
+    202.5
+   ],
+   "raw_text": "Data Analyst"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    206.5,
+    115.2,
+    217.4
+   ],
+   "raw_text": "5 Dec 2022."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    201.5,
+    206.5,
+    285.2,
+    217.4
+   ],
+   "raw_text": "permanent full-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    446.2,
+    206.5,
+    512.1,
+    217.4
+   ],
+   "raw_text": "₹17,75,000.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    140.9,
+    364.2
+   ],
+   "raw_text": "Ishaan Rose Garibaldi"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    104.7,
+    378.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0001-03-employment_letter.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0001-03-employment_letter__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

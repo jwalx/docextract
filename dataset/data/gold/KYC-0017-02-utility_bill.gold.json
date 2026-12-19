@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0017-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0017",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Silverline Broadband FZE",
+  "account_number": "AC108616836",
+  "customer_name": "Yara Maria Agarwal",
+  "service_address": "24 Copperfield Place, Abu Dhabi PO Box 26757, United Arab Emirates",
+  "bill_date": "2026-06-24",
+  "billing_period_start": "2026-03-26",
+  "billing_period_end": "2026-06-21",
+  "due_date": "2026-07-15",
+  "currency": "AED",
+  "amount_due": 321.69,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 269.19
+   },
+   {
+    "description": "Standing charge",
+    "amount": 37.18
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 15.32
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    198.7,
+    59.4
+   ],
+   "raw_text": "Silverline Broadband FZE"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    505.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "AC108616836"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    516.6,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "24/06/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    516.6,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "15/07/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    125.5,
+    149.3
+   ],
+   "raw_text": "Yara Maria Agarwal"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    130.2,
+    183.0
+   ],
+   "raw_text": "24 Copperfield Place Abu Dhabi PO Box 26757 United Arab Emirates"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    98.0,
+    198.8,
+    139.0,
+    208.2
+   ],
+   "raw_text": "26/03/2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    157.0,
+    198.8,
+    198.0,
+    208.2
+   ],
+   "raw_text": "21/06/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    246.2,
+    130.8,
+    255.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    509.0,
+    246.2,
+    552.0,
+    255.0
+   ],
+   "raw_text": "AED 269.19"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    261.1,
+    98.0,
+    269.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    513.3,
+    261.1,
+    552.0,
+    269.9
+   ],
+   "raw_text": "AED 37.18"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.9,
+    82.2,
+    284.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    513.3,
+    275.9,
+    552.0,
+    284.8
+   ],
+   "raw_text": "AED 15.32"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    491.1,
+    305.7,
+    547.3,
+    317.1
+   ],
+   "raw_text": "AED 321.69"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0017-02-utility_bill.pdf",
+  "low_res": "data/documents/kyc_onboarding/KYC-0017-02-utility_bill__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

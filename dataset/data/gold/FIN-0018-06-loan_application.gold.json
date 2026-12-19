@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0018-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0018",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-02-20",
+  "applicant_name": "Priya Devi Quinlan",
+  "date_of_birth": "1993-02-01",
+  "address": "176 Station Approach, Dubai PO Box 80546, United Arab Emirates",
+  "phone": "+971 4 877 2447",
+  "email": "priya.quinlan45@example.net",
+  "employer_name": "Kestrel Retail Group FZE",
+  "job_title": "Project Coordinator",
+  "employment_start_date": "2022-04-18",
+  "monthly_gross_income": 11500.0,
+  "loan_amount": 174800.0,
+  "loan_term_months": 24,
+  "loan_purpose": "Home improvements",
+  "bank_account_number": "GB59SPEC22732388603045",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    111.1,
+    111.7
+   ],
+   "raw_text": "Priya Devi Quinlan"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    393.4,
+    111.7
+   ],
+   "raw_text": "1 Feb 1993"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    284.5,
+    141.7
+   ],
+   "raw_text": "176 Station Approach, Dubai PO Box 80546, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    104.8,
+    171.7
+   ],
+   "raw_text": "+971 4 877 2447"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    360.9,
+    171.7
+   ],
+   "raw_text": "priya.quinlan45@example.net"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    132.1,
+    225.7
+   ],
+   "raw_text": "Kestrel Retail Group FZE"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    425.3,
+    225.7
+   ],
+   "raw_text": "Project Coordinator"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    88.5,
+    255.7
+   ],
+   "raw_text": "18 Apr 2022"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    286.6,
+    255.7
+   ],
+   "raw_text": "11,500.00"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    85.0,
+    309.7
+   ],
+   "raw_text": "174,800.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.5,
+    309.7
+   ],
+   "raw_text": "24"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    430.6,
+    309.7
+   ],
+   "raw_text": "Home improvements"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB59SPEC22732388603045"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    397.9,
+    339.7
+   ],
+   "raw_text": "20 Feb 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0018-06-loan_application.pdf",
+  "photo": "data/documents/loan_application/FIN-0018-06-loan_application__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.644964,
+      -0.0088,
+      293.678259
+     ],
+     [
+      0.281488,
+      2.550241,
+      199.58925
+     ],
+     [
+      0.000334,
+      0.000164,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

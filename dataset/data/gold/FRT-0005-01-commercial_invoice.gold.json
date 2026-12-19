@@ -1,0 +1,515 @@
+{
+ "document_id": "FRT-0005-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0005",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "iso",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/4447",
+  "invoice_date": "2026-07-29",
+  "exporter_name": "Lumen Trading Pvt Ltd",
+  "exporter_address": "148 Lantern Court, Pune 742777, India",
+  "exporter_tax_id": "31XREEN4722T1Z3",
+  "consignee_name": "Ashgrove Exports Ltd",
+  "consignee_address": "210 Thistle Gardens, Unit 9B, Cardiff ZX7 7SF, United Kingdom",
+  "country_of_origin": "India",
+  "incoterm": "DAP",
+  "port_of_loading": "Nhava Sheva (INNSA)",
+  "port_of_discharge": "Felixstowe (GBFXT)",
+  "currency": "EUR",
+  "line_items": [
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 50,
+    "unit": "PCS",
+    "unit_price": 155.06,
+    "amount": 7753.0
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 42.31,
+    "amount": 5077.2
+   },
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 100,
+    "unit": "PCS",
+    "unit_price": 68.83,
+    "amount": 6883.0
+   },
+   {
+    "description": "Cotton T-shirts, knitted",
+    "hs_code": "610910",
+    "quantity": 240,
+    "unit": "PCS",
+    "unit_price": 3.71,
+    "amount": 890.4
+   }
+  ],
+  "total_amount": 20603.6,
+  "total_packages": 25,
+  "net_weight_kg": 419.0,
+  "gross_weight_kg": 467.52
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    150.3,
+    78.0
+   ],
+   "raw_text": "Lumen Trading Pvt Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    118.8,
+    109.5
+   ],
+   "raw_text": "148 Lantern Court Pune 742777 India"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    147.3,
+    119.8
+   ],
+   "raw_text": "31XREEN4722T1Z3"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/4447"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.8,
+    77.7
+   ],
+   "raw_text": "2026-07-29"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    320.2,
+    116.7
+   ],
+   "raw_text": "DAP"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.0,
+    116.7
+   ],
+   "raw_text": "EUR"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    144.1,
+    156.0
+   ],
+   "raw_text": "Ashgrove Exports Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    126.7,
+    198.0
+   ],
+   "raw_text": "210 Thistle Gardens Unit 9B Cardiff ZX7 7SF United Kingdom"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    388.1,
+    154.4
+   ],
+   "raw_text": "Nhava Sheva (INNSA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    379.4,
+    177.7
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    321.3,
+    201.1
+   ],
+   "raw_text": "India"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    127.0,
+    241.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    320.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    426.0,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "155.06"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "7,753.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    147.5,
+    255.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    259.5,
+    255.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    352.5,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "42.31"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "5,077.20"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    118.7,
+    269.4
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    259.5,
+    269.4
+   ],
+   "raw_text": "640399"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    352.5,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "68.83"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "6,883.00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    275.1,
+    131.4,
+    283.4
+   ],
+   "raw_text": "Cotton T-shirts, knitted"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    275.1,
+    259.5,
+    283.4
+   ],
+   "raw_text": "610910"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    275.1,
+    331.0,
+    283.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    275.1,
+    352.5,
+    283.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    275.1,
+    454.0,
+    283.4
+   ],
+   "raw_text": "3.71"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    275.1,
+    556.0,
+    283.4
+   ],
+   "raw_text": "890.40"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    472.8,
+    292.0,
+    555.3,
+    302.4
+   ],
+   "raw_text": "EUR 20,603.60"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    315.2,
+    141.8,
+    324.0
+   ],
+   "raw_text": "25"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    328.2,
+    160.7,
+    337.0
+   ],
+   "raw_text": "419.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    341.2,
+    160.7,
+    350.0
+   ],
+   "raw_text": "467.52"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0005-01-commercial_invoice.pdf",
+  "fax": "data/documents/export_shipment/FRT-0005-01-commercial_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1672,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777706,
+      0.020005,
+      0.598738
+     ],
+     [
+      -0.020005,
+      2.777706,
+      11.986364
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

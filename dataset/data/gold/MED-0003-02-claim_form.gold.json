@@ -1,0 +1,385 @@
+{
+ "document_id": "MED-0003-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0003",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Chen Anne Dubois",
+  "patient_date_of_birth": "1984-01-20",
+  "patient_address": "239 Foundry Street, Flat 40, Leeds QX3 4LN, United Kingdom",
+  "member_id": "UMH73271274",
+  "group_number": "GRP-1100",
+  "insured_name": "Chen Anne Dubois",
+  "relationship_to_insured": "self",
+  "provider_name": "Northgate Community Hospital",
+  "provider_id": "PRV-762123",
+  "admission_date": "2026-07-29",
+  "discharge_date": "2026-08-03",
+  "diagnosis_codes": [
+   "R07.9",
+   "J18.9",
+   "E11.9"
+  ],
+  "services": [
+   {
+    "service_date": "2026-07-30",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 116.02
+   },
+   {
+    "service_date": "2026-08-01",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 216.47
+   },
+   {
+    "service_date": "2026-08-02",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 15.41
+   }
+  ],
+  "total_charges": 347.9,
+  "currency": "GBP",
+  "signature_date": "2026-08-27"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    113.0,
+    105.7
+   ],
+   "raw_text": "Chen Anne Dubois"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    343.6,
+    105.7
+   ],
+   "raw_text": "1984-01-20"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    487.5,
+    105.7
+   ],
+   "raw_text": "UMH73271274"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    273.0,
+    135.7
+   ],
+   "raw_text": "239 Foundry Street, Flat 40, Leeds QX3 4LN, United Kingdom"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    469.0,
+    135.7
+   ],
+   "raw_text": "GRP-1100"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    113.0,
+    165.7
+   ],
+   "raw_text": "Chen Anne Dubois"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.6,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    158.0,
+    209.7
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    349.1,
+    209.7
+   ],
+   "raw_text": "PRV-762123"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    86.0,
+    239.7
+   ],
+   "raw_text": "2026-07-29"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    214.8,
+    239.7
+   ],
+   "raw_text": "2026-08-03"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    323.4,
+    239.7
+   ],
+   "raw_text": "R07.9"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    337.4,
+    230.3,
+    356.6,
+    239.7
+   ],
+   "raw_text": "J18.9"
+  },
+  "diagnosis_codes/2": {
+   "page": 1,
+   "bbox": [
+    370.6,
+    230.3,
+    391.9,
+    239.7
+   ],
+   "raw_text": "E11.9"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    82.7,
+    287.0
+   ],
+   "raw_text": "2026-07-30"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    159.4,
+    287.0
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    273.3,
+    287.0
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "116.02"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    82.7,
+    301.9
+   ],
+   "raw_text": "2026-08-01"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    159.4,
+    301.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    267.1,
+    301.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "216.47"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    82.7,
+    316.8
+   ],
+   "raw_text": "2026-08-02"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    159.4,
+    316.8
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    227.9,
+    316.8
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "15.41"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    341.8,
+    404.0,
+    351.2
+   ],
+   "raw_text": "347.90"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    341.8,
+    86.0,
+    351.2
+   ],
+   "raw_text": "2026-08-27"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0003-02-claim_form.pdf",
+  "noisy": "data/documents/medical_claim/MED-0003-02-claim_form__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1662,
+    "height": 2345,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777766,
+      -0.008049,
+      7.392132
+     ],
+     [
+      0.008049,
+      2.777766,
+      0.608653
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

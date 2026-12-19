@@ -1,0 +1,342 @@
+{
+ "case_id": "FIN-0023",
+ "workflow": "loan_application",
+ "case_date": "2026-04-13",
+ "split": "dev",
+ "scenario": "salary_not_in_statement",
+ "scenario_notes": [
+  {
+   "kind": "salary_not_in_statement",
+   "intent": "rule_fail",
+   "rule": "net_pay_credited"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "FIN-0023-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-01-payslip.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0023-01-payslip__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0023-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0023-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-02-payslip.pdf",
+    "skew": "data/documents/loan_application/FIN-0023-02-payslip__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0023-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0023-03-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-03-payslip.pdf",
+    "noisy": "data/documents/loan_application/FIN-0023-03-payslip__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0023-03-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0023-04-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-04-bank_statement.pdf",
+    "fax": "data/documents/loan_application/FIN-0023-04-bank_statement__fax.tif"
+   },
+   "gold": "data/gold/FIN-0023-04-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0023-05-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-05-employment_letter.pdf",
+    "noisy": "data/documents/loan_application/FIN-0023-05-employment_letter__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0023-05-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0023-06-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-06-loan_application.pdf",
+    "fax": "data/documents/loan_application/FIN-0023-06-loan_application__fax.tif"
+   },
+   "gold": "data/gold/FIN-0023-06-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0023-07-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0023-07-tax_summary.pdf",
+    "skew": "data/documents/loan_application/FIN-0023-07-tax_summary__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0023-07-tax_summary.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "filled",
+   "identity": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Wei Maria Santos"
+     },
+     {
+      "document": "FIN-0023-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Wei Maria Santos"
+     },
+     {
+      "document": "FIN-0023-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Wei Maria Santos"
+     },
+     {
+      "document": "FIN-0023-03-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Wei Maria Santos"
+     },
+     {
+      "document": "FIN-0023-04-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Wei Maria Santos"
+     },
+     {
+      "document": "FIN-0023-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Wei Maria Santos"
+     },
+     {
+      "document": "FIN-0023-07-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Wei Maria Santos"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Zephyr Software Private Limited"
+     },
+     {
+      "document": "FIN-0023-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Zephyr Software Private Limited"
+     },
+     {
+      "document": "FIN-0023-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Zephyr Software Private Limited"
+     },
+     {
+      "document": "FIN-0023-03-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Zephyr Software Private Limited"
+     },
+     {
+      "document": "FIN-0023-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Zephyr Software Private Limited"
+     },
+     {
+      "document": "FIN-0023-07-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Zephyr Software Private Limited"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Chef de Partie"
+     },
+     {
+      "document": "FIN-0023-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Chef de Partie"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2019-04-24"
+     },
+     {
+      "document": "FIN-0023-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2019-04-24"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "230 Kingfisher Drive, Unit 8C, Coimbatore 811681, India"
+     },
+     {
+      "document": "FIN-0023-04-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "230 Kingfisher Drive, Unit 8C, Coimbatore 811681, India"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB54SPEC50630428529627"
+     },
+     {
+      "document": "FIN-0023-04-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB54SPEC50630428529627"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0023-06-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 193750.0
+     },
+     {
+      "document": "FIN-0023-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 193750.0
+     },
+     {
+      "document": "FIN-0023-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 193750.0
+     },
+     {
+      "document": "FIN-0023-03-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 193750.0
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": false
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

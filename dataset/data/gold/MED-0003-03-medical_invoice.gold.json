@@ -1,0 +1,380 @@
+{
+ "document_id": "MED-0003-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0003",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB8258529",
+  "invoice_date": "2026-08-08",
+  "provider_name": "Northgate Community Hospital",
+  "provider_address": "7 Maple Avenue, Unit 9A, Leeds ZX5 8FD, United Kingdom",
+  "provider_id": "PRV-762123",
+  "patient_name": "Chen Anne Dubois",
+  "patient_date_of_birth": "1984-01-20",
+  "member_id": "UMH73271274",
+  "admission_date": "2026-07-29",
+  "discharge_date": "2026-08-03",
+  "line_items": [
+   {
+    "service_date": "2026-07-30",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 116.02
+   },
+   {
+    "service_date": "2026-08-01",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "quantity": 1,
+    "amount": 216.47
+   },
+   {
+    "service_date": "2026-08-02",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 15.41
+   }
+  ],
+  "total_charges": 347.9,
+  "amount_due": 69.58,
+  "currency": "GBP"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    285.3,
+    59.4
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    108.4,
+    107.0
+   ],
+   "raw_text": "7 Maple Avenue Unit 9A Leeds ZX5 8FD United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    505.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "HB8258529"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "2026-08-08"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    502.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PRV-762123"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    223.5,
+    137.0
+   ],
+   "raw_text": "Chen Anne Dubois"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    454.4,
+    137.0
+   ],
+   "raw_text": "1984-01-20"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    208.2,
+    152.0
+   ],
+   "raw_text": "UMH73271274"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    454.4,
+    152.0
+   ],
+   "raw_text": "2026-07-29"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    194.4,
+    167.0
+   ],
+   "raw_text": "2026-08-03"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    92.4,
+    217.0
+   ],
+   "raw_text": "2026-07-30"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    156.8,
+    217.0
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    274.2,
+    217.0
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "116.02"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    92.4,
+    231.9
+   ],
+   "raw_text": "2026-08-01"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    156.8,
+    231.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    269.0,
+    231.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "216.47"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    92.4,
+    246.8
+   ],
+   "raw_text": "2026-08-02"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    156.8,
+    246.8
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    218.3,
+    246.8
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "15.41"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    258.3,
+    553.3,
+    267.7
+   ],
+   "raw_text": "£347.90"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    516.6,
+    271.9,
+    553.3,
+    281.8
+   ],
+   "raw_text": "£69.58"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    258.7,
+    107.5,
+    267.5
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0003-03-medical_invoice.pdf",
+  "noisy": "data/documents/medical_claim/MED-0003-03-medical_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1660,
+    "height": 2343,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77777,
+      -0.006464,
+      5.723889
+     ],
+     [
+      0.006464,
+      2.77777,
+      0.07858
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

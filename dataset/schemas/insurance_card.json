@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/insurance_card.json",
+  "title": "Health insurance member card",
+  "type": "object",
+  "properties": {
+    "insurer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Insurer"
+    },
+    "member_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Member name"
+    },
+    "member_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Member id"
+    },
+    "group_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Group number"
+    },
+    "plan_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plan name"
+    },
+    "date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Member date of birth (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "effective_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Coverage effective date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    }
+  },
+  "required": [
+    "insurer_name",
+    "member_name",
+    "member_id",
+    "group_number",
+    "plan_name",
+    "date_of_birth",
+    "effective_date"
+  ],
+  "additionalProperties": false
+}

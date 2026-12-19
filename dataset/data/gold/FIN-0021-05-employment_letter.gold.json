@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0021-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0021",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Starling Retail Group LLC",
+  "employer_address": "117 Maple Avenue, Abu Dhabi PO Box 65007, United Arab Emirates",
+  "letter_date": "2026-08-22",
+  "employee_name": "Emeka Kumar Lindqvist",
+  "job_title": "Accounts Assistant",
+  "employment_start_date": "2023-12-11",
+  "employment_type": "permanent part-time",
+  "annual_salary": 239200.0,
+  "currency": "AED",
+  "signatory_name": "Oskar Lee Nakamura",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    214.6,
+    59.6
+   ],
+   "raw_text": "Starling Retail Group LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    135.5,
+    96.2
+   ],
+   "raw_text": "117 Maple Avenue Abu Dhabi PO Box 65007 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    94.8,
+    137.5
+   ],
+   "raw_text": "22 Aug 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    247.6,
+    191.5
+   ],
+   "raw_text": "Emeka Kumar Lindqvist"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    180.6,
+    515.6,
+    206.4
+   ],
+   "raw_text": "Accounts Assistant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    105.3,
+    195.5,
+    161.6,
+    206.4
+   ],
+   "raw_text": "11 Dec 2023."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    247.9,
+    195.5,
+    333.3,
+    206.4
+   ],
+   "raw_text": "permanent part-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    40,
+    195.5,
+    515.9,
+    221.3
+   ],
+   "raw_text": "AED 239,200.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    357.2,
+    138.0,
+    368.1
+   ],
+   "raw_text": "Oskar Lee Nakamura"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    371.2,
+    94.5,
+    382.1
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0021-05-employment_letter.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0021-05-employment_letter__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,435 @@
+{
+ "case_id": "LOG-0011",
+ "workflow": "supplier_payment",
+ "case_date": "2026-07-03",
+ "split": "test",
+ "scenario": "tax_id_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "tax_id_mismatch",
+   "intent": "mismatch",
+   "concept": "supplier_tax_id",
+   "slot": "invoice"
+  }
+ ],
+ "country": "US",
+ "documents": [
+  {
+   "doc_id": "LOG-0011-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0011-01-purchase_order.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0011-01-purchase_order__fax.tif"
+   },
+   "gold": "data/gold/LOG-0011-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0011-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0011-02-delivery_note.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0011-02-delivery_note__fax.tif"
+   },
+   "gold": "data/gold/LOG-0011-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0011-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0011-03-invoice.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0011-03-invoice__fax.tif"
+   },
+   "gold": "data/gold/LOG-0011-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0011-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Ashgrove Textiles Corp."
+     },
+     {
+      "document": "LOG-0011-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Ashgrove Textiles Corp."
+     },
+     {
+      "document": "LOG-0011-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Ashgrove Textiles Corp."
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0011-01-purchase_order",
+     "LOG-0011-03-invoice"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0011-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "45-3145612"
+     },
+     {
+      "document": "LOG-0011-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "45-3145615"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0011-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-6564"
+     },
+     {
+      "document": "LOG-0011-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-6564"
+     },
+     {
+      "document": "LOG-0011-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-6564"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0011-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "105 Lighthouse Close, Omaha, NE 56278, United States"
+     },
+     {
+      "document": "LOG-0011-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "105 Lighthouse Close, Omaha, NE 56278, United States"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0011-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 3501.57
+     },
+     {
+      "document": "LOG-0011-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 3501.57
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 40,
+         "LOG-0011-03-invoice": 40,
+         "LOG-0011-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 13.81,
+         "LOG-0011-03-invoice": 13.81
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 10,
+         "LOG-0011-03-invoice": 10,
+         "LOG-0011-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 12.06,
+         "LOG-0011-03-invoice": 12.06
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 2,
+         "LOG-0011-03-invoice": 2,
+         "LOG-0011-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 58.35,
+         "LOG-0011-03-invoice": 58.35
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 50,
+         "LOG-0011-03-invoice": 50,
+         "LOG-0011-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 11.17,
+         "LOG-0011-03-invoice": 11.17
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 2,
+         "LOG-0011-03-invoice": 2,
+         "LOG-0011-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 9.46,
+         "LOG-0011-03-invoice": 9.46
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 40,
+         "LOG-0011-03-invoice": 40,
+         "LOG-0011-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 24.99,
+         "LOG-0011-03-invoice": 24.99
+        }
+       }
+      }
+     },
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 50,
+         "LOG-0011-03-invoice": 50,
+         "LOG-0011-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 10.86,
+         "LOG-0011-03-invoice": 10.86
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 25,
+         "LOG-0011-03-invoice": 25,
+         "LOG-0011-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 6.72,
+         "LOG-0011-03-invoice": 6.72
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 20,
+         "LOG-0011-03-invoice": 20,
+         "LOG-0011-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 6.65,
+         "LOG-0011-03-invoice": 6.65
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 5,
+         "LOG-0011-03-invoice": 5,
+         "LOG-0011-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0011-01-purchase_order": 10.83,
+         "LOG-0011-03-invoice": 10.83
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

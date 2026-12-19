@@ -1,0 +1,51 @@
+{
+ "bundle_id": "BND-0011-LOG",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0004",
+ "split": "test",
+ "pages": 3,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "purchase_order",
+   "doc_id": "LOG-0004-01-purchase_order",
+   "true_type": "purchase_order"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "delivery_note",
+   "doc_id": "LOG-0004-02-delivery_note",
+   "true_type": "delivery_note"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "label": "invoice",
+   "doc_id": "LOG-0004-03-invoice",
+   "true_type": "invoice"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  },
+  {
+   "page": 2,
+   "label": "delivery_note"
+  },
+  {
+   "page": 3,
+   "label": "invoice"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0011-LOG.pdf",
+  "clean_scan": "data/bundles/BND-0011-LOG__clean_scan.pdf"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "document_id": "FIN-0004-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0004",
+ "slot": "loan_application",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "application_date": "2026-02-13",
+  "applicant_name": "Aditya Paul Jovanović",
+  "date_of_birth": "1985-05-31",
+  "address": "22 Meadowbank Road, Sharjah PO Box 75391, United Arab Emirates",
+  "phone": "+971 4 878 6507",
+  "email": "aditya.jovanovic62@example.com",
+  "employer_name": "Ashgrove Retail Group LLC",
+  "job_title": "Nurse Practitioner",
+  "employment_start_date": "2017-05-19",
+  "monthly_gross_income": 36033.33,
+  "loan_amount": 124200.0,
+  "loan_term_months": 48,
+  "loan_purpose": "Car purchase",
+  "bank_account_number": "GB25SPEC55617214402453",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.9,
+    152.5,
+    115.4
+   ],
+   "raw_text": "Aditya Paul Jovanović"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.9,
+    400.2,
+    115.4
+   ],
+   "raw_text": "31/05/1985"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    136.9,
+    373.5,
+    149.4
+   ],
+   "raw_text": "22 Meadowbank Road, Sharjah PO Box 75391, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    170.9,
+    112.9,
+    183.4
+   ],
+   "raw_text": "+971 4 878 6507"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    170.9,
+    414.0,
+    183.4
+   ],
+   "raw_text": "aditya.jovanovic62@example.com"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    228.9,
+    170.6,
+    241.4
+   ],
+   "raw_text": "Ashgrove Retail Group LLC"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    228.9,
+    441.7,
+    241.4
+   ],
+   "raw_text": "Nurse Practitioner"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    262.9,
+    90.8,
+    275.4
+   ],
+   "raw_text": "19/05/2017"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    262.9,
+    289.9,
+    275.4
+   ],
+   "raw_text": "36,033.33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.9,
+    89.9,
+    333.4
+   ],
+   "raw_text": "124,200.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    320.9,
+    233.8,
+    333.4
+   ],
+   "raw_text": "48"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    320.9,
+    419.0,
+    333.4
+   ],
+   "raw_text": "Car purchase"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    354.9,
+    175.6,
+    367.4
+   ],
+   "raw_text": "GB25SPEC55617214402453"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    354.9,
+    402.9,
+    367.4
+   ],
+   "raw_text": "13/02/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0004-06-loan_application.pdf",
+  "low_res": "data/documents/loan_application/FIN-0004-06-loan_application__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

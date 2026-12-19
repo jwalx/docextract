@@ -1,0 +1,282 @@
+{
+ "document_id": "FRT-0019-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0019",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-737099",
+  "exporter_name": "Kestrel Foods Ltd",
+  "exporter_address": "99 Meadowbank Road, Norwich XY8 5GQ, United Kingdom",
+  "consignee_name": "Pinecone Electronics FZE",
+  "consignee_address": "132 Maple Avenue, Sharjah PO Box 26557, United Arab Emirates",
+  "country_of_origin": "United Kingdom",
+  "transport_details": "By air from Hong Kong (HKG) to Frankfurt (FRA)",
+  "invoice_reference": "EXP/2026/3920",
+  "goods": [
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 240
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 240
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 120
+   }
+  ],
+  "issuing_body": "Meridian Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-11-01"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    218.7,
+    50.8,
+    376.6,
+    60.2
+   ],
+   "raw_text": "Meridian Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    106.6,
+    92.0
+   ],
+   "raw_text": "Kestrel Foods Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    113.4,
+    122.4
+   ],
+   "raw_text": "99 Meadowbank Road Norwich XY8 5GQ United Kingdom"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-737099"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    369.1,
+    127.9
+   ],
+   "raw_text": "United Kingdom"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    135.0,
+    162.0
+   ],
+   "raw_text": "Pinecone Electronics FZE"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    115.0,
+    192.4
+   ],
+   "raw_text": "132 Maple Avenue Sharjah PO Box 26557 United Arab Emirates"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    466.5,
+    160.4
+   ],
+   "raw_text": "By air from Hong Kong (HKG) to Frankfurt (FRA)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/3920"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    130.6,
+    249.0
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "870899"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "240"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    114.3,
+    263.9
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "851713"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "240"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    110.8,
+    278.8
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "940360"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "120"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    342.4,
+    153.5,
+    351.8
+   ],
+   "raw_text": "1 Nov 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0019-04-certificate_of_origin.pdf",
+  "photo": "data/documents/export_shipment/FRT-0019-04-certificate_of_origin__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.06504,
+      -0.045445,
+      217.256727
+     ],
+     [
+      -0.037206,
+      1.774925,
+      306.769267
+     ],
+     [
+      6.5e-05,
+      -0.000105,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

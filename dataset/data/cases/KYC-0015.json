@@ -1,0 +1,134 @@
+{
+ "case_id": "KYC-0015",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-10-25",
+ "split": "test",
+ "scenario": "expired_id",
+ "scenario_notes": [
+  {
+   "kind": "expired_id",
+   "intent": "rule_fail",
+   "rule": "identity_not_expired"
+  }
+ ],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "KYC-0015-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0015-01-id_card.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0015-01-id_card__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0015-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0015-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0015-02-utility_bill.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0015-02-utility_bill__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0015-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0015-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0015-03-bank_statement__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0015-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0015-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Wanjiru Maria IYER"
+     },
+     {
+      "document": "KYC-0015-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Wanjiru Maria Iyer"
+     },
+     {
+      "document": "KYC-0015-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Wanjiru Maria Iyer"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0015-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates"
+     },
+     {
+      "document": "KYC-0015-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates"
+     },
+     {
+      "document": "KYC-0015-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": false
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

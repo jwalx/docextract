@@ -1,0 +1,317 @@
+{
+ "document_id": "FRT-0010-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0010",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-607342",
+  "exporter_name": "Starling Apparel GmbH",
+  "exporter_address": "137 Meadowbank Road, Flat 17, Leipzig 47129, Germany",
+  "consignee_name": "Silverline Imports Pte Ltd",
+  "consignee_address": "19 Lighthouse Close, Singapore 612502, Singapore",
+  "country_of_origin": "Germany",
+  "transport_details": "By sea from Hamburg (DEHAM) to Singapore (SGSIN)",
+  "invoice_reference": "EXP/2026/7770",
+  "goods": [
+   {
+    "description": "Cotton T-shirts, knitted",
+    "hs_code": "610910",
+    "quantity": 100
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 1200
+   },
+   {
+    "description": "Power supply units, 650 W",
+    "hs_code": "850440",
+    "quantity": 500
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 50
+   }
+  ],
+  "issuing_body": "Utopia Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-11-09"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    222.9,
+    50.8,
+    372.4,
+    60.2
+   ],
+   "raw_text": "Utopia Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    129.3,
+    92.0
+   ],
+   "raw_text": "Starling Apparel GmbH"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    117.4,
+    132.4
+   ],
+   "raw_text": "137 Meadowbank Road Flat 17 Leipzig 47129 Germany"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-607342"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    338.8,
+    127.9
+   ],
+   "raw_text": "Germany"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    136.1,
+    162.0
+   ],
+   "raw_text": "Silverline Imports Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    107.2,
+    192.4
+   ],
+   "raw_text": "19 Lighthouse Close Singapore 612502 Singapore"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    482.7,
+    160.4
+   ],
+   "raw_text": "By sea from Hamburg (DEHAM) to Singapore (SGSIN)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/7770"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    118.6,
+    249.0
+   ],
+   "raw_text": "Cotton T-shirts, knitted"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "610910"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "100"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    110.8,
+    263.9
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "940360"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "1,200"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    131.3,
+    278.8
+   ],
+   "raw_text": "Power supply units, 650 W"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "850440"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "500"
+  },
+  "goods/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    284.8,
+    114.3,
+    293.7
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "goods/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    284.8,
+    364.5,
+    293.7
+   ],
+   "raw_text": "851713"
+  },
+  "goods/3/quantity": {
+   "page": 1,
+   "bbox": [
+    547.5,
+    284.8,
+    556.0,
+    293.7
+   ],
+   "raw_text": "50"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    357.3,
+    151.5,
+    366.7
+   ],
+   "raw_text": "09.11.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0010-04-certificate_of_origin.pdf",
+  "photo": "data/documents/export_shipment/FRT-0010-04-certificate_of_origin__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.963694,
+      -0.158093,
+      268.455011
+     ],
+     [
+      -0.223837,
+      1.696166,
+      295.591843
+     ],
+     [
+      -2.4e-05,
+      -0.00016,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "case_id": "KYC-0011",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-08-11",
+ "split": "test",
+ "scenario": "expired_id",
+ "scenario_notes": [
+  {
+   "kind": "expired_id",
+   "intent": "rule_fail",
+   "rule": "identity_not_expired"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "KYC-0011-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0011-01-id_card.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0011-01-id_card__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0011-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0011-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0011-02-utility_bill.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0011-02-utility_bill__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0011-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0011-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement.pdf",
+    "fax": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif"
+   },
+   "gold": "data/gold/KYC-0011-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0011-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Priya Lee OKAFOR"
+     },
+     {
+      "document": "KYC-0011-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Priya Lee Okafor"
+     },
+     {
+      "document": "KYC-0011-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Priya Lee Okafor"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0011-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany"
+     },
+     {
+      "document": "KYC-0011-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany"
+     },
+     {
+      "document": "KYC-0011-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": false
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

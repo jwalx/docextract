@@ -1,0 +1,565 @@
+{
+ "document_id": "LOG-0025-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0025",
+ "slot": "delivery",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN816235",
+  "delivery_date": "2026-07-29",
+  "po_reference": "PO-2026-6944",
+  "supplier_name": "Saffron Packaging Inc.",
+  "recipient_name": "Ironbark Hospitality Corp.",
+  "delivery_address": "80 Station Approach, Omaha, NE 54223, United States",
+  "carrier": "Copperleaf Express Lines Corp.",
+  "line_items": [
+   {
+    "item_code": "SKU-91792",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_ordered": 50,
+    "quantity_delivered": 50,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-57497",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-14258",
+    "description": "LED panel light 600x600",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-64992",
+    "description": "Printer toner, black",
+    "quantity_ordered": 25,
+    "quantity_delivered": 25,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-53366",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-16294",
+    "description": "Label rolls 100x150 mm",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-87407",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_ordered": 25,
+    "quantity_delivered": 25,
+    "unit": "pack"
+   }
+  ],
+  "total_packages": 6,
+  "received_by": "Mateo Jean Kowalczyk"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    431.9,
+    19.2,
+    572.0,
+    30.6
+   ],
+   "raw_text": "Saffron Packaging Inc."
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    95.5,
+    107.3
+   ],
+   "raw_text": "DN816235"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    274.8,
+    107.3
+   ],
+   "raw_text": "07/29/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    465.8,
+    107.3
+   ],
+   "raw_text": "PO-2026-6944"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    179.3,
+    148.3
+   ],
+   "raw_text": "Ironbark Hospitality Corp."
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    127.0,
+    193.0
+   ],
+   "raw_text": "80 Station Approach Omaha NE 54223 United States"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    171.2,
+    504.8,
+    180.0
+   ],
+   "raw_text": "Copperleaf Express Lines Corp."
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.2,
+    90.3,
+    243.0
+   ],
+   "raw_text": "SKU-91792"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    234.2,
+    291.0,
+    243.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    234.2,
+    412.0,
+    243.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    234.2,
+    482.0,
+    243.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    234.2,
+    503.6,
+    243.0
+   ],
+   "raw_text": "box"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.1,
+    90.3,
+    257.9
+   ],
+   "raw_text": "SKU-57497"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    249.1,
+    226.3,
+    257.9
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    249.1,
+    412.0,
+    257.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    249.1,
+    482.0,
+    257.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    249.1,
+    503.6,
+    257.9
+   ],
+   "raw_text": "box"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    263.9,
+    90.3,
+    272.8
+   ],
+   "raw_text": "SKU-14258"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    263.9,
+    217.7,
+    272.8
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    263.9,
+    412.0,
+    272.8
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    263.9,
+    482.0,
+    272.8
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    263.9,
+    508.5,
+    272.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.8,
+    90.3,
+    287.7
+   ],
+   "raw_text": "SKU-64992"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    278.8,
+    194.7,
+    287.7
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    278.8,
+    412.0,
+    287.7
+   ],
+   "raw_text": "25"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    278.8,
+    482.0,
+    287.7
+   ],
+   "raw_text": "25"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    278.8,
+    508.5,
+    287.7
+   ],
+   "raw_text": "each"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.7,
+    90.3,
+    302.5
+   ],
+   "raw_text": "SKU-53366"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    293.7,
+    239.5,
+    302.5
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/4/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    293.7,
+    412.0,
+    302.5
+   ],
+   "raw_text": "2"
+  },
+  "line_items/4/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    293.7,
+    482.0,
+    302.5
+   ],
+   "raw_text": "2"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    293.7,
+    504.0,
+    302.5
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    308.6,
+    90.3,
+    317.4
+   ],
+   "raw_text": "SKU-16294"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    308.6,
+    215.9,
+    317.4
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/5/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    308.6,
+    412.0,
+    317.4
+   ],
+   "raw_text": "12"
+  },
+  "line_items/5/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    308.6,
+    482.0,
+    317.4
+   ],
+   "raw_text": "12"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    308.6,
+    501.4,
+    317.4
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    323.4,
+    90.3,
+    332.3
+   ],
+   "raw_text": "SKU-87407"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    323.4,
+    252.7,
+    332.3
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/6/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    323.4,
+    412.0,
+    332.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    323.4,
+    482.0,
+    332.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    323.4,
+    508.2,
+    332.3
+   ],
+   "raw_text": "pack"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    345.8,
+    130.7,
+    355.2
+   ],
+   "raw_text": "6"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    383.8,
+    296.0,
+    393.2
+   ],
+   "raw_text": "Mateo Jean Kowalczyk"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0025-02-delivery_note.pdf",
+  "photo": "data/documents/supplier_payment/LOG-0025-02-delivery_note__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.103511,
+      0.086087,
+      156.977952
+     ],
+     [
+      0.022385,
+      2.031175,
+      291.064957
+     ],
+     [
+      3.4e-05,
+      6.9e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

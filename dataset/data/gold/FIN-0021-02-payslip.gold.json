@@ -1,0 +1,320 @@
+{
+ "document_id": "FIN-0021-02-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0021",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Starling Retail Group LLC",
+  "employer_address": "117 Maple Avenue, Abu Dhabi PO Box 65007, United Arab Emirates",
+  "employee_name": "Emeka Kumar Lindqvist",
+  "employee_id": "E63064",
+  "pay_period_start": "2026-06-01",
+  "pay_period_end": "2026-06-30",
+  "pay_date": "2026-06-28",
+  "currency": "AED",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 19933.33
+   },
+   {
+    "description": "Overtime",
+    "amount": 433.46
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 4342.24
+   },
+   {
+    "description": "Social insurance",
+    "amount": 1731.92
+   },
+   {
+    "description": "Pension",
+    "amount": 1018.34
+   }
+  ],
+  "gross_pay": 20366.79,
+  "total_deductions": 7092.5,
+  "net_pay": 13274.29,
+  "ytd_gross": 123112.24
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    179.7,
+    82.9
+   ],
+   "raw_text": "Starling Retail Group LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    130.2,
+    118.0
+   ],
+   "raw_text": "117 Maple Avenue Abu Dhabi PO Box 65007 United Arab Emirates"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    551.4,
+    82.0
+   ],
+   "raw_text": "Emeka Kumar Lindqvist"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    487.2,
+    95.0
+   ],
+   "raw_text": "E63064"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.0,
+    108.0
+   ],
+   "raw_text": "28/06/2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    138.7,
+    145.0
+   ],
+   "raw_text": "01/06/2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    150.7,
+    136.2,
+    189.4,
+    145.0
+   ],
+   "raw_text": "30/06/2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    177.2,
+    84.3,
+    186.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    253.0,
+    177.2,
+    287.0,
+    186.0
+   ],
+   "raw_text": "19,933.33"
+  },
+  "earnings/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    192.1,
+    75.1,
+    200.9
+   ],
+   "raw_text": "Overtime"
+  },
+  "earnings/1/amount": {
+   "page": 1,
+   "bbox": [
+    263.6,
+    192.1,
+    287.0,
+    200.9
+   ],
+   "raw_text": "433.46"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    177.2,
+    346.0,
+    186.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    177.2,
+    552.0,
+    186.0
+   ],
+   "raw_text": "4,342.24"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    192.1,
+    363.9,
+    200.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    192.1,
+    552.0,
+    200.9
+   ],
+   "raw_text": "1,731.92"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    206.9,
+    334.9,
+    215.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    206.9,
+    552.0,
+    215.8
+   ],
+   "raw_text": "1,018.34"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    233.3,
+    225.3,
+    290.0,
+    234.7
+   ],
+   "raw_text": "AED 20,366.79"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    502.8,
+    225.3,
+    555.0,
+    234.7
+   ],
+   "raw_text": "AED 7,092.50"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    478.0,
+    249.7,
+    548.0,
+    261.1
+   ],
+   "raw_text": "AED 13,274.29"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    251.7,
+    197.8,
+    260.5
+   ],
+   "raw_text": "AED 123,112.24"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    267.7,
+    107.5,
+    276.5
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0021-02-payslip.pdf",
+  "low_res": "data/documents/loan_application/FIN-0021-02-payslip__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

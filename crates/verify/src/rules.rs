@@ -67,7 +67,9 @@ fn lex(s: &str) -> Result<Vec<Tok>, String> {
             continue;
         }
         let two: String = c[i..(i + 2).min(c.len())].iter().collect();
-        let op2 = ["==", "!=", "<=", ">=", "&&", "||"].into_iter().find(|o| *o == two);
+        let op2 = ["==", "!=", "<=", ">=", "&&", "||"]
+            .into_iter()
+            .find(|o| *o == two);
         if let Some(o) = op2 {
             out.push(Tok::Op(o));
             i += 2;
@@ -128,7 +130,11 @@ impl Parser {
         }
         None
     }
-    fn binary(&mut self, ops: &[&'static str], next: fn(&mut Self) -> Result<Expr, String>) -> Result<Expr, String> {
+    fn binary(
+        &mut self,
+        ops: &[&'static str],
+        next: fn(&mut Self) -> Result<Expr, String>,
+    ) -> Result<Expr, String> {
         let mut l = next(self)?;
         while let Some(op) = self.eat_op(ops) {
             let r = next(self)?;
@@ -204,11 +210,28 @@ impl Parser {
     }
 }
 
-const FUNCTIONS: &[&str] = &["sum", "count", "min", "max", "abs", "round", "exists", "len", "lower", "upper", "d", "days", "all_found"];
+const FUNCTIONS: &[&str] = &[
+    "sum",
+    "count",
+    "min",
+    "max",
+    "abs",
+    "round",
+    "exists",
+    "len",
+    "lower",
+    "upper",
+    "d",
+    "days",
+    "all_found",
+];
 
 /// Parses a rule expression.
 pub fn parse(src: &str) -> Result<Expr, String> {
-    let mut p = Parser { toks: lex(src)?, pos: 0 };
+    let mut p = Parser {
+        toks: lex(src)?,
+        pos: 0,
+    };
     let e = p.or()?;
     if p.pos != p.toks.len() {
         return Err(format!("unexpected trailing input in {src}"));
@@ -254,11 +277,24 @@ impl Eval<'_> {
                 if p.ends_with("[]") {
                     // A list of items: count them as present items.
                     let vals = values_at(self.data, p);
-                    V::List(vals.iter().map(|v| if v.is_null() { V::Missing } else { V::Bool(true) }).collect())
+                    V::List(
+                        vals.iter()
+                            .map(|v| {
+                                if v.is_null() {
+                                    V::Missing
+                                } else {
+                                    V::Bool(true)
+                                }
+                            })
+                            .collect(),
+                    )
                 } else if p.contains("[]") {
                     V::List(values_at(self.data, p).into_iter().map(from_json).collect())
                 } else {
-                    values_at(self.data, p).first().map(|v| from_json(v)).unwrap_or(V::Missing)
+                    values_at(self.data, p)
+                        .first()
+                        .map(|v| from_json(v))
+                        .unwrap_or(V::Missing)
                 }
             }
             Expr::Unary(op, x) => match (*op, self.eval(x)) {
@@ -287,17 +323,30 @@ impl Eval<'_> {
         let vals: Vec<V> = args.iter().map(|a| self.eval(a)).collect();
         let nums = |v: &V| -> Option<Vec<f64>> {
             match v {
-                V::List(l) => l.iter().map(|x| if let V::Num(n) = x { Some(*n) } else { None }).collect(),
+                V::List(l) => l
+                    .iter()
+                    .map(|x| if let V::Num(n) = x { Some(*n) } else { None })
+                    .collect(),
                 V::Num(n) => Some(vec![*n]),
                 _ => None,
             }
         };
         match (f, vals.as_slice()) {
-            ("sum", [v]) => nums(v).map(|n| V::Num(n.iter().sum())).unwrap_or(V::Missing),
-            ("count", [V::List(l)]) => V::Num(l.iter().filter(|x| **x != V::Missing).count() as f64),
+            ("sum", [v]) => nums(v)
+                .map(|n| V::Num(n.iter().sum()))
+                .unwrap_or(V::Missing),
+            ("count", [V::List(l)]) => {
+                V::Num(l.iter().filter(|x| **x != V::Missing).count() as f64)
+            }
             ("count", [V::Missing]) => V::Num(0.0),
-            ("min", [v]) => nums(v).and_then(|n| n.into_iter().reduce(f64::min)).map(V::Num).unwrap_or(V::Missing),
-            ("max", [v]) => nums(v).and_then(|n| n.into_iter().reduce(f64::max)).map(V::Num).unwrap_or(V::Missing),
+            ("min", [v]) => nums(v)
+                .and_then(|n| n.into_iter().reduce(f64::min))
+                .map(V::Num)
+                .unwrap_or(V::Missing),
+            ("max", [v]) => nums(v)
+                .and_then(|n| n.into_iter().reduce(f64::max))
+                .map(V::Num)
+                .unwrap_or(V::Missing),
             ("abs", [V::Num(n)]) => V::Num(n.abs()),
             ("round", [V::Num(n)]) => V::Num(n.round()),
             ("round", [V::Num(n), V::Num(d)]) => {
@@ -308,7 +357,9 @@ impl Eval<'_> {
             ("len", [V::List(l)]) => V::Num(l.len() as f64),
             ("lower", [V::Str(s)]) => V::Str(s.to_lowercase()),
             // d(x): a date as ISO text, so dates compare correctly.
-            ("d", [V::Str(s)]) => as_date(s).map(|d| V::Str(d.to_string())).unwrap_or(V::Missing),
+            ("d", [V::Str(s)]) => as_date(s)
+                .map(|d| V::Str(d.to_string()))
+                .unwrap_or(V::Missing),
             // days(a, b): whole days from a to b.
             ("days", [V::Str(a), V::Str(b)]) => match (as_date(a), as_date(b)) {
                 (Some(x), Some(y)) => V::Num((y - x).num_days() as f64),
@@ -316,7 +367,10 @@ impl Eval<'_> {
             },
             // all_found(xs, ys, tol): every number in xs appears in ys within tol.
             ("all_found", [xs, ys, V::Num(tol)]) => match (nums(xs), list_nums(ys)) {
-                (Some(a), b) if !a.is_empty() => V::Bool(a.iter().all(|x| b.iter().any(|y| (x - y).abs() <= *tol + 1e-9))),
+                (Some(a), b) if !a.is_empty() => V::Bool(
+                    a.iter()
+                        .all(|x| b.iter().any(|y| (x - y).abs() <= *tol + 1e-9)),
+                ),
                 _ => V::Missing,
             },
             ("upper", [V::Str(s)]) => V::Str(s.to_uppercase()),
@@ -364,7 +418,10 @@ fn as_date(s: &str) -> Option<chrono::NaiveDate> {
 /// Numbers in a list, skipping missing entries.
 fn list_nums(v: &V) -> Vec<f64> {
     match v {
-        V::List(l) => l.iter().filter_map(|x| if let V::Num(n) = x { Some(*n) } else { None }).collect(),
+        V::List(l) => l
+            .iter()
+            .filter_map(|x| if let V::Num(n) = x { Some(*n) } else { None })
+            .collect(),
         V::Num(n) => vec![*n],
         _ => vec![],
     }
@@ -383,7 +440,11 @@ pub enum Outcome {
 /// field paths the rule touched.
 pub fn evaluate(rule: &RuleSpec, data: &Value) -> Result<(Outcome, Vec<String>), String> {
     let expr = parse(&rule.expr)?;
-    let mut ev = Eval { data, tol: rule.tolerance.unwrap_or(0.005), fields: vec![] };
+    let mut ev = Eval {
+        data,
+        tol: rule.tolerance.unwrap_or(0.005),
+        fields: vec![],
+    };
     let out = match ev.eval(&expr) {
         V::Bool(true) => Outcome::Passed,
         V::Bool(false) => Outcome::Failed,
@@ -400,7 +461,12 @@ mod tests {
     use serde_json::json;
 
     fn rule(expr: &str) -> RuleSpec {
-        RuleSpec { id: "r".into(), expr: expr.into(), message: None, tolerance: Some(0.01) }
+        RuleSpec {
+            id: "r".into(),
+            expr: expr.into(),
+            message: None,
+            tolerance: Some(0.01),
+        }
     }
 
     #[test]
@@ -410,18 +476,30 @@ mod tests {
             "line_items": [{"amount": 100.0}, {"amount": 20.0}], "iban": null, "account_number": "123"
         });
         let ok = |e: &str| evaluate(&rule(e), &d).unwrap().0;
-        assert_eq!(ok("sum(line_items[].amount) + tax == total"), Outcome::Passed);
+        assert_eq!(
+            ok("sum(line_items[].amount) + tax == total"),
+            Outcome::Passed
+        );
         assert_eq!(ok("sum(line_items[].amount) == total"), Outcome::Failed);
         assert_eq!(ok("due_date >= invoice_date"), Outcome::Passed);
         assert_eq!(ok("count(line_items[]) == 2"), Outcome::Passed);
-        assert_eq!(ok("exists(iban) || exists(account_number)"), Outcome::Passed);
+        assert_eq!(
+            ok("exists(iban) || exists(account_number)"),
+            Outcome::Passed
+        );
         assert_eq!(ok("iban == 'X'"), Outcome::Skipped);
         assert_eq!(ok("round(total / 3, 2) == 43.33"), Outcome::Passed);
-        assert_eq!(ok("!(total < 0) && max(line_items[].amount) == 100"), Outcome::Passed);
+        assert_eq!(
+            ok("!(total < 0) && max(line_items[].amount) == 100"),
+            Outcome::Passed
+        );
         assert_eq!(ok("line_items[0].amount == 100"), Outcome::Passed);
         assert_eq!(ok("days(invoice_date, due_date) == 30"), Outcome::Passed);
         assert_eq!(ok("d(due_date) >= '2025-04-15'"), Outcome::Passed);
-        assert_eq!(ok("all_found(line_items[].amount, line_items[].amount, 0.01)"), Outcome::Passed);
+        assert_eq!(
+            ok("all_found(line_items[].amount, line_items[].amount, 0.01)"),
+            Outcome::Passed
+        );
     }
 
     #[test]

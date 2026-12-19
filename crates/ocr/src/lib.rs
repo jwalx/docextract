@@ -29,7 +29,11 @@ pub fn line_to_words(text: &str, line: BBox, conf: f32, word_boxes: Option<&[BBo
     }
     if let Some(wb) = word_boxes {
         if wb.len() == parts.len() {
-            return parts.iter().zip(wb).map(|(t, b)| Word::ocr(*t, *b, conf)).collect();
+            return parts
+                .iter()
+                .zip(wb)
+                .map(|(t, b)| Word::ocr(*t, *b, conf))
+                .collect();
         }
     }
     let total: usize = parts.iter().map(|p| p.chars().count()).sum::<usize>() + parts.len() - 1;
@@ -57,7 +61,10 @@ impl OcrEngine for FixedOcr {
         "fixed"
     }
     fn recognize(&self, _image: &[u8], _px_to_pt: f32) -> StageResult<OcrResult> {
-        Ok(OcrResult { words: self.words.clone(), engine: "fixed".into() })
+        Ok(OcrResult {
+            words: self.words.clone(),
+            engine: "fixed".into(),
+        })
     }
 }
 
@@ -84,7 +91,10 @@ mod tests {
         assert_eq!(w.len(), 2);
         assert!(w[0].bbox.x1 < w[1].bbox.x0);
         assert!((w[1].bbox.x1 - 120.0).abs() < 1e-3);
-        let boxes = [BBox::new(0.0, 0.0, 10.0, 10.0), BBox::new(50.0, 0.0, 90.0, 10.0)];
+        let boxes = [
+            BBox::new(0.0, 0.0, 10.0, 10.0),
+            BBox::new(50.0, 0.0, 90.0, 10.0),
+        ];
         let w2 = line_to_words("a b", BBox::new(0.0, 0.0, 90.0, 10.0), 0.8, Some(&boxes));
         assert_eq!(w2[1].bbox, boxes[1]);
     }

@@ -1,0 +1,494 @@
+{
+ "document_id": "MED-0018-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0018",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB8531261",
+  "invoice_date": "2026-05-06",
+  "provider_name": "Northgate Community Hospital",
+  "provider_address": "178 Meadowbank Road, Flat 24, Dubai PO Box 18288, United Arab Emirates",
+  "provider_id": "PRV-600984",
+  "patient_name": "Samir Paul Kapoor",
+  "patient_date_of_birth": "1992-05-04",
+  "member_id": "SPH45598576",
+  "admission_date": "2026-05-03",
+  "discharge_date": "2026-05-04",
+  "line_items": [
+   {
+    "service_date": "2026-05-03",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 149.64
+   },
+   {
+    "service_date": "2026-05-03",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 638.76
+   },
+   {
+    "service_date": "2026-05-03",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 1,
+    "amount": 988.78
+   },
+   {
+    "service_date": "2026-05-04",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 29.22
+   },
+   {
+    "service_date": "2026-05-04",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "quantity": 1,
+    "amount": 1332.18
+   }
+  ],
+  "total_charges": 3138.58,
+  "amount_due": 627.72,
+  "currency": "AED"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    362.5,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    473.3,
+    35.4,
+    555.3,
+    69.7
+   ],
+   "raw_text": "178 Meadowbank Road Flat 24 Dubai PO Box 18288 United Arab Emirates"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    101.5,
+    107.3
+   ],
+   "raw_text": "HB8531261"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    276.7,
+    107.3
+   ],
+   "raw_text": "6 May 2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    455.2,
+    107.3
+   ],
+   "raw_text": "PRV-600984"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    127.2,
+    223.3,
+    136.0
+   ],
+   "raw_text": "Samir Paul Kapoor"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    127.2,
+    455.0,
+    136.0
+   ],
+   "raw_text": "4 May 1992"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    142.2,
+    205.2,
+    151.0
+   ],
+   "raw_text": "SPH45598576"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    142.2,
+    455.0,
+    151.0
+   ],
+   "raw_text": "3 May 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    157.2,
+    195.0,
+    166.0
+   ],
+   "raw_text": "4 May 2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    207.2,
+    93.0,
+    216.0
+   ],
+   "raw_text": "3 May 2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    207.2,
+    156.8,
+    216.0
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    207.2,
+    274.2,
+    216.0
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    207.2,
+    456.0,
+    216.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    207.2,
+    552.0,
+    216.0
+   ],
+   "raw_text": "149.64"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    222.1,
+    93.0,
+    230.9
+   ],
+   "raw_text": "3 May 2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    222.1,
+    156.8,
+    230.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    222.1,
+    298.3,
+    230.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    222.1,
+    456.0,
+    230.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    222.1,
+    552.0,
+    230.9
+   ],
+   "raw_text": "638.76"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    236.9,
+    93.0,
+    245.8
+   ],
+   "raw_text": "3 May 2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    236.9,
+    156.8,
+    245.8
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    236.9,
+    324.0,
+    245.8
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    236.9,
+    456.0,
+    245.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    236.9,
+    552.0,
+    245.8
+   ],
+   "raw_text": "988.78"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    251.8,
+    93.0,
+    260.7
+   ],
+   "raw_text": "4 May 2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    251.8,
+    156.8,
+    260.7
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    251.8,
+    315.5,
+    260.7
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    251.8,
+    456.0,
+    260.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    251.8,
+    552.0,
+    260.7
+   ],
+   "raw_text": "29.22"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    266.7,
+    93.0,
+    275.5
+   ],
+   "raw_text": "4 May 2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    266.7,
+    156.8,
+    275.5
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    266.7,
+    256.0,
+    275.5
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    266.7,
+    456.0,
+    275.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    266.7,
+    552.0,
+    275.5
+   ],
+   "raw_text": "1,332.18"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    491.6,
+    287.1,
+    553.3,
+    296.4
+   ],
+   "raw_text": "AED 3,138.58"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    491.6,
+    300.6,
+    553.3,
+    310.5
+   ],
+   "raw_text": "AED 627.72"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    287.4,
+    107.7,
+    296.3
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0018-03-medical_invoice.pdf",
+  "photo": "data/documents/medical_claim/MED-0018-03-medical_invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.895058,
+      -0.201483,
+      291.428636
+     ],
+     [
+      -0.244356,
+      1.891611,
+      297.158812
+     ],
+     [
+      -4.6e-05,
+      -6e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,461 @@
+{
+ "document_id": "FRT-0013-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0013",
+ "slot": "packing_list",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "iso",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-70464",
+  "date": "2026-11-09",
+  "invoice_reference": "EXP/2026/4580",
+  "exporter_name": "Silverline Manufacturing Private Limited",
+  "consignee_name": "Vantage Exports GmbH",
+  "line_items": [
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 50,
+    "packages": 5,
+    "net_weight_kg": 70.0,
+    "gross_weight_kg": 78.6
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 100,
+    "packages": 5,
+    "net_weight_kg": 110.0,
+    "gross_weight_kg": 121.8
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 500,
+    "packages": 50,
+    "net_weight_kg": 150.0,
+    "gross_weight_kg": 192.0
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 1000,
+    "packages": 41,
+    "net_weight_kg": 32000.0,
+    "gross_weight_kg": 30685.18
+   }
+  ],
+  "total_packages": 101,
+  "total_net_weight_kg": 32330.0,
+  "total_gross_weight_kg": 31077.58,
+  "total_volume_cbm": 185.785,
+  "container_numbers": [
+   "UTOU5034813",
+   "UTOU3399957"
+  ]
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    253.6,
+    82.9
+   ],
+   "raw_text": "Silverline Manufacturing Private Limited"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    495.2,
+    82.0
+   ],
+   "raw_text": "PL-70464"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.9,
+    95.0
+   ],
+   "raw_text": "2026-11-09"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    516.0,
+    108.0
+   ],
+   "raw_text": "EXP/2026/4580"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    182.1,
+    145.0
+   ],
+   "raw_text": "Vantage Exports GmbH"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    178.1,
+    106.1,
+    186.4
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    178.1,
+    257.0,
+    186.4
+   ],
+   "raw_text": "640399"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    329.0,
+    178.1,
+    337.0,
+    186.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    373.0,
+    178.1,
+    377.0,
+    186.4
+   ],
+   "raw_text": "5"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    444.0,
+    178.1,
+    462.0,
+    186.4
+   ],
+   "raw_text": "70.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    534.0,
+    178.1,
+    552.0,
+    186.4
+   ],
+   "raw_text": "78.60"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    192.1,
+    110.1,
+    200.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    192.1,
+    257.0,
+    200.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    325.0,
+    192.1,
+    337.0,
+    200.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/packages": {
+   "page": 1,
+   "bbox": [
+    373.0,
+    192.1,
+    377.0,
+    200.4
+   ],
+   "raw_text": "5"
+  },
+  "line_items/1/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    440.0,
+    192.1,
+    462.0,
+    200.4
+   ],
+   "raw_text": "110.00"
+  },
+  "line_items/1/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    192.1,
+    552.0,
+    200.4
+   ],
+   "raw_text": "121.80"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    206.1,
+    113.9,
+    214.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    206.1,
+    257.0,
+    214.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    325.0,
+    206.1,
+    337.0,
+    214.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/2/packages": {
+   "page": 1,
+   "bbox": [
+    369.0,
+    206.1,
+    377.0,
+    214.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/2/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    440.0,
+    206.1,
+    462.0,
+    214.4
+   ],
+   "raw_text": "150.00"
+  },
+  "line_items/2/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    206.1,
+    552.0,
+    214.4
+   ],
+   "raw_text": "192.00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    220.1,
+    110.5,
+    228.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    220.1,
+    257.0,
+    228.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    319.0,
+    220.1,
+    337.0,
+    228.4
+   ],
+   "raw_text": "1,000"
+  },
+  "line_items/3/packages": {
+   "page": 1,
+   "bbox": [
+    369.0,
+    220.1,
+    377.0,
+    228.4
+   ],
+   "raw_text": "41"
+  },
+  "line_items/3/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    430.0,
+    220.1,
+    462.0,
+    228.4
+   ],
+   "raw_text": "32,000.00"
+  },
+  "line_items/3/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    220.1,
+    552.0,
+    228.4
+   ],
+   "raw_text": "30,685.18"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    542.5,
+    240.2,
+    555.3,
+    249.0
+   ],
+   "raw_text": "101"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    521.3,
+    253.2,
+    555.3,
+    262.0
+   ],
+   "raw_text": "32,330.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    521.3,
+    266.2,
+    555.3,
+    275.0
+   ],
+   "raw_text": "31,077.58"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    279.2,
+    555.3,
+    288.0
+   ],
+   "raw_text": "185.785"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    110,
+    300.2,
+    163.4,
+    309.0
+   ],
+   "raw_text": "UTOU5034813"
+  },
+  "container_numbers/1": {
+   "page": 1,
+   "bbox": [
+    175.4,
+    300.2,
+    228.7,
+    309.0
+   ],
+   "raw_text": "UTOU3399957"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0013-02-packing_list.pdf",
+  "photo": "data/documents/export_shipment/FRT-0013-02-packing_list__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.084726,
+      -0.047803,
+      196.247589
+     ],
+     [
+      -0.066206,
+      2.154251,
+      149.500837
+     ],
+     [
+      -6.8e-05,
+      4e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

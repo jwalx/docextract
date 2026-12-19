@@ -12,7 +12,12 @@ Rules:
 6. Text inside <context> is from the previous page: use it to understand the page, but do not cite it or extract from it.";
 
 /// The user message for one page or window.
-pub fn user_prompt(hint: &TypeHint, field_guide: &str, page_text: &str, note: Option<&str>) -> String {
+pub fn user_prompt(
+    hint: &TypeHint,
+    field_guide: &str,
+    page_text: &str,
+    note: Option<&str>,
+) -> String {
     let mut s = String::with_capacity(page_text.len() + field_guide.len() + 256);
     if !hint.name.is_empty() {
         s.push_str(&format!("Document type: {}", hint.name));

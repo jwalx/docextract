@@ -1,0 +1,428 @@
+{
+ "document_id": "MED-0026-05-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0026",
+ "slot": "lab_report",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "lab_name": "Specimen Diagnostics",
+  "patient_name": "Jana Kumar Halvorsen",
+  "patient_date_of_birth": "1959-12-26",
+  "medical_record_number": "MRN2110097",
+  "collection_date": "2026-01-02",
+  "report_date": "2026-01-03",
+  "ordering_physician": "Dr Hana Raman",
+  "results": [
+   {
+    "test_name": "Sodium",
+    "value": 146.9,
+    "unit": "mmol/L",
+    "reference_range": "135 - 145",
+    "flag": "H"
+   },
+   {
+    "test_name": "C-reactive protein",
+    "value": 108.2,
+    "unit": "mg/L",
+    "reference_range": "0 - 5",
+    "flag": "H"
+   },
+   {
+    "test_name": "Potassium",
+    "value": 5.2,
+    "unit": "mmol/L",
+    "reference_range": "3.5 - 5.1",
+    "flag": "H"
+   },
+   {
+    "test_name": "Glucose (fasting)",
+    "value": 8.8,
+    "unit": "mmol/L",
+    "reference_range": "3.9 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "Creatinine",
+    "value": 125.1,
+    "unit": "umol/L",
+    "reference_range": "60 - 110",
+    "flag": "H"
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    201.2,
+    53.1
+   ],
+   "raw_text": "Specimen Diagnostics"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    220.4,
+    80.0
+   ],
+   "raw_text": "Jana Kumar Halvorsen"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    435.4,
+    80.0
+   ],
+   "raw_text": "1959-12-26"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    183.5,
+    96.0
+   ],
+   "raw_text": "MRN2110097"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    453.6,
+    96.0
+   ],
+   "raw_text": "Dr Hana Raman"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    175.4,
+    112.0
+   ],
+   "raw_text": "2026-01-02"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    435.4,
+    112.0
+   ],
+   "raw_text": "2026-01-03"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    75.0,
+    167.0
+   ],
+   "raw_text": "Sodium"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "147"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    319.7,
+    167.0
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    408.9,
+    167.0
+   ],
+   "raw_text": "135 - 145"
+  },
+  "results/0/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    158.2,
+    528.2,
+    167.0
+   ],
+   "raw_text": "H"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    119.7,
+    181.9
+   ],
+   "raw_text": "C-reactive protein"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "108"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    309.3,
+    181.9
+   ],
+   "raw_text": "mg/L"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    387.3,
+    181.9
+   ],
+   "raw_text": "0 - 5"
+  },
+  "results/1/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    173.1,
+    528.2,
+    181.9
+   ],
+   "raw_text": "H"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    86.8,
+    196.8
+   ],
+   "raw_text": "Potassium"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    268.5,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "5.2"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    319.7,
+    196.8
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    403.5,
+    196.8
+   ],
+   "raw_text": "3.5 - 5.1"
+  },
+  "results/2/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    187.9,
+    528.2,
+    196.8
+   ],
+   "raw_text": "H"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    115.3,
+    211.7
+   ],
+   "raw_text": "Glucose (fasting)"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    268.5,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "8.8"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    319.7,
+    211.7
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    403.5,
+    211.7
+   ],
+   "raw_text": "3.9 - 5.6"
+  },
+  "results/3/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    202.8,
+    528.2,
+    211.7
+   ],
+   "raw_text": "H"
+  },
+  "results/4/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.7,
+    86.9,
+    226.5
+   ],
+   "raw_text": "Creatinine"
+  },
+  "results/4/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    217.7,
+    282.0,
+    226.5
+   ],
+   "raw_text": "125"
+  },
+  "results/4/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    217.7,
+    316.8,
+    226.5
+   ],
+   "raw_text": "umol/L"
+  },
+  "results/4/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    217.7,
+    403.5,
+    226.5
+   ],
+   "raw_text": "60 - 110"
+  },
+  "results/4/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    217.7,
+    528.2,
+    226.5
+   ],
+   "raw_text": "H"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0026-05-lab_report.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0026-05-lab_report__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1700,
+    "height": 2200,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

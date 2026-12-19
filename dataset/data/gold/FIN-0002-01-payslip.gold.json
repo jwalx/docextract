@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0002-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0002",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Redwood Construction LLC",
+  "employer_address": "38 Juniper Lane, Unit 9A, Sharjah PO Box 38519, United Arab Emirates",
+  "employee_name": "Nikhil Devi Xu",
+  "employee_id": "E36716",
+  "pay_period_start": "2026-04-01",
+  "pay_period_end": "2026-04-30",
+  "pay_date": "2026-04-28",
+  "currency": "AED",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 32583.33
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 6086.04
+   },
+   {
+    "description": "Social insurance",
+    "amount": 2315.51
+   },
+   {
+    "description": "Pension",
+    "amount": 1629.17
+   }
+  ],
+  "gross_pay": 32583.33,
+  "total_deductions": 10030.72,
+  "net_pay": 22552.61,
+  "ytd_gross": 130333.32
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    421.4,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Redwood Construction LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    490.5,
+    35.4,
+    555.3,
+    69.7
+   ],
+   "raw_text": "38 Juniper Lane Unit 9A Sharjah PO Box 38519 United Arab Emirates"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    100.7,
+    107.3
+   ],
+   "raw_text": "Nikhil Devi Xu"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    245.1,
+    107.3
+   ],
+   "raw_text": "E36716"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    434.3,
+    107.3
+   ],
+   "raw_text": "2026-04-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    125.2,
+    139.7,
+    134.0
+   ],
+   "raw_text": "2026-04-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    125.2,
+    191.3,
+    134.0
+   ],
+   "raw_text": "2026-04-30"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    166.2,
+    84.3,
+    175.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    253.0,
+    166.2,
+    287.0,
+    175.0
+   ],
+   "raw_text": "32,583.33"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    166.2,
+    346.0,
+    175.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    166.2,
+    552.0,
+    175.0
+   ],
+   "raw_text": "6,086.04"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    181.1,
+    363.9,
+    189.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    181.1,
+    552.0,
+    189.9
+   ],
+   "raw_text": "2,315.51"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    195.9,
+    334.9,
+    204.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    195.9,
+    552.0,
+    204.8
+   ],
+   "raw_text": "1,629.17"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    233.3,
+    214.3,
+    290.0,
+    223.7
+   ],
+   "raw_text": "AED 32,583.33"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    498.3,
+    214.3,
+    555.0,
+    223.7
+   ],
+   "raw_text": "AED 10,030.72"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    478.0,
+    238.7,
+    548.0,
+    250.1
+   ],
+   "raw_text": "AED 22,552.61"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    240.7,
+    197.8,
+    249.5
+   ],
+   "raw_text": "AED 130,333.32"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    256.7,
+    107.5,
+    265.5
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0002-01-payslip.pdf",
+  "skew": "data/documents/loan_application/FIN-0002-01-payslip__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1754,
+    "height": 2409,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.775206,
+      0.119514,
+      0.447918
+     ],
+     [
+      -0.119514,
+      2.775206,
+      71.664753
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

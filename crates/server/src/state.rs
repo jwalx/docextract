@@ -88,6 +88,10 @@ pub struct AppState {
 
 impl AppState {
     pub fn case_lock(&self, id: &str) -> Arc<tokio::sync::Mutex<()>> {
-        self.case_locks.lock().entry(id.to_string()).or_default().clone()
+        self.case_locks
+            .lock()
+            .entry(id.to_string())
+            .or_default()
+            .clone()
     }
 }

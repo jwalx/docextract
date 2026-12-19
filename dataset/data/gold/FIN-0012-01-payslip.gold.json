@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0012-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0012",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Meridian Construction Ltd",
+  "employer_address": "120 Cedar Crescent, Flat 40, Leeds ZX5 6EH, United Kingdom",
+  "employee_name": "Yusuf Paul Bergström",
+  "employee_id": "E37598",
+  "pay_period_start": "2025-11-01",
+  "pay_period_end": "2025-11-30",
+  "pay_date": "2025-11-28",
+  "currency": "GBP",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 6500.0
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 971.5
+   },
+   {
+    "description": "Social insurance",
+    "amount": 472.21
+   },
+   {
+    "description": "Pension",
+    "amount": 325.0
+   }
+  ],
+  "gross_pay": 6500.0,
+  "total_deductions": 1768.71,
+  "net_pay": 4731.29,
+  "ytd_gross": 71500.0
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    203.3,
+    59.4
+   ],
+   "raw_text": "Meridian Construction Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    107.0,
+    107.0
+   ],
+   "raw_text": "120 Cedar Crescent Flat 40 Leeds ZX5 6EH United Kingdom"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    479.3,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Yusuf Paul Bergström"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    528.8,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E37598"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    510.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "28 Nov 2025"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    140.1,
+    135.0
+   ],
+   "raw_text": "1 Nov 2025"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    152.1,
+    126.2,
+    196.5,
+    135.0
+   ],
+   "raw_text": "30 Nov 2025"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    84.3,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    257.2,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "6,500.00"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.0,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "971.50"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.9,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "472.21"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    334.9,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "325.00"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    238.7,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "GBP 6,500.00"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    503.7,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "GBP 1,768.71"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    484.1,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "GBP 4,731.29"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    192.7,
+    250.5
+   ],
+   "raw_text": "GBP 71,500.00"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    106.5,
+    266.5
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0012-01-payslip.pdf",
+  "noisy": "data/documents/loan_application/FIN-0012-01-payslip__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1684,
+    "height": 2361,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77756,
+      -0.03478,
+      29.707776
+     ],
+     [
+      0.03478,
+      2.77756,
+      0.737061
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

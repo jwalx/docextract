@@ -1,0 +1,379 @@
+{
+ "document_id": "FRT-0012-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0012",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/7000",
+  "invoice_date": "2026-04-01",
+  "exporter_name": "Pinecone Electronics Pte Ltd",
+  "exporter_address": "152 Harbour View Road, Singapore 626739, Singapore",
+  "exporter_tax_id": "200589112Z",
+  "consignee_name": "Copperleaf Exports PLC",
+  "consignee_address": "40 Willow Terrace, Leeds XY3 1SF, United Kingdom",
+  "country_of_origin": "Singapore",
+  "incoterm": "CFR",
+  "port_of_loading": "Singapore (SGSIN)",
+  "port_of_discharge": "Felixstowe (GBFXT)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 200,
+    "unit": "PCS",
+    "unit_price": 7.4,
+    "amount": 1480.0
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 240,
+    "unit": "PCS",
+    "unit_price": 2.79,
+    "amount": 669.6
+   }
+  ],
+  "total_amount": 2149.6,
+  "total_packages": 16,
+  "net_weight_kg": 86.0,
+  "gross_weight_kg": 102.48
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    177.8,
+    78.0
+   ],
+   "raw_text": "Pinecone Electronics Pte Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    142.0,
+    109.5
+   ],
+   "raw_text": "152 Harbour View Road Singapore 626739 Singapore"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    122.1,
+    119.8
+   ],
+   "raw_text": "200589112Z"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/7000"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.8,
+    77.7
+   ],
+   "raw_text": "2026-04-01"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    319.4,
+    116.7
+   ],
+   "raw_text": "CFR"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.7,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    153.6,
+    156.0
+   ],
+   "raw_text": "Copperleaf Exports PLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    117.4,
+    187.5
+   ],
+   "raw_text": "40 Willow Terrace Leeds XY3 1SF United Kingdom"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    375.7,
+    154.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    379.4,
+    177.7
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    342.2,
+    201.1
+   ],
+   "raw_text": "Singapore"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    97.2,
+    241.4
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "830140"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "7.40"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "1,480.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    125.2,
+    255.4
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    259.5,
+    255.4
+   ],
+   "raw_text": "690912"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    352.5,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "2.79"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "669.60"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    499.0,
+    264.0,
+    555.3,
+    274.4
+   ],
+   "raw_text": "$2,149.60"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    287.2,
+    141.8,
+    296.0
+   ],
+   "raw_text": "16"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    300.2,
+    155.3,
+    309.0
+   ],
+   "raw_text": "86.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    313.2,
+    160.7,
+    322.0
+   ],
+   "raw_text": "102.48"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0012-01-commercial_invoice.pdf",
+  "photo": "data/documents/export_shipment/FRT-0012-01-commercial_invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.075485,
+      0.0003,
+      170.817558
+     ],
+     [
+      -0.028628,
+      2.173314,
+      287.533226
+     ],
+     [
+      -3.8e-05,
+      6.3e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

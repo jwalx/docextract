@@ -1,0 +1,1174 @@
+{
+ "document_id": "FIN-0020-04-bank_statement",
+ "doc_type": "bank_statement",
+ "label": "bank_statement",
+ "workflow": "loan_application",
+ "case_id": "FIN-0020",
+ "slot": "bank_statement",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bank_name": "Northgate Mutual Bank",
+  "account_holder_name": "Uma Paul Santos",
+  "account_holder_address": "163 Maple Avenue, Unit 3A, Freiburg 70943, Germany",
+  "account_number": "GB81SPEC87357713006145",
+  "currency": "EUR",
+  "statement_period_start": "2026-02-01",
+  "statement_period_end": "2026-05-05",
+  "opening_balance": 4348.6,
+  "closing_balance": 19675.53,
+  "total_credits": 19657.08,
+  "total_debits": 4330.15,
+  "transactions": [
+   {
+    "date": "2026-02-02",
+    "description": "STANDING ORDER RENT",
+    "debit": 1251.25,
+    "credit": null,
+    "balance": 3097.35
+   },
+   {
+    "date": "2026-02-11",
+    "description": "REFUND ONLINE STORE",
+    "debit": null,
+    "credit": 121.52,
+    "balance": 3218.87
+   },
+   {
+    "date": "2026-02-17",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 279.56,
+    "credit": null,
+    "balance": 2939.31
+   },
+   {
+    "date": "2026-02-20",
+    "description": "DIRECT DEBIT ENERGY",
+    "debit": 227.29,
+    "credit": null,
+    "balance": 2712.02
+   },
+   {
+    "date": "2026-02-24",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 167.81,
+    "credit": null,
+    "balance": 2544.21
+   },
+   {
+    "date": "2026-02-28",
+    "description": "SALARY IRONBARK ANALYTICS AG",
+    "debit": null,
+    "credit": 6882.8,
+    "balance": 9427.01
+   },
+   {
+    "date": "2026-03-01",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 171.7,
+    "credit": null,
+    "balance": 9255.31
+   },
+   {
+    "date": "2026-03-05",
+    "description": "ONLINE PAYMENT REF",
+    "debit": 192.82,
+    "credit": null,
+    "balance": 9062.49
+   },
+   {
+    "date": "2026-03-07",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 102.88,
+    "credit": null,
+    "balance": 8959.61
+   },
+   {
+    "date": "2026-03-08",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 363.96,
+    "credit": null,
+    "balance": 8595.65
+   },
+   {
+    "date": "2026-03-09",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 95.38,
+    "balance": 8691.03
+   },
+   {
+    "date": "2026-03-12",
+    "description": "CARD PAYMENT BOOKSHOP",
+    "debit": 194.43,
+    "credit": null,
+    "balance": 8496.6
+   },
+   {
+    "date": "2026-03-27",
+    "description": "CARD PAYMENT CAFE",
+    "debit": 418.6,
+    "credit": null,
+    "balance": 8078.0
+   },
+   {
+    "date": "2026-03-28",
+    "description": "SALARY IRONBARK ANALYTICS AG",
+    "debit": null,
+    "credit": 6220.35,
+    "balance": 14298.35
+   },
+   {
+    "date": "2026-03-31",
+    "description": "ONLINE PAYMENT REF",
+    "debit": 196.01,
+    "credit": null,
+    "balance": 14102.34
+   },
+   {
+    "date": "2026-04-12",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 311.71,
+    "credit": null,
+    "balance": 13790.63
+   },
+   {
+    "date": "2026-04-15",
+    "description": "DIRECT DEBIT ENERGY",
+    "debit": 195.38,
+    "credit": null,
+    "balance": 13595.25
+   },
+   {
+    "date": "2026-04-21",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 172.51,
+    "balance": 13767.76
+   },
+   {
+    "date": "2026-04-28",
+    "description": "SALARY IRONBARK ANALYTICS AG",
+    "debit": null,
+    "credit": 6132.65,
+    "balance": 19900.41
+   },
+   {
+    "date": "2026-04-30",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 256.75,
+    "credit": null,
+    "balance": 19643.66
+   },
+   {
+    "date": "2026-05-05",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 31.87,
+    "balance": 19675.53
+   }
+  ]
+ },
+ "schema": "schemas/bank_statement.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bank_statement"
+  }
+ ],
+ "fields": {
+  "bank_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    38.0,
+    194.2,
+    53.6
+   ],
+   "raw_text": "Northgate Mutual Bank"
+  },
+  "account_holder_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    82.4,
+    109.7,
+    92.3
+   ],
+   "raw_text": "Uma Paul Santos"
+  },
+  "account_holder_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    95.2,
+    105.1,
+    137.0
+   ],
+   "raw_text": "163 Maple Avenue Unit 3A Freiburg 70943 Germany"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    455.2,
+    85.2,
+    555.3,
+    94.0
+   ],
+   "raw_text": "GB81SPEC87357713006145"
+  },
+  "statement_period_start": {
+   "page": 1,
+   "bbox": [
+    517.0,
+    98.2,
+    555.3,
+    107.0
+   ],
+   "raw_text": "1 Feb 2026"
+  },
+  "statement_period_end": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    111.2,
+    555.3,
+    120.0
+   ],
+   "raw_text": "5 May 2026"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    538.3,
+    124.2,
+    555.3,
+    133.0
+   ],
+   "raw_text": "EUR"
+  },
+  "opening_balance": {
+   "page": 1,
+   "bbox": [
+    48.0,
+    174.8,
+    100.8,
+    184.2
+   ],
+   "raw_text": "4.348,60 EUR"
+  },
+  "total_credits": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    174.8,
+    230.1,
+    184.2
+   ],
+   "raw_text": "19.657,08 EUR"
+  },
+  "total_debits": {
+   "page": 1,
+   "bbox": [
+    297.6,
+    174.8,
+    350.4,
+    184.2
+   ],
+   "raw_text": "4.330,15 EUR"
+  },
+  "closing_balance": {
+   "page": 1,
+   "bbox": [
+    422.5,
+    174.8,
+    479.7,
+    184.2
+   ],
+   "raw_text": "19.675,53 EUR"
+  },
+  "transactions/0/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.1,
+    79.0,
+    227.4
+   ],
+   "raw_text": "2 Feb 2026"
+  },
+  "transactions/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    219.1,
+    205.9,
+    227.4
+   ],
+   "raw_text": "STANDING ORDER RENT"
+  },
+  "transactions/0/debit": {
+   "page": 1,
+   "bbox": [
+    369.0,
+    219.1,
+    397.0,
+    227.4
+   ],
+   "raw_text": "1.251,25"
+  },
+  "transactions/0/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    219.1,
+    552.0,
+    227.4
+   ],
+   "raw_text": "3.097,35"
+  },
+  "transactions/1/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    233.1,
+    83.0,
+    241.4
+   ],
+   "raw_text": "11 Feb 2026"
+  },
+  "transactions/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    233.1,
+    204.1,
+    241.4
+   ],
+   "raw_text": "REFUND ONLINE STORE"
+  },
+  "transactions/1/credit": {
+   "page": 1,
+   "bbox": [
+    450.0,
+    233.1,
+    472.0,
+    241.4
+   ],
+   "raw_text": "121,52"
+  },
+  "transactions/1/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    233.1,
+    552.0,
+    241.4
+   ],
+   "raw_text": "3.218,87"
+  },
+  "transactions/2/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.1,
+    83.0,
+    255.4
+   ],
+   "raw_text": "17 Feb 2026"
+  },
+  "transactions/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    247.1,
+    210.3,
+    255.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/2/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    247.1,
+    397.0,
+    255.4
+   ],
+   "raw_text": "279,56"
+  },
+  "transactions/2/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    247.1,
+    552.0,
+    255.4
+   ],
+   "raw_text": "2.939,31"
+  },
+  "transactions/3/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    261.1,
+    83.0,
+    269.4
+   ],
+   "raw_text": "20 Feb 2026"
+  },
+  "transactions/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    261.1,
+    201.9,
+    269.4
+   ],
+   "raw_text": "DIRECT DEBIT ENERGY"
+  },
+  "transactions/3/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    261.1,
+    397.0,
+    269.4
+   ],
+   "raw_text": "227,29"
+  },
+  "transactions/3/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    261.1,
+    552.0,
+    269.4
+   ],
+   "raw_text": "2.712,02"
+  },
+  "transactions/4/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.1,
+    83.0,
+    283.4
+   ],
+   "raw_text": "24 Feb 2026"
+  },
+  "transactions/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    275.1,
+    210.3,
+    283.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/4/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    275.1,
+    397.0,
+    283.4
+   ],
+   "raw_text": "167,81"
+  },
+  "transactions/4/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    275.1,
+    552.0,
+    283.4
+   ],
+   "raw_text": "2.544,21"
+  },
+  "transactions/5/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.1,
+    83.0,
+    297.4
+   ],
+   "raw_text": "28 Feb 2026"
+  },
+  "transactions/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    289.1,
+    249.7,
+    297.4
+   ],
+   "raw_text": "SALARY IRONBARK ANALYTICS AG"
+  },
+  "transactions/5/credit": {
+   "page": 1,
+   "bbox": [
+    444.0,
+    289.1,
+    472.0,
+    297.4
+   ],
+   "raw_text": "6.882,80"
+  },
+  "transactions/5/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    289.1,
+    552.0,
+    297.4
+   ],
+   "raw_text": "9.427,01"
+  },
+  "transactions/6/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    303.1,
+    80.3,
+    311.4
+   ],
+   "raw_text": "1 Mar 2026"
+  },
+  "transactions/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    303.1,
+    223.2,
+    311.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/6/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    303.1,
+    397.0,
+    311.4
+   ],
+   "raw_text": "171,70"
+  },
+  "transactions/6/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    303.1,
+    552.0,
+    311.4
+   ],
+   "raw_text": "9.255,31"
+  },
+  "transactions/7/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    317.1,
+    80.3,
+    325.4
+   ],
+   "raw_text": "5 Mar 2026"
+  },
+  "transactions/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    317.1,
+    200.1,
+    325.4
+   ],
+   "raw_text": "ONLINE PAYMENT REF"
+  },
+  "transactions/7/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    317.1,
+    397.0,
+    325.4
+   ],
+   "raw_text": "192,82"
+  },
+  "transactions/7/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    317.1,
+    552.0,
+    325.4
+   ],
+   "raw_text": "9.062,49"
+  },
+  "transactions/8/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    331.1,
+    80.3,
+    339.4
+   ],
+   "raw_text": "7 Mar 2026"
+  },
+  "transactions/8/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    331.1,
+    210.3,
+    339.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/8/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    331.1,
+    397.0,
+    339.4
+   ],
+   "raw_text": "102,88"
+  },
+  "transactions/8/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    331.1,
+    552.0,
+    339.4
+   ],
+   "raw_text": "8.959,61"
+  },
+  "transactions/9/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    345.1,
+    80.3,
+    353.4
+   ],
+   "raw_text": "8 Mar 2026"
+  },
+  "transactions/9/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    345.1,
+    203.2,
+    353.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/9/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    345.1,
+    397.0,
+    353.4
+   ],
+   "raw_text": "363,96"
+  },
+  "transactions/9/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    345.1,
+    552.0,
+    353.4
+   ],
+   "raw_text": "8.595,65"
+  },
+  "transactions/10/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    359.1,
+    80.3,
+    367.4
+   ],
+   "raw_text": "9 Mar 2026"
+  },
+  "transactions/10/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    359.1,
+    210.6,
+    367.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/10/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    359.1,
+    472.0,
+    367.4
+   ],
+   "raw_text": "95,38"
+  },
+  "transactions/10/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    359.1,
+    552.0,
+    367.4
+   ],
+   "raw_text": "8.691,03"
+  },
+  "transactions/11/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    373.1,
+    84.3,
+    381.4
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "transactions/11/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    373.1,
+    221.0,
+    381.4
+   ],
+   "raw_text": "CARD PAYMENT BOOKSHOP"
+  },
+  "transactions/11/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    373.1,
+    397.0,
+    381.4
+   ],
+   "raw_text": "194,43"
+  },
+  "transactions/11/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    373.1,
+    552.0,
+    381.4
+   ],
+   "raw_text": "8.496,60"
+  },
+  "transactions/12/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    387.1,
+    84.3,
+    395.4
+   ],
+   "raw_text": "27 Mar 2026"
+  },
+  "transactions/12/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    387.1,
+    198.3,
+    395.4
+   ],
+   "raw_text": "CARD PAYMENT CAFE"
+  },
+  "transactions/12/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    387.1,
+    397.0,
+    395.4
+   ],
+   "raw_text": "418,60"
+  },
+  "transactions/12/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    387.1,
+    552.0,
+    395.4
+   ],
+   "raw_text": "8.078,00"
+  },
+  "transactions/13/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    401.1,
+    84.3,
+    409.4
+   ],
+   "raw_text": "28 Mar 2026"
+  },
+  "transactions/13/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    401.1,
+    249.7,
+    409.4
+   ],
+   "raw_text": "SALARY IRONBARK ANALYTICS AG"
+  },
+  "transactions/13/credit": {
+   "page": 1,
+   "bbox": [
+    444.0,
+    401.1,
+    472.0,
+    409.4
+   ],
+   "raw_text": "6.220,35"
+  },
+  "transactions/13/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    401.1,
+    552.0,
+    409.4
+   ],
+   "raw_text": "14.298,35"
+  },
+  "transactions/14/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    415.1,
+    84.3,
+    423.4
+   ],
+   "raw_text": "31 Mar 2026"
+  },
+  "transactions/14/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    415.1,
+    200.1,
+    423.4
+   ],
+   "raw_text": "ONLINE PAYMENT REF"
+  },
+  "transactions/14/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    415.1,
+    397.0,
+    423.4
+   ],
+   "raw_text": "196,01"
+  },
+  "transactions/14/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    415.1,
+    552.0,
+    423.4
+   ],
+   "raw_text": "14.102,34"
+  },
+  "transactions/15/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    429.1,
+    83.4,
+    437.4
+   ],
+   "raw_text": "12 Apr 2026"
+  },
+  "transactions/15/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    429.1,
+    210.3,
+    437.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/15/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    429.1,
+    397.0,
+    437.4
+   ],
+   "raw_text": "311,71"
+  },
+  "transactions/15/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    429.1,
+    552.0,
+    437.4
+   ],
+   "raw_text": "13.790,63"
+  },
+  "transactions/16/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    443.1,
+    83.4,
+    451.4
+   ],
+   "raw_text": "15 Apr 2026"
+  },
+  "transactions/16/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    443.1,
+    201.9,
+    451.4
+   ],
+   "raw_text": "DIRECT DEBIT ENERGY"
+  },
+  "transactions/16/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    443.1,
+    397.0,
+    451.4
+   ],
+   "raw_text": "195,38"
+  },
+  "transactions/16/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    443.1,
+    552.0,
+    451.4
+   ],
+   "raw_text": "13.595,25"
+  },
+  "transactions/17/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    457.1,
+    83.4,
+    465.4
+   ],
+   "raw_text": "21 Apr 2026"
+  },
+  "transactions/17/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    457.1,
+    210.6,
+    465.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/17/credit": {
+   "page": 1,
+   "bbox": [
+    450.0,
+    457.1,
+    472.0,
+    465.4
+   ],
+   "raw_text": "172,51"
+  },
+  "transactions/17/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    457.1,
+    552.0,
+    465.4
+   ],
+   "raw_text": "13.767,76"
+  },
+  "transactions/18/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    471.1,
+    83.4,
+    479.4
+   ],
+   "raw_text": "28 Apr 2026"
+  },
+  "transactions/18/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    471.1,
+    249.7,
+    479.4
+   ],
+   "raw_text": "SALARY IRONBARK ANALYTICS AG"
+  },
+  "transactions/18/credit": {
+   "page": 1,
+   "bbox": [
+    444.0,
+    471.1,
+    472.0,
+    479.4
+   ],
+   "raw_text": "6.132,65"
+  },
+  "transactions/18/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    471.1,
+    552.0,
+    479.4
+   ],
+   "raw_text": "19.900,41"
+  },
+  "transactions/19/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    485.1,
+    83.4,
+    493.4
+   ],
+   "raw_text": "30 Apr 2026"
+  },
+  "transactions/19/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    485.1,
+    203.2,
+    493.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/19/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    485.1,
+    397.0,
+    493.4
+   ],
+   "raw_text": "256,75"
+  },
+  "transactions/19/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    485.1,
+    552.0,
+    493.4
+   ],
+   "raw_text": "19.643,66"
+  },
+  "transactions/20/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    499.1,
+    81.7,
+    507.4
+   ],
+   "raw_text": "5 May 2026"
+  },
+  "transactions/20/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    499.1,
+    210.6,
+    507.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/20/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    499.1,
+    472.0,
+    507.4
+   ],
+   "raw_text": "31,87"
+  },
+  "transactions/20/balance": {
+   "page": 1,
+   "bbox": [
+    520.0,
+    499.1,
+    552.0,
+    507.4
+   ],
+   "raw_text": "19.675,53"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0020-04-bank_statement.pdf",
+  "skew": "data/documents/loan_application/FIN-0020-04-bank_statement__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1768,
+    "height": 2419,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.774378,
+      0.137386,
+      0.169921
+     ],
+     [
+      -0.137386,
+      2.774378,
+      82.333801
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

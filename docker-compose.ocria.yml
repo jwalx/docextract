@@ -1,0 +1,16 @@
+# Optional: use LlamaIndex OCRia as the vision model instead of Qwen3-VL.
+# OCRia's licence requires a commercial agreement with LlamaIndex for
+# document-extraction products, whatever your revenue. Check before enabling.
+#   docker compose -f docker-compose.yml -f docker-compose.ocria.yml up -d
+services:
+  api:
+    environment:
+      DX_MODEL_SET: ocria
+      DX_OCRIA_URL: http://ocria:8080
+  ocria:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      -m /models/ocria/model.gguf --mmproj /models/ocria/mmproj.gguf --host 0.0.0.0 --port 8080
+      --ctx-size 8192 --parallel 1 --threads ${VLM_THREADS:-4} --jinja
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped

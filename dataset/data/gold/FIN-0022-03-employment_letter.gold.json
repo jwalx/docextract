@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0022-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0022",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Northwind Hospitality GmbH",
+  "employer_address": "204 Riverside Walk, Unit 9A, Kassel 95834, Germany",
+  "letter_date": "2026-07-10",
+  "employee_name": "Kavya Devi Rossi",
+  "job_title": "Project Coordinator",
+  "employment_start_date": "2025-04-24",
+  "employment_type": "fixed-term",
+  "annual_salary": 44800.0,
+  "currency": "EUR",
+  "signatory_name": "Goran Coulibaly",
+  "signatory_title": "Payroll Officer"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    232.5,
+    59.6
+   ],
+   "raw_text": "Northwind Hospitality GmbH"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    112.0,
+    107.2
+   ],
+   "raw_text": "204 Riverside Walk Unit 9A Kassel 95834 Germany"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    89.0,
+    148.5
+   ],
+   "raw_text": "10 Jul 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    220.2,
+    202.5
+   ],
+   "raw_text": "Kavya Devi Rossi"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    461.7,
+    191.6,
+    544.8,
+    202.5
+   ],
+   "raw_text": "Project Coordinator"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    206.5,
+    119.9,
+    217.4
+   ],
+   "raw_text": "24 Apr 2025."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    206.2,
+    206.5,
+    250.5,
+    217.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    411.5,
+    206.5,
+    479.7,
+    217.4
+   ],
+   "raw_text": "EUR 44,800.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    115.6,
+    364.2
+   ],
+   "raw_text": "Goran Coulibaly"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    103.3,
+    378.2
+   ],
+   "raw_text": "Payroll Officer"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0022-03-employment_letter.pdf",
+  "skew": "data/documents/loan_application/FIN-0022-03-employment_letter__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1852,
+    "height": 2475,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.767313,
+      -0.240885,
+      203.532855
+     ],
+     [
+      0.240885,
+      2.767313,
+      0.689394
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

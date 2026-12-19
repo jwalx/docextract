@@ -25,7 +25,10 @@ impl FlagStatus {
         }
     }
     pub fn is_issue(self) -> bool {
-        matches!(self, FlagStatus::Mismatch | FlagStatus::Missing | FlagStatus::NotComparable)
+        matches!(
+            self,
+            FlagStatus::Mismatch | FlagStatus::Missing | FlagStatus::NotComparable
+        )
     }
 }
 

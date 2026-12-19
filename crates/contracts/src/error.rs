@@ -23,7 +23,10 @@ pub enum StageError {
 impl StageError {
     /// Whether a retry may help.
     pub fn is_retryable(&self) -> bool {
-        matches!(self, StageError::ModelUnavailable(_) | StageError::Timeout(_) | StageError::InvalidOutput(_))
+        matches!(
+            self,
+            StageError::ModelUnavailable(_) | StageError::Timeout(_) | StageError::InvalidOutput(_)
+        )
     }
 
     pub fn code(&self) -> &'static str {

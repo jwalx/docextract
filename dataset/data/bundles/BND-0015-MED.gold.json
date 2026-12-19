@@ -1,0 +1,63 @@
+{
+ "bundle_id": "BND-0015-MED",
+ "workflow": "medical_claim",
+ "case_id": "MED-0015",
+ "split": "test",
+ "pages": 4,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "insurance_card",
+   "doc_id": "MED-0015-01-insurance_card",
+   "true_type": "insurance_card"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "claim_form",
+   "doc_id": "MED-0015-02-claim_form",
+   "true_type": "claim_form"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "label": "medical_invoice",
+   "doc_id": "MED-0015-03-medical_invoice",
+   "true_type": "medical_invoice"
+  },
+  {
+   "pages": [
+    4
+   ],
+   "label": "lab_report",
+   "doc_id": "MED-0015-04-lab_report",
+   "true_type": "lab_report"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  },
+  {
+   "page": 2,
+   "label": "claim_form"
+  },
+  {
+   "page": 3,
+   "label": "medical_invoice"
+  },
+  {
+   "page": 4,
+   "label": "lab_report"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0015-MED.pdf",
+  "skew": "data/bundles/BND-0015-MED__skew.pdf"
+ }
+}

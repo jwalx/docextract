@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0007-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0007",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "998-88679275",
+  "shipper_name": "Riverstone Apparel FZE",
+  "shipper_address": "89 Old Mill Street, Unit 3A, Sharjah PO Box 87438, United Arab Emirates",
+  "consignee_name": "Tidewater Electronics Corp.",
+  "consignee_address": "13 Lighthouse Close, Unit 2A, Tucson, AZ 10081, United States",
+  "issuing_carrier": "Specimen Airways Cargo",
+  "airport_of_departure": "Dubai (DXB)",
+  "airport_of_destination": "Mumbai (BOM)",
+  "flight_number": "VA535",
+  "flight_date": "2026-01-12",
+  "total_pieces": 144,
+  "gross_weight_kg": 2963.5,
+  "chargeable_weight_kg": 3519.5,
+  "nature_of_goods": "Laptop computers, 14 inch, Folding cartons, corrugated",
+  "date_of_issue": "2026-01-11"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    143.0,
+    43.4
+   ],
+   "raw_text": "998-88679275"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    147.8,
+    84.0
+   ],
+   "raw_text": "Riverstone Apparel FZE"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    124.9,
+    124.4
+   ],
+   "raw_text": "89 Old Mill Street Unit 3A Sharjah PO Box 87438 United Arab Emirates"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    426.2,
+    84.9
+   ],
+   "raw_text": "Specimen Airways Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    167.4,
+    150.0
+   ],
+   "raw_text": "Tidewater Electronics Corp."
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    116.1,
+    200.4
+   ],
+   "raw_text": "13 Lighthouse Close Unit 2A Tucson AZ 10081 United States"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    83.3,
+    214.4
+   ],
+   "raw_text": "Dubai (DXB)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    227.3,
+    214.4
+   ],
+   "raw_text": "Mumbai (BOM)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    327.9,
+    214.4
+   ],
+   "raw_text": "VA535"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    483.4,
+    214.4
+   ],
+   "raw_text": "12 Jan 2026"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    51.2,
+    252.0
+   ],
+   "raw_text": "144"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    147.7,
+    252.0
+   ],
+   "raw_text": "2,963.5"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    238.7,
+    252.0
+   ],
+   "raw_text": "3,519.5"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    539.8,
+    252.0
+   ],
+   "raw_text": "Laptop computers, 14 inch, Folding cartons, corrugated"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    88.0,
+    357.7
+   ],
+   "raw_text": "11 Jan 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0007-03-air_waybill.pdf",
+  "skew": "data/documents/export_shipment/FRT-0007-03-air_waybill__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1824,
+    "height": 2455,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.770182,
+      -0.205277,
+      173.687141
+     ],
+     [
+      0.205277,
+      2.770182,
+      0.082641
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

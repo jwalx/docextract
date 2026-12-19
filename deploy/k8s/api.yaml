@@ -1,0 +1,38 @@
+# Several API nodes sharing one PostgreSQL job queue (FOR UPDATE SKIP LOCKED).
+# The llama.cpp model servers are separate Deployments (see models.yaml).
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: docextract-api}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: docextract-api}}
+  template:
+    metadata: {labels: {app: docextract-api}}
+    spec:
+      containers:
+        - name: api
+          image: docextract:latest
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: DX_DATABASE_URL, valueFrom: {secretKeyRef: {name: docextract, key: database-url}}}
+            - {name: DX_API_KEYS, valueFrom: {secretKeyRef: {name: docextract, key: api-keys}}}
+            - {name: DX_LLM_URL, value: "http://docextract-llm:8080"}
+            - {name: DX_VLM_URL, value: "http://docextract-vlm:8080"}
+            - {name: DX_EMBED_URL, value: "http://docextract-embed:8080"}
+            - {name: DX_WORKERS, value: "4"}
+          readinessProbe: {httpGet: {path: /readyz, port: 8000}, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /healthz, port: 8000}, periodSeconds: 20}
+          resources:
+            requests: {cpu: "2", memory: 2Gi}
+            limits: {memory: 4Gi}
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}]
+      volumes:
+        - name: models
+          persistentVolumeClaim: {claimName: docextract-models}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: docextract-api}
+spec:
+  selector: {app: docextract-api}
+  ports: [{port: 80, targetPort: 8000}]

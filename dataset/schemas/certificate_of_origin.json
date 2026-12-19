@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/certificate_of_origin.json",
+  "title": "Certificate of origin",
+  "type": "object",
+  "properties": {
+    "certificate_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Certificate number"
+    },
+    "exporter_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exporter"
+    },
+    "exporter_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exporter address"
+    },
+    "consignee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee"
+    },
+    "consignee_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee address"
+    },
+    "country_of_origin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Country of origin"
+    },
+    "transport_details": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Means of transport and route"
+    },
+    "invoice_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice number"
+    },
+    "goods": {
+      "type": "array",
+      "description": "Goods",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "hs_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "HS code"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity"
+          }
+        },
+        "required": [
+          "description",
+          "hs_code",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "issuing_body": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Issuing chamber / body"
+    },
+    "date_of_issue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of issue (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    }
+  },
+  "required": [
+    "certificate_number",
+    "exporter_name",
+    "exporter_address",
+    "consignee_name",
+    "consignee_address",
+    "country_of_origin",
+    "transport_details",
+    "invoice_reference",
+    "goods",
+    "issuing_body",
+    "date_of_issue"
+  ],
+  "additionalProperties": false
+}

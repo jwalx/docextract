@@ -1,0 +1,736 @@
+{
+ "document_id": "LOG-0018-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0018",
+ "slot": "delivery",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN964867",
+  "delivery_date": "2026-10-15",
+  "po_reference": "PO-2026-2815",
+  "supplier_name": "Vantage Components Pte Ltd",
+  "recipient_name": "Northwind Engineering Pte Ltd",
+  "delivery_address": "219 Meadowbank Road, Unit 4B, Singapore 172074, Singapore",
+  "carrier": "Harborview Cargo Pte Ltd",
+  "line_items": [
+   {
+    "item_code": "SKU-78232",
+    "description": "Safety helmet, white",
+    "quantity_ordered": 50,
+    "quantity_delivered": 50,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-94341",
+    "description": "LED panel light 600x600",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-70558",
+    "description": "Extension lead, 4-way",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-82168",
+    "description": "Printer toner, black",
+    "quantity_ordered": 4,
+    "quantity_delivered": 4,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-43174",
+    "description": "Label rolls 100x150 mm",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-18217",
+    "description": "Hi-vis vest, size L",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-53309",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-57439",
+    "description": "Hand sanitiser 5 L",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-28563",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-90051",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "pack"
+   }
+  ],
+  "total_packages": 16,
+  "received_by": "Mateo Oyelaran"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    238.2,
+    82.9
+   ],
+   "raw_text": "Vantage Components Pte Ltd"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    509.9,
+    82.0
+   ],
+   "raw_text": "DN964867"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    513.8,
+    95.0
+   ],
+   "raw_text": "15/10/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    528.1,
+    108.0
+   ],
+   "raw_text": "PO-2026-2815"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    205.8,
+    159.3
+   ],
+   "raw_text": "Northwind Engineering Pte Ltd"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    139.6,
+    204.0
+   ],
+   "raw_text": "219 Meadowbank Road Unit 4B Singapore 172074 Singapore"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    182.2,
+    481.3,
+    191.0
+   ],
+   "raw_text": "Harborview Cargo Pte Ltd"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    245.2,
+    90.3,
+    254.0
+   ],
+   "raw_text": "SKU-78232"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    245.2,
+    201.4,
+    254.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    245.2,
+    412.0,
+    254.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    245.2,
+    482.0,
+    254.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    245.2,
+    508.5,
+    254.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    260.1,
+    90.3,
+    268.9
+   ],
+   "raw_text": "SKU-94341"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    260.1,
+    217.7,
+    268.9
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    260.1,
+    412.0,
+    268.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    260.1,
+    482.0,
+    268.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    260.1,
+    508.5,
+    268.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.9,
+    90.3,
+    283.8
+   ],
+   "raw_text": "SKU-70558"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    274.9,
+    206.7,
+    283.8
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    274.9,
+    412.0,
+    283.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    274.9,
+    482.0,
+    283.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    274.9,
+    508.5,
+    283.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.8,
+    90.3,
+    298.7
+   ],
+   "raw_text": "SKU-82168"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    289.8,
+    194.7,
+    298.7
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    289.8,
+    412.0,
+    298.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    289.8,
+    482.0,
+    298.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    289.8,
+    508.5,
+    298.7
+   ],
+   "raw_text": "each"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    304.7,
+    90.3,
+    313.5
+   ],
+   "raw_text": "SKU-43174"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    304.7,
+    215.9,
+    313.5
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/4/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    304.7,
+    412.0,
+    313.5
+   ],
+   "raw_text": "2"
+  },
+  "line_items/4/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    304.7,
+    482.0,
+    313.5
+   ],
+   "raw_text": "2"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    304.7,
+    501.4,
+    313.5
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    319.6,
+    90.3,
+    328.4
+   ],
+   "raw_text": "SKU-18217"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    319.6,
+    186.7,
+    328.4
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/5/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    395.8,
+    319.6,
+    412.0,
+    328.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/5/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    465.8,
+    319.6,
+    482.0,
+    328.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    319.6,
+    508.5,
+    328.4
+   ],
+   "raw_text": "each"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    334.4,
+    90.3,
+    343.3
+   ],
+   "raw_text": "SKU-53309"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    334.4,
+    239.5,
+    343.3
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/6/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    334.4,
+    412.0,
+    343.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    334.4,
+    482.0,
+    343.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    334.4,
+    504.0,
+    343.3
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    349.3,
+    90.3,
+    358.2
+   ],
+   "raw_text": "SKU-57439"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    349.3,
+    189.9,
+    358.2
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/7/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    349.3,
+    412.0,
+    358.2
+   ],
+   "raw_text": "12"
+  },
+  "line_items/7/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    349.3,
+    482.0,
+    358.2
+   ],
+   "raw_text": "12"
+  },
+  "line_items/7/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    349.3,
+    508.5,
+    358.2
+   ],
+   "raw_text": "each"
+  },
+  "line_items/8/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    364.2,
+    90.3,
+    373.0
+   ],
+   "raw_text": "SKU-28563"
+  },
+  "line_items/8/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    364.2,
+    291.0,
+    373.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/8/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    364.2,
+    412.0,
+    373.0
+   ],
+   "raw_text": "2"
+  },
+  "line_items/8/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    364.2,
+    482.0,
+    373.0
+   ],
+   "raw_text": "2"
+  },
+  "line_items/8/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    364.2,
+    503.6,
+    373.0
+   ],
+   "raw_text": "box"
+  },
+  "line_items/9/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    379.1,
+    90.3,
+    387.9
+   ],
+   "raw_text": "SKU-90051"
+  },
+  "line_items/9/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    379.1,
+    252.7,
+    387.9
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/9/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    379.1,
+    412.0,
+    387.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/9/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    379.1,
+    482.0,
+    387.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/9/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    379.1,
+    508.2,
+    387.9
+   ],
+   "raw_text": "pack"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    401.4,
+    136.5,
+    410.8
+   ],
+   "raw_text": "16"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    439.4,
+    267.6,
+    448.8
+   ],
+   "raw_text": "Mateo Oyelaran"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0018-02-delivery_note.pdf",
+  "fax": "data/documents/supplier_payment/LOG-0018-02-delivery_note__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1674,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777695,
+      -0.021443,
+      19.052448
+     ],
+     [
+      0.021443,
+      2.777695,
+      0.650923
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

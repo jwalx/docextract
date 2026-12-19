@@ -45,7 +45,10 @@ pub fn merge(schema: &CompiledSchema, pages: &[PageResult], review_threshold: f3
 
     // 1. Single-value fields.
     for leaf in schema.leaves.iter().filter(|l| !l.repeated) {
-        let candidates: Vec<&FieldResult> = pages.iter().filter_map(|p| p.fields.get(&leaf.path)).collect();
+        let candidates: Vec<&FieldResult> = pages
+            .iter()
+            .filter_map(|p| p.fields.get(&leaf.path))
+            .collect();
         if candidates.is_empty() {
             fields.insert(leaf.path.clone(), FieldResult::null(&leaf.path));
             continue;
@@ -77,8 +80,14 @@ pub fn merge(schema: &CompiledSchema, pages: &[PageResult], review_threshold: f3
                 .filter(|f| !f.is_null() && f.value != best.value && f.confidence >= DISAGREE_MIN)
                 .collect();
             if !rivals.is_empty() && best.confidence >= DISAGREE_MIN {
-                let pages_list: Vec<String> = rivals.iter().filter_map(|f| f.page.map(|p| p.to_string())).collect();
-                best.issues.push(format!("other pages show a different value (page {})", pages_list.join(", ")));
+                let pages_list: Vec<String> = rivals
+                    .iter()
+                    .filter_map(|f| f.page.map(|p| p.to_string()))
+                    .collect();
+                best.issues.push(format!(
+                    "other pages show a different value (page {})",
+                    pages_list.join(", ")
+                ));
                 best.confidence *= 0.9;
             }
         }
@@ -91,12 +100,19 @@ pub fn merge(schema: &CompiledSchema, pages: &[PageResult], review_threshold: f3
         let mut offset = 0usize;
         let mut items: Vec<Value> = Vec::new();
         for p in pages {
-            let page_items = get_at(&p.data, root).and_then(Value::as_array).cloned().unwrap_or_default();
+            let page_items = get_at(&p.data, root)
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
             let n = page_items.len();
             for (k, f) in &p.fields {
                 if let Some(rest) = k.strip_prefix(&format!("{root}[")) {
-                    let Some((idx, tail)) = rest.split_once(']') else { continue };
-                    let Ok(i) = idx.parse::<usize>() else { continue };
+                    let Some((idx, tail)) = rest.split_once(']') else {
+                        continue;
+                    };
+                    let Ok(i) = idx.parse::<usize>() else {
+                        continue;
+                    };
                     let new_path = format!("{root}[{}]{tail}", i + offset);
                     let mut nf = f.clone();
                     nf.path = new_path.clone();
@@ -111,10 +127,18 @@ pub fn merge(schema: &CompiledSchema, pages: &[PageResult], review_threshold: f3
 
     // 3. Validate the whole document again.
     let mut signals = HashMap::new();
-    let before: HashMap<String, usize> = fields.iter().map(|(k, f)| (k.clone(), f.issues.len())).collect();
+    let before: HashMap<String, usize> = fields
+        .iter()
+        .map(|(k, f)| (k.clone(), f.issues.len()))
+        .collect();
     let validation = dx_verify::check(schema, &mut data, &mut fields, &mut signals);
     for (k, f) in fields.iter_mut() {
-        let new_rule_failures = f.issues.iter().skip(before.get(k).copied().unwrap_or(0)).filter(|i| i.starts_with("rule ")).count();
+        let new_rule_failures = f
+            .issues
+            .iter()
+            .skip(before.get(k).copied().unwrap_or(0))
+            .filter(|i| i.starts_with("rule "))
+            .count();
         f.confidence *= 0.7f32.powi(new_rule_failures as i32);
     }
 
@@ -127,9 +151,20 @@ pub fn merge(schema: &CompiledSchema, pages: &[PageResult], review_threshold: f3
         })
         .map(|(p, _)| p.clone())
         .collect();
-    needs_review.sort_by_key(|p| schema.leaves.iter().position(|l| l.path == generic_path(p)).unwrap_or(usize::MAX));
+    needs_review.sort_by_key(|p| {
+        schema
+            .leaves
+            .iter()
+            .position(|l| l.path == generic_path(p))
+            .unwrap_or(usize::MAX)
+    });
 
-    Merged { data, fields, validation, needs_review }
+    Merged {
+        data,
+        fields,
+        validation,
+        needs_review,
+    }
 }
 
 #[cfg(test)]
@@ -187,7 +222,11 @@ mod tests {
         assert_eq!(m.fields["items[1].amount"].page, Some(2));
         assert!(m.validation.checks[0].passed);
         assert!(m.fields["invoice_number"].issues[0].contains("page 2"));
-        assert!(m.validation.schema_valid, "{:?}", m.validation.schema_errors);
+        assert!(
+            m.validation.schema_valid,
+            "{:?}",
+            m.validation.schema_errors
+        );
         assert!(!m.needs_review.contains(&"po".to_string()));
     }
 }

@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0020-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0020",
+ "slot": "identity",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "GA4052563",
+  "surname": "QUINLAN",
+  "given_names": "WEI LEE",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1986-05-18",
+  "sex": "X",
+  "place_of_birth": "Port Meridian",
+  "date_of_issue": "2019-12-17",
+  "date_of_expiry": "2029-12-14",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOQUINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "GA40525639UTO8605180<2912143<<<<<<<<<<<<<<06"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    241.3,
+    43.7
+   ],
+   "raw_text": "GA4052563"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    135.8,
+    61.2
+   ],
+   "raw_text": "QUINLAN"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    128.4,
+    78.7
+   ],
+   "raw_text": "WEI LEE"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    219.8,
+    96.2
+   ],
+   "raw_text": "X"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    146.9,
+    113.7
+   ],
+   "raw_text": "18-MAY-1986"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    261.6,
+    113.7
+   ],
+   "raw_text": "Port Meridian"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    146.5,
+    131.2
+   ],
+   "raw_text": "17-DEC-2019"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    146.5,
+    148.7
+   ],
+   "raw_text": "14-DEC-2029"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOQUINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "GA40525639UTO8605180<2912143<<<<<<<<<<<<<<06"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0020-01-passport.pdf",
+  "noisy": "data/documents/kyc_onboarding/KYC-0020-01-passport__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 990,
+    "height": 700,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777725,
+      -0.017066,
+      5.135065
+     ],
+     [
+      0.017066,
+      2.777725,
+      0.983746
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

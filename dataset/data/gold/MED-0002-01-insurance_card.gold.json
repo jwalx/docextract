@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0002-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0002",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "insurer_name": "Bluecrest Health Plan",
+  "member_name": "Yusuf James Yamada",
+  "member_id": "UMH67904278",
+  "group_number": "GRP-8459",
+  "plan_name": "Silver Plus",
+  "date_of_birth": "2000-03-30",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    113.8,
+    21.0
+   ],
+   "raw_text": "Bluecrest Health Plan"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    146.6,
+    45.7
+   ],
+   "raw_text": "Yusuf James Yamada"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    121.1,
+    59.7
+   ],
+   "raw_text": "UMH67904278"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-8459"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    99.2,
+    87.7
+   ],
+   "raw_text": "Silver Plus"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.8,
+    101.7
+   ],
+   "raw_text": "2000-03-30"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.8,
+    115.7
+   ],
+   "raw_text": "2026-01-01"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0002-01-insurance_card.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0002-01-insurance_card__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 675,
+    "height": 425,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

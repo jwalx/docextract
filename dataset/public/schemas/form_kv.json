@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Form key-value pairs (FUNSD / XFUND)",
+  "type": "object",
+  "properties": {
+    "headers": {"type": "array", "items": {"type": "string"}, "description": "Section headers"},
+    "pairs": {"type": "array", "description": "Every question (label) linked to its answer (value)", "items": {"type": "object",
+      "properties": {"key": {"type": ["string", "null"], "description": "Printed label"},
+                     "value": {"type": ["string", "null"], "description": "Filled-in value"}},
+      "required": ["key", "value"], "additionalProperties": false}}
+  },
+  "required": ["headers", "pairs"],
+  "additionalProperties": false
+}

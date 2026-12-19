@@ -1,0 +1,515 @@
+{
+ "document_id": "FRT-0023-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0023",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/3515",
+  "invoice_date": "2026-07-13",
+  "exporter_name": "Harborview Imports AG",
+  "exporter_address": "172 Sycamore Grove, Leipzig 21617, Germany",
+  "exporter_tax_id": "DE489803873",
+  "consignee_name": "Vantage Exports Pte Ltd",
+  "consignee_address": "49 Sycamore Grove, Singapore 726445, Singapore",
+  "country_of_origin": "Germany",
+  "incoterm": "CIP",
+  "port_of_loading": "Hamburg (DEHAM)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 500,
+    "unit": "PCS",
+    "unit_price": 8.44,
+    "amount": 4220.0
+   },
+   {
+    "description": "Power supply units, 650 W",
+    "hs_code": "850440",
+    "quantity": 50,
+    "unit": "PCS",
+    "unit_price": 65.69,
+    "amount": 3284.5
+   },
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 1000,
+    "unit": "PCS",
+    "unit_price": 5.25,
+    "amount": 5250.0
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 150.31,
+    "amount": 18037.2
+   }
+  ],
+  "total_amount": 30791.7,
+  "total_packages": 66,
+  "net_weight_kg": 4720.0,
+  "gross_weight_kg": 5137.2
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    124.5,
+    78.0
+   ],
+   "raw_text": "Harborview Imports AG"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    112.5,
+    109.5
+   ],
+   "raw_text": "172 Sycamore Grove Leipzig 21617 Germany"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    116.5,
+    119.8
+   ],
+   "raw_text": "DE489803873"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    358.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/3515"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    473.5,
+    77.7
+   ],
+   "raw_text": "13.07.2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    313.4,
+    116.7
+   ],
+   "raw_text": "CIP"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    447.9,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    125.4,
+    156.0
+   ],
+   "raw_text": "Vantage Exports Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    108.2,
+    187.5
+   ],
+   "raw_text": "49 Sycamore Grove Singapore 726445 Singapore"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    363.7,
+    154.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    360.4,
+    177.7
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    331.5,
+    201.1
+   ],
+   "raw_text": "Germany"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    107.6,
+    241.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    253.3,
+    241.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    349.1,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "8,44"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "4.220,00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    125.6,
+    255.4
+   ],
+   "raw_text": "Power supply units, 650 W"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    253.3,
+    255.4
+   ],
+   "raw_text": "850440"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    322.9,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    349.1,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "65,69"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "3.284,50"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    85.4,
+    269.4
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    253.3,
+    269.4
+   ],
+   "raw_text": "830140"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "1.000"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    349.1,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "5,25"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "5.250,00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    275.1,
+    106.9,
+    283.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    275.1,
+    253.3,
+    283.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    275.1,
+    331.0,
+    283.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    275.1,
+    349.1,
+    283.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.7,
+    275.1,
+    454.0,
+    283.4
+   ],
+   "raw_text": "150,31"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    523.6,
+    275.1,
+    556.0,
+    283.4
+   ],
+   "raw_text": "18.037,20"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    494.7,
+    292.0,
+    555.3,
+    302.4
+   ],
+   "raw_text": "30.791,70 USD"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    315.2,
+    139.6,
+    324.0
+   ],
+   "raw_text": "66"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    328.2,
+    161.1,
+    337.0
+   ],
+   "raw_text": "4.720,00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    341.2,
+    161.1,
+    350.0
+   ],
+   "raw_text": "5.137,20"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0023-01-commercial_invoice.pdf",
+  "fax": "data/documents/export_shipment/FRT-0023-01-commercial_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1668,
+    "height": 2349,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777735,
+      0.01547,
+      0.499549
+     ],
+     [
+      -0.01547,
+      2.777735,
+      9.623935
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

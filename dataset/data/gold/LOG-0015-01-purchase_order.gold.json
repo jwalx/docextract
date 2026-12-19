@@ -1,0 +1,536 @@
+{
+ "document_id": "LOG-0015-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0015",
+ "slot": "purchase_order",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "po_number": "PO-2026-9249",
+  "order_date": "2026-06-23",
+  "buyer_name": "Tidewater Hospitality Inc.",
+  "buyer_address": "75 Old Mill Street, Tucson, AZ 59058, United States",
+  "supplier_name": "Redwood Lab Supplies Inc.",
+  "supplier_address": "100 Cedar Crescent, Omaha, NE 45163, United States",
+  "supplier_tax_id": "51-2682271",
+  "ship_to_address": "72 Lighthouse Close, Unit 11B, Columbus, OH 96954, United States",
+  "delivery_date": "2026-06-30",
+  "payment_terms": "30 days from invoice",
+  "currency": "USD",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-44492",
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 100,
+    "unit": "roll",
+    "unit_price": 18.49,
+    "amount": 1849.0
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-80273",
+    "description": "Safety helmet, white",
+    "quantity": 100,
+    "unit": "each",
+    "unit_price": 12.75,
+    "amount": 1275.0
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-20939",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 12,
+    "unit": "bag",
+    "unit_price": 8.17,
+    "amount": 98.04
+   },
+   {
+    "line_no": 4,
+    "item_code": "SKU-56435",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 4,
+    "unit": "box",
+    "unit_price": 13.69,
+    "amount": 54.76
+   }
+  ],
+  "subtotal": 3276.8,
+  "tax_amount": 237.57,
+  "total": 3514.37
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    454.7,
+    19.2,
+    572.0,
+    30.6
+   ],
+   "raw_text": "Tidewater Hospitality Inc."
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    522.1,
+    35.4,
+    572.0,
+    69.7
+   ],
+   "raw_text": "75 Old Mill Street Tucson AZ 59058 United States"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    95.8,
+    107.3
+   ],
+   "raw_text": "PO-2026-9249"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    261.7,
+    107.3
+   ],
+   "raw_text": "06/23/2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    436.7,
+    107.3
+   ],
+   "raw_text": "06/30/2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    145.0,
+    148.3
+   ],
+   "raw_text": "Redwood Lab Supplies Inc."
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    107.2,
+    193.0
+   ],
+   "raw_text": "100 Cedar Crescent Omaha NE 45163 United States"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    88.4,
+    195.2,
+    129.8,
+    204.0
+   ],
+   "raw_text": "51-2682271"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    139.2,
+    378.8,
+    192.0
+   ],
+   "raw_text": "72 Lighthouse Close Unit 11B Columbus OH 96954 United States"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    243.2,
+    53.2,
+    252.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    243.2,
+    102.9,
+    252.0
+   ],
+   "raw_text": "SKU-44492"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    243.2,
+    211.5,
+    252.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    348.1,
+    243.2,
+    361.0,
+    252.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    243.2,
+    378.3,
+    252.0
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    243.2,
+    469.0,
+    252.0
+   ],
+   "raw_text": "18.49"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    243.2,
+    552.0,
+    252.0
+   ],
+   "raw_text": "1,849.00"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    258.1,
+    53.2,
+    266.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    258.1,
+    102.9,
+    266.9
+   ],
+   "raw_text": "SKU-80273"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    258.1,
+    198.5,
+    266.9
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    348.1,
+    258.1,
+    361.0,
+    266.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    258.1,
+    383.4,
+    266.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    258.1,
+    469.0,
+    266.9
+   ],
+   "raw_text": "12.75"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    258.1,
+    552.0,
+    266.9
+   ],
+   "raw_text": "1,275.00"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    272.9,
+    53.2,
+    281.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    272.9,
+    102.9,
+    281.8
+   ],
+   "raw_text": "SKU-20939"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    272.9,
+    228.5,
+    281.8
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    352.4,
+    272.9,
+    361.0,
+    281.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    272.9,
+    379.5,
+    281.8
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    453.9,
+    272.9,
+    469.0,
+    281.8
+   ],
+   "raw_text": "8.17"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    272.9,
+    552.0,
+    281.8
+   ],
+   "raw_text": "98.04"
+  },
+  "line_items/3/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    287.8,
+    53.2,
+    296.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    287.8,
+    102.9,
+    296.7
+   ],
+   "raw_text": "SKU-56435"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    287.8,
+    218.2,
+    296.7
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    356.7,
+    287.8,
+    361.0,
+    296.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    287.8,
+    379.6,
+    296.7
+   ],
+   "raw_text": "box"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    287.8,
+    469.0,
+    296.7
+   ],
+   "raw_text": "13.69"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    287.8,
+    552.0,
+    296.7
+   ],
+   "raw_text": "54.76"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    520.6,
+    308.2,
+    570.0,
+    317.5
+   ],
+   "raw_text": "USD 3,276.80"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    527.4,
+    322.2,
+    570.0,
+    331.5
+   ],
+   "raw_text": "USD 237.57"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    517.3,
+    335.8,
+    570.0,
+    345.7
+   ],
+   "raw_text": "USD 3,514.37"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    360.6,
+    181.4,
+    369.4
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    376.6,
+    124.6,
+    385.4
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0015-01-purchase_order.pdf",
+  "noisy": "data/documents/supplier_payment/LOG-0015-01-purchase_order__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1712,
+    "height": 2210,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777746,
+      -0.013319,
+      11.284215
+     ],
+     [
+      0.013319,
+      2.777746,
+      0.936939
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 use crate::cache::PageCache;
 use crate::config::EngineConfig;
-use dx_classify::{ClassifyInput, Classifier, apply_fit, key_field_fit};
+use dx_classify::{Classifier, ClassifyInput, apply_fit, key_field_fit};
 use dx_contracts::*;
 use dx_extract::{Extractor, TypeHint};
 use dx_ingest::{FileKind, Limits, ingest};
@@ -133,15 +133,28 @@ impl Engine {
         let calibrator = cfg
             .calibration
             .as_ref()
-            .and_then(|p| match std::fs::read_to_string(p).map_err(|e| e.to_string()).and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string())) {
-                Ok(c) => Some(c),
-                Err(e) => {
-                    tracing::warn!("calibration file {} not used: {e}", p.display());
-                    None
+            .and_then(|p| {
+                match std::fs::read_to_string(p)
+                    .map_err(|e| e.to_string())
+                    .and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string()))
+                {
+                    Ok(c) => Some(c),
+                    Err(e) => {
+                        tracing::warn!("calibration file {} not used: {e}", p.display());
+                        None
+                    }
                 }
             })
             .unwrap_or_default();
-        Self { cfg, models, cpu, schemas: Default::default(), cache, version: env!("CARGO_PKG_VERSION").to_string(), calibrator }
+        Self {
+            cfg,
+            models,
+            cpu,
+            schemas: Default::default(),
+            cache,
+            version: env!("CARGO_PKG_VERSION").to_string(),
+            calibrator,
+        }
     }
 
     pub fn version(&self) -> &str {
@@ -149,8 +162,19 @@ impl Engine {
     }
 
     /// Opens a file as a page source.
-    pub fn open(&self, bytes: Vec<u8>, name: Option<&str>) -> StageResult<(dx_ingest::Ingested, Arc<dyn PageSource>)> {
-        let info = ingest(&bytes, name, &Limits { max_bytes: self.cfg.max_bytes, max_pages: self.cfg.max_pages })?;
+    pub fn open(
+        &self,
+        bytes: Vec<u8>,
+        name: Option<&str>,
+    ) -> StageResult<(dx_ingest::Ingested, Arc<dyn PageSource>)> {
+        let info = ingest(
+            &bytes,
+            name,
+            &Limits {
+                max_bytes: self.cfg.max_bytes,
+                max_pages: self.cfg.max_pages,
+            },
+        )?;
         let src: Arc<dyn PageSource> = match info.kind {
             FileKind::Pdf => self.open_pdf(bytes)?,
             FileKind::Tiff => Arc::new(dx_render::TiffSource::new(&bytes)?),
@@ -160,7 +184,11 @@ impl Engine {
             return Err(StageError::InvalidInput("the document has no pages".into()));
         }
         if src.page_count() > self.cfg.max_pages {
-            return Err(StageError::InvalidInput(format!("{} pages; the limit is {}", src.page_count(), self.cfg.max_pages)));
+            return Err(StageError::InvalidInput(format!(
+                "{} pages; the limit is {}",
+                src.page_count(),
+                self.cfg.max_pages
+            )));
         }
         Ok((info, src))
     }
@@ -173,7 +201,9 @@ impl Engine {
 
     #[cfg(not(feature = "pdfium"))]
     fn open_pdf(&self, _bytes: Vec<u8>) -> StageResult<Arc<dyn PageSource>> {
-        Err(StageError::Unsupported("PDF support needs the `pdfium` build feature".into()))
+        Err(StageError::Unsupported(
+            "PDF support needs the `pdfium` build feature".into(),
+        ))
     }
 
     /// The compiled schema for a catalog type.
@@ -184,9 +214,16 @@ impl Engine {
         let compiled = if type_id == Classification::UNKNOWN {
             CompiledSchema::compile(&generic_schema())?
         } else {
-            let cls = self.models.classifier.as_ref().ok_or_else(|| StageError::InvalidInput("no catalog loaded".into()))?;
-            let path = cls.catalog().schema_path(type_id).ok_or_else(|| StageError::InvalidInput(format!("unknown document type {type_id}")))?;
-            let text = std::fs::read_to_string(&path).map_err(|e| StageError::Internal(format!("{}: {e}", path.display())))?;
+            let cls = self
+                .models
+                .classifier
+                .as_ref()
+                .ok_or_else(|| StageError::InvalidInput("no catalog loaded".into()))?;
+            let path = cls.catalog().schema_path(type_id).ok_or_else(|| {
+                StageError::InvalidInput(format!("unknown document type {type_id}"))
+            })?;
+            let text = std::fs::read_to_string(&path)
+                .map_err(|e| StageError::Internal(format!("{}: {e}", path.display())))?;
             CompiledSchema::from_text(&text)?
         };
         let a = Arc::new(compiled);
@@ -197,29 +234,52 @@ impl Engine {
     fn type_hint(&self, type_id: Option<&str>) -> TypeHint {
         let t = type_id.and_then(|id| self.models.classifier.as_ref()?.catalog().get(id).cloned());
         match t {
-            Some(t) => TypeHint { name: t.name, description: Some(t.description) },
-            None => TypeHint { name: type_id.unwrap_or_default().replace('_', " "), description: None },
+            Some(t) => TypeHint {
+                name: t.name,
+                description: Some(t.description),
+            },
+            None => TypeHint {
+                name: type_id.unwrap_or_default().replace('_', " "),
+                description: None,
+            },
         }
     }
 
-    async fn blocking<T: Send + 'static>(&self, ctx: &StageCtx, f: impl FnOnce() -> StageResult<T> + Send + 'static) -> StageResult<T> {
+    async fn blocking<T: Send + 'static>(
+        &self,
+        ctx: &StageCtx,
+        f: impl FnOnce() -> StageResult<T> + Send + 'static,
+    ) -> StageResult<T> {
         let _permit = tokio::select! {
             p = self.cpu.clone().acquire_owned() => p.map_err(|_| StageError::Internal("cpu pool closed".into()))?,
             _ = ctx.cancel.cancelled() => return Err(StageError::Cancelled),
         };
-        tokio::task::spawn_blocking(f).await.map_err(|e| StageError::Internal(format!("worker panicked: {e}")))?
+        tokio::task::spawn_blocking(f)
+            .await
+            .map_err(|e| StageError::Internal(format!("worker panicked: {e}")))?
     }
 
     /// Render, read (native text or OCR), detect layout, rebuild tables and
     /// build the page model for one page.
-    pub async fn prepare_page(&self, src: Arc<dyn PageSource>, doc_id: &str, number: u32, carry_in: Option<CarryOver>, ctx: &StageCtx) -> StageResult<PreparedPage> {
+    pub async fn prepare_page(
+        &self,
+        src: Arc<dyn PageSource>,
+        doc_id: &str,
+        number: u32,
+        carry_in: Option<CarryOver>,
+        ctx: &StageCtx,
+    ) -> StageResult<PreparedPage> {
         let mut timings = BTreeMap::new();
         let t = Instant::now();
         let dpi = self.cfg.render_dpi;
         let s2 = src.clone();
         let PageRender { page, png } = self.blocking(ctx, move || s2.render(number, dpi)).await?;
         timings.insert("render".into(), ms(t));
-        let px_to_pt = page.image.as_ref().map(|i| i.px_to_pt()).unwrap_or(72.0 / dpi);
+        let px_to_pt = page
+            .image
+            .as_ref()
+            .map(|i| i.px_to_pt())
+            .unwrap_or(72.0 / dpi);
 
         let t = Instant::now();
         let (words, source) = if page.text_layer_ok {
@@ -227,7 +287,9 @@ impl Engine {
         } else {
             let ocr = self.models.ocr.clone();
             let img = png.clone();
-            let r = self.blocking(ctx, move || ocr.recognize(&img, px_to_pt)).await?;
+            let r = self
+                .blocking(ctx, move || ocr.recognize(&img, px_to_pt))
+                .await?;
             timings.insert("ocr".into(), ms(t));
             (r.words, TextSourceMix::Ocr)
         };
@@ -235,7 +297,10 @@ impl Engine {
         let t = Instant::now();
         let layout = self.models.layout.clone();
         let img = png.clone();
-        let regions = self.blocking(ctx, move || layout.detect(&img, px_to_pt)).await?.regions;
+        let regions = self
+            .blocking(ctx, move || layout.detect(&img, px_to_pt))
+            .await?
+            .regions;
         timings.insert("layout".into(), ms(t));
 
         let t = Instant::now();
@@ -243,7 +308,10 @@ impl Engine {
             .iter()
             .enumerate()
             .filter(|(_, r)| r.kind == BlockKind::Table && r.score >= dx_pagemap::MIN_REGION_SCORE)
-            .filter_map(|(i, r)| dx_tables::grid_table(&words, &r.bbox, page.height, &Default::default()).map(|table| RegionTable { region: i, table }))
+            .filter_map(|(i, r)| {
+                dx_tables::grid_table(&words, &r.bbox, page.height, &Default::default())
+                    .map(|table| RegionTable { region: i, table })
+            })
             .collect();
         timings.insert("tables".into(), ms(t));
 
@@ -263,32 +331,66 @@ impl Engine {
         timings.insert("pagemap".into(), ms(t));
         let mut model = out.page;
         if !page.text_layer_ok && !page.text_layer_reasons.is_empty() {
-            model.warnings.push(format!("OCR used: {}", page.text_layer_reasons.join("; ")));
+            model
+                .warnings
+                .push(format!("OCR used: {}", page.text_layer_reasons.join("; ")));
         }
         if model.word_count() == 0 {
             model.warnings.push("no text found on the page".into());
         }
-        Ok(PreparedPage { model, text: out.text, carry_out: out.carry_out, png, px_to_pt, timings })
+        Ok(PreparedPage {
+            model,
+            text: out.text,
+            carry_out: out.carry_out,
+            png,
+            px_to_pt,
+            timings,
+        })
     }
 
     /// Extract → verify → (second look) for one prepared page.
-    pub async fn extract_page(&self, p: &PreparedPage, schema: &CompiledSchema, hint: &TypeHint, mode: Mode, ctx: &StageCtx) -> StageResult<PageResult> {
-        let key = self.cache.key(&p.model, &schema.hash(), mode, self.models.extractor.model_name());
+    pub async fn extract_page(
+        &self,
+        p: &PreparedPage,
+        schema: &CompiledSchema,
+        hint: &TypeHint,
+        mode: Mode,
+        ctx: &StageCtx,
+    ) -> StageResult<PageResult> {
+        let key = self.cache.key(
+            &p.model,
+            &schema.hash(),
+            mode,
+            self.models.extractor.model_name(),
+        );
         if let Some(hit) = self.cache.get(&key).await {
             return Ok(hit);
         }
         let mut timings = p.timings.clone();
         if p.model.word_count() == 0 {
-            let mut r = PageResult { page: p.model.number, data: schema.null_skeleton(), warnings: p.model.warnings.clone(), ..Default::default() };
+            let mut r = PageResult {
+                page: p.model.number,
+                data: schema.null_skeleton(),
+                warnings: p.model.warnings.clone(),
+                ..Default::default()
+            };
             r.timings_ms = timings;
             return Ok(r);
         }
         let t = Instant::now();
-        let ex = self.models.extractor.extract(&p.text, schema, hint, ctx).await?;
+        let ex = self
+            .models
+            .extractor
+            .extract(&p.text, schema, hint, ctx)
+            .await?;
         timings.insert("extract".into(), ms(t));
 
         let t = Instant::now();
-        let opts = VerifyOptions { review_threshold: self.cfg.review_threshold, calibrator: self.calibrator.clone(), ..Default::default() };
+        let opts = VerifyOptions {
+            review_threshold: self.cfg.review_threshold,
+            calibrator: self.calibrator.clone(),
+            ..Default::default()
+        };
         let (mut result, weak) = verify_page(&p.model, schema, &ex.drafts, &opts);
         for path in &ex.disagreements {
             for (k, f) in result.fields.iter_mut() {
@@ -304,10 +406,15 @@ impl Engine {
             if let Some(rr) = &self.models.rereader {
                 let t = Instant::now();
                 // Re-render at crop resolution only when needed.
-                let raster = PageRaster { bytes: p.png.clone(), scale: 1.0 / p.px_to_pt };
+                let raster = PageRaster {
+                    bytes: p.png.clone(),
+                    scale: 1.0 / p.px_to_pt,
+                };
                 match rr.reread(&mut result, &weak, &raster, schema, ctx).await {
                     Ok(_) => revalidate(schema, &mut result),
-                    Err(e) if !matches!(e, StageError::Cancelled) => result.warnings.push(format!("second look skipped: {e}")),
+                    Err(e) if !matches!(e, StageError::Cancelled) => {
+                        result.warnings.push(format!("second look skipped: {e}"))
+                    }
                     Err(e) => return Err(e),
                 }
                 timings.insert("reread".into(), ms(t));
@@ -320,16 +427,40 @@ impl Engine {
     }
 
     /// Extracts a whole file with one schema, page by page.
-    pub async fn extract(&self, bytes: Vec<u8>, name: Option<&str>, req: &ExtractRequest, ctx: &StageCtx) -> StageResult<ExtractionResult> {
+    pub async fn extract(
+        &self,
+        bytes: Vec<u8>,
+        name: Option<&str>,
+        req: &ExtractRequest,
+        ctx: &StageCtx,
+    ) -> StageResult<ExtractionResult> {
         ctx.check()?;
         let (info, src) = self.open(bytes, name)?;
         let schema = match (&req.schema, &req.type_id) {
             (Some(s), _) => Arc::new(CompiledSchema::compile(s)?),
             (None, Some(t)) => self.schema_for_type(t)?,
-            (None, None) => return Err(StageError::InvalidInput("give a document type or a schema".into())),
+            (None, None) => {
+                return Err(StageError::InvalidInput(
+                    "give a document type or a schema".into(),
+                ));
+            }
         };
-        let pages: Vec<u32> = if req.pages.is_empty() { (1..=src.page_count()).collect() } else { req.pages.clone() };
-        let mut result = self.extract_pages(&info.hash, src, &pages, &schema, req.type_id.as_deref(), req.mode.unwrap_or(self.cfg.mode), ctx).await?;
+        let pages: Vec<u32> = if req.pages.is_empty() {
+            (1..=src.page_count()).collect()
+        } else {
+            req.pages.clone()
+        };
+        let mut result = self
+            .extract_pages(
+                &info.hash,
+                src,
+                &pages,
+                &schema,
+                req.type_id.as_deref(),
+                req.mode.unwrap_or(self.cfg.mode),
+                ctx,
+            )
+            .await?;
         if let Some(t) = &req.type_id {
             result.classification = Some(Classification {
                 label: t.clone(),
@@ -376,11 +507,18 @@ impl Engine {
             let page_ctx = StageCtx {
                 request_id: format!("{}:p{n}", ctx.request_id),
                 cancel: ctx.cancel.child_token(),
-                deadline: Some((Instant::now() + Duration::from_secs(self.cfg.page_timeout_secs)).min(doc_deadline)),
+                deadline: Some(
+                    (Instant::now() + Duration::from_secs(self.cfg.page_timeout_secs))
+                        .min(doc_deadline),
+                ),
             };
             let outcome = async {
-                let prepared = self.prepare_page(src.clone(), doc_id, n, carry.clone(), &page_ctx).await?;
-                let r = self.extract_page(&prepared, schema, &hint, mode, &page_ctx).await?;
+                let prepared = self
+                    .prepare_page(src.clone(), doc_id, n, carry.clone(), &page_ctx)
+                    .await?;
+                let r = self
+                    .extract_page(&prepared, schema, &hint, mode, &page_ctx)
+                    .await?;
                 Ok::<_, StageError>((prepared, r))
             }
             .await;
@@ -402,7 +540,11 @@ impl Engine {
                 Err(StageError::Cancelled) => return Err(StageError::Cancelled),
                 Err(e) => {
                     tracing::warn!(page = n, error = %e, "page failed");
-                    summaries.push(PageSummary { number: n, warnings: vec![format!("page failed: {e}")], ..Default::default() });
+                    summaries.push(PageSummary {
+                        number: n,
+                        warnings: vec![format!("page failed: {e}")],
+                        ..Default::default()
+                    });
                     partial = true;
                     carry = None;
                 }
@@ -432,35 +574,91 @@ impl Engine {
     }
 
     /// Splits a file into documents and classifies each.
-    pub async fn classify(&self, bytes: Vec<u8>, name: Option<&str>, mode: Mode, ctx: &StageCtx) -> StageResult<(ClassifyResult, Arc<dyn PageSource>, Vec<PreparedPage>)> {
+    pub async fn classify(
+        &self,
+        bytes: Vec<u8>,
+        name: Option<&str>,
+        mode: Mode,
+        ctx: &StageCtx,
+    ) -> StageResult<(ClassifyResult, Arc<dyn PageSource>, Vec<PreparedPage>)> {
         let (info, src) = self.open(bytes, name)?;
-        let cls = self.models.classifier.clone().ok_or_else(|| StageError::InvalidInput("no catalog loaded".into()))?;
+        let cls = self
+            .models
+            .classifier
+            .clone()
+            .ok_or_else(|| StageError::InvalidInput("no catalog loaded".into()))?;
         let mut prepared = Vec::new();
         for n in 1..=src.page_count() {
-            prepared.push(self.prepare_page(src.clone(), &info.hash, n, None, ctx).await?);
+            prepared.push(
+                self.prepare_page(src.clone(), &info.hash, n, None, ctx)
+                    .await?,
+            );
         }
-        let split_pages: Vec<SplitPage> = prepared.iter().map(|p| SplitPage { number: p.model.number, text: dx_classify::strip_ids(&p.text.text) }).collect();
+        let split_pages: Vec<SplitPage> = prepared
+            .iter()
+            .map(|p| SplitPage {
+                number: p.model.number,
+                text: dx_classify::strip_ids(&p.text.text),
+            })
+            .collect();
         let (segments, breaks) = match &self.models.splitter {
             Some(s) => s.split(&split_pages, ctx).await?,
-            None => (vec![Segment { pages: split_pages.iter().map(|p| p.number).collect(), classification: None }], vec![]),
+            None => (
+                vec![Segment {
+                    pages: split_pages.iter().map(|p| p.number).collect(),
+                    classification: None,
+                }],
+                vec![],
+            ),
         };
         let mut labels = Vec::new();
         for seg in segments {
             let first = &prepared[(seg.pages[0] - 1) as usize];
             let mut text = first.text.text.clone();
-            if let Some(second) = seg.pages.get(1).and_then(|n| prepared.get((*n - 1) as usize)) {
+            if let Some(second) = seg
+                .pages
+                .get(1)
+                .and_then(|n| prepared.get((*n - 1) as usize))
+            {
                 text.push_str("\n\n");
                 text.push_str(&second.text.text);
             }
-            let c = cls.classify(&ClassifyInput { text, thumbnail: Some(first.png.clone()), mode }, ctx).await?;
-            labels.push(SegmentLabel { pages: seg.pages, label: c.label.clone(), classification: c });
+            let c = cls
+                .classify(
+                    &ClassifyInput {
+                        text,
+                        thumbnail: Some(first.png.clone()),
+                        mode,
+                    },
+                    ctx,
+                )
+                .await?;
+            labels.push(SegmentLabel {
+                pages: seg.pages,
+                label: c.label.clone(),
+                classification: c,
+            });
         }
-        Ok((ClassifyResult { document_id: info.hash, segments: labels, breaks }, src, prepared))
+        Ok((
+            ClassifyResult {
+                document_id: info.hash,
+                segments: labels,
+                breaks,
+            },
+            src,
+            prepared,
+        ))
     }
 
     /// Splits, classifies and extracts every document in a file, with the
     /// extraction-fit check confirming or correcting each label.
-    pub async fn process(&self, bytes: Vec<u8>, name: Option<&str>, mode: Option<Mode>, ctx: &StageCtx) -> StageResult<ProcessResult> {
+    pub async fn process(
+        &self,
+        bytes: Vec<u8>,
+        name: Option<&str>,
+        mode: Option<Mode>,
+        ctx: &StageCtx,
+    ) -> StageResult<ProcessResult> {
         let started = Instant::now();
         let mode = mode.unwrap_or(self.cfg.mode);
         let (cls, src, _prepared) = self.classify(bytes, name, mode, ctx).await?;
@@ -468,17 +666,49 @@ impl Engine {
         for seg in cls.segments {
             let mut c = seg.classification;
             let schema = self.schema_for_type(&c.label)?;
-            let mut result = self.extract_pages(&cls.document_id, src.clone(), &seg.pages, &schema, Some(&c.label), mode, ctx).await?;
+            let mut result = self
+                .extract_pages(
+                    &cls.document_id,
+                    src.clone(),
+                    &seg.pages,
+                    &schema,
+                    Some(&c.label),
+                    mode,
+                    ctx,
+                )
+                .await?;
             if !c.is_unknown() {
-                let key_fields = self.models.classifier.as_ref().and_then(|k| k.catalog().get(&c.label)).map(|t| t.key_fields.clone()).unwrap_or_default();
+                let key_fields = self
+                    .models
+                    .classifier
+                    .as_ref()
+                    .and_then(|k| k.catalog().get(&c.label))
+                    .map(|t| t.key_fields.clone())
+                    .unwrap_or_default();
                 let fit = key_field_fit(&key_fields, &result.fields);
                 let mut runner_fit = None;
                 let mut runner_result = None;
                 if fit < 0.6 {
                     if let Some(r) = c.runner_up.clone() {
                         let rs = self.schema_for_type(&r)?;
-                        let rr = self.extract_pages(&cls.document_id, src.clone(), &seg.pages, &rs, Some(&r), mode, ctx).await?;
-                        let rk = self.models.classifier.as_ref().and_then(|k| k.catalog().get(&r)).map(|t| t.key_fields.clone()).unwrap_or_default();
+                        let rr = self
+                            .extract_pages(
+                                &cls.document_id,
+                                src.clone(),
+                                &seg.pages,
+                                &rs,
+                                Some(&r),
+                                mode,
+                                ctx,
+                            )
+                            .await?;
+                        let rk = self
+                            .models
+                            .classifier
+                            .as_ref()
+                            .and_then(|k| k.catalog().get(&r))
+                            .map(|t| t.key_fields.clone())
+                            .unwrap_or_default();
                         runner_fit = Some(key_field_fit(&rk, &rr.fields));
                         runner_result = Some(rr);
                     }
@@ -490,10 +720,21 @@ impl Engine {
                 }
             }
             result.classification = Some(c.clone());
-            segments.push(SegmentResult { pages: seg.pages, label: c.label.clone(), data: result.data.clone(), classification: c, result });
+            segments.push(SegmentResult {
+                pages: seg.pages,
+                label: c.label.clone(),
+                data: result.data.clone(),
+                classification: c,
+                result,
+            });
         }
         let mut timings = BTreeMap::new();
         timings.insert("total".into(), ms(started));
-        Ok(ProcessResult { document_id: cls.document_id, segments, timings_ms: timings, version: self.version.clone() })
+        Ok(ProcessResult {
+            document_id: cls.document_id,
+            segments,
+            timings_ms: timings,
+            version: self.version.clone(),
+        })
     }
 }

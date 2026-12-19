@@ -1,0 +1,311 @@
+{
+ "document_id": "FRT-0008-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0008",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/7522",
+  "invoice_date": "2026-09-14",
+  "exporter_name": "Riverstone Electronics Ltd",
+  "exporter_address": "173 Meadowbank Road, Unit 19C, Norwich QX4 7NZ, United Kingdom",
+  "exporter_tax_id": "GB322 4345 28",
+  "consignee_name": "Meridian Apparel FZE",
+  "consignee_address": "134 Quarry Hill, Abu Dhabi PO Box 62562, United Arab Emirates",
+  "country_of_origin": "United Kingdom",
+  "incoterm": "FCA",
+  "port_of_loading": "Mumbai (BOM)",
+  "port_of_discharge": "Chicago O'Hare (ORD)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 21.72,
+    "amount": 2606.4
+   }
+  ],
+  "total_amount": 2606.4,
+  "total_packages": 12,
+  "net_weight_kg": 216.0,
+  "gross_weight_kg": 240.48
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    138.3,
+    78.0
+   ],
+   "raw_text": "Riverstone Electronics Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    122.2,
+    120.0
+   ],
+   "raw_text": "173 Meadowbank Road Unit 19C Norwich QX4 7NZ United Kingdom"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    122.5,
+    121.9,
+    130.3
+   ],
+   "raw_text": "GB322 4345 28"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    359.6,
+    77.7
+   ],
+   "raw_text": "EXP/2026/7522"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    473.5,
+    77.7
+   ],
+   "raw_text": "14/09/2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    319.1,
+    116.7
+   ],
+   "raw_text": "FCA"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    450.5,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    125.5,
+    156.0
+   ],
+   "raw_text": "Meridian Apparel FZE"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    131.2,
+    187.5
+   ],
+   "raw_text": "134 Quarry Hill Abu Dhabi PO Box 62562 United Arab Emirates"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    354.3,
+    154.4
+   ],
+   "raw_text": "Mumbai (BOM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    377.3,
+    177.7
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    355.6,
+    201.1
+   ],
+   "raw_text": "United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    125.2,
+    241.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    253.0,
+    241.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    319.0,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    351.2,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.0,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "21.72"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "2,606.40"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    515.3,
+    250.0,
+    555.3,
+    260.4
+   ],
+   "raw_text": "$2,606.40"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    273.2,
+    139.5,
+    282.0
+   ],
+   "raw_text": "12"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    286.2,
+    154.4,
+    295.0
+   ],
+   "raw_text": "216.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    299.2,
+    154.4,
+    308.0
+   ],
+   "raw_text": "240.48"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0008-01-commercial_invoice.pdf",
+  "skew": "data/documents/export_shipment/FRT-0008-01-commercial_invoice__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1724,
+    "height": 2389,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.776517,
+      0.083681,
+      0.143885
+     ],
+     [
+      -0.083681,
+      2.776517,
+      50.444369
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

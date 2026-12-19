@@ -50,7 +50,10 @@ impl Bm25 {
                         let f = *tf.get(t)?;
                         let df = self.df.get(t).copied().unwrap_or(0.0);
                         let idf = ((n - df + 0.5) / (df + 0.5) + 1.0).ln();
-                        Some(idf * f * (k1 + 1.0) / (f + k1 * (1.0 - b + b * len / self.avg.max(1.0))))
+                        Some(
+                            idf * f * (k1 + 1.0)
+                                / (f + k1 * (1.0 - b + b * len / self.avg.max(1.0))),
+                        )
                     })
                     .sum()
             })

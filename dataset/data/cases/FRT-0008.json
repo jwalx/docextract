@@ -1,0 +1,307 @@
+{
+ "case_id": "FRT-0008",
+ "workflow": "export_shipment",
+ "case_date": "2026-10-06",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "FRT-0008-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0008-01-commercial_invoice.pdf",
+    "skew": "data/documents/export_shipment/FRT-0008-01-commercial_invoice__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0008-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0008-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0008-02-packing_list.pdf",
+    "skew": "data/documents/export_shipment/FRT-0008-02-packing_list__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0008-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0008-03-air_waybill",
+   "slot": "transport_document",
+   "expected_label": "air_waybill",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0008-03-air_waybill.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0008-03-air_waybill__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0008-03-air_waybill.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Riverstone Electronics Ltd"
+     },
+     {
+      "document": "FRT-0008-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Riverstone Electronics Ltd"
+     },
+     {
+      "document": "FRT-0008-03-air_waybill",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Riverstone Electronics Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Meridian Apparel FZE"
+     },
+     {
+      "document": "FRT-0008-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Meridian Apparel FZE"
+     },
+     {
+      "document": "FRT-0008-03-air_waybill",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Meridian Apparel FZE"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/7522"
+     },
+     {
+      "document": "FRT-0008-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/7522"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 12
+     },
+     {
+      "document": "FRT-0008-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 12
+     },
+     {
+      "document": "FRT-0008-03-air_waybill",
+      "slot": "transport_document",
+      "field": "total_pieces",
+      "value": 12
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 240.48
+     },
+     {
+      "document": "FRT-0008-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 240.48
+     },
+     {
+      "document": "FRT-0008-03-air_waybill",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 240.5
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 216.0
+     },
+     {
+      "document": "FRT-0008-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 216.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Mumbai (BOM)"
+     },
+     {
+      "document": "FRT-0008-03-air_waybill",
+      "slot": "transport_document",
+      "field": "airport_of_departure",
+      "value": "Mumbai (BOM)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0008-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Chicago O'Hare (ORD)"
+     },
+     {
+      "document": "FRT-0008-03-air_waybill",
+      "slot": "transport_document",
+      "field": "airport_of_destination",
+      "value": "Chicago O'Hare (ORD)"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "brake pad sets for vehicles",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0008-01-commercial_invoice": 120,
+         "FRT-0008-02-packing_list": 120
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0008-01-commercial_invoice": "870899",
+         "FRT-0008-02-packing_list": "870899"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

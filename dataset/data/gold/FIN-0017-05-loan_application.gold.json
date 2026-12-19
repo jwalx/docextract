@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0017-05-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0017",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-03-19",
+  "applicant_name": "Rosa Lee Deshpande",
+  "date_of_birth": "2001-04-16",
+  "address": "25 Maple Avenue, Flat 30, Mainz 34898, Germany",
+  "phone": "+49 30 3526 0766",
+  "email": "rosa.deshpande13@example.org",
+  "employer_name": "Ironbark Consulting AG",
+  "job_title": "Data Analyst",
+  "employment_start_date": "2017-01-18",
+  "monthly_gross_income": 3450.0,
+  "loan_amount": 36800.0,
+  "loan_term_months": 24,
+  "loan_purpose": "Car purchase",
+  "bank_account_number": "GB22SPEC16764558904174",
+  "currency": "EUR"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    138.8,
+    111.7
+   ],
+   "raw_text": "Rosa Lee Deshpande"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    404.7,
+    111.7
+   ],
+   "raw_text": "16.04.2001"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    269.6,
+    141.7
+   ],
+   "raw_text": "25 Maple Avenue, Flat 30, Mainz 34898, Germany"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    128.8,
+    171.7
+   ],
+   "raw_text": "+49 30 3526 0766"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    399.3,
+    171.7
+   ],
+   "raw_text": "rosa.deshpande13@example.org"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    148.4,
+    225.7
+   ],
+   "raw_text": "Ironbark Consulting AG"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    410.9,
+    225.7
+   ],
+   "raw_text": "Data Analyst"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    95.5,
+    255.7
+   ],
+   "raw_text": "18.01.2017"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    290.2,
+    255.7
+   ],
+   "raw_text": "3,450.00"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    89.8,
+    309.7
+   ],
+   "raw_text": "36,800.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    235.8,
+    309.7
+   ],
+   "raw_text": "24"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    413.0,
+    309.7
+   ],
+   "raw_text": "Car purchase"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    171.9,
+    339.7
+   ],
+   "raw_text": "GB22SPEC16764558904174"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    404.7,
+    339.7
+   ],
+   "raw_text": "19.03.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0017-05-loan_application.pdf",
+  "fax": "data/documents/loan_application/FIN-0017-05-loan_application__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1674,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777683,
+      -0.022975,
+      19.701362
+     ],
+     [
+      0.022975,
+      2.777683,
+      0.199789
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

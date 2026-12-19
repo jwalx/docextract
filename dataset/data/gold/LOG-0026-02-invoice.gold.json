@@ -1,0 +1,645 @@
+{
+ "document_id": "LOG-0026-02-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0026",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-20858",
+  "invoice_date": "2026-01-22",
+  "due_date": "2026-02-21",
+  "po_reference": "PO-2026-1051",
+  "supplier_name": "Ironbark Lab Supplies Ltd",
+  "supplier_address": "193 Copperfield Place, Unit 18B, Bristol ZX7 3NR, United Kingdom",
+  "supplier_tax_id": "GB487 9992 47",
+  "buyer_name": "Umber Software PLC",
+  "buyer_address": "214 Copperfield Place, Glasgow XY3 4BL, United Kingdom",
+  "currency": "GBP",
+  "line_items": [
+   {
+    "description": "Hi-vis vest, size L",
+    "quantity": 25,
+    "unit_price": 3.54,
+    "amount": 88.5
+   },
+   {
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 50,
+    "unit_price": 12.71,
+    "amount": 635.5
+   },
+   {
+    "description": "Label rolls 100x150 mm",
+    "quantity": 20,
+    "unit_price": 10.64,
+    "amount": 212.8
+   },
+   {
+    "description": "LED panel light 600x600",
+    "quantity": 20,
+    "unit_price": 30.72,
+    "amount": 614.4
+   },
+   {
+    "description": "Printer toner, black",
+    "quantity": 40,
+    "unit_price": 53.66,
+    "amount": 2146.4
+   },
+   {
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 40,
+    "unit_price": 14.64,
+    "amount": 585.6
+   },
+   {
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 100,
+    "unit_price": 18.0,
+    "amount": 1800.0
+   },
+   {
+    "description": "Hand sanitiser 5 L",
+    "quantity": 2,
+    "unit_price": 26.85,
+    "amount": 53.7
+   },
+   {
+    "description": "Extension lead, 4-way",
+    "quantity": 4,
+    "unit_price": 12.6,
+    "amount": 50.4
+   }
+  ],
+  "subtotal": 6187.3,
+  "tax_amount": 1237.46,
+  "total": 7424.76,
+  "bank_iban": "GB29SPEC83853413996550",
+  "payment_terms": "Net 30"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    427.8,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Ironbark Lab Supplies Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    492.7,
+    35.4,
+    555.3,
+    69.7
+   ],
+   "raw_text": "193 Copperfield Place Unit 18B Bristol ZX7 3NR United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    106.5,
+    107.3
+   ],
+   "raw_text": "INV-2026-20858"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    258.3,
+    107.3
+   ],
+   "raw_text": "22/01/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    433.3,
+    107.3
+   ],
+   "raw_text": "21/02/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    40,
+    123.4,
+    97.5,
+    133.3
+   ],
+   "raw_text": "PO-2026-1051"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    62.0,
+    147.2,
+    116.3,
+    156.0
+   ],
+   "raw_text": "GB487 9992 47"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    176.4,
+    128.6,
+    186.3
+   ],
+   "raw_text": "Umber Software PLC"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    189.2,
+    116.0,
+    220.0
+   ],
+   "raw_text": "214 Copperfield Place Glasgow XY3 4BL United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    259.2,
+    104.8,
+    268.0
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    259.2,
+    372.0,
+    268.0
+   ],
+   "raw_text": "25"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    442.1,
+    259.2,
+    457.0,
+    268.0
+   ],
+   "raw_text": "3.54"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    259.2,
+    552.0,
+    268.0
+   ],
+   "raw_text": "88.50"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.1,
+    137.2,
+    282.9
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    274.1,
+    372.0,
+    282.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    274.1,
+    457.0,
+    282.9
+   ],
+   "raw_text": "12.71"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    274.1,
+    552.0,
+    282.9
+   ],
+   "raw_text": "635.50"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    288.9,
+    126.8,
+    297.8
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    288.9,
+    372.0,
+    297.8
+   ],
+   "raw_text": "20"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    288.9,
+    457.0,
+    297.8
+   ],
+   "raw_text": "10.64"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    288.9,
+    552.0,
+    297.8
+   ],
+   "raw_text": "212.80"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    303.8,
+    129.6,
+    312.7
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    303.8,
+    372.0,
+    312.7
+   ],
+   "raw_text": "20"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    303.8,
+    457.0,
+    312.7
+   ],
+   "raw_text": "30.72"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    303.8,
+    552.0,
+    312.7
+   ],
+   "raw_text": "614.40"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    318.7,
+    108.4,
+    327.5
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    318.7,
+    372.0,
+    327.5
+   ],
+   "raw_text": "40"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    318.7,
+    457.0,
+    327.5
+   ],
+   "raw_text": "53.66"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    318.7,
+    552.0,
+    327.5
+   ],
+   "raw_text": "2,146.40"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    333.6,
+    146.6,
+    342.4
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    333.6,
+    372.0,
+    342.4
+   ],
+   "raw_text": "40"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    333.6,
+    457.0,
+    342.4
+   ],
+   "raw_text": "14.64"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    333.6,
+    552.0,
+    342.4
+   ],
+   "raw_text": "585.60"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    348.4,
+    128.0,
+    357.3
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    359.2,
+    348.4,
+    372.0,
+    357.3
+   ],
+   "raw_text": "100"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    348.4,
+    457.0,
+    357.3
+   ],
+   "raw_text": "18.00"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    348.4,
+    552.0,
+    357.3
+   ],
+   "raw_text": "1,800.00"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    363.3,
+    105.6,
+    372.2
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    367.8,
+    363.3,
+    372.0,
+    372.2
+   ],
+   "raw_text": "2"
+  },
+  "line_items/7/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    363.3,
+    457.0,
+    372.2
+   ],
+   "raw_text": "26.85"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    363.3,
+    552.0,
+    372.2
+   ],
+   "raw_text": "53.70"
+  },
+  "line_items/8/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    378.2,
+    118.8,
+    387.0
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/8/quantity": {
+   "page": 1,
+   "bbox": [
+    367.8,
+    378.2,
+    372.0,
+    387.0
+   ],
+   "raw_text": "4"
+  },
+  "line_items/8/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    378.2,
+    457.0,
+    387.0
+   ],
+   "raw_text": "12.60"
+  },
+  "line_items/8/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    378.2,
+    552.0,
+    387.0
+   ],
+   "raw_text": "50.40"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    502.0,
+    398.6,
+    553.3,
+    407.9
+   ],
+   "raw_text": "GBP 6,187.30"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    502.0,
+    412.6,
+    553.3,
+    421.9
+   ],
+   "raw_text": "GBP 1,237.46"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    498.1,
+    426.1,
+    553.3,
+    436.0
+   ],
+   "raw_text": "GBP 7,424.76"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    448.9,
+    102.9,
+    457.8
+   ],
+   "raw_text": "Net 30"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    461.9,
+    205.1,
+    470.8
+   ],
+   "raw_text": "GB29SPEC83853413996550"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    474.9,
+    111.5,
+    483.8
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0026-02-invoice.pdf",
+  "skew": "data/documents/supplier_payment/LOG-0026-02-invoice__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1734,
+    "height": 2395,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.776188,
+      0.093956,
+      0.916013
+     ],
+     [
+      -0.093956,
+      2.776188,
+      56.641649
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

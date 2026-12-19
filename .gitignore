@@ -9,3 +9,17 @@ __pycache__/
 *.pyc
 .venv/
 /tools/**/out/
+# Dataset documents are regenerated (dataset/get_documents.sh), not committed.
+/dataset/data/documents/
+/dataset/data/bundles/*.pdf
+/dataset/data/bundles/*.tif
+/dataset/data/bundles/*.jpg
+/dataset/data/image_variants.tar
+/dataset/public/downloads/
+/dataset/public/manifest.lock.json
+/preds/
+/reports/
+*.db
+*.db-shm
+*.db-wal
+calibration.json

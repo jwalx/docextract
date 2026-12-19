@@ -1,0 +1,131 @@
+{
+ "case_id": "KYC-0023",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-02-01",
+ "split": "dev",
+ "scenario": "middle_name_missing",
+ "scenario_notes": [
+  {
+   "kind": "middle_name_missing",
+   "intent": "partial_match",
+   "concept": "holder_name",
+   "slot": "proof_of_address"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "KYC-0023-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0023-01-passport.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0023-01-passport__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0023-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0023-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0023-02-utility_bill.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0023-02-utility_bill__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0023-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0023-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0023-03-bank_statement.pdf",
+    "fax": "data/documents/kyc_onboarding/KYC-0023-03-bank_statement__fax.tif"
+   },
+   "gold": "data/gold/KYC-0023-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "partial_match",
+    "severity": null,
+    "warnings": [
+     "name_part_missing"
+    ],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0023-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "PAVEL PAUL UEDA"
+     },
+     {
+      "document": "KYC-0023-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Pavel Ueda"
+     },
+     {
+      "document": "KYC-0023-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Pavel Paul Ueda"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0023-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "202 Copperfield Place, Glasgow ZX8 8JR, United Kingdom"
+     },
+     {
+      "document": "KYC-0023-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "202 Copperfield Place, Glasgow ZX8 8JR, United Kingdom"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

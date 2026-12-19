@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0023-07-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0023",
+ "slot": "tax_summary",
+ "split": "dev",
+ "layout": "B",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Zephyr Software Private Limited",
+  "employer_tax_id": "12EFUQM9996L1Z0",
+  "employee_name": "Wei Maria Santos",
+  "employee_tax_reference": "TR-3251128",
+  "total_gross_pay": 2179160.73,
+  "total_tax_withheld": 370457.32,
+  "total_social_contributions": 130749.64,
+  "currency": "INR"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    514.7,
+    67.2,
+    545.3,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    355.9,
+    110.2
+   ],
+   "raw_text": "Zephyr Software Private Limited"
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    299.3,
+    126.2
+   ],
+   "raw_text": "12EFUQM9996L1Z0"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    288.3,
+    142.2
+   ],
+   "raw_text": "Wei Maria Santos"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    265.1,
+    158.2
+   ],
+   "raw_text": "TR-3251128"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    462.4,
+    175.4,
+    539.3,
+    185.3
+   ],
+   "raw_text": "₹21,79,160.73"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    469.0,
+    195.4,
+    539.3,
+    205.3
+   ],
+   "raw_text": "₹3,70,457.32"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    469.0,
+    215.4,
+    539.3,
+    225.3
+   ],
+   "raw_text": "₹1,30,749.64"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    109.9,
+    249.6,
+    123.8,
+    257.9
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0023-07-tax_summary.pdf",
+  "skew": "data/documents/loan_application/FIN-0023-07-tax_summary__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1842,
+    "height": 2469,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.768292,
+      0.229367,
+      0.255955
+     ],
+     [
+      -0.229367,
+      2.768292,
+      137.280945
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0011-04-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0011",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-08-15",
+  "applicant_name": "Kavya Rose Eze",
+  "date_of_birth": "1976-05-01",
+  "address": "169 Willow Terrace, Tucson, AZ 36199, United States",
+  "phone": "+1 202-555-0113",
+  "email": "kavya.eze96@example.com",
+  "employer_name": "Pinecone Retail Group Inc.",
+  "job_title": "Store Manager",
+  "employment_start_date": "2019-06-15",
+  "monthly_gross_income": 5091.67,
+  "loan_amount": 15600.0,
+  "loan_term_months": 60,
+  "loan_purpose": "Wedding",
+  "bank_account_number": "GB97SPEC34656745171010",
+  "currency": "USD"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    99.6,
+    111.7
+   ],
+   "raw_text": "Kavya Rose Eze"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    102.3,
+    405.2,
+    111.7
+   ],
+   "raw_text": "1976-05-01"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    237.2,
+    141.7
+   ],
+   "raw_text": "169 Willow Terrace, Tucson, AZ 36199, United States"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    106.2,
+    171.7
+   ],
+   "raw_text": "+1 202-555-0113"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    256.8,
+    162.3,
+    358.8,
+    171.7
+   ],
+   "raw_text": "kavya.eze96@example.com"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    140.7,
+    225.7
+   ],
+   "raw_text": "Pinecone Retail Group Inc."
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    216.3,
+    417.6,
+    225.7
+   ],
+   "raw_text": "Store Manager"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    86.0,
+    255.7
+   ],
+   "raw_text": "2019-06-15"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    256.8,
+    246.3,
+    288.7,
+    255.7
+   ],
+   "raw_text": "5,091.67"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    80.4,
+    309.7
+   ],
+   "raw_text": "15,600.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    230.2,
+    300.3,
+    239.3,
+    309.7
+   ],
+   "raw_text": "60"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    300.3,
+    396.2,
+    309.7
+   ],
+   "raw_text": "Wedding"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB97SPEC34656745171010"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    330.3,
+    405.2,
+    339.7
+   ],
+   "raw_text": "2026-08-15"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0011-04-loan_application.pdf",
+  "fax": "data/documents/loan_application/FIN-0011-04-loan_application__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1718,
+    "height": 2214,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777692,
+      0.021865,
+      0.367818
+     ],
+     [
+      -0.021865,
+      2.777692,
+      13.724748
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

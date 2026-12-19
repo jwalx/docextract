@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0022-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0022",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "MRDM881370300",
+  "shipper_name": "Silverline Foods PLC",
+  "shipper_address": "174 Foundry Street, Norwich XY7 7NY, United Kingdom",
+  "consignee_name": "Lumen Foods Pte Ltd",
+  "consignee_address": "143 Juniper Lane, Unit 3A, Singapore 364834, Singapore",
+  "notify_party": "Quayside Express Lines Pte Ltd",
+  "carrier_name": "Meridian Maritime",
+  "vessel_name": "MV HARBOUR LIGHT",
+  "voyage_number": "103E",
+  "port_of_loading": "Felixstowe (GBFXT)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "container_numbers": [
+   "SPCU5217551"
+  ],
+  "seal_numbers": [
+   "SL1527597"
+  ],
+  "description_of_goods": "50 PCS FOLDING CARTONS, CORRUGATED HS 481920; 200 PCS BRAKE PAD SETS FOR VEHICLES HS 870899; 1000 PCS CERAMIC LAB CRUCIBLES HS 690912; 200 PCS WOODEN OFFICE DESKS HS 940360; 200 PCS STEEL PADLOCKS HS 830140",
+  "total_packages": 75,
+  "gross_weight_kg": 7568.28,
+  "measurement_cbm": 24.378,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-01-27",
+  "date_of_issue": "2026-01-27",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    466.5,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Meridian Maritime"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    105.0,
+    98.0
+   ],
+   "raw_text": "Silverline Foods PLC"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    97.5,
+    128.4
+   ],
+   "raw_text": "174 Foundry Street Norwich XY7 7NY United Kingdom"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    383.4,
+    100.1
+   ],
+   "raw_text": "MRDM881370300"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.2,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    467.4,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    108.5,
+    164.0
+   ],
+   "raw_text": "Lumen Foods Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    93.6,
+    204.4
+   ],
+   "raw_text": "143 Juniper Lane Unit 3A Singapore 364834 Singapore"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    413.7,
+    163.7
+   ],
+   "raw_text": "Quayside Express Lines Pte Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    101.4,
+    228.4
+   ],
+   "raw_text": "MV HARBOUR LIGHT"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    183.9,
+    228.4
+   ],
+   "raw_text": "103E"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    363.9,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    494.2,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    79.6,
+    271.9
+   ],
+   "raw_text": "SPCU5217551"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    89.2,
+    281.8
+   ],
+   "raw_text": "SL1527597"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    203.2,
+    272.0
+   ],
+   "raw_text": "75"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    437.5,
+    311.9
+   ],
+   "raw_text": "50 PCS FOLDING CARTONS, CORRUGATED HS 481920; 200 PCS BRAKE PAD SETS FOR VEHICLES HS 870899; 1000 PCS CERAMIC LAB CRUCIBLES HS 690912; 200 PCS WOODEN OFFICE DESKS HS 940360; 200 PCS STEEL PADLOCKS HS 830140"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    481.6,
+    272.0
+   ],
+   "raw_text": "7,568.28"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    539.4,
+    272.0
+   ],
+   "raw_text": "24.378"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    77.4,
+    427.7
+   ],
+   "raw_text": "27/01/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    255.9,
+    427.7
+   ],
+   "raw_text": "27/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0022-03-bill_of_lading.pdf",
+  "skew": "data/documents/export_shipment/FRT-0022-03-bill_of_lading__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1734,
+    "height": 2395,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77613,
+      0.095669,
+      0.212121
+     ],
+     [
+      -0.095669,
+      2.77613,
+      57.176352
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

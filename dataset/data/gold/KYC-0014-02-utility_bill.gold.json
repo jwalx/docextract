@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0014-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0014",
+ "slot": "proof_of_address",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Zephyr Power & Gas AG",
+  "account_number": "AC546793442",
+  "customer_name": "Yusuf Rose Agarwal",
+  "service_address": "134 Sycamore Grove, Unit 7C, Freiburg 14173, Germany",
+  "bill_date": "2026-08-10",
+  "billing_period_start": "2026-05-16",
+  "billing_period_end": "2026-08-07",
+  "due_date": "2026-08-31",
+  "currency": "EUR",
+  "amount_due": 155.49,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 127.26
+   },
+   {
+    "description": "Standing charge",
+    "amount": 24.88
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -4.05
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 7.4
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    192.4,
+    59.4
+   ],
+   "raw_text": "Zephyr Power & Gas AG"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    505.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "AC546793442"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    517.0,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "10.08.2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    517.0,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "31.08.2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    123.4,
+    149.3
+   ],
+   "raw_text": "Yusuf Rose Agarwal"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    112.2,
+    194.0
+   ],
+   "raw_text": "134 Sycamore Grove Unit 7C Freiburg 14173 Germany"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    98.0,
+    209.8,
+    138.5,
+    219.2
+   ],
+   "raw_text": "16.05.2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    156.5,
+    209.8,
+    197.0,
+    219.2
+   ],
+   "raw_text": "07.08.2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    257.2,
+    130.8,
+    266.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    509.5,
+    257.2,
+    552.0,
+    266.0
+   ],
+   "raw_text": "127,26 EUR"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    272.1,
+    98.0,
+    280.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    513.8,
+    272.1,
+    552.0,
+    280.9
+   ],
+   "raw_text": "24,88 EUR"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    286.9,
+    136.7,
+    295.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    515.2,
+    286.9,
+    552.0,
+    295.8
+   ],
+   "raw_text": "-4,05 EUR"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    301.8,
+    82.2,
+    310.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    518.0,
+    301.8,
+    552.0,
+    310.7
+   ],
+   "raw_text": "7,40 EUR"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    491.1,
+    331.6,
+    547.3,
+    343.0
+   ],
+   "raw_text": "155,49 EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0014-02-utility_bill.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0014-02-utility_bill__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

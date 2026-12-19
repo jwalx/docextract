@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0026-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0026",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long_us",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-06-12",
+  "applicant_name": "Nikhil James Lambert",
+  "date_of_birth": "1991-08-13",
+  "address": "80 Beacon Parade, Omaha, NE 98278, United States",
+  "phone": "+1 919-555-0173",
+  "email": "nikhil.lambert89@example.com",
+  "employer_name": "Northwind Analytics LLC",
+  "job_title": "Site Engineer",
+  "employment_start_date": "2021-08-26",
+  "monthly_gross_income": 7380.0,
+  "loan_amount": 2600.0,
+  "loan_term_months": 24,
+  "loan_purpose": "Debt consolidation",
+  "bank_account_number": "GB11SPEC69659258951513",
+  "currency": "USD"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    139.8,
+    111.7
+   ],
+   "raw_text": "Nikhil James Lambert"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    102.3,
+    423.7,
+    111.7
+   ],
+   "raw_text": "Aug 13, 1991"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    280.6,
+    141.7
+   ],
+   "raw_text": "80 Beacon Parade, Omaha, NE 98278, United States"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    123.9,
+    171.7
+   ],
+   "raw_text": "+1 919-555-0173"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    256.8,
+    162.3,
+    400.5,
+    171.7
+   ],
+   "raw_text": "nikhil.lambert89@example.com"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    153.4,
+    225.7
+   ],
+   "raw_text": "Northwind Analytics LLC"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    216.3,
+    423.4,
+    225.7
+   ],
+   "raw_text": "Site Engineer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    104.5,
+    255.7
+   ],
+   "raw_text": "Aug 26, 2021"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    256.8,
+    246.3,
+    296.9,
+    255.7
+   ],
+   "raw_text": "7,380.00"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    84.1,
+    309.7
+   ],
+   "raw_text": "2,600.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    230.2,
+    300.3,
+    241.7,
+    309.7
+   ],
+   "raw_text": "24"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    300.3,
+    447.6,
+    309.7
+   ],
+   "raw_text": "Debt consolidation"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    171.9,
+    339.7
+   ],
+   "raw_text": "GB11SPEC69659258951513"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    330.3,
+    420.2,
+    339.7
+   ],
+   "raw_text": "Jun 12, 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0026-06-loan_application.pdf",
+  "skew": "data/documents/loan_application/FIN-0026-06-loan_application__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1888,
+    "height": 2342,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.767034,
+      -0.244071,
+      193.939682
+     ],
+     [
+      0.244071,
+      2.767034,
+      0.568661
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -97,10 +97,18 @@ impl EngineConfig {
                 f = f.merge(Toml::file(p));
             }
         }
-        f.merge(Env::prefixed("DX_").ignore(&["API_KEYS", "DATABASE_URL", "BIND", "LOG"])).extract().map_err(|e| e.to_string())
+        f.merge(Env::prefixed("DX_").ignore(&["API_KEYS", "DATABASE_URL", "BIND", "LOG"]))
+            .extract()
+            .map_err(|e| e.to_string())
     }
 
     pub fn cpu_threads(&self) -> usize {
-        if self.cpu_workers > 0 { self.cpu_workers } else { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4) }
+        if self.cpu_workers > 0 {
+            self.cpu_workers
+        } else {
+            std::thread::available_parallelism()
+                .map(|n| n.get())
+                .unwrap_or(4)
+        }
     }
 }

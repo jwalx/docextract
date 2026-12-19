@@ -39,7 +39,10 @@ impl ScriptedModel {
         self
     }
     /// Answers each request with a function; `None` falls back to the queue.
-    pub fn with_responder(mut self, f: impl Fn(&ChatRequest) -> Option<String> + Send + Sync + 'static) -> Self {
+    pub fn with_responder(
+        mut self,
+        f: impl Fn(&ChatRequest) -> Option<String> + Send + Sync + 'static,
+    ) -> Self {
         self.responder = Some(Arc::new(f));
         self
     }
@@ -65,7 +68,12 @@ impl ChatModel for ScriptedModel {
             .as_ref()
             .and_then(|f| f(&req))
             .or_else(|| self.queue.lock().pop_front())
-            .ok_or_else(|| StageError::ModelUnavailable(format!("{}: script exhausted", self.name)))?;
-        Ok(ChatResponse { content, ..Default::default() })
+            .ok_or_else(|| {
+                StageError::ModelUnavailable(format!("{}: script exhausted", self.name))
+            })?;
+        Ok(ChatResponse {
+            content,
+            ..Default::default()
+        })
     }
 }

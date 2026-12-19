@@ -1,0 +1,773 @@
+{
+ "document_id": "LOG-0025-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0025",
+ "slot": "purchase_order",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "po_number": "PO-2026-6944",
+  "order_date": "2026-07-17",
+  "buyer_name": "Ironbark Hospitality Corp.",
+  "buyer_address": "54 Kingfisher Drive, Raleigh, NC 85926, United States",
+  "supplier_name": "Saffron Packaging Inc.",
+  "supplier_address": "98 Kingfisher Drive, Unit 11C, Raleigh, NC 60328, United States",
+  "supplier_tax_id": "46-1958439",
+  "ship_to_address": "80 Station Approach, Omaha, NE 54223, United States",
+  "delivery_date": "2026-08-05",
+  "payment_terms": "Net 60",
+  "currency": "USD",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-91792",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 50,
+    "unit": "box",
+    "unit_price": 29.48,
+    "amount": 1474.0
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-57497",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 12,
+    "unit": "box",
+    "unit_price": 9.43,
+    "amount": 113.16
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-14258",
+    "description": "LED panel light 600x600",
+    "quantity": 2,
+    "unit": "each",
+    "unit_price": 29.64,
+    "amount": 59.28
+   },
+   {
+    "line_no": 4,
+    "item_code": "SKU-64992",
+    "description": "Printer toner, black",
+    "quantity": 25,
+    "unit": "each",
+    "unit_price": 60.99,
+    "amount": 1524.75
+   },
+   {
+    "line_no": 5,
+    "item_code": "SKU-53366",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 2,
+    "unit": "bag",
+    "unit_price": 10.68,
+    "amount": 21.36
+   },
+   {
+    "line_no": 6,
+    "item_code": "SKU-16294",
+    "description": "Label rolls 100x150 mm",
+    "quantity": 12,
+    "unit": "roll",
+    "unit_price": 13.3,
+    "amount": 159.6
+   },
+   {
+    "line_no": 7,
+    "item_code": "SKU-87407",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 25,
+    "unit": "pack",
+    "unit_price": 4.03,
+    "amount": 100.75
+   }
+  ],
+  "subtotal": 3452.9,
+  "tax_amount": 250.34,
+  "total": 3703.24
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    203.0,
+    59.4
+   ],
+   "raw_text": "Ironbark Hospitality Corp."
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    108.5,
+    107.0
+   ],
+   "raw_text": "54 Kingfisher Drive Raleigh NC 85926 United States"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    521.5,
+    71.2,
+    572.0,
+    80.0
+   ],
+   "raw_text": "PO-2026-6944"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    530.2,
+    84.2,
+    572.0,
+    93.0
+   ],
+   "raw_text": "Jul 17, 2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    97.2,
+    572.0,
+    106.0
+   ],
+   "raw_text": "Aug 5, 2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    133.2,
+    149.3
+   ],
+   "raw_text": "Saffron Packaging Inc."
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    108.5,
+    205.0
+   ],
+   "raw_text": "98 Kingfisher Drive Unit 11C Raleigh NC 60328 United States"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    72.3,
+    207.2,
+    113.4,
+    216.0
+   ],
+   "raw_text": "46-1958439"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    140.2,
+    380.3,
+    182.0
+   ],
+   "raw_text": "80 Station Approach Omaha NE 54223 United States"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    255.2,
+    53.1,
+    264.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    255.2,
+    106.1,
+    264.0
+   ],
+   "raw_text": "SKU-91792"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    255.2,
+    269.3,
+    264.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    255.2,
+    361.0,
+    264.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    255.2,
+    379.8,
+    264.0
+   ],
+   "raw_text": "box"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    255.2,
+    469.0,
+    264.0
+   ],
+   "raw_text": "29.48"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    255.2,
+    552.0,
+    264.0
+   ],
+   "raw_text": "1,474.00"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    270.1,
+    53.1,
+    278.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    270.1,
+    106.1,
+    278.9
+   ],
+   "raw_text": "SKU-57497"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    270.1,
+    221.2,
+    278.9
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    270.1,
+    361.0,
+    278.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    270.1,
+    379.8,
+    278.9
+   ],
+   "raw_text": "box"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    270.1,
+    469.0,
+    278.9
+   ],
+   "raw_text": "9.43"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    270.1,
+    552.0,
+    278.9
+   ],
+   "raw_text": "113.16"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    284.9,
+    53.1,
+    293.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    284.9,
+    106.1,
+    293.8
+   ],
+   "raw_text": "SKU-14258"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    284.9,
+    213.6,
+    293.8
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    284.9,
+    361.0,
+    293.8
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    284.9,
+    382.6,
+    293.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    284.9,
+    469.0,
+    293.8
+   ],
+   "raw_text": "29.64"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    284.9,
+    552.0,
+    293.8
+   ],
+   "raw_text": "59.28"
+  },
+  "line_items/3/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    299.8,
+    53.1,
+    308.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    299.8,
+    106.1,
+    308.7
+   ],
+   "raw_text": "SKU-64992"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    299.8,
+    192.4,
+    308.7
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    299.8,
+    361.0,
+    308.7
+   ],
+   "raw_text": "25"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    299.8,
+    382.6,
+    308.7
+   ],
+   "raw_text": "each"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    299.8,
+    469.0,
+    308.7
+   ],
+   "raw_text": "60.99"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    299.8,
+    552.0,
+    308.7
+   ],
+   "raw_text": "1,524.75"
+  },
+  "line_items/4/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    314.7,
+    53.1,
+    323.5
+   ],
+   "raw_text": "5"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    314.7,
+    106.1,
+    323.5
+   ],
+   "raw_text": "SKU-53366"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    314.7,
+    230.6,
+    323.5
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    314.7,
+    361.0,
+    323.5
+   ],
+   "raw_text": "2"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    314.7,
+    379.3,
+    323.5
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    314.7,
+    469.0,
+    323.5
+   ],
+   "raw_text": "10.68"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    314.7,
+    552.0,
+    323.5
+   ],
+   "raw_text": "21.36"
+  },
+  "line_items/5/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    329.6,
+    53.1,
+    338.4
+   ],
+   "raw_text": "6"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    329.6,
+    106.1,
+    338.4
+   ],
+   "raw_text": "SKU-16294"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    329.6,
+    210.8,
+    338.4
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    329.6,
+    361.0,
+    338.4
+   ],
+   "raw_text": "12"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    329.6,
+    378.8,
+    338.4
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    329.6,
+    469.0,
+    338.4
+   ],
+   "raw_text": "13.30"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    329.6,
+    552.0,
+    338.4
+   ],
+   "raw_text": "159.60"
+  },
+  "line_items/6/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    344.4,
+    53.1,
+    353.3
+   ],
+   "raw_text": "7"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    344.4,
+    106.1,
+    353.3
+   ],
+   "raw_text": "SKU-87407"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    344.4,
+    238.9,
+    353.3
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    344.4,
+    361.0,
+    353.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    344.4,
+    383.0,
+    353.3
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    344.4,
+    469.0,
+    353.3
+   ],
+   "raw_text": "4.03"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    344.4,
+    552.0,
+    353.3
+   ],
+   "raw_text": "100.75"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    518.2,
+    364.8,
+    570.0,
+    374.2
+   ],
+   "raw_text": "USD 3,452.90"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    525.0,
+    378.8,
+    570.0,
+    388.2
+   ],
+   "raw_text": "USD 250.34"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    515.4,
+    392.4,
+    570.0,
+    402.3
+   ],
+   "raw_text": "USD 3,703.24"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    417.2,
+    132.9,
+    426.0
+   ],
+   "raw_text": "Net 60"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    433.2,
+    127.0,
+    442.0
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0025-01-purchase_order.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0025-01-purchase_order__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1700,
+    "height": 2200,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

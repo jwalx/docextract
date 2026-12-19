@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0009-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0009",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "iso",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Ashgrove Retail Group GmbH",
+  "employer_address": "19 Old Mill Street, Bremen 66571, Germany",
+  "letter_date": "2026-03-10",
+  "employee_name": "Hana Jean Hosseini",
+  "job_title": "Project Coordinator",
+  "employment_start_date": "2018-11-21",
+  "employment_type": "permanent full-time",
+  "annual_salary": 74800.0,
+  "currency": "EUR",
+  "signatory_name": "Emeka Devi Eze",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    237.1,
+    59.6
+   ],
+   "raw_text": "Ashgrove Retail Group GmbH"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    105.7,
+    96.2
+   ],
+   "raw_text": "19 Old Mill Street Bremen 66571 Germany"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    94.2,
+    137.5
+   ],
+   "raw_text": "10 Mar 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    226.6,
+    191.5
+   ],
+   "raw_text": "Hana Jean Hosseini"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    471.3,
+    180.6,
+    554.4,
+    191.5
+   ],
+   "raw_text": "Project Coordinator"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    195.5,
+    121.7,
+    206.4
+   ],
+   "raw_text": "21 Nov 2018."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    208.0,
+    195.5,
+    291.7,
+    206.4
+   ],
+   "raw_text": "permanent full-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    452.6,
+    195.5,
+    502.5,
+    206.4
+   ],
+   "raw_text": "€74.800,00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    113.5,
+    353.2
+   ],
+   "raw_text": "Emeka Devi Eze"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    104.7,
+    367.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0009-04-employment_letter.pdf",
+  "noisy": "data/documents/loan_application/FIN-0009-04-employment_letter__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1666,
+    "height": 2347,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777752,
+      -0.012036,
+      11.075182
+     ],
+     [
+      0.012036,
+      2.777752,
+      0.427605
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "case_id": "FIN-0013",
+ "workflow": "loan_application",
+ "case_date": "2026-11-01",
+ "split": "test",
+ "scenario": "missing_slot",
+ "scenario_notes": [
+  {
+   "kind": "missing_slot",
+   "intent": "incomplete",
+   "slot": "employment_letter"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "FIN-0013-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0013-01-payslip.pdf",
+    "fax": "data/documents/loan_application/FIN-0013-01-payslip__fax.tif"
+   },
+   "gold": "data/gold/FIN-0013-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0013-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0013-02-payslip.pdf",
+    "photo": "data/documents/loan_application/FIN-0013-02-payslip__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0013-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0013-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0013-03-bank_statement.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0013-03-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0013-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0013-04-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0013-04-loan_application.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0013-04-loan_application__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0013-04-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0013-05-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0013-05-tax_summary.pdf",
+    "noisy": "data/documents/loan_application/FIN-0013-05-tax_summary__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0013-05-tax_summary.gold.json"
+  },
+  {
+   "doc_id": "FIN-0013-06-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0013-06-id_card.pdf",
+    "skew": "data/documents/loan_application/FIN-0013-06-id_card__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0013-06-id_card.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "missing",
+   "tax_summary": "filled",
+   "identity": "filled"
+  },
+  "completeness": {
+   "missing_required": [
+    "employment_letter"
+   ],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0013-04-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Bilal Kumar Garibaldi"
+     },
+     {
+      "document": "FIN-0013-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Bilal Kumar Garibaldi"
+     },
+     {
+      "document": "FIN-0013-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Bilal Kumar Garibaldi"
+     },
+     {
+      "document": "FIN-0013-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Bilal Kumar Garibaldi"
+     },
+     {
+      "document": "FIN-0013-05-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Bilal Kumar Garibaldi"
+     },
+     {
+      "document": "FIN-0013-06-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Bilal Kumar GARIBALDI"
+     }
+    ]
+   },
+   {
+    "concept": "date_of_birth",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0013-04-loan_application",
+      "slot": "loan_application",
+      "field": "date_of_birth",
+      "value": "1989-06-11"
+     },
+     {
+      "document": "FIN-0013-06-id_card",
+      "slot": "identity",
+      "field": "date_of_birth",
+      "value": "1989-06-11"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0013-04-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Harborview Consulting Ltd"
+     },
+     {
+      "document": "FIN-0013-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Harborview Consulting Ltd"
+     },
+     {
+      "document": "FIN-0013-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Harborview Consulting Ltd"
+     },
+     {
+      "document": "FIN-0013-05-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Harborview Consulting Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0013-04-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "217 Station Approach, Glasgow QX6 4NW, United Kingdom"
+     },
+     {
+      "document": "FIN-0013-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "217 Station Approach, Glasgow QX6 4NW, United Kingdom"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0013-04-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB40SPEC86458024021908"
+     },
+     {
+      "document": "FIN-0013-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB40SPEC86458024021908"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0013-04-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 4000.0
+     },
+     {
+      "document": "FIN-0013-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 4000.0
+     },
+     {
+      "document": "FIN-0013-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 4000.0
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": null,
+    "error": "AttributeError"
+   }
+  ],
+  "status": "incomplete"
+ }
+}

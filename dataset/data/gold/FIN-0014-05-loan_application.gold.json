@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0014-05-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0014",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-04-07",
+  "applicant_name": "Ines Anne Santos",
+  "date_of_birth": "1983-04-22",
+  "address": "57 Meadowbank Road, Unit 16A, Singapore 564093, Singapore",
+  "phone": "+65 6823 4704",
+  "email": "ines.santos38@example.net",
+  "employer_name": "Kestrel Engineering Pte Ltd",
+  "job_title": "Software Developer",
+  "employment_start_date": "2019-01-20",
+  "monthly_gross_income": 8216.67,
+  "loan_amount": 28900.0,
+  "loan_term_months": 12,
+  "loan_purpose": "Debt consolidation",
+  "bank_account_number": "GB34SPEC37121516123035",
+  "currency": "SGD"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    107.0,
+    111.7
+   ],
+   "raw_text": "Ines Anne Santos"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    395.2,
+    111.7
+   ],
+   "raw_text": "1983-04-22"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    275.0,
+    141.7
+   ],
+   "raw_text": "57 Meadowbank Road, Unit 16A, Singapore 564093, Singapore"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    98.6,
+    171.7
+   ],
+   "raw_text": "+65 6823 4704"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    350.4,
+    171.7
+   ],
+   "raw_text": "ines.santos38@example.net"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    144.7,
+    225.7
+   ],
+   "raw_text": "Kestrel Engineering Pte Ltd"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    425.4,
+    225.7
+   ],
+   "raw_text": "Software Developer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    86.0,
+    255.7
+   ],
+   "raw_text": "2019-01-20"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    281.6,
+    255.7
+   ],
+   "raw_text": "8,216.67"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    80.0,
+    309.7
+   ],
+   "raw_text": "28,900.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.3,
+    309.7
+   ],
+   "raw_text": "12"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    421.4,
+    309.7
+   ],
+   "raw_text": "Debt consolidation"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    150.0,
+    339.7
+   ],
+   "raw_text": "GB34SPEC37121516123035"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    395.2,
+    339.7
+   ],
+   "raw_text": "2026-04-07"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0014-05-loan_application.pdf",
+  "skew": "data/documents/loan_application/FIN-0014-05-loan_application__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1812,
+    "height": 2447,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.771266,
+      0.190083,
+      0.909893
+     ],
+     [
+      -0.190083,
+      2.771266,
+      113.332829
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

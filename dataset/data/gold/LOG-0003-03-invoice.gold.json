@@ -1,0 +1,783 @@
+{
+ "document_id": "LOG-0003-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0003",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-19035",
+  "invoice_date": "2026-07-30",
+  "due_date": "2026-08-29",
+  "po_reference": "PO-2026-2773",
+  "supplier_name": "Silverline Industrial Supplies Pte Ltd",
+  "supplier_address": "56 Willow Terrace, Singapore 562921, Singapore",
+  "supplier_tax_id": "201363065Q",
+  "buyer_name": "Ashgrove Construction Pte Ltd",
+  "buyer_address": "93 Thistle Gardens, Singapore 266731, Singapore",
+  "currency": "SGD",
+  "line_items": [
+   {
+    "description": "LED panel light 600x600",
+    "quantity": 5,
+    "unit_price": 38.94,
+    "amount": 194.7
+   },
+   {
+    "description": "Hi-vis vest, size L",
+    "quantity": 12,
+    "unit_price": 4.34,
+    "amount": 52.08
+   },
+   {
+    "description": "Safety helmet, white",
+    "quantity": 50,
+    "unit_price": 15.97,
+    "amount": 798.5
+   },
+   {
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 50,
+    "unit_price": 3.64,
+    "amount": 182.0
+   },
+   {
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 5,
+    "unit_price": 11.36,
+    "amount": 56.8
+   },
+   {
+    "description": "Printer toner, black",
+    "quantity": 10,
+    "unit_price": 75.61,
+    "amount": 756.1
+   },
+   {
+    "description": "Extension lead, 4-way",
+    "quantity": 4,
+    "unit_price": 16.32,
+    "amount": 65.28
+   },
+   {
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 5,
+    "unit_price": 14.45,
+    "amount": 72.25
+   },
+   {
+    "description": "Label rolls 100x150 mm",
+    "quantity": 5,
+    "unit_price": 12.45,
+    "amount": 62.25
+   },
+   {
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 100,
+    "unit_price": 26.53,
+    "amount": 2653.0
+   },
+   {
+    "description": "Hand sanitiser 5 L",
+    "quantity": 100,
+    "unit_price": 26.77,
+    "amount": 2677.0
+   },
+   {
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 25,
+    "unit_price": 12.38,
+    "amount": 309.5
+   }
+  ],
+  "subtotal": 7879.46,
+  "tax_amount": 709.15,
+  "total": 8588.61,
+  "bank_iban": "GB73SPEC56185781105456",
+  "payment_terms": "30 days from invoice"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    288.1,
+    82.9
+   ],
+   "raw_text": "Silverline Industrial Supplies Pte Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    118.2,
+    118.0
+   ],
+   "raw_text": "56 Willow Terrace Singapore 562921 Singapore"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    537.4,
+    82.0
+   ],
+   "raw_text": "INV-2026-19035"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    513.8,
+    95.0
+   ],
+   "raw_text": "30/07/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    513.8,
+    108.0
+   ],
+   "raw_text": "29/08/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    112.2,
+    528.1,
+    121.0
+   ],
+   "raw_text": "PO-2026-2773"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    72.8,
+    137.2,
+    128.1,
+    146.0
+   ],
+   "raw_text": "201363065Q"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    166.4,
+    204.3,
+    176.3
+   ],
+   "raw_text": "Ashgrove Construction Pte Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    179.2,
+    120.2,
+    210.0
+   ],
+   "raw_text": "93 Thistle Gardens Singapore 266731 Singapore"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.2,
+    147.7,
+    258.0
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    249.2,
+    372.0,
+    258.0
+   ],
+   "raw_text": "5"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    249.2,
+    457.0,
+    258.0
+   ],
+   "raw_text": "38.94"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    249.2,
+    552.0,
+    258.0
+   ],
+   "raw_text": "194.70"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    264.1,
+    116.7,
+    272.9
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    264.1,
+    372.0,
+    272.9
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    264.1,
+    457.0,
+    272.9
+   ],
+   "raw_text": "4.34"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    264.1,
+    552.0,
+    272.9
+   ],
+   "raw_text": "52.08"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.9,
+    131.4,
+    287.8
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    278.9,
+    372.0,
+    287.8
+   ],
+   "raw_text": "50"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    278.9,
+    457.0,
+    287.8
+   ],
+   "raw_text": "15.97"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    278.9,
+    552.0,
+    287.8
+   ],
+   "raw_text": "798.50"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.8,
+    182.7,
+    302.7
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    293.8,
+    372.0,
+    302.7
+   ],
+   "raw_text": "50"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    293.8,
+    457.0,
+    302.7
+   ],
+   "raw_text": "3.64"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    293.8,
+    552.0,
+    302.7
+   ],
+   "raw_text": "182.00"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    308.7,
+    147.3,
+    317.5
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    308.7,
+    372.0,
+    317.5
+   ],
+   "raw_text": "5"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    308.7,
+    457.0,
+    317.5
+   ],
+   "raw_text": "11.36"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    308.7,
+    552.0,
+    317.5
+   ],
+   "raw_text": "56.80"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    323.6,
+    124.7,
+    332.4
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    323.6,
+    372.0,
+    332.4
+   ],
+   "raw_text": "10"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    323.6,
+    457.0,
+    332.4
+   ],
+   "raw_text": "75.61"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    323.6,
+    552.0,
+    332.4
+   ],
+   "raw_text": "756.10"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    338.4,
+    136.7,
+    347.3
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    338.4,
+    372.0,
+    347.3
+   ],
+   "raw_text": "4"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    338.4,
+    457.0,
+    347.3
+   ],
+   "raw_text": "16.32"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    338.4,
+    552.0,
+    347.3
+   ],
+   "raw_text": "65.28"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    353.3,
+    169.5,
+    362.2
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    353.3,
+    372.0,
+    362.2
+   ],
+   "raw_text": "5"
+  },
+  "line_items/7/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    353.3,
+    457.0,
+    362.2
+   ],
+   "raw_text": "14.45"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    353.3,
+    552.0,
+    362.2
+   ],
+   "raw_text": "72.25"
+  },
+  "line_items/8/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    368.2,
+    145.9,
+    377.0
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/8/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    368.2,
+    372.0,
+    377.0
+   ],
+   "raw_text": "5"
+  },
+  "line_items/8/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    368.2,
+    457.0,
+    377.0
+   ],
+   "raw_text": "12.45"
+  },
+  "line_items/8/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    368.2,
+    552.0,
+    377.0
+   ],
+   "raw_text": "62.25"
+  },
+  "line_items/9/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    383.1,
+    221.0,
+    391.9
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/9/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    383.1,
+    372.0,
+    391.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/9/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    383.1,
+    457.0,
+    391.9
+   ],
+   "raw_text": "26.53"
+  },
+  "line_items/9/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    383.1,
+    552.0,
+    391.9
+   ],
+   "raw_text": "2,653.00"
+  },
+  "line_items/10/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    397.9,
+    119.9,
+    406.8
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/10/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    397.9,
+    372.0,
+    406.8
+   ],
+   "raw_text": "100"
+  },
+  "line_items/10/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    397.9,
+    457.0,
+    406.8
+   ],
+   "raw_text": "26.77"
+  },
+  "line_items/10/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    397.9,
+    552.0,
+    406.8
+   ],
+   "raw_text": "2,677.00"
+  },
+  "line_items/11/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    412.8,
+    156.3,
+    421.7
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/11/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    412.8,
+    372.0,
+    421.7
+   ],
+   "raw_text": "25"
+  },
+  "line_items/11/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    412.8,
+    457.0,
+    421.7
+   ],
+   "raw_text": "12.38"
+  },
+  "line_items/11/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    412.8,
+    552.0,
+    421.7
+   ],
+   "raw_text": "309.50"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    490.7,
+    433.2,
+    553.3,
+    442.5
+   ],
+   "raw_text": "SGD 7,879.46"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    499.3,
+    447.2,
+    553.3,
+    456.5
+   ],
+   "raw_text": "SGD 709.15"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    480.6,
+    460.8,
+    553.3,
+    470.7
+   ],
+   "raw_text": "SGD 8,588.61"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    483.6,
+    169.2,
+    492.4
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    496.6,
+    225.8,
+    505.4
+   ],
+   "raw_text": "GB73SPEC56185781105456"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    509.6,
+    113.5,
+    518.4
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0003-03-invoice.pdf",
+  "noisy": "data/documents/supplier_payment/LOG-0003-03-invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1662,
+    "height": 2345,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777768,
+      0.00725,
+      0.950628
+     ],
+     [
+      -0.00725,
+      2.777768,
+      5.162306
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

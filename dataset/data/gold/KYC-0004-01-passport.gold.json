@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0004-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0004",
+ "slot": "identity",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "EC4741353",
+  "surname": "CASTELLANO",
+  "given_names": "JANA ANNE",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1962-06-29",
+  "sex": "F",
+  "place_of_birth": "Port Meridian",
+  "date_of_issue": "2024-02-16",
+  "date_of_expiry": "2034-02-13",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOCASTELLANO<<JANA<ANNE<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "EC47413539UTO6206295F3402133<<<<<<<<<<<<<<02"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    240.0,
+    43.7
+   ],
+   "raw_text": "EC4741353"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    151.3,
+    61.2
+   ],
+   "raw_text": "CASTELLANO"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    138.8,
+    78.7
+   ],
+   "raw_text": "JANA ANNE"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    219.0,
+    96.2
+   ],
+   "raw_text": "F"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    144.2,
+    113.7
+   ],
+   "raw_text": "29-JUN-1962"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    261.6,
+    113.7
+   ],
+   "raw_text": "Port Meridian"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    145.0,
+    131.2
+   ],
+   "raw_text": "16-FEB-2024"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    145.0,
+    148.7
+   ],
+   "raw_text": "13-FEB-2034"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOCASTELLANO<<JANA<ANNE<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "EC47413539UTO6206295F3402133<<<<<<<<<<<<<<02"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0004-01-passport.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0004-01-passport__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 984,
+    "height": 692,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

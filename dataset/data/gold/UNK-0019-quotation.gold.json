@@ -1,0 +1,63 @@
+{
+ "document_id": "UNK-0019-quotation",
+ "doc_type": "quotation",
+ "label": "unknown",
+ "workflow": "unknown",
+ "case_id": null,
+ "slot": null,
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "quotation",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/unknown/UNK-0019-quotation.pdf",
+  "low_res": "data/documents/unknown/UNK-0019-quotation__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

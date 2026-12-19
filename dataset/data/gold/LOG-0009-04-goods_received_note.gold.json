@@ -1,0 +1,329 @@
+{
+ "document_id": "LOG-0009-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0009",
+ "slot": "grn",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "grn_number": "GRN-15341",
+  "received_date": "2026-05-28",
+  "po_reference": "PO-2026-2284",
+  "delivery_note_reference": "DN478962",
+  "supplier_name": "Harborview Textiles PLC",
+  "warehouse": "Norwich DC1",
+  "line_items": [
+   {
+    "item_code": "SKU-55082",
+    "description": "Safety helmet, white",
+    "quantity_received": 12,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-47906",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_received": 10,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-29206",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_received": 5,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-69517",
+    "description": "Printer toner, black",
+    "quantity_received": 8,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Rania Paul Pellegrini"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    159.0,
+    84.0
+   ],
+   "raw_text": "GRN-15341"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    419.0,
+    84.0
+   ],
+   "raw_text": "28/05/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    171.2,
+    100.0
+   ],
+   "raw_text": "PO-2026-2284"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    415.4,
+    100.0
+   ],
+   "raw_text": "DN478962"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    213.1,
+    116.0
+   ],
+   "raw_text": "Harborview Textiles PLC"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    425.0,
+    116.0
+   ],
+   "raw_text": "Norwich DC1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    90.3,
+    169.0
+   ],
+   "raw_text": "SKU-55082"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    206.4,
+    169.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    90.3,
+    183.9
+   ],
+   "raw_text": "SKU-47906"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    257.7,
+    183.9
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    90.3,
+    198.8
+   ],
+   "raw_text": "SKU-29206"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    231.3,
+    198.8
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "5"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    204.8,
+    90.3,
+    213.7
+   ],
+   "raw_text": "SKU-69517"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    204.8,
+    199.7,
+    213.7
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/3/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    204.8,
+    467.0,
+    213.7
+   ],
+   "raw_text": "8"
+  },
+  "line_items/3/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    204.8,
+    552.0,
+    213.7
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    246.0,
+    213.6,
+    259.5
+   ],
+   "raw_text": "Rania Paul Pellegrini"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0009-04-goods_received_note.pdf",
+  "fax": "data/documents/supplier_payment/LOG-0009-04-goods_received_note__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1678,
+    "height": 2355,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777653,
+      0.026304,
+      0.962757
+     ],
+     [
+      -0.026304,
+      2.777653,
+      15.883527
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

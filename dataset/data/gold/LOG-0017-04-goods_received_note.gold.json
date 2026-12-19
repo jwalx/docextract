@@ -1,0 +1,282 @@
+{
+ "document_id": "LOG-0017-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0017",
+ "slot": "grn",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "grn_number": "GRN-56531",
+  "received_date": "2026-11-03",
+  "po_reference": "PO-2026-3657",
+  "delivery_note_reference": "DN342141",
+  "supplier_name": "Saffron Packaging GmbH",
+  "warehouse": "Kassel DC1",
+  "line_items": [
+   {
+    "item_code": "SKU-54947",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_received": 20,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-73021",
+    "description": "Label rolls 100x150 mm",
+    "quantity_received": 50,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-49257",
+    "description": "Hi-vis vest, size L",
+    "quantity_received": 40,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Tamsin Kumar Gallagher"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    159.0,
+    84.0
+   ],
+   "raw_text": "GRN-56531"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    418.7,
+    84.0
+   ],
+   "raw_text": "03.11.2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    171.2,
+    100.0
+   ],
+   "raw_text": "PO-2026-3657"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    415.4,
+    100.0
+   ],
+   "raw_text": "DN342141"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    216.4,
+    116.0
+   ],
+   "raw_text": "Saffron Packaging GmbH"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    417.8,
+    116.0
+   ],
+   "raw_text": "Kassel DC1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    90.3,
+    169.0
+   ],
+   "raw_text": "SKU-54947"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    257.7,
+    169.0
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "20"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    90.3,
+    183.9
+   ],
+   "raw_text": "SKU-73021"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    220.9,
+    183.9
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    90.3,
+    198.8
+   ],
+   "raw_text": "SKU-49257"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    191.7,
+    198.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "40"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    234.3,
+    221.6,
+    243.7
+   ],
+   "raw_text": "Tamsin Kumar Gallagher"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0017-04-goods_received_note.pdf",
+  "low_res": "data/documents/supplier_payment/LOG-0017-04-goods_received_note__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

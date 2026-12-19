@@ -1,0 +1,608 @@
+{
+ "document_id": "MED-0017-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0017",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB2376803",
+  "invoice_date": "2026-01-25",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_address": "143 Lighthouse Close, Singapore 745240, Singapore",
+  "provider_id": "PRV-336710",
+  "patient_name": "Hugo Kumar Jovanović",
+  "patient_date_of_birth": "1968-05-09",
+  "member_id": "MCI98602497",
+  "admission_date": "2026-01-20",
+  "discharge_date": "2026-01-21",
+  "line_items": [
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 26.3
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 116.57
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 27.1
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "quantity": 1,
+    "amount": 88.64
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "quantity": 1,
+    "amount": 202.94
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 1,
+    "amount": 1141.58
+   },
+   {
+    "service_date": "2026-01-21",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "quantity": 1,
+    "amount": 621.01
+   }
+  ],
+  "total_charges": 2224.14,
+  "amount_due": 2224.14,
+  "currency": "SGD"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    382.4,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    479.8,
+    35.4,
+    555.3,
+    60.7
+   ],
+   "raw_text": "143 Lighthouse Close Singapore 745240 Singapore"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    101.5,
+    107.3
+   ],
+   "raw_text": "HB2376803"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    278.0,
+    107.3
+   ],
+   "raw_text": "25 Jan 2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    455.2,
+    107.3
+   ],
+   "raw_text": "PRV-336710"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    127.2,
+    241.3,
+    136.0
+   ],
+   "raw_text": "Hugo Kumar Jovanović"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    127.2,
+    455.0,
+    136.0
+   ],
+   "raw_text": "9 May 1968"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    142.2,
+    204.0,
+    151.0
+   ],
+   "raw_text": "MCI98602497"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    142.2,
+    456.0,
+    151.0
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    157.2,
+    196.0,
+    166.0
+   ],
+   "raw_text": "21 Jan 2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    207.2,
+    94.0,
+    216.0
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    207.2,
+    156.8,
+    216.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    207.2,
+    218.3,
+    216.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    207.2,
+    456.0,
+    216.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    207.2,
+    552.0,
+    216.0
+   ],
+   "raw_text": "26.30"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    222.1,
+    94.0,
+    230.9
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    222.1,
+    156.8,
+    230.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    222.1,
+    315.5,
+    230.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    222.1,
+    456.0,
+    230.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    222.1,
+    552.0,
+    230.9
+   ],
+   "raw_text": "116.57"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    236.9,
+    94.0,
+    245.8
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    236.9,
+    156.8,
+    245.8
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    236.9,
+    270.9,
+    245.8
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    236.9,
+    456.0,
+    245.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    236.9,
+    552.0,
+    245.8
+   ],
+   "raw_text": "27.10"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    251.8,
+    94.0,
+    260.7
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    251.8,
+    156.8,
+    260.7
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    251.8,
+    317.7,
+    260.7
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    251.8,
+    456.0,
+    260.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    251.8,
+    552.0,
+    260.7
+   ],
+   "raw_text": "88.64"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    266.7,
+    94.0,
+    275.5
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    266.7,
+    156.8,
+    275.5
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    266.7,
+    269.0,
+    275.5
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    266.7,
+    456.0,
+    275.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    266.7,
+    552.0,
+    275.5
+   ],
+   "raw_text": "202.94"
+  },
+  "line_items/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    281.6,
+    94.0,
+    290.4
+   ],
+   "raw_text": "20 Jan 2026"
+  },
+  "line_items/5/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    281.6,
+    156.8,
+    290.4
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    281.6,
+    324.0,
+    290.4
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    281.6,
+    456.0,
+    290.4
+   ],
+   "raw_text": "1"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    281.6,
+    552.0,
+    290.4
+   ],
+   "raw_text": "1,141.58"
+  },
+  "line_items/6/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.4,
+    94.0,
+    305.3
+   ],
+   "raw_text": "21 Jan 2026"
+  },
+  "line_items/6/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    296.4,
+    156.8,
+    305.3
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    296.4,
+    256.0,
+    305.3
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    296.4,
+    456.0,
+    305.3
+   ],
+   "raw_text": "1"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    296.4,
+    552.0,
+    305.3
+   ],
+   "raw_text": "621.01"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    501.8,
+    316.8,
+    553.3,
+    326.2
+   ],
+   "raw_text": "S$2,224.14"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    492.9,
+    330.4,
+    553.3,
+    340.3
+   ],
+   "raw_text": "S$2,224.14"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    317.2,
+    108.5,
+    326.0
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0017-03-medical_invoice.pdf",
+  "fax": "data/documents/medical_claim/MED-0017-03-medical_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1658,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777776,
+      0.0029,
+      0.779553
+     ],
+     [
+      -0.0029,
+      2.777776,
+      1.863982
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

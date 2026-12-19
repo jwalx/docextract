@@ -44,7 +44,14 @@ pub struct ClassifyConfig {
 
 impl Default for ClassifyConfig {
     fn default() -> Self {
-        Self { top_k: 5, rrf_k: 60.0, signals_only_margin: 0.5, review_below: 0.7, min_fit: 0.6, max_chars: 6000 }
+        Self {
+            top_k: 5,
+            rrf_k: 60.0,
+            signals_only_margin: 0.5,
+            review_below: 0.7,
+            min_fit: 0.6,
+            max_chars: 6000,
+        }
     }
 }
 
@@ -90,11 +97,27 @@ impl Classifier {
         let docs: Vec<String> = catalog
             .types
             .iter()
-            .map(|t| format!("{} {} {}", t.name, t.keywords.join(" "), t.key_fields.join(" ").replace('_', " ")))
+            .map(|t| {
+                format!(
+                    "{} {} {}",
+                    t.name,
+                    t.keywords.join(" "),
+                    t.key_fields.join(" ").replace('_', " ")
+                )
+            })
             .collect();
         let bm25 = Bm25::new(&docs);
         let look_vecs = vec![Vec::new(); catalog.types.len()];
-        Ok(Self { catalog, text, look, llm, cfg, type_vecs, look_vecs, bm25 })
+        Ok(Self {
+            catalog,
+            text,
+            look,
+            llm,
+            cfg,
+            type_vecs,
+            look_vecs,
+            bm25,
+        })
     }
 
     pub fn catalog(&self) -> &Catalog {
@@ -103,20 +126,36 @@ impl Classifier {
 
     /// Registers an example thumbnail for the look signal.
     pub fn add_look_example(&mut self, type_id: &str, image: &[u8]) -> StageResult<()> {
-        let look = self.look.as_ref().ok_or_else(|| StageError::Unsupported("no image embedder configured".into()))?;
-        let i = self.catalog.types.iter().position(|t| t.id == type_id).ok_or_else(|| StageError::InvalidInput(format!("unknown type {type_id}")))?;
+        let look = self
+            .look
+            .as_ref()
+            .ok_or_else(|| StageError::Unsupported("no image embedder configured".into()))?;
+        let i = self
+            .catalog
+            .types
+            .iter()
+            .position(|t| t.id == type_id)
+            .ok_or_else(|| StageError::InvalidInput(format!("unknown type {type_id}")))?;
         self.look_vecs[i].push(look.embed_image(image)?);
         Ok(())
     }
 
     /// Step 1: ranked candidates.
-    pub async fn candidates(&self, input: &ClassifyInput, ctx: &StageCtx) -> StageResult<Vec<Candidate>> {
+    pub async fn candidates(
+        &self,
+        input: &ClassifyInput,
+        ctx: &StageCtx,
+    ) -> StageResult<Vec<Candidate>> {
         let n = self.catalog.types.len();
         if n == 0 {
             return Ok(vec![]);
         }
         let plain = strip_ids(&input.text);
-        let q = self.text.embed(&[plain.chars().take(4000).collect()], ctx).await?.remove(0);
+        let q = self
+            .text
+            .embed(&[plain.chars().take(4000).collect()], ctx)
+            .await?
+            .remove(0);
         let text_scores: Vec<f32> = self
             .type_vecs
             .iter()
@@ -129,14 +168,23 @@ impl Classifier {
             .into_iter()
             .zip(&self.catalog.types)
             .map(|(s, t)| {
-                let neg = t.negative_keywords.iter().filter(|k| lower.contains(&k.to_lowercase())).count();
+                let neg = t
+                    .negative_keywords
+                    .iter()
+                    .filter(|k| lower.contains(&k.to_lowercase()))
+                    .count();
                 s - 2.0 * neg as f32
             })
             .collect();
         let look_scores: Option<Vec<f32>> = match (&self.look, &input.thumbnail) {
             (Some(l), Some(img)) if self.look_vecs.iter().any(|v| !v.is_empty()) => {
                 let q = l.embed_image(img)?;
-                Some(self.look_vecs.iter().map(|vs| vs.iter().map(|v| cosine(&q, v)).fold(f32::MIN, f32::max)).collect())
+                Some(
+                    self.look_vecs
+                        .iter()
+                        .map(|vs| vs.iter().map(|v| cosine(&q, v)).fold(f32::MIN, f32::max))
+                        .collect(),
+                )
             }
             _ => None,
         };
@@ -164,7 +212,11 @@ impl Classifier {
     }
 
     /// Steps 1 and 2.
-    pub async fn classify(&self, input: &ClassifyInput, ctx: &StageCtx) -> StageResult<Classification> {
+    pub async fn classify(
+        &self,
+        input: &ClassifyInput,
+        ctx: &StageCtx,
+    ) -> StageResult<Classification> {
         let all = self.candidates(input, ctx).await?;
         if all.is_empty() {
             return Ok(unknown("the catalog is empty", vec![]));
@@ -184,9 +236,14 @@ impl Classifier {
         // Quick mode: skip the LLM when every signal agrees by a wide margin.
         if input.mode == Mode::Quick && shortlist.len() > 1 {
             let top = &shortlist[0];
-            let all_first = top.text_rank == Some(1) && top.keyword_rank == Some(1) && top.look_rank.is_none_or(|r| r == 1);
+            let all_first = top.text_rank == Some(1)
+                && top.keyword_rank == Some(1)
+                && top.look_rank.is_none_or(|r| r == 1);
             let margin = (top.score - shortlist[1].score) / top.score.max(1e-6);
-            let has_lookalike_near = self.catalog.get(&top.type_id).is_some_and(|t| !t.confusable_with.is_empty());
+            let has_lookalike_near = self
+                .catalog
+                .get(&top.type_id)
+                .is_some_and(|t| !t.confusable_with.is_empty());
             if all_first && margin >= self.cfg.signals_only_margin * 0.1 && !has_lookalike_near {
                 return Ok(Classification {
                     label: top.type_id.clone(),
@@ -204,7 +261,12 @@ impl Classifier {
         self.decide(input, shortlist, ctx).await
     }
 
-    async fn decide(&self, input: &ClassifyInput, shortlist: Vec<Candidate>, ctx: &StageCtx) -> StageResult<Classification> {
+    async fn decide(
+        &self,
+        input: &ClassifyInput,
+        shortlist: Vec<Candidate>,
+        ctx: &StageCtx,
+    ) -> StageResult<Classification> {
         let ids: Vec<String> = shortlist.iter().map(|c| c.type_id.clone()).collect();
         let mut options = String::new();
         for id in &ids {
@@ -214,7 +276,10 @@ impl Classifier {
                     options.push_str(&format!(" Usually shows: {}.", t.key_fields.join(", ")));
                 }
                 if !t.confusable_with.is_empty() {
-                    options.push_str(&format!(" Not to be confused with: {}.", t.confusable_with.join(", ")));
+                    options.push_str(&format!(
+                        " Not to be confused with: {}.",
+                        t.confusable_with.join(", ")
+                    ));
                 }
                 options.push('\n');
             }
@@ -250,9 +315,14 @@ Decide from what the document is for and what it contains, not from single words
         .with_max_tokens(400);
         let r = self.llm.chat(req, ctx).await?;
         let v = parse_json_reply(&r.content)?;
-        let label = v["label"].as_str().unwrap_or(Classification::UNKNOWN).to_string();
+        let label = v["label"]
+            .as_str()
+            .unwrap_or(Classification::UNKNOWN)
+            .to_string();
         if label != Classification::UNKNOWN && !ids.contains(&label) {
-            return Err(StageError::InvalidOutput(format!("label {label} is not a candidate")));
+            return Err(StageError::InvalidOutput(format!(
+                "label {label} is not a candidate"
+            )));
         }
         let certainty = v["certainty"].as_str().unwrap_or("low");
         let mut confidence: f32 = match certainty {
@@ -266,7 +336,13 @@ Decide from what the document is for and what it contains, not from single words
         }
         let evidence: Vec<String> = v["evidence"]
             .as_array()
-            .map(|a| a.iter().filter_map(Value::as_str).filter(|e| input.text.contains(&format!("[{e}]"))).map(str::to_string).collect())
+            .map(|a| {
+                a.iter()
+                    .filter_map(Value::as_str)
+                    .filter(|e| input.text.contains(&format!("[{e}]")))
+                    .map(str::to_string)
+                    .collect()
+            })
             .unwrap_or_default();
         if evidence.is_empty() && label != Classification::UNKNOWN {
             confidence *= 0.85;
@@ -277,8 +353,14 @@ Decide from what the document is for and what it contains, not from single words
             confidence,
             method: ClassMethod::Llm,
             evidence,
-            reason: v["why_not_runner_up"].as_str().unwrap_or_default().to_string(),
-            runner_up: v["runner_up"].as_str().filter(|s| *s != Classification::UNKNOWN).map(str::to_string),
+            reason: v["why_not_runner_up"]
+                .as_str()
+                .unwrap_or_default()
+                .to_string(),
+            runner_up: v["runner_up"]
+                .as_str()
+                .filter(|s| *s != Classification::UNKNOWN)
+                .map(str::to_string),
             candidates: shortlist,
             fit: None,
         })
@@ -288,7 +370,12 @@ Decide from what the document is for and what it contains, not from single words
 /// Step 3: the extraction-fit check. `fit` is the share of the chosen type's
 /// key fields that were found and grounded; `runner_up_fit` the same for the
 /// runner-up when it was tried. Returns true when the label changed.
-pub fn apply_fit(c: &mut Classification, fit: f32, runner_up_fit: Option<f32>, min_fit: f32) -> bool {
+pub fn apply_fit(
+    c: &mut Classification,
+    fit: f32,
+    runner_up_fit: Option<f32>,
+    min_fit: f32,
+) -> bool {
     c.fit = Some(fit);
     if fit >= min_fit {
         c.confidence = (c.confidence + 0.1).min(0.99);
@@ -297,7 +384,13 @@ pub fn apply_fit(c: &mut Classification, fit: f32, runner_up_fit: Option<f32>, m
     }
     if let (Some(r), Some(rf)) = (c.runner_up.clone(), runner_up_fit) {
         if rf >= min_fit && rf > fit + 0.2 {
-            c.reason = format!("{} key fields matched {:.0}% against {:.0}% for {}", r, rf * 100.0, fit * 100.0, c.label);
+            c.reason = format!(
+                "{} key fields matched {:.0}% against {:.0}% for {}",
+                r,
+                rf * 100.0,
+                fit * 100.0,
+                c.label
+            );
             c.runner_up = Some(std::mem::replace(&mut c.label, r));
             c.method = ClassMethod::FitSwap;
             c.fit = Some(rf);
@@ -312,13 +405,22 @@ pub fn apply_fit(c: &mut Classification, fit: f32, runner_up_fit: Option<f32>, m
 }
 
 /// Share of key fields that have a value in `fields` with confidence ≥ 0.5.
-pub fn key_field_fit(key_fields: &[String], found: &std::collections::BTreeMap<String, FieldResult>) -> f32 {
+pub fn key_field_fit(
+    key_fields: &[String],
+    found: &std::collections::BTreeMap<String, FieldResult>,
+) -> f32 {
     if key_fields.is_empty() {
         return 1.0;
     }
     let hit = key_fields
         .iter()
-        .filter(|k| found.iter().any(|(p, f)| (p == *k || p.starts_with(&format!("{k}[")) || p.starts_with(&format!("{k}."))) && !f.is_null() && f.confidence >= 0.5))
+        .filter(|k| {
+            found.iter().any(|(p, f)| {
+                (p == *k || p.starts_with(&format!("{k}[")) || p.starts_with(&format!("{k}.")))
+                    && !f.is_null()
+                    && f.confidence >= 0.5
+            })
+        })
         .count();
     hit as f32 / key_fields.len() as f32
 }
@@ -343,7 +445,11 @@ fn ranks(scores: &[f32]) -> Vec<u32> {
     idx.sort_by(|&a, &b| scores[b].total_cmp(&scores[a]));
     let mut r = vec![0u32; scores.len()];
     for (pos, &i) in idx.iter().enumerate() {
-        r[i] = if pos > 0 && scores[idx[pos - 1]] == scores[i] { r[idx[pos - 1]] } else { pos as u32 + 1 };
+        r[i] = if pos > 0 && scores[idx[pos - 1]] == scores[i] {
+            r[idx[pos - 1]]
+        } else {
+            pos as u32 + 1
+        };
     }
     r
 }
@@ -351,7 +457,13 @@ fn ranks(scores: &[f32]) -> Vec<u32> {
 /// Removes `[B7.2]` prefixes so retrieval sees only the document's words.
 pub fn strip_ids(text: &str) -> String {
     text.lines()
-        .map(|l| if l.starts_with('[') { l.split_once("] ").map(|(_, r)| r).unwrap_or(l) } else { l })
+        .map(|l| {
+            if l.starts_with('[') {
+                l.split_once("] ").map(|(_, r)| r).unwrap_or(l)
+            } else {
+                l
+            }
+        })
         .collect::<Vec<_>>()
         .join("\n")
 }

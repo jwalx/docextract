@@ -1,0 +1,409 @@
+{
+ "document_id": "MED-0020-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0020",
+ "slot": "claim_form",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Dalia Maria Mensah",
+  "patient_date_of_birth": "1985-07-28",
+  "patient_address": "22 Lantern Court, Unit 7C, Indore 762186, India",
+  "member_id": "MCI45365876",
+  "group_number": "GRP-5287",
+  "insured_name": "Dalia Maria Mensah",
+  "relationship_to_insured": "self",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_id": "PRV-533402",
+  "admission_date": "2026-09-11",
+  "discharge_date": "2026-09-11",
+  "diagnosis_codes": [
+   "J18.9"
+  ],
+  "services": [
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 553.45
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 34.66
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 57.59
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 179.24
+   }
+  ],
+  "total_charges": 824.94,
+  "currency": "INR",
+  "signature_date": "2026-10-19"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    117.3,
+    105.7
+   ],
+   "raw_text": "Dalia Maria Mensah"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    342.7,
+    105.7
+   ],
+   "raw_text": "28 Jul 1985"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    481.7,
+    105.7
+   ],
+   "raw_text": "MCI45365876"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    217.2,
+    135.7
+   ],
+   "raw_text": "22 Lantern Court, Unit 7C, Indore 762186, India"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    466.7,
+    135.7
+   ],
+   "raw_text": "GRP-5287"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    117.3,
+    165.7
+   ],
+   "raw_text": "Dalia Maria Mensah"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.5,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    144.5,
+    209.7
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    346.4,
+    209.7
+   ],
+   "raw_text": "PRV-533402"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    88.8,
+    239.7
+   ],
+   "raw_text": "11 Sep 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    217.6,
+    239.7
+   ],
+   "raw_text": "11 Sep 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    320.5,
+    239.7
+   ],
+   "raw_text": "J18.9"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    85.3,
+    287.0
+   ],
+   "raw_text": "11 Sep 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    156.1,
+    287.0
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    290.4,
+    287.0
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "553.45"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    85.3,
+    301.9
+   ],
+   "raw_text": "11 Sep 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    156.1,
+    301.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    226.3,
+    301.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "34.66"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    85.3,
+    316.8
+   ],
+   "raw_text": "11 Sep 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    156.1,
+    316.8
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    270.1,
+    316.8
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "57.59"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    322.8,
+    85.3,
+    331.7
+   ],
+   "raw_text": "11 Sep 2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    322.8,
+    156.1,
+    331.7
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    322.8,
+    271.0,
+    331.7
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    322.8,
+    552.0,
+    331.7
+   ],
+   "raw_text": "179.24"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    356.7,
+    404.4,
+    366.0
+   ],
+   "raw_text": "824.94"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    356.7,
+    88.2,
+    366.0
+   ],
+   "raw_text": "19 Oct 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0020-02-claim_form.pdf",
+  "skew": "data/documents/medical_claim/MED-0020-02-claim_form__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1724,
+    "height": 2389,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77655,
+      0.082574,
+      0.600287
+     ],
+     [
+      -0.082574,
+      2.77655,
+      50.100688
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

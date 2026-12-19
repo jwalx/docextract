@@ -1,0 +1,320 @@
+{
+ "document_id": "FIN-0022-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0022",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "long",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Northwind Hospitality GmbH",
+  "employer_address": "204 Riverside Walk, Unit 9A, Kassel 95834, Germany",
+  "employee_name": "Kavya Devi Rossi",
+  "employee_id": "E77313",
+  "pay_period_start": "2026-06-01",
+  "pay_period_end": "2026-06-30",
+  "pay_date": "2026-06-28",
+  "currency": "EUR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 3733.33
+   },
+   {
+    "description": "Overtime",
+    "amount": 284.33
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 676.48
+   },
+   {
+    "description": "Social insurance",
+    "amount": 358.4
+   },
+   {
+    "description": "Pension",
+    "amount": 200.88
+   }
+  ],
+  "gross_pay": 4017.66,
+  "total_deductions": 1235.76,
+  "net_pay": 2781.9,
+  "ytd_gross": 24105.96
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    219.7,
+    59.4
+   ],
+   "raw_text": "Northwind Hospitality GmbH"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    108.0,
+    107.0
+   ],
+   "raw_text": "204 Riverside Walk Unit 9A Kassel 95834 Germany"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    493.4,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Kavya Devi Rossi"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    528.8,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E77313"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    513.7,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "28 Jun 2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    137.3,
+    135.0
+   ],
+   "raw_text": "1 Jun 2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    149.3,
+    126.2,
+    190.9,
+    135.0
+   ],
+   "raw_text": "30 Jun 2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    84.3,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    257.2,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "3.733,33"
+  },
+  "earnings/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    182.1,
+    75.1,
+    190.9
+   ],
+   "raw_text": "Overtime"
+  },
+  "earnings/1/amount": {
+   "page": 1,
+   "bbox": [
+    263.6,
+    182.1,
+    287.0,
+    190.9
+   ],
+   "raw_text": "284,33"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.0,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "676,48"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.9,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "358,40"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    334.9,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "200,88"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    238.2,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "4.017,66 EUR"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    503.2,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "1.235,76 EUR"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    483.5,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "2.781,90 EUR"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    193.1,
+    250.5
+   ],
+   "raw_text": "24.105,96 EUR"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    107.0,
+    266.5
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0022-01-payslip.pdf",
+  "photo": "data/documents/loan_application/FIN-0022-01-payslip__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.026392,
+      0.025168,
+      124.712099
+     ],
+     [
+      -0.164725,
+      2.098505,
+      192.550177
+     ],
+     [
+      -6.5e-05,
+      2.7e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

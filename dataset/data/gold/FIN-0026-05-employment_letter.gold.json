@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0026-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0026",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Northwind Analytics LLC",
+  "employer_address": "65 Willow Terrace, Unit 10C, Boise, ID 69118, United States",
+  "letter_date": "2026-06-02",
+  "employee_name": "Nikhil James Lambert",
+  "job_title": "Site Engineer",
+  "employment_start_date": "2021-08-26",
+  "employment_type": "fixed-term",
+  "annual_salary": 63700.0,
+  "currency": "USD",
+  "signatory_name": "Olivia Rose Iyer",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    208.4,
+    59.6
+   ],
+   "raw_text": "Northwind Analytics LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    108.0,
+    118.2
+   ],
+   "raw_text": "65 Willow Terrace Unit 10C Boise ID 69118 United States"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    148.6,
+    86.1,
+    159.5
+   ],
+   "raw_text": "2 Jun 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    202.6,
+    237.1,
+    213.5
+   ],
+   "raw_text": "Nikhil James Lambert"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    463.4,
+    202.6,
+    520.3,
+    213.5
+   ],
+   "raw_text": "Site Engineer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    202.6,
+    557.6,
+    228.4
+   ],
+   "raw_text": "26 Aug 2021."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    170.7,
+    217.5,
+    215.0,
+    228.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    375.9,
+    217.5,
+    444.2,
+    228.4
+   ],
+   "raw_text": "USD 63,700.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    364.2,
+    112.9,
+    375.2
+   ],
+   "raw_text": "Olivia Rose Iyer"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    378.2,
+    94.5,
+    389.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0026-05-employment_letter.pdf",
+  "photo": "data/documents/loan_application/FIN-0026-05-employment_letter__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.94978,
+      0.050238,
+      211.104846
+     ],
+     [
+      0.047393,
+      1.983911,
+      217.589567
+     ],
+     [
+      4.6e-05,
+      -4.8e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

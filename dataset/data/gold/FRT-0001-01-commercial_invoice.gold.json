@@ -1,0 +1,583 @@
+{
+ "document_id": "FRT-0001-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0001",
+ "slot": "commercial_invoice",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/4949",
+  "invoice_date": "2026-06-28",
+  "exporter_name": "Meridian Exports LLC",
+  "exporter_address": "69 Old Mill Street, Flat 29, Abu Dhabi PO Box 31809, United Arab Emirates",
+  "exporter_tax_id": "TRN 751011169406447",
+  "consignee_name": "Ashgrove Apparel Inc.",
+  "consignee_address": "94 Lighthouse Close, Tucson, AZ 65706, United States",
+  "country_of_origin": "United Arab Emirates",
+  "incoterm": "EXW",
+  "port_of_loading": "Chicago O'Hare (ORD)",
+  "port_of_discharge": "Singapore Changi (SIN)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 1200,
+    "unit": "PCS",
+    "unit_price": 18.57,
+    "amount": 22284.0
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 4.76,
+    "amount": 571.2
+   },
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 1200,
+    "unit": "PCS",
+    "unit_price": 1.14,
+    "amount": 1368.0
+   },
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 200,
+    "unit": "PCS",
+    "unit_price": 8.44,
+    "amount": 1688.0
+   },
+   {
+    "description": "Power supply units, 650 W",
+    "hs_code": "850440",
+    "quantity": 1000,
+    "unit": "PCS",
+    "unit_price": 68.42,
+    "amount": 68420.0
+   }
+  ],
+  "total_amount": 94331.2,
+  "total_packages": 200,
+  "net_weight_kg": 4086.0,
+  "gross_weight_kg": 4532.88
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    115.3,
+    78.0
+   ],
+   "raw_text": "Meridian Exports LLC"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    127.1,
+    120.0
+   ],
+   "raw_text": "69 Old Mill Street Flat 29 Abu Dhabi PO Box 31809 United Arab Emirates"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    122.5,
+    145.3,
+    130.3
+   ],
+   "raw_text": "TRN 751011169406447"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    358.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/4949"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    476.2,
+    77.7
+   ],
+   "raw_text": "28 Jun 2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    318.7,
+    116.7
+   ],
+   "raw_text": "EXW"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    447.9,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    118.4,
+    156.0
+   ],
+   "raw_text": "Ashgrove Apparel Inc."
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    109.8,
+    198.0
+   ],
+   "raw_text": "94 Lighthouse Close Tucson AZ 65706 United States"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    372.8,
+    154.4
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    375.6,
+    177.7
+   ],
+   "raw_text": "Singapore Changi (SIN)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    371.3,
+    201.1
+   ],
+   "raw_text": "United Arab Emirates"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    125.4,
+    241.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    253.3,
+    241.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "1,200"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    349.1,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "18.57"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    523.6,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "22,284.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    107.6,
+    255.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    253.3,
+    255.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    349.1,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "4.76"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    533.7,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "571.20"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    128.4,
+    269.4
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    253.3,
+    269.4
+   ],
+   "raw_text": "481920"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "1,200"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    349.1,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "1.14"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "1,368.00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    275.1,
+    85.4,
+    283.4
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    275.1,
+    253.3,
+    283.4
+   ],
+   "raw_text": "830140"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    275.1,
+    331.0,
+    283.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    275.1,
+    349.1,
+    283.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    275.1,
+    454.0,
+    283.4
+   ],
+   "raw_text": "8.44"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    275.1,
+    556.0,
+    283.4
+   ],
+   "raw_text": "1,688.00"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    289.1,
+    125.6,
+    297.4
+   ],
+   "raw_text": "Power supply units, 650 W"
+  },
+  "line_items/4/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    289.1,
+    253.3,
+    297.4
+   ],
+   "raw_text": "850440"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    289.1,
+    331.0,
+    297.4
+   ],
+   "raw_text": "1,000"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    289.1,
+    349.1,
+    297.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    289.1,
+    454.0,
+    297.4
+   ],
+   "raw_text": "68.42"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    523.6,
+    289.1,
+    556.0,
+    297.4
+   ],
+   "raw_text": "68,420.00"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    494.7,
+    306.0,
+    555.3,
+    316.4
+   ],
+   "raw_text": "USD 94,331.20"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    329.2,
+    143.9,
+    338.0
+   ],
+   "raw_text": "200"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    342.2,
+    161.1,
+    351.0
+   ],
+   "raw_text": "4,086.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    355.2,
+    161.1,
+    364.0
+   ],
+   "raw_text": "4,532.88"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0001-01-commercial_invoice.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0001-01-commercial_invoice__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

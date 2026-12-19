@@ -1,0 +1,280 @@
+{
+ "document_id": "LOG-0010-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0010",
+ "slot": "delivery",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN329189",
+  "delivery_date": "2026-08-05",
+  "po_reference": "PO-2026-8990",
+  "supplier_name": "Umber Hardware Pte Ltd",
+  "recipient_name": "Starling Healthcare Services Pte Ltd",
+  "delivery_address": "164 Beacon Parade, Singapore 736246, Singapore",
+  "carrier": "Harborview Logistics Pte Ltd",
+  "line_items": [
+   {
+    "item_code": "SKU-95580",
+    "description": "Safety helmet, white",
+    "quantity_ordered": 50,
+    "quantity_delivered": 50,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-80804",
+    "description": "Printer toner, black",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "each"
+   }
+  ],
+  "total_packages": 17,
+  "received_by": "Kavya James Thorne"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    208.0,
+    82.9
+   ],
+   "raw_text": "Umber Hardware Pte Ltd"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    509.9,
+    82.0
+   ],
+   "raw_text": "DN329189"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.5,
+    95.0
+   ],
+   "raw_text": "5 Aug 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    528.1,
+    108.0
+   ],
+   "raw_text": "PO-2026-8990"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    234.8,
+    159.3
+   ],
+   "raw_text": "Starling Healthcare Services Pte Ltd"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    122.8,
+    193.0
+   ],
+   "raw_text": "164 Beacon Parade Singapore 736246 Singapore"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    171.2,
+    492.9,
+    180.0
+   ],
+   "raw_text": "Harborview Logistics Pte Ltd"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.2,
+    90.3,
+    243.0
+   ],
+   "raw_text": "SKU-95580"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    234.2,
+    201.4,
+    243.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    234.2,
+    412.0,
+    243.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    234.2,
+    482.0,
+    243.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    234.2,
+    508.5,
+    243.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.1,
+    90.3,
+    257.9
+   ],
+   "raw_text": "SKU-80804"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    249.1,
+    194.7,
+    257.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    395.8,
+    249.1,
+    412.0,
+    257.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    465.8,
+    249.1,
+    482.0,
+    257.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    249.1,
+    508.5,
+    257.9
+   ],
+   "raw_text": "each"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    271.4,
+    136.5,
+    280.8
+   ],
+   "raw_text": "17"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    309.4,
+    288.1,
+    318.8
+   ],
+   "raw_text": "Kavya James Thorne"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0010-02-delivery_note.pdf",
+  "low_res": "data/documents/supplier_payment/LOG-0010-02-delivery_note__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

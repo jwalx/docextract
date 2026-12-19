@@ -1,0 +1,494 @@
+{
+ "document_id": "MED-0024-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0024",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "invoice_number": "HB1623135",
+  "invoice_date": "2026-04-28",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_address": "95 Meadowbank Road, Unit 13A, Tucson, AZ 52913, United States",
+  "provider_id": "PRV-894423",
+  "patient_name": "Sven Ali Moreau",
+  "patient_date_of_birth": "1959-08-30",
+  "member_id": "MCI11236677",
+  "admission_date": "2026-04-20",
+  "discharge_date": "2026-04-24",
+  "line_items": [
+   {
+    "service_date": "2026-04-21",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 163.84
+   },
+   {
+    "service_date": "2026-04-21",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 318.71
+   },
+   {
+    "service_date": "2026-04-22",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 42.32
+   },
+   {
+    "service_date": "2026-04-22",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "quantity": 1,
+    "amount": 210.11
+   },
+   {
+    "service_date": "2026-04-24",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 24.16
+   }
+  ],
+  "total_charges": 759.14,
+  "amount_due": 151.83,
+  "currency": "USD"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    223.6,
+    82.9
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    117.0,
+    140.0
+   ],
+   "raw_text": "95 Meadowbank Road Unit 13A Tucson AZ 52913 United States"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    477,
+    73.2,
+    519.0,
+    82.0
+   ],
+   "raw_text": "HB1623135"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    477,
+    86.2,
+    515.7,
+    95.0
+   ],
+   "raw_text": "04/28/2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    477,
+    99.2,
+    522.8,
+    108.0
+   ],
+   "raw_text": "PRV-894423"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    160.2,
+    203.5,
+    169.0
+   ],
+   "raw_text": "Sven Ali Moreau"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    160.2,
+    443.7,
+    169.0
+   ],
+   "raw_text": "08/30/1959"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    175.2,
+    195.1,
+    184.0
+   ],
+   "raw_text": "MCI11236677"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    175.2,
+    443.7,
+    184.0
+   ],
+   "raw_text": "04/20/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    190.2,
+    183.7,
+    199.0
+   ],
+   "raw_text": "04/24/2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    240.2,
+    81.7,
+    249.0
+   ],
+   "raw_text": "04/21/2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    240.2,
+    151.4,
+    249.0
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    240.2,
+    257.3,
+    249.0
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    240.2,
+    456.0,
+    249.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    240.2,
+    552.0,
+    249.0
+   ],
+   "raw_text": "163.84"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    255.1,
+    81.7,
+    263.9
+   ],
+   "raw_text": "04/21/2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    255.1,
+    151.4,
+    263.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    255.1,
+    272.8,
+    263.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    255.1,
+    456.0,
+    263.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    255.1,
+    552.0,
+    263.9
+   ],
+   "raw_text": "318.71"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    269.9,
+    81.7,
+    278.8
+   ],
+   "raw_text": "04/22/2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    269.9,
+    151.4,
+    278.8
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    269.9,
+    211.9,
+    278.8
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    269.9,
+    456.0,
+    278.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    269.9,
+    552.0,
+    278.8
+   ],
+   "raw_text": "42.32"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    284.8,
+    81.7,
+    293.7
+   ],
+   "raw_text": "04/22/2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    284.8,
+    151.4,
+    293.7
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    284.8,
+    253.7,
+    293.7
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    284.8,
+    456.0,
+    293.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    284.8,
+    552.0,
+    293.7
+   ],
+   "raw_text": "210.11"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    299.7,
+    81.7,
+    308.5
+   ],
+   "raw_text": "04/24/2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    299.7,
+    151.4,
+    308.5
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    299.7,
+    286.5,
+    308.5
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    299.7,
+    456.0,
+    308.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    299.7,
+    552.0,
+    308.5
+   ],
+   "raw_text": "24.16"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    540.8,
+    320.1,
+    570.0,
+    329.4
+   ],
+   "raw_text": "$759.14"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    539.1,
+    333.6,
+    570.0,
+    343.5
+   ],
+   "raw_text": "$151.83"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    320.4,
+    107.0,
+    329.3
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0024-03-medical_invoice.pdf",
+  "photo": "data/documents/medical_claim/MED-0024-03-medical_invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.353239,
+      0.052694,
+      191.345671
+     ],
+     [
+      0.314031,
+      2.160769,
+      121.49322
+     ],
+     [
+      0.000238,
+      -2.2e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

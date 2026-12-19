@@ -43,13 +43,23 @@ fn default_threshold() -> f32 {
 
 impl Default for VerifyOptions {
     fn default() -> Self {
-        Self { date_order: DateOrder::default(), review_threshold: 0.75, weights: Weights::default(), calibrator: Calibrator::default() }
+        Self {
+            date_order: DateOrder::default(),
+            review_threshold: 0.75,
+            weights: Weights::default(),
+            calibrator: Calibrator::default(),
+        }
     }
 }
 
 /// Checks one page's drafts. Returns the page result and the paths of weak
 /// fields (below the threshold), weakest first.
-pub fn verify_page(page: &PageModel, schema: &CompiledSchema, drafts: &DraftFields, opts: &VerifyOptions) -> (PageResult, Vec<String>) {
+pub fn verify_page(
+    page: &PageModel,
+    schema: &CompiledSchema,
+    drafts: &DraftFields,
+    opts: &VerifyOptions,
+) -> (PageResult, Vec<String>) {
     let mut data = schema.null_skeleton();
     let mut fields: BTreeMap<String, FieldResult> = BTreeMap::new();
     let mut signals: HashMap<String, Signals> = HashMap::new();
@@ -57,7 +67,9 @@ pub fn verify_page(page: &PageModel, schema: &CompiledSchema, drafts: &DraftFiel
 
     for d in &drafts.fields {
         let leaf = schema.leaf_for(&d.path);
-        let (kind, format) = leaf.map(|l| (l.kind.as_str(), l.format.as_deref())).unwrap_or(("string", None));
+        let (kind, format) = leaf
+            .map(|l| (l.kind.as_str(), l.format.as_deref()))
+            .unwrap_or(("string", None));
         let n = normalize(&d.value, kind, format, opts.date_order);
         let mut issues = Vec::new();
         let value = if let Some(why) = &n.issue {
@@ -75,7 +87,8 @@ pub fn verify_page(page: &PageModel, schema: &CompiledSchema, drafts: &DraftFiel
             g1
         };
         if n.ambiguous {
-            issues.push("ambiguous as printed (date order, decimal mark or currency symbol)".into());
+            issues
+                .push("ambiguous as printed (date order, decimal mark or currency symbol)".into());
         }
         if !value.is_null() && g.score < 0.5 {
             issues.push("value not found in the page text".into());
@@ -142,7 +155,9 @@ pub fn check(
                 if let Some(s) = signals.get_mut(&path) {
                     s.schema_error = true;
                 }
-                let required = schema.leaf_for(&path).is_some_and(|l| l.required && !l.repeated);
+                let required = schema
+                    .leaf_for(&path)
+                    .is_some_and(|l| l.required && !l.repeated);
                 if !required && !f.value.is_null() {
                     f.value = Value::Null;
                     set_at(data, &path, Value::Null);
@@ -164,7 +179,11 @@ pub fn check(
                 let passed = outcome == rules::Outcome::Passed;
                 let concrete: Vec<String> = fields
                     .keys()
-                    .filter(|p| touched.iter().any(|t| generic_path(p) == generic_path(t) || p.as_str() == t))
+                    .filter(|p| {
+                        touched
+                            .iter()
+                            .any(|t| generic_path(p) == generic_path(t) || p.as_str() == t)
+                    })
                     .cloned()
                     .collect();
                 if !passed {
@@ -177,12 +196,26 @@ pub fn check(
                         }
                     }
                 }
-                checks.push(RuleCheck { rule: r.id.clone(), passed, fields: touched, message: (!passed).then(|| r.message.clone().unwrap_or_else(|| r.expr.clone())) });
+                checks.push(RuleCheck {
+                    rule: r.id.clone(),
+                    passed,
+                    fields: touched,
+                    message: (!passed).then(|| r.message.clone().unwrap_or_else(|| r.expr.clone())),
+                });
             }
-            Err(e) => checks.push(RuleCheck { rule: r.id.clone(), passed: false, fields: vec![], message: Some(format!("rule error: {e}")) }),
+            Err(e) => checks.push(RuleCheck {
+                rule: r.id.clone(),
+                passed: false,
+                fields: vec![],
+                message: Some(format!("rule error: {e}")),
+            }),
         }
     }
-    ValidationReport { schema_valid: schema_errors.is_empty(), schema_errors, checks }
+    ValidationReport {
+        schema_valid: schema_errors.is_empty(),
+        schema_errors,
+        checks,
+    }
 }
 
 fn finish(
@@ -211,14 +244,25 @@ fn finish(
         }
     }
     weak.sort_by(|a, b| a.0.total_cmp(&b.0));
-    let result = PageResult { page, data, fields, validation, ..Default::default() };
+    let result = PageResult {
+        page,
+        data,
+        fields,
+        validation,
+        ..Default::default()
+    };
     (result, weak.into_iter().map(|(_, p)| p).collect())
 }
 
 /// `/line_items/0/amount` → `line_items[0].amount`.
 pub fn pointer_to_path(ptr: &str) -> String {
     let mut out = String::new();
-    for seg in ptr.trim().trim_start_matches('/').split('/').filter(|s| !s.is_empty()) {
+    for seg in ptr
+        .trim()
+        .trim_start_matches('/')
+        .split('/')
+        .filter(|s| !s.is_empty())
+    {
         if seg.chars().all(|c| c.is_ascii_digit()) {
             out.push_str(&format!("[{seg}]"));
         } else {
@@ -262,7 +306,10 @@ impl Stage for VerifyStage {
         let schema = CompiledSchema::compile(&input.schema)?;
         let opts = input.options.unwrap_or_default();
         let (result, weak_fields) = verify_page(&input.page, &schema, &input.drafts, &opts);
-        Ok(VerifyOutput { result, weak_fields })
+        Ok(VerifyOutput {
+            result,
+            weak_fields,
+        })
     }
 }
 
@@ -274,10 +321,19 @@ mod tests;
 /// failed-rule penalty to fields a rule now fails on.
 pub fn revalidate(schema: &CompiledSchema, result: &mut PageResult) {
     let mut signals = HashMap::new();
-    let before: HashMap<String, usize> = result.fields.iter().map(|(k, f)| (k.clone(), f.issues.len())).collect();
+    let before: HashMap<String, usize> = result
+        .fields
+        .iter()
+        .map(|(k, f)| (k.clone(), f.issues.len()))
+        .collect();
     let report = check(schema, &mut result.data, &mut result.fields, &mut signals);
     for (k, f) in result.fields.iter_mut() {
-        let new_rule_failures = f.issues.iter().skip(before.get(k).copied().unwrap_or(0)).filter(|i| i.starts_with("rule ")).count();
+        let new_rule_failures = f
+            .issues
+            .iter()
+            .skip(before.get(k).copied().unwrap_or(0))
+            .filter(|i| i.starts_with("rule "))
+            .count();
         f.confidence *= 0.7f32.powi(new_rule_failures as i32);
     }
     result.validation = report;

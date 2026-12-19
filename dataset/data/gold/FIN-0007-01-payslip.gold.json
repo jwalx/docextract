@@ -1,0 +1,320 @@
+{
+ "document_id": "FIN-0007-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0007",
+ "slot": "payslip",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Quayside Engineering AG",
+  "employer_address": "76 Harbour View Road, Freiburg 31493, Germany",
+  "employee_name": "Emeka Jean Hosseini",
+  "employee_id": "E48691",
+  "pay_period_start": "2026-04-01",
+  "pay_period_end": "2026-04-30",
+  "pay_date": "2026-04-28",
+  "currency": "EUR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 5175.0
+   },
+   {
+    "description": "Overtime",
+    "amount": 360.38
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 939.89
+   },
+   {
+    "description": "Social insurance",
+    "amount": 420.45
+   },
+   {
+    "description": "Pension",
+    "amount": 276.77
+   }
+  ],
+  "gross_pay": 5535.38,
+  "total_deductions": 1637.11,
+  "net_pay": 3898.27,
+  "ytd_gross": 22141.52
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    211.6,
+    82.9
+   ],
+   "raw_text": "Quayside Engineering AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    135.6,
+    118.0
+   ],
+   "raw_text": "76 Harbour View Road Freiburg 31493 Germany"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    559.4,
+    82.0
+   ],
+   "raw_text": "Emeka Jean Hosseini"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    495.7,
+    95.0
+   ],
+   "raw_text": "E48691"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    514.7,
+    108.0
+   ],
+   "raw_text": "2026-04-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    149.4,
+    145.0
+   ],
+   "raw_text": "2026-04-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    161.4,
+    136.2,
+    210.8,
+    145.0
+   ],
+   "raw_text": "2026-04-30"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    177.2,
+    93.9,
+    186.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    249.1,
+    177.2,
+    287.0,
+    186.0
+   ],
+   "raw_text": "5.175,00"
+  },
+  "earnings/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    192.1,
+    82.6,
+    200.9
+   ],
+   "raw_text": "Overtime"
+  },
+  "earnings/1/amount": {
+   "page": 1,
+   "bbox": [
+    257.3,
+    192.1,
+    287.0,
+    200.9
+   ],
+   "raw_text": "360,38"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    177.2,
+    355.6,
+    186.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    177.2,
+    552.0,
+    186.0
+   ],
+   "raw_text": "939,89"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    192.1,
+    377.5,
+    200.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    192.1,
+    552.0,
+    200.9
+   ],
+   "raw_text": "420,45"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    206.9,
+    341.1,
+    215.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    206.9,
+    552.0,
+    215.8
+   ],
+   "raw_text": "276,77"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    244.2,
+    225.3,
+    290.0,
+    234.7
+   ],
+   "raw_text": "€5.535,38"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    509.2,
+    225.3,
+    555.0,
+    234.7
+   ],
+   "raw_text": "€1.637,11"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    486.1,
+    249.7,
+    548.0,
+    261.1
+   ],
+   "raw_text": "€3.898,27"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    251.7,
+    188.7,
+    260.5
+   ],
+   "raw_text": "€22.141,52"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    267.7,
+    107.5,
+    276.5
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0007-01-payslip.pdf",
+  "low_res": "data/documents/loan_application/FIN-0007-01-payslip__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

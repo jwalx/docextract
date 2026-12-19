@@ -1,0 +1,63 @@
+{
+ "document_id": "UNK-0027-cover_letter",
+ "doc_type": "cover_letter",
+ "label": "unknown",
+ "workflow": "unknown",
+ "case_id": null,
+ "slot": null,
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "cover_letter",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/unknown/UNK-0027-cover_letter.pdf",
+  "fax": "data/documents/unknown/UNK-0027-cover_letter__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1656,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777777,
+      -0.00205,
+      1.86351
+     ],
+     [
+      0.00205,
+      2.777777,
+      0.389855
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

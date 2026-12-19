@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0012-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0012",
+ "slot": "identity",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "HD9557303",
+  "surname": "ROSSI",
+  "given_names": "OLIVIA DEVI",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1990-02-14",
+  "sex": "X",
+  "place_of_birth": "Lakeside",
+  "date_of_issue": "2025-09-12",
+  "date_of_expiry": "2035-09-10",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOROSSI<<OLIVIA<DEVI<<<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "HD95573038UTO9002144<3509102<<<<<<<<<<<<<<04"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    241.8,
+    43.7
+   ],
+   "raw_text": "HD9557303"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    124.0,
+    61.2
+   ],
+   "raw_text": "ROSSI"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    142.0,
+    78.7
+   ],
+   "raw_text": "OLIVIA DEVI"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    219.8,
+    96.2
+   ],
+   "raw_text": "X"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    145.0,
+    113.7
+   ],
+   "raw_text": "14-FEB-1990"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    245.9,
+    113.7
+   ],
+   "raw_text": "Lakeside"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    144.9,
+    131.2
+   ],
+   "raw_text": "12-SEP-2025"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    144.9,
+    148.7
+   ],
+   "raw_text": "10-SEP-2035"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOROSSI<<OLIVIA<DEVI<<<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "HD95573038UTO9002144<3509102<<<<<<<<<<<<<<04"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0012-01-passport.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1048,
+    "height": 786,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.764644,
+      0.269806,
+      0.719241
+     ],
+     [
+      -0.269806,
+      2.764644,
+      96.424129
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0026-03-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0026",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "employer_name": "Northwind Analytics LLC",
+  "employer_address": "65 Willow Terrace, Unit 10C, Boise, ID 69118, United States",
+  "employee_name": "Nikhil James Lambert",
+  "employee_id": "E17661",
+  "pay_period_start": "2026-05-01",
+  "pay_period_end": "2026-05-31",
+  "pay_date": "2026-05-28",
+  "currency": "USD",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 5308.33
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 695.9
+   },
+   {
+    "description": "Social insurance",
+    "amount": 241.73
+   },
+   {
+    "description": "Pension",
+    "amount": 265.42
+   }
+  ],
+  "gross_pay": 5308.33,
+  "total_deductions": 1203.05,
+  "net_pay": 4105.28,
+  "ytd_gross": 26541.65
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    232.8,
+    59.4
+   ],
+   "raw_text": "Northwind Analytics LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    116.4,
+    118.0
+   ],
+   "raw_text": "65 Willow Terrace Unit 10C Boise ID 69118 United States"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    481.5,
+    71.2,
+    572.0,
+    80.0
+   ],
+   "raw_text": "Nikhil James Lambert"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    539.6,
+    84.2,
+    572.0,
+    93.0
+   ],
+   "raw_text": "E17661"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    523.0,
+    97.2,
+    572.0,
+    106.0
+   ],
+   "raw_text": "05/28/2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    149.0,
+    145.0
+   ],
+   "raw_text": "05/01/2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    161.0,
+    136.2,
+    210.0,
+    145.0
+   ],
+   "raw_text": "05/31/2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    177.2,
+    93.9,
+    186.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    249.1,
+    177.2,
+    287.0,
+    186.0
+   ],
+   "raw_text": "5,308.33"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    177.2,
+    355.6,
+    186.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    177.2,
+    552.0,
+    186.0
+   ],
+   "raw_text": "695.90"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    192.1,
+    377.5,
+    200.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    192.1,
+    552.0,
+    200.9
+   ],
+   "raw_text": "241.73"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    206.9,
+    341.1,
+    215.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    206.9,
+    552.0,
+    215.8
+   ],
+   "raw_text": "265.42"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    244.2,
+    225.3,
+    290.0,
+    234.7
+   ],
+   "raw_text": "$5,308.33"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    509.2,
+    225.3,
+    555.0,
+    234.7
+   ],
+   "raw_text": "$1,203.05"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    486.1,
+    249.7,
+    548.0,
+    261.1
+   ],
+   "raw_text": "$4,105.28"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    251.7,
+    188.7,
+    260.5
+   ],
+   "raw_text": "$26,541.65"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    267.7,
+    108.2,
+    276.5
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0026-03-payslip.pdf",
+  "low_res": "data/documents/loan_application/FIN-0026-03-payslip__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 816,
+    "height": 1056,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

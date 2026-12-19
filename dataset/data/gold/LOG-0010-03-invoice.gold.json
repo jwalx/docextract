@@ -1,0 +1,313 @@
+{
+ "document_id": "LOG-0010-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0010",
+ "slot": "invoice",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-25371",
+  "invoice_date": "2026-08-08",
+  "due_date": "2026-09-07",
+  "po_reference": null,
+  "supplier_name": "Umber Hardware Pte Ltd",
+  "supplier_address": "217 Lantern Court, Singapore 801879, Singapore",
+  "supplier_tax_id": "200484595O",
+  "buyer_name": "Starling Healthcare Services Pte Ltd",
+  "buyer_address": "10 Cedar Crescent, Unit 11B, Singapore 269509, Singapore",
+  "currency": "SGD",
+  "line_items": [
+   {
+    "description": "Safety helmet, white",
+    "quantity": 50,
+    "unit_price": 14.2,
+    "amount": 710.0
+   },
+   {
+    "description": "Printer toner, black",
+    "quantity": 100,
+    "unit_price": 35.97,
+    "amount": 3597.0
+   }
+  ],
+  "subtotal": 4307.0,
+  "tax_amount": 387.63,
+  "total": 4694.63,
+  "bank_iban": "GB35SPEC12730012222996",
+  "payment_terms": "Net 30"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    236.0,
+    59.4
+   ],
+   "raw_text": "Umber Hardware Pte Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    118.2,
+    96.0
+   ],
+   "raw_text": "217 Lantern Court Singapore 801879 Singapore"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    485.8,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "INV-2026-25371"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "2026-08-08"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "2026-09-07"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    127.4,
+    135.2,
+    182.8,
+    144.0
+   ],
+   "raw_text": "200484595O"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    164.4,
+    234.8,
+    174.3
+   ],
+   "raw_text": "Starling Healthcare Services Pte Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    177.2,
+    119.2,
+    219.0
+   ],
+   "raw_text": "10 Cedar Crescent Unit 11B Singapore 269509 Singapore"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    258.2,
+    131.4,
+    267.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    258.2,
+    372.0,
+    267.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    258.2,
+    457.0,
+    267.0
+   ],
+   "raw_text": "14.20"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    258.2,
+    552.0,
+    267.0
+   ],
+   "raw_text": "710.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    273.1,
+    124.7,
+    281.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    273.1,
+    372.0,
+    281.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    273.1,
+    457.0,
+    281.9
+   ],
+   "raw_text": "35.97"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    273.1,
+    552.0,
+    281.9
+   ],
+   "raw_text": "3,597.00"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    490.7,
+    293.4,
+    553.3,
+    302.8
+   ],
+   "raw_text": "SGD 4,307.00"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    499.3,
+    307.4,
+    553.3,
+    316.8
+   ],
+   "raw_text": "SGD 387.63"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    480.6,
+    321.0,
+    553.3,
+    330.9
+   ],
+   "raw_text": "SGD 4,694.63"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    343.8,
+    108.4,
+    352.7
+   ],
+   "raw_text": "Net 30"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    356.8,
+    225.8,
+    365.7
+   ],
+   "raw_text": "GB35SPEC12730012222996"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    369.8,
+    113.5,
+    378.7
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0010-03-invoice.pdf",
+  "low_res": "data/documents/supplier_payment/LOG-0010-03-invoice__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "document_id": "FRT-0003-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0003",
+ "slot": "packing_list",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-46754",
+  "date": "2026-01-11",
+  "invoice_reference": "EXP/2026/1026",
+  "exporter_name": "Harborview Manufacturing PLC",
+  "consignee_name": "Vantage Apparel Pte Ltd",
+  "line_items": [
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 500,
+    "packages": 25,
+    "net_weight_kg": 150.0,
+    "gross_weight_kg": 177.0
+   }
+  ],
+  "total_packages": 25,
+  "total_net_weight_kg": 150.0,
+  "total_gross_weight_kg": 177.0,
+  "total_volume_cbm": 0.93,
+  "container_numbers": [
+   "MRDU1786572"
+  ]
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    210.0,
+    82.9
+   ],
+   "raw_text": "Harborview Manufacturing PLC"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    495.2,
+    82.0
+   ],
+   "raw_text": "PL-46754"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.0,
+    95.0
+   ],
+   "raw_text": "11/01/2026"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    516.0,
+    108.0
+   ],
+   "raw_text": "EXP/2026/1026"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    147.2,
+    184.7,
+    156.0
+   ],
+   "raw_text": "Vantage Apparel Pte Ltd"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.1,
+    113.9,
+    197.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    189.1,
+    257.0,
+    197.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    325.0,
+    189.1,
+    337.0,
+    197.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    369.0,
+    189.1,
+    377.0,
+    197.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    440.0,
+    189.1,
+    462.0,
+    197.4
+   ],
+   "raw_text": "150.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    189.1,
+    552.0,
+    197.4
+   ],
+   "raw_text": "177.00"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    546.8,
+    209.2,
+    555.3,
+    218.0
+   ],
+   "raw_text": "25"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    531.9,
+    222.2,
+    555.3,
+    231.0
+   ],
+   "raw_text": "150.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    531.9,
+    235.2,
+    555.3,
+    244.0
+   ],
+   "raw_text": "177.00"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    536.2,
+    248.2,
+    555.3,
+    257.0
+   ],
+   "raw_text": "0.930"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    110,
+    269.2,
+    165.3,
+    278.0
+   ],
+   "raw_text": "MRDU1786572"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0003-02-packing_list.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0003-02-packing_list__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1670,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77772,
+      -0.017896,
+      15.551639
+     ],
+     [
+      0.017896,
+      2.77772,
+      0.696343
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

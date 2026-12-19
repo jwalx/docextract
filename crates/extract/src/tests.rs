@@ -15,7 +15,12 @@ fn schema() -> CompiledSchema {
 }
 
 fn text(t: &str) -> PageText {
-    PageText { page: 1, text: t.into(), carry_over: None, approx_tokens: t.len() / 4 }
+    PageText {
+        page: 1,
+        text: t.into(),
+        carry_over: None,
+        approx_tokens: t.len() / 4,
+    }
 }
 
 #[tokio::test]
@@ -23,8 +28,24 @@ async fn extracts_and_uncites() {
     let m = ScriptedModel::new("fake");
     m.push(r#"{"invoice_number":{"value":"INV-1","src":["B1.1"]},"total":{"value":12.5,"src":["B2.1"]},"items":[{"name":{"value":"Bolt","src":["B3.r1c0"]}}]}"#);
     let ex = Extractor::new(Arc::new(m.clone()), ExtractConfig::default());
-    let out = ex.extract(&text("# Page 1\n\n[B1.1] Invoice INV-1"), &schema(), &TypeHint { name: "invoice".into(), description: None }, &StageCtx::new("r")).await.unwrap();
-    let f: Vec<_> = out.drafts.fields.iter().map(|f| (f.path.as_str(), f.value.clone())).collect();
+    let out = ex
+        .extract(
+            &text("# Page 1\n\n[B1.1] Invoice INV-1"),
+            &schema(),
+            &TypeHint {
+                name: "invoice".into(),
+                description: None,
+            },
+            &StageCtx::new("r"),
+        )
+        .await
+        .unwrap();
+    let f: Vec<_> = out
+        .drafts
+        .fields
+        .iter()
+        .map(|f| (f.path.as_str(), f.value.clone()))
+        .collect();
     assert!(f.contains(&("items[0].name", json!("Bolt"))));
     assert!(f.contains(&("total", json!(12.5))));
     let req = &m.requests()[0];
@@ -39,7 +60,15 @@ async fn retries_unusable_replies() {
     m.push("garbage");
     m.push(r#"{"invoice_number":{"value":null,"src":[]}}"#);
     let ex = Extractor::new(Arc::new(m), ExtractConfig::default());
-    let out = ex.extract(&text("x"), &schema(), &TypeHint::default(), &StageCtx::new("r")).await.unwrap();
+    let out = ex
+        .extract(
+            &text("x"),
+            &schema(),
+            &TypeHint::default(),
+            &StageCtx::new("r"),
+        )
+        .await
+        .unwrap();
     assert!(out.drafts.fields.iter().all(|f| f.value.is_null()));
 }
 

@@ -1,0 +1,196 @@
+{
+ "document_id": "FIN-0018-07-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "loan_application",
+ "case_id": "FIN-0018",
+ "slot": "identity",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "JJ8047448",
+  "surname": "QUINLAN",
+  "given_names": "PRIYA DEVI",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1993-02-01",
+  "sex": "M",
+  "place_of_birth": "Utopia City",
+  "date_of_issue": "2022-02-17",
+  "date_of_expiry": "2032-02-15",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOQUINLAN<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "JJ80474485UTO9302017M3202159<<<<<<<<<<<<<<04"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    235.3,
+    43.7
+   ],
+   "raw_text": "JJ8047448"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    135.8,
+    61.2
+   ],
+   "raw_text": "QUINLAN"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    139.1,
+    78.7
+   ],
+   "raw_text": "PRIYA DEVI"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    221.0,
+    96.2
+   ],
+   "raw_text": "M"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    145.0,
+    113.7
+   ],
+   "raw_text": "01-FEB-1993"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    253.8,
+    113.7
+   ],
+   "raw_text": "Utopia City"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    145.0,
+    131.2
+   ],
+   "raw_text": "17-FEB-2022"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    145.0,
+    148.7
+   ],
+   "raw_text": "15-FEB-2032"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOQUINLAN<<PRIYA<DEVI<<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "JJ80474485UTO9302017M3202159<<<<<<<<<<<<<<04"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0018-07-passport.pdf",
+  "noisy": "data/documents/loan_application/FIN-0018-07-passport__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 988,
+    "height": 698,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777737,
+      -0.014996,
+      3.875015
+     ],
+     [
+      0.014996,
+      2.777737,
+      0.349029
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

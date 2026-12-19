@@ -1,0 +1,321 @@
+{
+ "document_id": "FRT-0013-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0013",
+ "slot": "transport_document",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "MRDM141463040",
+  "shipper_name": "Silverline Manufacturing Private Limited",
+  "shipper_address": "169 Beacon Parade, Pune 430844, India",
+  "consignee_name": "Vantage Exports GmbH",
+  "consignee_address": "53 Harbour View Road, Bremen 50558, Germany",
+  "notify_party": "Riverstone Logistics GmbH",
+  "carrier_name": "Utopia Ocean Lines",
+  "vessel_name": "MV SPECIMEN STAR",
+  "voyage_number": "263S",
+  "port_of_loading": "Nhava Sheva (INNSA)",
+  "port_of_discharge": "Hamburg (DEHAM)",
+  "container_numbers": [
+   "UTOU5034813",
+   "UTOU3399957"
+  ],
+  "seal_numbers": [
+   "SL4222311",
+   "SL1226046"
+  ],
+  "description_of_goods": "50 PCS LEATHER ANKLE BOOTS HS 640399; 100 PCS PLASTIC STORAGE CRATES HS 392690; 500 PCS SMARTPHONES, 128 GB HS 851713; 1000 PCS WOODEN OFFICE DESKS HS 940360",
+  "total_packages": 101,
+  "gross_weight_kg": 34977.0,
+  "measurement_cbm": 185.785,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-11-12",
+  "date_of_issue": "2026-11-12",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    465.3,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Utopia Ocean Lines"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    177.2,
+    98.0
+   ],
+   "raw_text": "Silverline Manufacturing Private Limited"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    97.5,
+    128.4
+   ],
+   "raw_text": "169 Beacon Parade Pune 430844 India"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    383.4,
+    100.1
+   ],
+   "raw_text": "MRDM141463040"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.2,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    467.4,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    116.9,
+    164.0
+   ],
+   "raw_text": "Vantage Exports GmbH"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    108.2,
+    194.4
+   ],
+   "raw_text": "53 Harbour View Road Bremen 50558 Germany"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    398.8,
+    163.7
+   ],
+   "raw_text": "Riverstone Logistics GmbH"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    99.4,
+    228.4
+   ],
+   "raw_text": "MV SPECIMEN STAR"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    183.7,
+    228.4
+   ],
+   "raw_text": "263S"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    370.7,
+    228.4
+   ],
+   "raw_text": "Nhava Sheva (INNSA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    497.6,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    81.8,
+    271.9
+   ],
+   "raw_text": "UTOU5034813"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    89.2,
+    281.8
+   ],
+   "raw_text": "SL4222311"
+  },
+  "container_numbers/1": {
+   "page": 1,
+   "bbox": [
+    34,
+    287.6,
+    81.8,
+    295.9
+   ],
+   "raw_text": "UTOU3399957"
+  },
+  "seal_numbers/1": {
+   "page": 1,
+   "bbox": [
+    56,
+    298.0,
+    89.2,
+    305.8
+   ],
+   "raw_text": "SL1226046"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    207.5,
+    272.0
+   ],
+   "raw_text": "101"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    440.5,
+    301.9
+   ],
+   "raw_text": "50 PCS LEATHER ANKLE BOOTS HS 640399; 100 PCS PLASTIC STORAGE CRATES HS 392690; 500 PCS SMARTPHONES, 128 GB HS 851713; 1000 PCS WOODEN OFFICE DESKS HS 940360"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    485.9,
+    272.0
+   ],
+   "raw_text": "34,977.00"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    543.7,
+    272.0
+   ],
+   "raw_text": "185.785"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    77.4,
+    427.7
+   ],
+   "raw_text": "12/11/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    255.9,
+    427.7
+   ],
+   "raw_text": "12/11/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0013-03-bill_of_lading.pdf",
+  "skew": "data/documents/export_shipment/FRT-0013-03-bill_of_lading__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1846,
+    "height": 2471,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.767872,
+      0.234378,
+      0.271233
+     ],
+     [
+      -0.234378,
+      2.767872,
+      139.949512
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

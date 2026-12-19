@@ -1,0 +1,437 @@
+{
+ "document_id": "MED-0020-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0020",
+ "slot": "medical_invoice",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB5144309",
+  "invoice_date": "2026-09-14",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_address": "109 Station Approach, Flat 29, Indore 592158, India",
+  "provider_id": "PRV-533402",
+  "patient_name": "Dalia Maria Mensah",
+  "patient_date_of_birth": "1985-07-28",
+  "member_id": "MCI45365876",
+  "admission_date": "2026-09-11",
+  "discharge_date": "2026-09-11",
+  "line_items": [
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 553.45
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 34.66
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 57.59
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 179.24
+   }
+  ],
+  "total_charges": 824.94,
+  "amount_due": 412.47,
+  "currency": "INR"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    260.0,
+    59.4
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    132.4,
+    107.0
+   ],
+   "raw_text": "109 Station Approach Flat 29 Indore 592158 India"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    505.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "HB5144309"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    506.3,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "14/09/2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    502.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PRV-533402"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    228.7,
+    137.0
+   ],
+   "raw_text": "Dalia Maria Mensah"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    454.0,
+    137.0
+   ],
+   "raw_text": "28/07/1985"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    204.0,
+    152.0
+   ],
+   "raw_text": "MCI45365876"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    454.0,
+    152.0
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    194.0,
+    167.0
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    92.0,
+    217.0
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    156.8,
+    217.0
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    298.3,
+    217.0
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "553.45"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    92.0,
+    231.9
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    156.8,
+    231.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    218.3,
+    231.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "34.66"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    92.0,
+    246.8
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    156.8,
+    246.8
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    270.9,
+    246.8
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "57.59"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    252.8,
+    92.0,
+    261.7
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    252.8,
+    156.8,
+    261.7
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    252.8,
+    274.2,
+    261.7
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    252.8,
+    456.0,
+    261.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    252.8,
+    552.0,
+    261.7
+   ],
+   "raw_text": "179.24"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    503.3,
+    273.2,
+    553.3,
+    282.5
+   ],
+   "raw_text": "INR 824.94"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    494.5,
+    286.8,
+    553.3,
+    296.7
+   ],
+   "raw_text": "INR 412.47"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    273.6,
+    104.8,
+    282.4
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0020-03-medical_invoice.pdf",
+  "skew": "data/documents/medical_claim/MED-0020-03-medical_invoice__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1736,
+    "height": 2397,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.776055,
+      -0.097829,
+      82.701133
+     ],
+     [
+      0.097829,
+      2.776055,
+      0.599779
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

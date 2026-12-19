@@ -1,0 +1,599 @@
+{
+ "document_id": "LOG-0001-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0001",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-12282",
+  "invoice_date": "2026-07-28",
+  "due_date": "2026-08-27",
+  "po_reference": "PO-2026-3834",
+  "supplier_name": "Ashgrove Electrical Wholesale Pvt Ltd",
+  "supplier_address": "239 Meadowbank Road, Unit 19B, Jaipur 732215, India",
+  "supplier_tax_id": "35QCTPO3775S1Z4",
+  "buyer_name": "Ashgrove Retail Group Pvt Ltd",
+  "buyer_address": "51 Juniper Lane, Coimbatore 694057, India",
+  "currency": "INR",
+  "line_items": [
+   {
+    "description": "Safety helmet, white",
+    "quantity": 12,
+    "unit_price": 16.61,
+    "amount": 199.32
+   },
+   {
+    "description": "Printer toner, black",
+    "quantity": 10,
+    "unit_price": 70.66,
+    "amount": 706.6
+   },
+   {
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 100,
+    "unit_price": 4.05,
+    "amount": 405.0
+   },
+   {
+    "description": "Hand sanitiser 5 L",
+    "quantity": 5,
+    "unit_price": 22.26,
+    "amount": 111.3
+   },
+   {
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 100,
+    "unit_price": 16.63,
+    "amount": 1663.0
+   },
+   {
+    "description": "Label rolls 100x150 mm",
+    "quantity": 25,
+    "unit_price": 9.86,
+    "amount": 246.5
+   },
+   {
+    "description": "Hi-vis vest, size L",
+    "quantity": 10,
+    "unit_price": 6.06,
+    "amount": 60.6
+   },
+   {
+    "description": "LED panel light 600x600",
+    "quantity": 40,
+    "unit_price": 38.69,
+    "amount": 1547.6
+   }
+  ],
+  "subtotal": 4939.92,
+  "tax_amount": 889.19,
+  "total": 5829.11,
+  "bank_iban": "GB04SPEC15898413119274",
+  "payment_terms": "Net 45"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    297.1,
+    82.9
+   ],
+   "raw_text": "Ashgrove Electrical Wholesale Pvt Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    139.6,
+    129.0
+   ],
+   "raw_text": "239 Meadowbank Road Unit 19B Jaipur 732215 India"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    537.4,
+    82.0
+   ],
+   "raw_text": "INV-2026-12282"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    513.8,
+    95.0
+   ],
+   "raw_text": "28/07/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    513.8,
+    108.0
+   ],
+   "raw_text": "27/08/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    112.2,
+    528.1,
+    121.0
+   ],
+   "raw_text": "PO-2026-3834"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    72.8,
+    143.2,
+    156.9,
+    152.0
+   ],
+   "raw_text": "35QCTPO3775S1Z4"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    172.4,
+    202.5,
+    182.3
+   ],
+   "raw_text": "Ashgrove Retail Group Pvt Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    185.2,
+    124.8,
+    216.0
+   ],
+   "raw_text": "51 Juniper Lane Coimbatore 694057 India"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    255.2,
+    131.4,
+    264.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    255.2,
+    372.0,
+    264.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    255.2,
+    457.0,
+    264.0
+   ],
+   "raw_text": "16.61"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    255.2,
+    552.0,
+    264.0
+   ],
+   "raw_text": "199.32"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    270.1,
+    124.7,
+    278.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    270.1,
+    372.0,
+    278.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    270.1,
+    457.0,
+    278.9
+   ],
+   "raw_text": "70.66"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    270.1,
+    552.0,
+    278.9
+   ],
+   "raw_text": "706.60"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    284.9,
+    182.7,
+    293.8
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    284.9,
+    372.0,
+    293.8
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    284.9,
+    457.0,
+    293.8
+   ],
+   "raw_text": "4.05"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    284.9,
+    552.0,
+    293.8
+   ],
+   "raw_text": "405.00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    299.8,
+    119.9,
+    308.7
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    299.8,
+    372.0,
+    308.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    299.8,
+    457.0,
+    308.7
+   ],
+   "raw_text": "22.26"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    299.8,
+    552.0,
+    308.7
+   ],
+   "raw_text": "111.30"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    314.7,
+    147.3,
+    323.5
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    314.7,
+    372.0,
+    323.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    314.7,
+    457.0,
+    323.5
+   ],
+   "raw_text": "16.63"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    314.7,
+    552.0,
+    323.5
+   ],
+   "raw_text": "1,663.00"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    329.6,
+    145.9,
+    338.4
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    329.6,
+    372.0,
+    338.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    329.6,
+    457.0,
+    338.4
+   ],
+   "raw_text": "9.86"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    329.6,
+    552.0,
+    338.4
+   ],
+   "raw_text": "246.50"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    344.4,
+    116.7,
+    353.3
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    344.4,
+    372.0,
+    353.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    344.4,
+    457.0,
+    353.3
+   ],
+   "raw_text": "6.06"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    344.4,
+    552.0,
+    353.3
+   ],
+   "raw_text": "60.60"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    359.3,
+    147.7,
+    368.2
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    359.3,
+    372.0,
+    368.2
+   ],
+   "raw_text": "40"
+  },
+  "line_items/7/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    359.3,
+    457.0,
+    368.2
+   ],
+   "raw_text": "38.69"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    359.3,
+    552.0,
+    368.2
+   ],
+   "raw_text": "1,547.60"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    494.7,
+    379.7,
+    553.3,
+    389.0
+   ],
+   "raw_text": "INR 4,939.92"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    503.3,
+    393.7,
+    553.3,
+    403.0
+   ],
+   "raw_text": "INR 889.19"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    484.3,
+    407.3,
+    553.3,
+    417.2
+   ],
+   "raw_text": "INR 5,829.11"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    430.1,
+    108.4,
+    438.9
+   ],
+   "raw_text": "Net 45"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    443.1,
+    225.8,
+    451.9
+   ],
+   "raw_text": "GB04SPEC15898413119274"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    456.1,
+    109.8,
+    464.9
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0001-03-invoice.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0001-03-invoice__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

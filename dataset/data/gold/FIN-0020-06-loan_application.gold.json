@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0020-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0020",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-05-08",
+  "applicant_name": "Uma Paul Santos",
+  "date_of_birth": "1978-03-17",
+  "address": "163 Maple Avenue, Unit 3A, Freiburg 70943, Germany",
+  "phone": "+49 30 6451 0793",
+  "email": "uma.santos81@example.org",
+  "employer_name": "Ironbark Analytics AG",
+  "job_title": "Data Analyst",
+  "employment_start_date": "2019-11-02",
+  "monthly_gross_income": 8908.33,
+  "loan_amount": 8000.0,
+  "loan_term_months": 36,
+  "loan_purpose": "Debt consolidation",
+  "bank_account_number": "GB81SPEC87357713006145",
+  "currency": "EUR"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    105.6,
+    111.7
+   ],
+   "raw_text": "Uma Paul Santos"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    394.2,
+    111.7
+   ],
+   "raw_text": "17.03.1978"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    242.0,
+    141.7
+   ],
+   "raw_text": "163 Maple Avenue, Unit 3A, Freiburg 70943, Germany"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    109.3,
+    171.7
+   ],
+   "raw_text": "+49 30 6451 0793"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    355.2,
+    171.7
+   ],
+   "raw_text": "uma.santos81@example.org"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    122.9,
+    225.7
+   ],
+   "raw_text": "Ironbark Analytics AG"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    399.3,
+    225.7
+   ],
+   "raw_text": "Data Analyst"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    85.0,
+    255.7
+   ],
+   "raw_text": "02.11.2019"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    282.0,
+    255.7
+   ],
+   "raw_text": "8.908,33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    75.9,
+    309.7
+   ],
+   "raw_text": "8.000,00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.5,
+    309.7
+   ],
+   "raw_text": "36"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    422.2,
+    309.7
+   ],
+   "raw_text": "Debt consolidation"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB81SPEC87357713006145"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    394.2,
+    339.7
+   ],
+   "raw_text": "08.05.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0020-06-loan_application.pdf",
+  "skew": "data/documents/loan_application/FIN-0020-06-loan_application__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1836,
+    "height": 2463,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.769005,
+      0.220594,
+      0.737223
+     ],
+     [
+      -0.220594,
+      2.769005,
+      131.368986
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

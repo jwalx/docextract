@@ -1,0 +1,347 @@
+{
+ "case_id": "FIN-0014",
+ "workflow": "loan_application",
+ "case_date": "2026-04-07",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "FIN-0014-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-01-payslip.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0014-01-payslip__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0014-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0014-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-02-payslip.pdf",
+    "skew": "data/documents/loan_application/FIN-0014-02-payslip__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0014-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0014-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-03-bank_statement.pdf",
+    "skew": "data/documents/loan_application/FIN-0014-03-bank_statement__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0014-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0014-04-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-04-employment_letter.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0014-04-employment_letter__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0014-04-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0014-05-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-05-loan_application.pdf",
+    "skew": "data/documents/loan_application/FIN-0014-05-loan_application__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0014-05-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0014-06-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-06-tax_summary.pdf",
+    "low_res": "data/documents/loan_application/FIN-0014-06-tax_summary__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0014-06-tax_summary.gold.json"
+  },
+  {
+   "doc_id": "FIN-0014-07-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0014-07-passport.pdf",
+    "skew": "data/documents/loan_application/FIN-0014-07-passport__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0014-07-passport.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "filled",
+   "identity": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Ines Anne Santos"
+     },
+     {
+      "document": "FIN-0014-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Ines Anne Santos"
+     },
+     {
+      "document": "FIN-0014-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Ines Anne Santos"
+     },
+     {
+      "document": "FIN-0014-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Ines Anne Santos"
+     },
+     {
+      "document": "FIN-0014-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Ines Anne Santos"
+     },
+     {
+      "document": "FIN-0014-06-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Ines Anne Santos"
+     },
+     {
+      "document": "FIN-0014-07-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "INES ANNE SANTOS"
+     }
+    ]
+   },
+   {
+    "concept": "date_of_birth",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "date_of_birth",
+      "value": "1983-04-22"
+     },
+     {
+      "document": "FIN-0014-07-passport",
+      "slot": "identity",
+      "field": "date_of_birth",
+      "value": "1983-04-22"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Kestrel Engineering Pte Ltd"
+     },
+     {
+      "document": "FIN-0014-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Kestrel Engineering Pte Ltd"
+     },
+     {
+      "document": "FIN-0014-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Kestrel Engineering Pte Ltd"
+     },
+     {
+      "document": "FIN-0014-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Kestrel Engineering Pte Ltd"
+     },
+     {
+      "document": "FIN-0014-06-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Kestrel Engineering Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Software Developer"
+     },
+     {
+      "document": "FIN-0014-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Software Developer"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2019-01-20"
+     },
+     {
+      "document": "FIN-0014-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2019-01-20"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "57 Meadowbank Road, Unit 16A, Singapore 564093, Singapore"
+     },
+     {
+      "document": "FIN-0014-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "57 Meadowbank Road, Unit 16A, Singapore 564093, Singapore"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB34SPEC37121516123035"
+     },
+     {
+      "document": "FIN-0014-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB34SPEC37121516123035"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0014-05-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 8216.67
+     },
+     {
+      "document": "FIN-0014-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 8216.67
+     },
+     {
+      "document": "FIN-0014-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 8216.67
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

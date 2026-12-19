@@ -1,0 +1,466 @@
+{
+ "document_id": "LOG-0020-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0020",
+ "slot": "grn",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "grn_number": "GRN-88560",
+  "received_date": "2026-08-27",
+  "po_reference": "PO-2026-6482",
+  "delivery_note_reference": "DN871424",
+  "supplier_name": "Tidewater Office Solutions Pvt Ltd",
+  "warehouse": "Coimbatore DC1",
+  "line_items": [
+   {
+    "item_code": "SKU-68307",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-89804",
+    "description": "Label rolls 100x150 mm",
+    "quantity_received": 100,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-74306",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_received": 10,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-14434",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_received": 2,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-17198",
+    "description": "LED panel light 600x600",
+    "quantity_received": 12,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-57093",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_received": 40,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-43410",
+    "description": "Printer toner, black",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Ines Devi Thorne"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    152.0,
+    84.0
+   ],
+   "raw_text": "GRN-88560"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    408.7,
+    84.0
+   ],
+   "raw_text": "27/08/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    160.5,
+    100.0
+   ],
+   "raw_text": "PO-2026-6482"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    407.8,
+    100.0
+   ],
+   "raw_text": "DN871424"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    229.9,
+    116.0
+   ],
+   "raw_text": "Tidewater Office Solutions Pvt Ltd"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    428.3,
+    116.0
+   ],
+   "raw_text": "Coimbatore DC1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    84.1,
+    169.0
+   ],
+   "raw_text": "SKU-68307"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    212.2,
+    169.0
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "25"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    84.1,
+    183.9
+   ],
+   "raw_text": "SKU-89804"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    201.8,
+    183.9
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    454.2,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    84.1,
+    198.8
+   ],
+   "raw_text": "SKU-74306"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    260.3,
+    198.8
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    204.8,
+    84.1,
+    213.7
+   ],
+   "raw_text": "SKU-14434"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    204.8,
+    203.0,
+    213.7
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/3/quantity_received": {
+   "page": 1,
+   "bbox": [
+    462.8,
+    204.8,
+    467.0,
+    213.7
+   ],
+   "raw_text": "2"
+  },
+  "line_items/3/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    204.8,
+    552.0,
+    213.7
+   ],
+   "raw_text": "0"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.7,
+    84.1,
+    228.5
+   ],
+   "raw_text": "SKU-17198"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    219.7,
+    204.6,
+    228.5
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/4/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    219.7,
+    467.0,
+    228.5
+   ],
+   "raw_text": "12"
+  },
+  "line_items/4/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    219.7,
+    552.0,
+    228.5
+   ],
+   "raw_text": "0"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.6,
+    84.1,
+    243.4
+   ],
+   "raw_text": "SKU-57093"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    234.6,
+    221.6,
+    243.4
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/5/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    234.6,
+    467.0,
+    243.4
+   ],
+   "raw_text": "40"
+  },
+  "line_items/5/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    234.6,
+    552.0,
+    243.4
+   ],
+   "raw_text": "0"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.4,
+    84.1,
+    258.3
+   ],
+   "raw_text": "SKU-43410"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    249.4,
+    183.4,
+    258.3
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/6/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    249.4,
+    467.0,
+    258.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    249.4,
+    552.0,
+    258.3
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    293.8,
+    173.0,
+    303.2
+   ],
+   "raw_text": "Ines Devi Thorne"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0020-04-goods_received_note.pdf",
+  "photo": "data/documents/supplier_payment/LOG-0020-04-goods_received_note__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.290579,
+      -0.052598,
+      207.298485
+     ],
+     [
+      0.170125,
+      2.06559,
+      177.858919
+     ],
+     [
+      5.3e-05,
+      -1.1e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

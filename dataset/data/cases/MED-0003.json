@@ -1,0 +1,406 @@
+{
+ "case_id": "MED-0003",
+ "workflow": "medical_claim",
+ "case_date": "2026-08-28",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "MED-0003-01-insurance_card",
+   "slot": "insurance_card",
+   "expected_label": "insurance_card",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0003-01-insurance_card.pdf",
+    "skew": "data/documents/medical_claim/MED-0003-01-insurance_card__skew.pdf"
+   },
+   "gold": "data/gold/MED-0003-01-insurance_card.gold.json"
+  },
+  {
+   "doc_id": "MED-0003-02-claim_form",
+   "slot": "claim_form",
+   "expected_label": "claim_form",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0003-02-claim_form.pdf",
+    "noisy": "data/documents/medical_claim/MED-0003-02-claim_form__noisy.pdf"
+   },
+   "gold": "data/gold/MED-0003-02-claim_form.gold.json"
+  },
+  {
+   "doc_id": "MED-0003-03-medical_invoice",
+   "slot": "medical_invoice",
+   "expected_label": "medical_invoice",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0003-03-medical_invoice.pdf",
+    "noisy": "data/documents/medical_claim/MED-0003-03-medical_invoice__noisy.pdf"
+   },
+   "gold": "data/gold/MED-0003-03-medical_invoice.gold.json"
+  },
+  {
+   "doc_id": "MED-0003-04-discharge_summary",
+   "slot": "discharge_summary",
+   "expected_label": "discharge_summary",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0003-04-discharge_summary.pdf",
+    "noisy": "data/documents/medical_claim/MED-0003-04-discharge_summary__noisy.pdf"
+   },
+   "gold": "data/gold/MED-0003-04-discharge_summary.gold.json"
+  },
+  {
+   "doc_id": "MED-0003-05-lab_report",
+   "slot": "lab_report",
+   "expected_label": "lab_report",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0003-05-lab_report.pdf",
+    "noisy": "data/documents/medical_claim/MED-0003-05-lab_report__noisy.pdf"
+   },
+   "gold": "data/gold/MED-0003-05-lab_report.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "claim_form": "filled",
+   "insurance_card": "filled",
+   "medical_invoice": "filled",
+   "discharge_summary": "filled",
+   "lab_report": "filled",
+   "prescription": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "patient_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "patient_name",
+      "value": "Chen Anne Dubois"
+     },
+     {
+      "document": "MED-0003-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "member_name",
+      "value": "Chen Anne Dubois"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "patient_name",
+      "value": "Chen Anne Dubois"
+     },
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "patient_name",
+      "value": "Chen Anne Dubois"
+     },
+     {
+      "document": "MED-0003-05-lab_report",
+      "slot": "lab_report",
+      "field": "patient_name",
+      "value": "Chen Anne Dubois"
+     }
+    ]
+   },
+   {
+    "concept": "patient_dob",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "patient_date_of_birth",
+      "value": "1984-01-20"
+     },
+     {
+      "document": "MED-0003-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "date_of_birth",
+      "value": "1984-01-20"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "patient_date_of_birth",
+      "value": "1984-01-20"
+     },
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "patient_date_of_birth",
+      "value": "1984-01-20"
+     },
+     {
+      "document": "MED-0003-05-lab_report",
+      "slot": "lab_report",
+      "field": "patient_date_of_birth",
+      "value": "1984-01-20"
+     }
+    ]
+   },
+   {
+    "concept": "member_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "member_id",
+      "value": "UMH73271274"
+     },
+     {
+      "document": "MED-0003-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "member_id",
+      "value": "UMH73271274"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "member_id",
+      "value": "UMH73271274"
+     }
+    ]
+   },
+   {
+    "concept": "group_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "group_number",
+      "value": "GRP-1100"
+     },
+     {
+      "document": "MED-0003-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "group_number",
+      "value": "GRP-1100"
+     }
+    ]
+   },
+   {
+    "concept": "provider_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "provider_name",
+      "value": "Northgate Community Hospital"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "provider_name",
+      "value": "Northgate Community Hospital"
+     },
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "hospital_name",
+      "value": "Northgate Community Hospital"
+     }
+    ]
+   },
+   {
+    "concept": "provider_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "provider_id",
+      "value": "PRV-762123"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "provider_id",
+      "value": "PRV-762123"
+     }
+    ]
+   },
+   {
+    "concept": "admission_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "admission_date",
+      "value": "2026-07-29"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "admission_date",
+      "value": "2026-07-29"
+     },
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "admission_date",
+      "value": "2026-07-29"
+     }
+    ]
+   },
+   {
+    "concept": "discharge_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "discharge_date",
+      "value": "2026-08-03"
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "discharge_date",
+      "value": "2026-08-03"
+     },
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "discharge_date",
+      "value": "2026-08-03"
+     }
+    ]
+   },
+   {
+    "concept": "primary_diagnosis",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "diagnosis_codes/0",
+      "value": "R07.9"
+     },
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "primary_diagnosis_code",
+      "value": "R07.9"
+     }
+    ]
+   },
+   {
+    "concept": "total_charges",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-02-claim_form",
+      "slot": "claim_form",
+      "field": "total_charges",
+      "value": 347.9
+     },
+     {
+      "document": "MED-0003-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "total_charges",
+      "value": 347.9
+     }
+    ]
+   },
+   {
+    "concept": "mrn",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0003-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "medical_record_number",
+      "value": "MRN3871623"
+     },
+     {
+      "document": "MED-0003-05-lab_report",
+      "slot": "lab_report",
+      "field": "medical_record_number",
+      "value": "MRN3871623"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "discharge_after_admission",
+    "passed": true
+   },
+   {
+    "rule": "coverage_effective",
+    "passed": true
+   },
+   {
+    "rule": "services_sum_to_total",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

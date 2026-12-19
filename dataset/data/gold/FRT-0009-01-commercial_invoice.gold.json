@@ -1,0 +1,311 @@
+{
+ "document_id": "FRT-0009-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0009",
+ "slot": "commercial_invoice",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/9366",
+  "invoice_date": "2026-09-20",
+  "exporter_name": "Vantage Electronics AG",
+  "exporter_address": "225 Lighthouse Close, Freiburg 49764, Germany",
+  "exporter_tax_id": "DE866357442",
+  "consignee_name": "Lumen Exports LLC",
+  "consignee_address": "122 Beacon Parade, Flat 35, Dubai PO Box 56053, United Arab Emirates",
+  "country_of_origin": "Germany",
+  "incoterm": "EXW",
+  "port_of_loading": "Frankfurt (FRA)",
+  "port_of_discharge": "Chicago O'Hare (ORD)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 500,
+    "unit": "PCS",
+    "unit_price": 7.95,
+    "amount": 3975.0
+   }
+  ],
+  "total_amount": 3975.0,
+  "total_packages": 25,
+  "net_weight_kg": 550.0,
+  "gross_weight_kg": 609.0
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    128.8,
+    78.0
+   ],
+   "raw_text": "Vantage Electronics AG"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    115.6,
+    109.5
+   ],
+   "raw_text": "225 Lighthouse Close Freiburg 49764 Germany"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    117.7,
+    119.8
+   ],
+   "raw_text": "DE866357442"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    359.6,
+    77.7
+   ],
+   "raw_text": "EXP/2026/9366"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    473.0,
+    77.7
+   ],
+   "raw_text": "20.09.2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    322.1,
+    116.7
+   ],
+   "raw_text": "EXW"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    450.5,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    117.5,
+    156.0
+   ],
+   "raw_text": "Lumen Exports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    115.6,
+    198.0
+   ],
+   "raw_text": "122 Beacon Parade Flat 35 Dubai PO Box 56053 United Arab Emirates"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    354.7,
+    154.4
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    377.3,
+    177.7
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    331.4,
+    201.1
+   ],
+   "raw_text": "Germany"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    106.1,
+    241.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    253.0,
+    241.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    319.0,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    351.2,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    440.0,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "7.95"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "3,975.00"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    497.8,
+    250.0,
+    555.3,
+    260.4
+   ],
+   "raw_text": "USD 3,975.00"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    273.2,
+    139.5,
+    282.0
+   ],
+   "raw_text": "25"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    286.2,
+    154.4,
+    295.0
+   ],
+   "raw_text": "550.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    299.2,
+    154.4,
+    308.0
+   ],
+   "raw_text": "609.00"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0009-01-commercial_invoice.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0009-01-commercial_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1656,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      -0.000601,
+      1.25322
+     ],
+     [
+      0.000601,
+      2.777778,
+      0.820979
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

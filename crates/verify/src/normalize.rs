@@ -4,7 +4,17 @@ use chrono::NaiveDate;
 use serde_json::{Value, json};
 
 /// Locale hints for ambiguous text.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    Default,
+    serde::Serialize,
+    serde::Deserialize,
+    schemars::JsonSchema,
+)]
 #[serde(rename_all = "snake_case")]
 pub enum DateOrder {
     /// 03/04/2025 is 3 April (most of the world).
@@ -27,13 +37,25 @@ pub struct Normalized {
 
 impl Normalized {
     fn ok(value: Value) -> Self {
-        Self { value, ambiguous: false, issue: None }
+        Self {
+            value,
+            ambiguous: false,
+            issue: None,
+        }
     }
     fn ambiguous(value: Value) -> Self {
-        Self { value, ambiguous: true, issue: None }
+        Self {
+            value,
+            ambiguous: true,
+            issue: None,
+        }
     }
     fn fail(value: Value, why: impl Into<String>) -> Self {
-        Self { value, ambiguous: false, issue: Some(why.into()) }
+        Self {
+            value,
+            ambiguous: false,
+            issue: Some(why.into()),
+        }
     }
 }
 
@@ -43,11 +65,15 @@ pub fn normalize(raw: &Value, kind: &str, format: Option<&str>, order: DateOrder
         return Normalized::ok(Value::Null);
     }
     match (kind, format) {
-        ("number", _) | ("integer", _) | (_, Some("amount" | "percent")) => number(raw, kind == "integer", format),
+        ("number", _) | ("integer", _) | (_, Some("amount" | "percent")) => {
+            number(raw, kind == "integer", format)
+        }
         ("boolean", _) => boolean(raw),
         ("string", Some("date")) => date(raw, order),
         ("string", Some("currency")) => currency(raw),
-        ("string", Some("email")) => text(raw).map(|s| s.to_lowercase()).map_or_else(not_text, |s| email(&s)),
+        ("string", Some("email")) => text(raw)
+            .map(|s| s.to_lowercase())
+            .map_or_else(not_text, |s| email(&s)),
         ("string", Some("iban")) => text(raw).map_or_else(not_text, |s| iban(&s)),
         ("string", Some("phone")) => text(raw).map_or_else(not_text, |s| phone(&s)),
         ("string", _) => match raw {
@@ -58,10 +84,17 @@ pub fn normalize(raw: &Value, kind: &str, format: Option<&str>, order: DateOrder
         },
         ("list", _) => match raw {
             Value::Array(a) => Normalized::ok(Value::Array(
-                a.iter().filter(|v| !v.is_null()).map(|v| v.as_str().map(|s| json!(collapse(s))).unwrap_or(v.clone())).collect(),
+                a.iter()
+                    .filter(|v| !v.is_null())
+                    .map(|v| v.as_str().map(|s| json!(collapse(s))).unwrap_or(v.clone()))
+                    .collect(),
             )),
             Value::String(s) => Normalized::ok(Value::Array(
-                s.split([',', ';', '\n']).map(str::trim).filter(|x| !x.is_empty()).map(|x| json!(x)).collect(),
+                s.split([',', ';', '\n'])
+                    .map(str::trim)
+                    .filter(|x| !x.is_empty())
+                    .map(|x| json!(x))
+                    .collect(),
             )),
             other => Normalized::fail(other.clone(), "expected a list"),
         },
@@ -86,8 +119,14 @@ pub fn collapse(s: &str) -> String {
 /// `$ 1 234`, `₹1,20,000.00`, `12.5%`.
 pub fn parse_amount(s: &str) -> Option<(f64, bool)> {
     let t = s.trim();
-    let negative = (t.starts_with('(') && t.ends_with(')')) || t.ends_with('-') || t.starts_with('-') || t.starts_with("−");
-    let digits: String = t.chars().filter(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '\'')).collect();
+    let negative = (t.starts_with('(') && t.ends_with(')'))
+        || t.ends_with('-')
+        || t.starts_with('-')
+        || t.starts_with("−");
+    let digits: String = t
+        .chars()
+        .filter(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | '\''))
+        .collect();
     if !digits.chars().any(|c| c.is_ascii_digit()) {
         return None;
     }
@@ -139,7 +178,11 @@ fn number(raw: &Value, integer: bool, format: Option<&str>) -> Normalized {
             return Normalized::fail(Value::Null, "expected a number");
         }
     };
-    let v = if format == Some("amount") { (v * 100.0).round() / 100.0 } else { v };
+    let v = if format == Some("amount") {
+        (v * 100.0).round() / 100.0
+    } else {
+        v
+    };
     let value = if integer {
         if v.fract().abs() > 1e-9 {
             return Normalized::fail(json!(v), "expected a whole number");
@@ -148,14 +191,20 @@ fn number(raw: &Value, integer: bool, format: Option<&str>) -> Normalized {
     } else {
         json!(v)
     };
-    Normalized { value, ambiguous, issue: None }
+    Normalized {
+        value,
+        ambiguous,
+        issue: None,
+    }
 }
 
 fn boolean(raw: &Value) -> Normalized {
     match raw {
         Value::Bool(b) => Normalized::ok(json!(b)),
         Value::String(s) => match s.trim().to_lowercase().as_str() {
-            "yes" | "y" | "true" | "x" | "✓" | "✔" | "checked" | "1" => Normalized::ok(json!(true)),
+            "yes" | "y" | "true" | "x" | "✓" | "✔" | "checked" | "1" => {
+                Normalized::ok(json!(true))
+            }
             "no" | "n" | "false" | "unchecked" | "0" | "" => Normalized::ok(json!(false)),
             other => Normalized::fail(Value::Null, format!("not a yes/no value: {other}")),
         },
@@ -164,7 +213,9 @@ fn boolean(raw: &Value) -> Normalized {
     }
 }
 
-const MONTHS: [&str; 12] = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const MONTHS: [&str; 12] = [
+    "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+];
 
 /// Parses a printed date into `YYYY-MM-DD`.
 pub fn parse_date(s: &str, order: DateOrder) -> Option<(NaiveDate, bool)> {
@@ -180,24 +231,35 @@ pub fn parse_date(s: &str, order: DateOrder) -> Option<(NaiveDate, bool)> {
         .map(|w| {
             // Strip ordinal suffixes (3rd, 21st) from numbers only.
             if w.starts_with(|c: char| c.is_ascii_digit()) {
-                w.trim_end_matches(['s', 't', 'n', 'd', 'h', 'r']).to_string()
+                w.trim_end_matches(['s', 't', 'n', 'd', 'h', 'r'])
+                    .to_string()
             } else {
                 w.to_string()
             }
         })
         .collect();
-    if let Some(mi) = words.iter().position(|w| MONTHS.iter().any(|m| w.starts_with(m))) {
+    if let Some(mi) = words
+        .iter()
+        .position(|w| MONTHS.iter().any(|m| w.starts_with(m)))
+    {
         let month = MONTHS.iter().position(|m| words[mi].starts_with(m))? as u32 + 1;
         let nums: Vec<i32> = words.iter().filter_map(|w| w.parse().ok()).collect();
         if nums.len() >= 2 {
-            let (day, year) = if nums[0] > 31 { (nums[1], nums[0]) } else { (nums[0], nums[1]) };
+            let (day, year) = if nums[0] > 31 {
+                (nums[1], nums[0])
+            } else {
+                (nums[0], nums[1])
+            };
             let year = if year < 100 { 2000 + year } else { year };
             return NaiveDate::from_ymd_opt(year, month, day as u32).map(|d| (d, false));
         }
         return None;
     }
     // Numeric: d/m/y, m/d/y, y/m/d with / . - separators.
-    let nums: Vec<&str> = t.split(['/', '.', '-', ' ']).filter(|x| !x.is_empty()).collect();
+    let nums: Vec<&str> = t
+        .split(['/', '.', '-', ' '])
+        .filter(|x| !x.is_empty())
+        .collect();
     if nums.len() != 3 || !nums.iter().all(|n| n.chars().all(|c| c.is_ascii_digit())) {
         return None;
     }
@@ -205,7 +267,11 @@ pub fn parse_date(s: &str, order: DateOrder) -> Option<(NaiveDate, bool)> {
     if nums[0].len() == 4 {
         return NaiveDate::from_ymd_opt(n[0], n[1] as u32, n[2] as u32).map(|d| (d, false));
     }
-    let year = if nums[2].len() <= 2 { 2000 + n[2] } else { n[2] };
+    let year = if nums[2].len() <= 2 {
+        2000 + n[2]
+    } else {
+        n[2]
+    };
     let (a, b) = (n[0] as u32, n[1] as u32);
     let ambiguous = a <= 12 && b <= 12 && a != b;
     let (day, month) = match order {
@@ -218,11 +284,17 @@ pub fn parse_date(s: &str, order: DateOrder) -> Option<(NaiveDate, bool)> {
 }
 
 fn date(raw: &Value, order: DateOrder) -> Normalized {
-    let Some(s) = raw.as_str() else { return Normalized::fail(Value::Null, "expected a date") };
+    let Some(s) = raw.as_str() else {
+        return Normalized::fail(Value::Null, "expected a date");
+    };
     match parse_date(s, order) {
         Some((d, amb)) => {
             let v = json!(d.format("%Y-%m-%d").to_string());
-            if amb { Normalized::ambiguous(v) } else { Normalized::ok(v) }
+            if amb {
+                Normalized::ambiguous(v)
+            } else {
+                Normalized::ok(v)
+            }
         }
         None => Normalized::fail(Value::Null, format!("not a date: {s}")),
     }
@@ -231,7 +303,10 @@ fn date(raw: &Value, order: DateOrder) -> Normalized {
 /// Maps symbols and names to ISO 4217 codes. `$` and `¥` are ambiguous.
 pub fn parse_currency(s: &str) -> Option<(&'static str, bool)> {
     let t = s.trim().to_uppercase();
-    const CODES: [&str; 16] = ["USD", "EUR", "GBP", "INR", "JPY", "CNY", "CAD", "AUD", "CHF", "SGD", "AED", "SAR", "ZAR", "BRL", "MXN", "HKD"];
+    const CODES: [&str; 16] = [
+        "USD", "EUR", "GBP", "INR", "JPY", "CNY", "CAD", "AUD", "CHF", "SGD", "AED", "SAR", "ZAR",
+        "BRL", "MXN", "HKD",
+    ];
     if let Some(c) = CODES.iter().find(|c| t.contains(*c)) {
         return Some((c, false));
     }
@@ -246,26 +321,44 @@ pub fn parse_currency(s: &str) -> Option<(&'static str, bool)> {
         ("$", "USD", true),
         ("¥", "JPY", true),
     ];
-    map.iter().find(|(sym, _, _)| t.contains(sym)).map(|(_, c, amb)| (*c, *amb))
+    map.iter()
+        .find(|(sym, _, _)| t.contains(sym))
+        .map(|(_, c, amb)| (*c, *amb))
 }
 
 fn currency(raw: &Value) -> Normalized {
-    let Some(s) = raw.as_str() else { return Normalized::fail(Value::Null, "expected a currency") };
+    let Some(s) = raw.as_str() else {
+        return Normalized::fail(Value::Null, "expected a currency");
+    };
     match parse_currency(s) {
-        Some((c, amb)) => Normalized { value: json!(c), ambiguous: amb, issue: None },
+        Some((c, amb)) => Normalized {
+            value: json!(c),
+            ambiguous: amb,
+            issue: None,
+        },
         None => Normalized::fail(json!(collapse(s)), format!("unknown currency: {s}")),
     }
 }
 
 fn email(s: &str) -> Normalized {
     let s = s.replace(' ', "");
-    let ok = s.split_once('@').is_some_and(|(a, b)| !a.is_empty() && b.contains('.') && !b.starts_with('.'));
-    if ok { Normalized::ok(json!(s)) } else { Normalized::fail(json!(s), "not an email address") }
+    let ok = s
+        .split_once('@')
+        .is_some_and(|(a, b)| !a.is_empty() && b.contains('.') && !b.starts_with('.'));
+    if ok {
+        Normalized::ok(json!(s))
+    } else {
+        Normalized::fail(json!(s), "not an email address")
+    }
 }
 
 /// IBAN with ISO 13616 mod-97 check.
 fn iban(s: &str) -> Normalized {
-    let c: String = s.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_uppercase();
+    let c: String = s
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .collect::<String>()
+        .to_uppercase();
     if c.len() < 15 || c.len() > 34 || !c.chars().all(|x| x.is_ascii_alphanumeric()) {
         return Normalized::fail(json!(c), "not an IBAN");
     }
@@ -273,9 +366,17 @@ fn iban(s: &str) -> Normalized {
     let mut rem: u32 = 0;
     for ch in rearranged.chars() {
         let d = ch.to_digit(36).unwrap_or(0);
-        rem = if d >= 10 { (rem * 100 + d) % 97 } else { (rem * 10 + d) % 97 };
+        rem = if d >= 10 {
+            (rem * 100 + d) % 97
+        } else {
+            (rem * 10 + d) % 97
+        };
     }
-    if rem == 1 { Normalized::ok(json!(c)) } else { Normalized::fail(json!(c), "IBAN check digits do not match") }
+    if rem == 1 {
+        Normalized::ok(json!(c))
+    } else {
+        Normalized::fail(json!(c), "IBAN check digits do not match")
+    }
 }
 
 fn phone(s: &str) -> Normalized {
@@ -306,24 +407,58 @@ mod tests {
     #[test]
     fn dates() {
         let d = |s, o| parse_date(s, o).map(|(d, a)| (d.to_string(), a));
-        assert_eq!(d("2025-04-03", DateOrder::DayFirst), Some(("2025-04-03".into(), false)));
-        assert_eq!(d("03/04/2025", DateOrder::DayFirst), Some(("2025-04-03".into(), true)));
-        assert_eq!(d("03/04/2025", DateOrder::MonthFirst), Some(("2025-03-04".into(), true)));
-        assert_eq!(d("25/04/2025", DateOrder::MonthFirst), Some(("2025-04-25".into(), false)));
-        assert_eq!(d("3rd April, 2025", DateOrder::DayFirst), Some(("2025-04-03".into(), false)));
-        assert_eq!(d("April 3 2025", DateOrder::DayFirst), Some(("2025-04-03".into(), false)));
-        assert_eq!(d("03-Apr-25", DateOrder::DayFirst), Some(("2025-04-03".into(), false)));
+        assert_eq!(
+            d("2025-04-03", DateOrder::DayFirst),
+            Some(("2025-04-03".into(), false))
+        );
+        assert_eq!(
+            d("03/04/2025", DateOrder::DayFirst),
+            Some(("2025-04-03".into(), true))
+        );
+        assert_eq!(
+            d("03/04/2025", DateOrder::MonthFirst),
+            Some(("2025-03-04".into(), true))
+        );
+        assert_eq!(
+            d("25/04/2025", DateOrder::MonthFirst),
+            Some(("2025-04-25".into(), false))
+        );
+        assert_eq!(
+            d("3rd April, 2025", DateOrder::DayFirst),
+            Some(("2025-04-03".into(), false))
+        );
+        assert_eq!(
+            d("April 3 2025", DateOrder::DayFirst),
+            Some(("2025-04-03".into(), false))
+        );
+        assert_eq!(
+            d("03-Apr-25", DateOrder::DayFirst),
+            Some(("2025-04-03".into(), false))
+        );
         assert_eq!(d("31/02/2025", DateOrder::DayFirst), None);
     }
 
     #[test]
     fn other_formats() {
         let n = |v: Value, k, f| normalize(&v, k, f, DateOrder::DayFirst);
-        assert_eq!(n(json!("Rs. 500"), "string", Some("currency")).value, json!("INR"));
+        assert_eq!(
+            n(json!("Rs. 500"), "string", Some("currency")).value,
+            json!("INR")
+        );
         assert!(n(json!("$"), "string", Some("currency")).ambiguous);
-        assert_eq!(n(json!("GB82 WEST 1234 5698 7654 32"), "string", Some("iban")).issue, None);
-        assert!(n(json!("GB82 WEST 1234 5698 7654 33"), "string", Some("iban")).issue.is_some());
-        assert_eq!(n(json!("+44 (0)20 7946 0018"), "string", Some("phone")).value, json!("+4402079460018"));
+        assert_eq!(
+            n(json!("GB82 WEST 1234 5698 7654 32"), "string", Some("iban")).issue,
+            None
+        );
+        assert!(
+            n(json!("GB82 WEST 1234 5698 7654 33"), "string", Some("iban"))
+                .issue
+                .is_some()
+        );
+        assert_eq!(
+            n(json!("+44 (0)20 7946 0018"), "string", Some("phone")).value,
+            json!("+4402079460018")
+        );
         assert_eq!(n(json!(" A  b "), "string", None).value, json!("A b"));
         assert_eq!(n(json!("12"), "integer", None).value, json!(12));
         assert!(n(json!("12.5"), "integer", None).issue.is_some());

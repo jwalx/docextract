@@ -36,7 +36,13 @@ pub struct RereadConfig {
 
 impl Default for RereadConfig {
     fn default() -> Self {
-        Self { max_crops: 6, margin_pt: 12.0, min_side_px: 384, override_confidence: 0.8, date_order: DateOrder::DayFirst }
+        Self {
+            max_crops: 6,
+            margin_pt: 12.0,
+            min_side_px: 384,
+            override_confidence: 0.8,
+            date_order: DateOrder::DayFirst,
+        }
     }
 }
 
@@ -78,12 +84,15 @@ impl Rereader {
         schema: &CompiledSchema,
         ctx: &StageCtx,
     ) -> StageResult<Vec<RereadOutcome>> {
-        let img = image::load_from_memory(&raster.bytes).map_err(|e| StageError::InvalidInput(format!("page image: {e}")))?;
+        let img = image::load_from_memory(&raster.bytes)
+            .map_err(|e| StageError::InvalidInput(format!("page image: {e}")))?;
         let mut outcomes = Vec::new();
         // One crop per region: fields sharing a box are read together.
         let mut groups: Vec<(BBox, Vec<String>)> = Vec::new();
         for path in weak {
-            let Some(f) = result.fields.get(path) else { continue };
+            let Some(f) = result.fields.get(path) else {
+                continue;
+            };
             let Some(b) = f.bbox else { continue };
             match groups.iter_mut().find(|(gb, _)| gb.iou(&b) > 0.5) {
                 Some((gb, ps)) => {
@@ -95,17 +104,39 @@ impl Rereader {
         }
         for (bbox, paths) in groups.into_iter().take(self.cfg.max_crops) {
             ctx.check()?;
-            let crop = crop_png(&img, &bbox, raster.scale, self.cfg.margin_pt, self.cfg.min_side_px)?;
+            let crop = crop_png(
+                &img,
+                &bbox,
+                raster.scale,
+                self.cfg.margin_pt,
+                self.cfg.min_side_px,
+            )?;
             let transcription = self.transcribe(crop, ctx).await?;
-            let leaves: Vec<(String, Leaf)> =
-                paths.iter().filter_map(|p| schema.leaf_for(p).map(|l| (p.clone(), l.clone()))).collect();
+            let leaves: Vec<(String, Leaf)> = paths
+                .iter()
+                .filter_map(|p| schema.leaf_for(p).map(|l| (p.clone(), l.clone())))
+                .collect();
             let values = self.reextract(&transcription, &leaves, ctx).await?;
             for (path, leaf) in &leaves {
                 let raw = values.get(&key_of(path)).cloned().unwrap_or(Value::Null);
-                let n = normalize(&raw, leaf.kind.as_str(), leaf.format.as_deref(), self.cfg.date_order);
-                let new_value = if n.issue.is_some() { Value::Null } else { n.value };
+                let n = normalize(
+                    &raw,
+                    leaf.kind.as_str(),
+                    leaf.format.as_deref(),
+                    self.cfg.date_order,
+                );
+                let new_value = if n.issue.is_some() {
+                    Value::Null
+                } else {
+                    n.value
+                };
                 let method = reconcile(result, path, &new_value, &transcription, &self.cfg);
-                outcomes.push(RereadOutcome { path: path.clone(), method, transcription: transcription.clone(), reread_value: new_value });
+                outcomes.push(RereadOutcome {
+                    path: path.clone(),
+                    method,
+                    transcription: transcription.clone(),
+                    reread_value: new_value,
+                });
             }
         }
         result.rereads += outcomes.len() as u32;
@@ -125,7 +156,12 @@ impl Rereader {
         Ok(self.vision.chat(req, ctx).await?.content.trim().to_string())
     }
 
-    async fn reextract(&self, transcription: &str, leaves: &[(String, Leaf)], ctx: &StageCtx) -> StageResult<Map<String, Value>> {
+    async fn reextract(
+        &self,
+        transcription: &str,
+        leaves: &[(String, Leaf)],
+        ctx: &StageCtx,
+    ) -> StageResult<Map<String, Value>> {
         let mut props = Map::new();
         let mut guide = String::new();
         for (path, leaf) in leaves {
@@ -134,7 +170,15 @@ impl Rereader {
                 k => json!({"type": [k, "null"]}),
             };
             props.insert(key_of(path), t);
-            guide.push_str(&format!("- {}: {}{}\n", key_of(path), path, leaf.description.as_ref().map(|d| format!(" ({d})")).unwrap_or_default()));
+            guide.push_str(&format!(
+                "- {}: {}{}\n",
+                key_of(path),
+                path,
+                leaf.description
+                    .as_ref()
+                    .map(|d| format!(" ({d})"))
+                    .unwrap_or_default()
+            ));
         }
         let schema = json!({"type": "object", "properties": props, "required": props.keys().collect::<Vec<_>>(), "additionalProperties": false});
         let req = ChatRequest::new(
@@ -149,20 +193,39 @@ impl Rereader {
         let r = self.text.chat(req, ctx).await?;
         match parse_json_reply(&r.content)? {
             Value::Object(m) => Ok(m),
-            _ => Err(StageError::InvalidOutput("re-extraction reply is not an object".into())),
+            _ => Err(StageError::InvalidOutput(
+                "re-extraction reply is not an object".into(),
+            )),
         }
     }
 }
 
 fn key_of(path: &str) -> String {
-    path.chars().map(|c| if c.is_alphanumeric() || c == '_' { c } else { '_' }).collect()
+    path.chars()
+        .map(|c| {
+            if c.is_alphanumeric() || c == '_' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect()
 }
 
 /// Reconciles one field. Returns the method recorded on the field.
-fn reconcile(result: &mut PageResult, path: &str, new: &Value, transcription: &str, cfg: &RereadConfig) -> Method {
-    let Some(f) = result.fields.get_mut(path) else { return Method::Null };
+fn reconcile(
+    result: &mut PageResult,
+    path: &str,
+    new: &Value,
+    transcription: &str,
+    cfg: &RereadConfig,
+) -> Method {
+    let Some(f) = result.fields.get_mut(path) else {
+        return Method::Null;
+    };
     if new.is_null() {
-        f.issues.push("second look could not read this field".into());
+        f.issues
+            .push("second look could not read this field".into());
         return f.method;
     }
     if values_equal(&f.value, new) {
@@ -170,19 +233,29 @@ fn reconcile(result: &mut PageResult, path: &str, new: &Value, transcription: &s
         f.method = Method::TextAndReread;
         return f.method;
     }
-    let old_score = if f.value.is_null() { 0.0 } else { match_score(&f.value, transcription, cfg.date_order) };
+    let old_score = if f.value.is_null() {
+        0.0
+    } else {
+        match_score(&f.value, transcription, cfg.date_order)
+    };
     let new_score = match_score(new, transcription, cfg.date_order);
     let old_grounding = f.signals.get("grounding").copied().unwrap_or(0.0);
     if new_score >= 0.9 && (old_score < 0.6 || old_grounding < 0.6) {
-        let method = if f.value.is_null() { Method::Reread } else { Method::RereadOverride };
-        f.issues.push(format!("second look replaced {} with {}", f.value, new));
+        let method = if f.value.is_null() {
+            Method::Reread
+        } else {
+            Method::RereadOverride
+        };
+        f.issues
+            .push(format!("second look replaced {} with {}", f.value, new));
         f.value = new.clone();
         f.confidence = cfg.override_confidence * new_score;
         f.method = method;
         set_at(&mut result.data, path, new.clone());
         method
     } else {
-        f.issues.push(format!("second look read {new}; kept the page-text value"));
+        f.issues
+            .push(format!("second look read {new}; kept the page-text value"));
         f.confidence *= 0.9;
         f.method
     }
@@ -190,9 +263,16 @@ fn reconcile(result: &mut PageResult, path: &str, new: &Value, transcription: &s
 
 fn values_equal(a: &Value, b: &Value) -> bool {
     match (a, b) {
-        (Value::Number(x), Value::Number(y)) => (x.as_f64().unwrap_or(f64::NAN) - y.as_f64().unwrap_or(f64::NAN)).abs() < 0.005,
+        (Value::Number(x), Value::Number(y)) => {
+            (x.as_f64().unwrap_or(f64::NAN) - y.as_f64().unwrap_or(f64::NAN)).abs() < 0.005
+        }
         (Value::String(x), Value::String(y)) => {
-            let n = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
+            let n = |s: &str| {
+                s.chars()
+                    .filter(|c| c.is_alphanumeric())
+                    .flat_map(char::to_lowercase)
+                    .collect::<String>()
+            };
             n(x) == n(y)
         }
         _ => a == b,
@@ -201,7 +281,13 @@ fn values_equal(a: &Value, b: &Value) -> bool {
 
 /// Crops a region (in points) from the page image, with a margin, upscaled
 /// so small print reaches the vision model at a readable size. Returns PNG.
-pub fn crop_png(img: &image::DynamicImage, bbox: &BBox, scale: f32, margin_pt: f32, min_side_px: u32) -> StageResult<Vec<u8>> {
+pub fn crop_png(
+    img: &image::DynamicImage,
+    bbox: &BBox,
+    scale: f32,
+    margin_pt: f32,
+    min_side_px: u32,
+) -> StageResult<Vec<u8>> {
     let (w, h) = img.dimensions();
     let x0 = ((bbox.x0 - margin_pt) * scale).max(0.0) as u32;
     let y0 = ((bbox.y0 - margin_pt) * scale).max(0.0) as u32;
@@ -214,11 +300,22 @@ pub fn crop_png(img: &image::DynamicImage, bbox: &BBox, scale: f32, margin_pt: f
     let short = crop.width().min(crop.height());
     if short < min_side_px {
         let f = min_side_px as f32 / short.max(1) as f32;
-        let (nw, nh) = (((crop.width() as f32) * f) as u32, ((crop.height() as f32) * f) as u32);
+        let (nw, nh) = (
+            ((crop.width() as f32) * f) as u32,
+            ((crop.height() as f32) * f) as u32,
+        );
         // Cap the long side so a wide line does not become a huge image.
         let cap = 2048.0 / nw.max(nh) as f32;
-        let (nw, nh) = if cap < 1.0 { ((nw as f32 * cap) as u32, (nh as f32 * cap) as u32) } else { (nw, nh) };
-        crop = crop.resize_exact(nw.max(1), nh.max(1), image::imageops::FilterType::CatmullRom);
+        let (nw, nh) = if cap < 1.0 {
+            ((nw as f32 * cap) as u32, (nh as f32 * cap) as u32)
+        } else {
+            (nw, nh)
+        };
+        crop = crop.resize_exact(
+            nw.max(1),
+            nh.max(1),
+            image::imageops::FilterType::CatmullRom,
+        );
     }
     let mut out = Vec::new();
     crop.write_to(&mut Cursor::new(&mut out), image::ImageFormat::Png)

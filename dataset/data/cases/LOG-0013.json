@@ -1,0 +1,516 @@
+{
+ "case_id": "LOG-0013",
+ "workflow": "supplier_payment",
+ "case_date": "2026-04-13",
+ "split": "dev",
+ "scenario": "total_over_tolerance",
+ "scenario_notes": [
+  {
+   "kind": "total_over_tolerance",
+   "intent": "mismatch",
+   "concept": "order_total",
+   "slot": "invoice"
+  },
+  {
+   "kind": "total_over_tolerance",
+   "intent": "missing",
+   "concept": "items",
+   "slot": "invoice",
+   "row": "Expedited delivery surcharge"
+  },
+  {
+   "kind": "total_over_tolerance",
+   "intent": "rule_fail",
+   "rule": "invoice_within_po_total"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "LOG-0013-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0013-01-purchase_order.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0013-01-purchase_order__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0013-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0013-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0013-02-delivery_note.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0013-02-delivery_note__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0013-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0013-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0013-03-invoice.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0013-03-invoice__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0013-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0013-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Ashgrove Industrial Supplies Private Limited"
+     },
+     {
+      "document": "LOG-0013-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Ashgrove Industrial Supplies Private Limited"
+     },
+     {
+      "document": "LOG-0013-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Ashgrove Industrial Supplies Private Limited"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0013-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "19EGEGH8995V1Z4"
+     },
+     {
+      "document": "LOG-0013-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "19EGEGH8995V1Z4"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0013-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-7899"
+     },
+     {
+      "document": "LOG-0013-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-7899"
+     },
+     {
+      "document": "LOG-0013-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-7899"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0013-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "175 Cedar Crescent, Kochi 699719, India"
+     },
+     {
+      "document": "LOG-0013-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "175 Cedar Crescent, Kochi 699719, India"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0013-01-purchase_order",
+     "LOG-0013-03-invoice"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0013-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 2703.66
+     },
+     {
+      "document": "LOG-0013-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 2865.88
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "missing",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "LOG-0013-01-purchase_order",
+     "LOG-0013-02-delivery_note"
+    ],
+    "rows": [
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 5,
+         "LOG-0013-03-invoice": 5,
+         "LOG-0013-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 6.84,
+         "LOG-0013-03-invoice": 6.84
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 5,
+         "LOG-0013-03-invoice": 5,
+         "LOG-0013-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 25.38,
+         "LOG-0013-03-invoice": 25.38
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 5,
+         "LOG-0013-03-invoice": 5,
+         "LOG-0013-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 14.77,
+         "LOG-0013-03-invoice": 14.77
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 25,
+         "LOG-0013-03-invoice": 25,
+         "LOG-0013-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 9.68,
+         "LOG-0013-03-invoice": 9.68
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 20,
+         "LOG-0013-03-invoice": 20,
+         "LOG-0013-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 23.89,
+         "LOG-0013-03-invoice": 23.89
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 2,
+         "LOG-0013-03-invoice": 2,
+         "LOG-0013-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 13.86,
+         "LOG-0013-03-invoice": 13.86
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 25,
+         "LOG-0013-03-invoice": 25,
+         "LOG-0013-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 5.53,
+         "LOG-0013-03-invoice": 5.53
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 20,
+         "LOG-0013-03-invoice": 20,
+         "LOG-0013-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 8.68,
+         "LOG-0013-03-invoice": 8.68
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 5,
+         "LOG-0013-03-invoice": 5,
+         "LOG-0013-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 20.78,
+         "LOG-0013-03-invoice": 20.78
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 2,
+         "LOG-0013-03-invoice": 2,
+         "LOG-0013-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 42.76,
+         "LOG-0013-03-invoice": 42.76
+        }
+       }
+      }
+     },
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 50,
+         "LOG-0013-03-invoice": 50,
+         "LOG-0013-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 10.08,
+         "LOG-0013-03-invoice": 10.08
+        }
+       }
+      }
+     },
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 50,
+         "LOG-0013-03-invoice": 50,
+         "LOG-0013-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-01-purchase_order": 6.07,
+         "LOG-0013-03-invoice": 6.07
+        }
+       }
+      }
+     },
+     {
+      "key": "expedited delivery surcharge",
+      "status": "missing",
+      "missing_in": [
+       "LOG-0013-01-purchase_order",
+       "LOG-0013-02-delivery_note"
+      ],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0013-03-invoice": 1
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0013-03-invoice": 137.47
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": false
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0018-02-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0018",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "SPCL115851644",
+  "shipper_name": "Silverline Exports Pte Ltd",
+  "shipper_address": "192 Kingfisher Drive, Unit 14C, Singapore 815722, Singapore",
+  "consignee_name": "Meridian Imports LLC",
+  "consignee_address": "102 Beacon Parade, Flat 13, Sharjah PO Box 82590, United Arab Emirates",
+  "notify_party": "Zephyr Express Lines LLC",
+  "carrier_name": "Utopia Ocean Lines",
+  "vessel_name": "MV UTOPIA BAY",
+  "voyage_number": "218N",
+  "port_of_loading": "Singapore (SGSIN)",
+  "port_of_discharge": "Jebel Ali (AEJEA)",
+  "container_numbers": [
+   "MRDU5776166"
+  ],
+  "seal_numbers": [
+   "SL2710978"
+  ],
+  "description_of_goods": "120 PCS COTTON T-SHIRTS, KNITTED HS 610910; 1000 PCS STEEL PADLOCKS HS 830140; 200 PCS PLASTIC STORAGE CRATES HS 392690; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 200 PCS CERAMIC LAB CRUCIBLES HS 690912",
+  "total_packages": 107,
+  "gross_weight_kg": 2898.12,
+  "measurement_cbm": 12.385,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2025-12-31",
+  "date_of_issue": "2025-12-31",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    430.7,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Utopia Ocean Lines"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    157.1,
+    98.0
+   ],
+   "raw_text": "Silverline Exports Pte Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    116.8,
+    138.4
+   ],
+   "raw_text": "192 Kingfisher Drive Unit 14C Singapore 815722 Singapore"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    392.1,
+    100.1
+   ],
+   "raw_text": "SPCL115851644"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    476.3,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    137.4,
+    164.0
+   ],
+   "raw_text": "Meridian Imports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    124.9,
+    204.4
+   ],
+   "raw_text": "102 Beacon Parade Flat 13 Sharjah PO Box 82590 United Arab Emirates"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    417.5,
+    163.7
+   ],
+   "raw_text": "Zephyr Express Lines LLC"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    97.0,
+    228.4
+   ],
+   "raw_text": "MV UTOPIA BAY"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    189.1,
+    228.4
+   ],
+   "raw_text": "218N"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    375.7,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    499.6,
+    228.4
+   ],
+   "raw_text": "Jebel Ali (AEJEA)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    94.1,
+    271.9
+   ],
+   "raw_text": "MRDU5776166"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL2710978"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    210.8,
+    272.0
+   ],
+   "raw_text": "107"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    437.3,
+    331.9
+   ],
+   "raw_text": "120 PCS COTTON T-SHIRTS, KNITTED HS 610910; 1000 PCS STEEL PADLOCKS HS 830140; 200 PCS PLASTIC STORAGE CRATES HS 392690; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 200 PCS CERAMIC LAB CRUCIBLES HS 690912"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    489.4,
+    272.0
+   ],
+   "raw_text": "2,898.12"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    545.5,
+    272.0
+   ],
+   "raw_text": "12.385"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    91.5,
+    427.7
+   ],
+   "raw_text": "31 Dec 2025"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    269.9,
+    427.7
+   ],
+   "raw_text": "31 Dec 2025"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0018-02-bill_of_lading.pdf",
+  "photo": "data/documents/export_shipment/FRT-0018-02-bill_of_lading__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.039176,
+      0.113714,
+      124.399251
+     ],
+     [
+      -0.293518,
+      2.140712,
+      289.294636
+     ],
+     [
+      -0.000134,
+      8e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

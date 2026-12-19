@@ -1,0 +1,378 @@
+{
+ "document_id": "LOG-0010-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0010",
+ "slot": "purchase_order",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-8990",
+  "order_date": "2026-07-30",
+  "buyer_name": "Starling Healthcare Services Pte Ltd",
+  "buyer_address": "10 Cedar Crescent, Unit 11B, Singapore 269509, Singapore",
+  "supplier_name": "Umber Hardware Pte Ltd",
+  "supplier_address": "217 Lantern Court, Singapore 801879, Singapore",
+  "supplier_tax_id": "200484595O",
+  "ship_to_address": "164 Beacon Parade, Singapore 736246, Singapore",
+  "delivery_date": "2026-08-10",
+  "payment_terms": "Net 30",
+  "currency": "SGD",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-95580",
+    "description": "Safety helmet, white",
+    "quantity": 50,
+    "unit": "each",
+    "unit_price": 14.2,
+    "amount": 710.0
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-80804",
+    "description": "Printer toner, black",
+    "quantity": 100,
+    "unit": "each",
+    "unit_price": 35.97,
+    "amount": 3597.0
+   }
+  ],
+  "subtotal": 4307.0,
+  "tax_amount": 387.63,
+  "total": 4694.63
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    215.9,
+    82.9
+   ],
+   "raw_text": "Starling Healthcare Services Pte Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    102.9,
+    129.0
+   ],
+   "raw_text": "10 Cedar Crescent Unit 11B Singapore 269509 Singapore"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    510.2,
+    82.0
+   ],
+   "raw_text": "PO-2026-8990"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.9,
+    95.0
+   ],
+   "raw_text": "2026-07-30"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.9,
+    108.0
+   ],
+   "raw_text": "2026-08-10"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    138.3,
+    170.3
+   ],
+   "raw_text": "Umber Hardware Pte Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    102.7,
+    204.0
+   ],
+   "raw_text": "217 Lantern Court Singapore 801879 Singapore"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    65.4,
+    206.2,
+    109.8,
+    215.0
+   ],
+   "raw_text": "200484595O"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    161.2,
+    376.4,
+    192.0
+   ],
+   "raw_text": "164 Beacon Parade Singapore 736246 Singapore"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    254.2,
+    53.2,
+    263.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    254.2,
+    102.9,
+    263.0
+   ],
+   "raw_text": "SKU-95580"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    254.2,
+    198.5,
+    263.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    352.4,
+    254.2,
+    361.0,
+    263.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    254.2,
+    383.4,
+    263.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    254.2,
+    469.0,
+    263.0
+   ],
+   "raw_text": "14.20"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    254.2,
+    552.0,
+    263.0
+   ],
+   "raw_text": "710.00"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.8,
+    269.1,
+    53.2,
+    277.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    269.1,
+    102.9,
+    277.9
+   ],
+   "raw_text": "SKU-80804"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    269.1,
+    193.7,
+    277.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    348.1,
+    269.1,
+    361.0,
+    277.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    269.1,
+    383.4,
+    277.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.6,
+    269.1,
+    469.0,
+    277.9
+   ],
+   "raw_text": "35.97"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    269.1,
+    552.0,
+    277.9
+   ],
+   "raw_text": "3,597.00"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    512.7,
+    289.4,
+    553.3,
+    298.8
+   ],
+   "raw_text": "S$4,307.00"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    519.5,
+    303.4,
+    553.3,
+    312.8
+   ],
+   "raw_text": "S$387.63"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    510.1,
+    317.0,
+    553.3,
+    326.9
+   ],
+   "raw_text": "S$4,694.63"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    341.8,
+    133.1,
+    350.7
+   ],
+   "raw_text": "Net 30"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    357.8,
+    124.5,
+    366.7
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0010-01-purchase_order.pdf",
+  "low_res": "data/documents/supplier_payment/LOG-0010-01-purchase_order__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

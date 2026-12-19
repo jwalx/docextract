@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0019-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0019",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Specimen Health Assurance",
+  "member_name": "Felix James Ivanova",
+  "member_id": "UMH51969010",
+  "group_number": "GRP-9850",
+  "plan_name": "Essential Care",
+  "date_of_birth": "1972-08-26",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    143.7,
+    21.0
+   ],
+   "raw_text": "Specimen Health Assurance"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    142.5,
+    45.7
+   ],
+   "raw_text": "Felix James Ivanova"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    121.1,
+    59.7
+   ],
+   "raw_text": "UMH51969010"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-9850"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    113.4,
+    87.7
+   ],
+   "raw_text": "Essential Care"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.8,
+    101.7
+   ],
+   "raw_text": "1972-08-26"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.8,
+    115.7
+   ],
+   "raw_text": "2026-01-01"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0019-01-insurance_card.pdf",
+  "noisy": "data/documents/medical_claim/MED-0019-01-insurance_card__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 681,
+    "height": 435,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777575,
+      -0.033596,
+      5.594757
+     ],
+     [
+      0.033596,
+      2.777575,
+      0.933664
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

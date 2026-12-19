@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0024-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0024",
+ "slot": "employment_letter",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Copperleaf Healthcare Services FZE",
+  "employer_address": "110 Quarry Hill, Dubai PO Box 71626, United Arab Emirates",
+  "letter_date": "2026-06-27",
+  "employee_name": "Daniela Maria Agarwal",
+  "job_title": "Site Engineer",
+  "employment_start_date": "2025-01-22",
+  "employment_type": "fixed-term",
+  "annual_salary": 211600.0,
+  "currency": "AED",
+  "signatory_name": "Nikhil James Oyelaran",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    275.4,
+    59.6
+   ],
+   "raw_text": "Copperleaf Healthcare Services FZE"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    119.0,
+    96.2
+   ],
+   "raw_text": "110 Quarry Hill Dubai PO Box 71626 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    91.3,
+    137.5
+   ],
+   "raw_text": "27 Jun 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    242.9,
+    191.5
+   ],
+   "raw_text": "Daniela Maria Agarwal"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    180.6,
+    529.0,
+    206.4
+   ],
+   "raw_text": "Site Engineer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    104.7,
+    195.5,
+    158.1,
+    206.4
+   ],
+   "raw_text": "22 Jan 2025."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    244.4,
+    195.5,
+    288.7,
+    206.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    449.7,
+    195.5,
+    523.8,
+    206.4
+   ],
+   "raw_text": "AED 211,600.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    143.3,
+    353.2
+   ],
+   "raw_text": "Nikhil James Oyelaran"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    104.7,
+    367.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0024-03-employment_letter.pdf",
+  "low_res": "data/documents/loan_application/FIN-0024-03-employment_letter__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "document_id": "FRT-0014-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0014",
+ "slot": "packing_list",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-97433",
+  "date": "2026-08-19",
+  "invoice_reference": "EXP/2026/7356",
+  "exporter_name": "Silverline Exports GmbH",
+  "consignee_name": "Windmill Exports Ltd",
+  "line_items": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 200,
+    "packages": 4,
+    "net_weight_kg": 24.0,
+    "gross_weight_kg": 28.32
+   }
+  ],
+  "total_packages": 4,
+  "total_net_weight_kg": 24.0,
+  "total_gross_weight_kg": 28.32,
+  "total_volume_cbm": 0.089,
+  "container_numbers": [
+   "UTOU7146246"
+  ]
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    204.6,
+    82.9
+   ],
+   "raw_text": "Silverline Exports GmbH"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    505.0,
+    82.0
+   ],
+   "raw_text": "PL-97433"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.7,
+    95.0
+   ],
+   "raw_text": "2026-08-19"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    532.4,
+    108.0
+   ],
+   "raw_text": "EXP/2026/7356"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    147.2,
+    188.0,
+    156.0
+   ],
+   "raw_text": "Windmill Exports Ltd"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.1,
+    153.7,
+    197.4
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    189.1,
+    263.5,
+    197.4
+   ],
+   "raw_text": "481920"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    321.7,
+    189.1,
+    337.0,
+    197.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    371.9,
+    189.1,
+    377.0,
+    197.4
+   ],
+   "raw_text": "4"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.1,
+    189.1,
+    462.0,
+    197.4
+   ],
+   "raw_text": "24,00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.1,
+    189.1,
+    552.0,
+    197.4
+   ],
+   "raw_text": "28,32"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    549.9,
+    209.2,
+    555.3,
+    218.0
+   ],
+   "raw_text": "4"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    530.9,
+    222.2,
+    555.3,
+    231.0
+   ],
+   "raw_text": "24,00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    530.9,
+    235.2,
+    555.3,
+    244.0
+   ],
+   "raw_text": "28,32"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    530.9,
+    248.2,
+    555.3,
+    257.0
+   ],
+   "raw_text": "0,089"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    110,
+    269.2,
+    172.2,
+    278.0
+   ],
+   "raw_text": "UTOU7146246"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0014-02-packing_list.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0014-02-packing_list__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

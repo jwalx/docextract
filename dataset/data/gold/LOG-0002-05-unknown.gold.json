@@ -1,0 +1,63 @@
+{
+ "document_id": "LOG-0002-05-unknown",
+ "doc_type": "proforma_invoice",
+ "label": "unknown",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0002",
+ "slot": null,
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "proforma_invoice",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0002-05-unknown.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0002-05-unknown__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1700,
+    "height": 2200,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,665 @@
+{
+ "document_id": "MED-0010-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0010",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB1464830",
+  "invoice_date": "2026-08-14",
+  "provider_name": "Northgate Community Hospital",
+  "provider_address": "25 Foundry Street, Unit 19C, Norwich XY2 7QD, United Kingdom",
+  "provider_id": "PRV-662460",
+  "patient_name": "Rosa Jean Halvorsen",
+  "patient_date_of_birth": "1964-02-24",
+  "member_id": "BHP70967657",
+  "admission_date": "2026-08-07",
+  "discharge_date": "2026-08-09",
+  "line_items": [
+   {
+    "service_date": "2026-08-07",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "quantity": 1,
+    "amount": 227.98
+   },
+   {
+    "service_date": "2026-08-07",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 18.83
+   },
+   {
+    "service_date": "2026-08-07",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 2,
+    "amount": 1695.58
+   },
+   {
+    "service_date": "2026-08-08",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 193.91
+   },
+   {
+    "service_date": "2026-08-08",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 67.6
+   },
+   {
+    "service_date": "2026-08-08",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "quantity": 1,
+    "amount": 84.16
+   },
+   {
+    "service_date": "2026-08-08",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 191.4
+   },
+   {
+    "service_date": "2026-08-09",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "quantity": 1,
+    "amount": 184.66
+   }
+  ],
+  "total_charges": 2664.12,
+  "amount_due": 2664.12,
+  "currency": "GBP"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    285.3,
+    59.4
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    117.0,
+    107.0
+   ],
+   "raw_text": "25 Foundry Street Unit 19C Norwich XY2 7QD United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    505.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "HB1464830"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    500.8,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "14 Aug 2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    502.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PRV-662460"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    232.2,
+    137.0
+   ],
+   "raw_text": "Rosa Jean Halvorsen"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    458.4,
+    137.0
+   ],
+   "raw_text": "24 Feb 1964"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    205.6,
+    152.0
+   ],
+   "raw_text": "BHP70967657"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    454.0,
+    152.0
+   ],
+   "raw_text": "7 Aug 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    194.0,
+    167.0
+   ],
+   "raw_text": "9 Aug 2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    92.0,
+    217.0
+   ],
+   "raw_text": "7 Aug 2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    156.8,
+    217.0
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    271.9,
+    217.0
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "227.98"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    92.0,
+    231.9
+   ],
+   "raw_text": "7 Aug 2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    156.8,
+    231.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    218.3,
+    231.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "18.83"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    92.0,
+    246.8
+   ],
+   "raw_text": "7 Aug 2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    156.8,
+    246.8
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    324.0,
+    246.8
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "1,695.58"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    252.8,
+    92.0,
+    261.7
+   ],
+   "raw_text": "8 Aug 2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    252.8,
+    156.8,
+    261.7
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    252.8,
+    274.2,
+    261.7
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    252.8,
+    456.0,
+    261.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    252.8,
+    552.0,
+    261.7
+   ],
+   "raw_text": "193.91"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.7,
+    92.0,
+    276.5
+   ],
+   "raw_text": "8 Aug 2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    267.7,
+    156.8,
+    276.5
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    267.7,
+    315.5,
+    276.5
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    267.7,
+    456.0,
+    276.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    267.7,
+    552.0,
+    276.5
+   ],
+   "raw_text": "67.60"
+  },
+  "line_items/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.6,
+    92.0,
+    291.4
+   ],
+   "raw_text": "8 Aug 2026"
+  },
+  "line_items/5/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    282.6,
+    156.8,
+    291.4
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    282.6,
+    317.7,
+    291.4
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    282.6,
+    456.0,
+    291.4
+   ],
+   "raw_text": "1"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    282.6,
+    552.0,
+    291.4
+   ],
+   "raw_text": "84.16"
+  },
+  "line_items/6/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    297.4,
+    92.0,
+    306.3
+   ],
+   "raw_text": "8 Aug 2026"
+  },
+  "line_items/6/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    297.4,
+    156.8,
+    306.3
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    297.4,
+    298.3,
+    306.3
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    297.4,
+    456.0,
+    306.3
+   ],
+   "raw_text": "1"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    297.4,
+    552.0,
+    306.3
+   ],
+   "raw_text": "191.40"
+  },
+  "line_items/7/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    312.3,
+    92.0,
+    321.2
+   ],
+   "raw_text": "9 Aug 2026"
+  },
+  "line_items/7/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    312.3,
+    156.8,
+    321.2
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    312.3,
+    269.0,
+    321.2
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    312.3,
+    456.0,
+    321.2
+   ],
+   "raw_text": "1"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    312.3,
+    552.0,
+    321.2
+   ],
+   "raw_text": "184.66"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    507.5,
+    332.7,
+    553.3,
+    342.0
+   ],
+   "raw_text": "£2,664.12"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    499.8,
+    346.3,
+    553.3,
+    356.2
+   ],
+   "raw_text": "£2,664.12"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    333.1,
+    107.5,
+    341.9
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0010-03-medical_invoice.pdf",
+  "low_res": "data/documents/medical_claim/MED-0010-03-medical_invoice__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

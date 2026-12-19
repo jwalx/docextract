@@ -1,0 +1,512 @@
+{
+ "document_id": "MED-0022-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0022",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Zain Kumar Sandoval",
+  "patient_date_of_birth": "1969-06-08",
+  "patient_address": "236 Meadowbank Road, Flat 22, Omaha, NE 13176, United States",
+  "member_id": "SPH24676188",
+  "group_number": "GRP-1397",
+  "insured_name": "Zain Kumar Sandoval",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-745066",
+  "admission_date": "2026-09-29",
+  "discharge_date": "2026-10-04",
+  "diagnosis_codes": [
+   "E11.9",
+   "N39.0"
+  ],
+  "services": [
+   {
+    "service_date": "2026-09-30",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 157.15
+   },
+   {
+    "service_date": "2026-09-30",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 281.03
+   },
+   {
+    "service_date": "2026-10-01",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 2600.05
+   },
+   {
+    "service_date": "2026-10-03",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 54.27
+   },
+   {
+    "service_date": "2026-10-04",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 42.97
+   },
+   {
+    "service_date": "2026-10-04",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 761.4
+   }
+  ],
+  "total_charges": 3896.87,
+  "currency": "USD",
+  "signature_date": "2026-10-27"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    140.7,
+    105.7
+   ],
+   "raw_text": "Zain Kumar Sandoval"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    96.3,
+    361.3,
+    105.7
+   ],
+   "raw_text": "Jun 8, 1969"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    96.3,
+    506.7,
+    105.7
+   ],
+   "raw_text": "SPH24676188"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    340.8,
+    135.7
+   ],
+   "raw_text": "236 Meadowbank Road, Flat 22, Omaha, NE 13176, United States"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    126.3,
+    487.8,
+    135.7
+   ],
+   "raw_text": "GRP-1397"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    140.7,
+    165.7
+   ],
+   "raw_text": "Zain Kumar Sandoval"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    156.3,
+    325.9,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    128.6,
+    209.7
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    200.3,
+    365.4,
+    209.7
+   ],
+   "raw_text": "PRV-745066"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    103.9,
+    239.7
+   ],
+   "raw_text": "Sep 29, 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    177.0,
+    230.3,
+    229.8,
+    239.7
+   ],
+   "raw_text": "Oct 4, 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    230.3,
+    335.7,
+    239.7
+   ],
+   "raw_text": "E11.9"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    349.7,
+    230.3,
+    376.5,
+    239.7
+   ],
+   "raw_text": "N39.0"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    99.6,
+    287.0
+   ],
+   "raw_text": "Sep 30, 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    164.8,
+    287.0
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    285.0,
+    287.0
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "157.15"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    99.6,
+    301.9
+   ],
+   "raw_text": "Sep 30, 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    164.8,
+    301.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    287.9,
+    301.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "281.03"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    92.8,
+    316.8
+   ],
+   "raw_text": "Oct 1, 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    164.8,
+    316.8
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    340.0,
+    316.8
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "2,600.05"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    322.8,
+    92.8,
+    331.7
+   ],
+   "raw_text": "Oct 3, 2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    322.8,
+    164.8,
+    331.7
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    322.8,
+    286.9,
+    331.7
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    322.8,
+    552.0,
+    331.7
+   ],
+   "raw_text": "54.27"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    337.7,
+    92.8,
+    346.5
+   ],
+   "raw_text": "Oct 4, 2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    337.7,
+    164.8,
+    346.5
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    337.7,
+    234.3,
+    346.5
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    337.7,
+    552.0,
+    346.5
+   ],
+   "raw_text": "42.97"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    352.6,
+    92.8,
+    361.4
+   ],
+   "raw_text": "Oct 4, 2026"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    352.6,
+    164.8,
+    361.4
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    352.6,
+    272.0,
+    361.4
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    352.6,
+    552.0,
+    361.4
+   ],
+   "raw_text": "761.40"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    396,
+    386.4,
+    436.1,
+    395.8
+   ],
+   "raw_text": "3,896.87"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    386.4,
+    102.5,
+    395.8
+   ],
+   "raw_text": "Oct 27, 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0022-02-claim_form.pdf",
+  "low_res": "data/documents/medical_claim/MED-0022-02-claim_form__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 816,
+    "height": 1056,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

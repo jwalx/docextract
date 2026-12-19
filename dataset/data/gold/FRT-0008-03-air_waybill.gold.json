@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0008-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0008",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "998-75280063",
+  "shipper_name": "Riverstone Electronics Ltd",
+  "shipper_address": "173 Meadowbank Road, Unit 19C, Norwich QX4 7NZ, United Kingdom",
+  "consignee_name": "Meridian Apparel FZE",
+  "consignee_address": "134 Quarry Hill, Abu Dhabi PO Box 62562, United Arab Emirates",
+  "issuing_carrier": "Specimen Airways Cargo",
+  "airport_of_departure": "Mumbai (BOM)",
+  "airport_of_destination": "Chicago O'Hare (ORD)",
+  "flight_number": "VA267",
+  "flight_date": "2026-09-19",
+  "total_pieces": 12,
+  "gross_weight_kg": 240.5,
+  "chargeable_weight_kg": 279.1,
+  "nature_of_goods": "Brake pad sets for vehicles",
+  "date_of_issue": "2026-09-18"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    112.3,
+    43.4
+   ],
+   "raw_text": "998-75280063"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    126.1,
+    84.0
+   ],
+   "raw_text": "Riverstone Electronics Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    112.0,
+    124.4
+   ],
+   "raw_text": "173 Meadowbank Road Unit 19C Norwich QX4 7NZ United Kingdom"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    401.3,
+    84.9
+   ],
+   "raw_text": "Specimen Airways Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    111.0,
+    150.0
+   ],
+   "raw_text": "Meridian Apparel FZE"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    116.0,
+    180.4
+   ],
+   "raw_text": "134 Quarry Hill Abu Dhabi PO Box 62562 United Arab Emirates"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    84.5,
+    214.4
+   ],
+   "raw_text": "Mumbai (BOM)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    239.0,
+    214.4
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    323.0,
+    214.4
+   ],
+   "raw_text": "VA267"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    472.8,
+    214.4
+   ],
+   "raw_text": "2026-09-19"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    43.6,
+    252.0
+   ],
+   "raw_text": "12"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    134.7,
+    252.0
+   ],
+   "raw_text": "240.5"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    225.7,
+    252.0
+   ],
+   "raw_text": "279.1"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    394.4,
+    252.0
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    76.0,
+    357.7
+   ],
+   "raw_text": "2026-09-18"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0008-03-air_waybill.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0008-03-air_waybill__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777696,
+      0.021379,
+      0.023529
+     ],
+     [
+      -0.021379,
+      2.777696,
+      13.399579
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

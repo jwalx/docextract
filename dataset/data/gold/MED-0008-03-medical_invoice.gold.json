@@ -1,0 +1,551 @@
+{
+ "document_id": "MED-0008-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0008",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB5415916",
+  "invoice_date": "2026-11-06",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_address": "86 Willow Terrace, Leeds XY3 3GU, United Kingdom",
+  "provider_id": "PRV-534462",
+  "patient_name": "Beatriz Rose Fernandes",
+  "patient_date_of_birth": "1985-05-30",
+  "member_id": "SPH29861512",
+  "admission_date": "2026-10-31",
+  "discharge_date": "2026-11-03",
+  "line_items": [
+   {
+    "service_date": "2026-10-31",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 179.83
+   },
+   {
+    "service_date": "2026-11-01",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 69.17
+   },
+   {
+    "service_date": "2026-11-01",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "quantity": 1,
+    "amount": 271.43
+   },
+   {
+    "service_date": "2026-11-02",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "quantity": 1,
+    "amount": 1343.22
+   },
+   {
+    "service_date": "2026-11-02",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 521.67
+   },
+   {
+    "service_date": "2026-11-03",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "quantity": 1,
+    "amount": 75.68
+   }
+  ],
+  "total_charges": 2461.0,
+  "amount_due": 2461.0,
+  "currency": "GBP"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    228.6,
+    82.9
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    116.4,
+    118.0
+   ],
+   "raw_text": "86 Willow Terrace Leeds XY3 3GU United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    515.3,
+    82.0
+   ],
+   "raw_text": "HB5415916"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    513.8,
+    95.0
+   ],
+   "raw_text": "06/11/2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    518.6,
+    108.0
+   ],
+   "raw_text": "PRV-534462"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    138.2,
+    245.7,
+    147.0
+   ],
+   "raw_text": "Beatriz Rose Fernandes"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    138.2,
+    454.0,
+    147.0
+   ],
+   "raw_text": "30/05/1985"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    153.2,
+    205.2,
+    162.0
+   ],
+   "raw_text": "SPH29861512"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    153.2,
+    454.0,
+    162.0
+   ],
+   "raw_text": "31/10/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    168.2,
+    194.0,
+    177.0
+   ],
+   "raw_text": "03/11/2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    218.2,
+    92.0,
+    227.0
+   ],
+   "raw_text": "31/10/2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    218.2,
+    156.8,
+    227.0
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    218.2,
+    274.2,
+    227.0
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    218.2,
+    456.0,
+    227.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    218.2,
+    552.0,
+    227.0
+   ],
+   "raw_text": "179.83"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    233.1,
+    92.0,
+    241.9
+   ],
+   "raw_text": "01/11/2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    233.1,
+    156.8,
+    241.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    233.1,
+    315.5,
+    241.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    233.1,
+    456.0,
+    241.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    233.1,
+    552.0,
+    241.9
+   ],
+   "raw_text": "69.17"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.9,
+    92.0,
+    256.8
+   ],
+   "raw_text": "01/11/2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    247.9,
+    156.8,
+    256.8
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    247.9,
+    271.9,
+    256.8
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    247.9,
+    456.0,
+    256.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    247.9,
+    552.0,
+    256.8
+   ],
+   "raw_text": "271.43"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    262.8,
+    92.0,
+    271.7
+   ],
+   "raw_text": "02/11/2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    262.8,
+    156.8,
+    271.7
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    262.8,
+    256.0,
+    271.7
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    262.8,
+    456.0,
+    271.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    262.8,
+    552.0,
+    271.7
+   ],
+   "raw_text": "1,343.22"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    277.7,
+    92.0,
+    286.5
+   ],
+   "raw_text": "02/11/2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    277.7,
+    156.8,
+    286.5
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    277.7,
+    298.3,
+    286.5
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    277.7,
+    456.0,
+    286.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    277.7,
+    552.0,
+    286.5
+   ],
+   "raw_text": "521.67"
+  },
+  "line_items/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    292.6,
+    92.0,
+    301.4
+   ],
+   "raw_text": "03/11/2026"
+  },
+  "line_items/5/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    292.6,
+    156.8,
+    301.4
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    292.6,
+    317.7,
+    301.4
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    450.6,
+    292.6,
+    456.0,
+    301.4
+   ],
+   "raw_text": "1"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    292.6,
+    552.0,
+    301.4
+   ],
+   "raw_text": "75.68"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    507.5,
+    312.9,
+    553.3,
+    322.3
+   ],
+   "raw_text": "£2,461.00"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    499.8,
+    326.5,
+    553.3,
+    336.4
+   ],
+   "raw_text": "£2,461.00"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    313.3,
+    107.5,
+    322.2
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0008-03-medical_invoice.pdf",
+  "skew": "data/documents/medical_claim/MED-0008-03-medical_invoice__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1864,
+    "height": 2483,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.765819,
+      -0.257475,
+      216.962395
+     ],
+     [
+      0.257475,
+      2.765819,
+      0.379348
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

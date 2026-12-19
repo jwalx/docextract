@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0018-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0018",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Redwood Power & Gas Limited",
+  "account_number": "AC433794474",
+  "customer_name": "Vera Devi Underwood",
+  "service_address": "33 Cedar Cres, Unit 2A, Leeds QX6 1EH, United Kingdom",
+  "bill_date": "2026-01-24",
+  "billing_period_start": "2025-10-31",
+  "billing_period_end": "2026-01-21",
+  "due_date": "2026-02-14",
+  "currency": "GBP",
+  "amount_due": 115.78,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 77.34
+   },
+   {
+    "description": "Standing charge",
+    "amount": 38.77
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -5.84
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 5.51
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    365.1,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Redwood Power & Gas Limited"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    113.8,
+    107.3
+   ],
+   "raw_text": "AC433794474"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    274.8,
+    107.3
+   ],
+   "raw_text": "24/01/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    449.8,
+    107.3
+   ],
+   "raw_text": "14/02/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    156.3,
+    148.3
+   ],
+   "raw_text": "Vera Devi Underwood"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    108.2,
+    193.0
+   ],
+   "raw_text": "33 Cedar Cres Unit 2A Leeds QX6 1EH United Kingdom"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    208.8,
+    166.5,
+    218.2
+   ],
+   "raw_text": "31/10/2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    208.8,
+    236.4,
+    218.2
+   ],
+   "raw_text": "21/01/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    256.2,
+    151.8,
+    265.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    507.4,
+    256.2,
+    552.0,
+    265.0
+   ],
+   "raw_text": "GBP 77.34"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    271.1,
+    113.0,
+    279.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    507.4,
+    271.1,
+    552.0,
+    279.9
+   ],
+   "raw_text": "GBP 38.77"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.9,
+    158.3,
+    294.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    509.8,
+    285.9,
+    552.0,
+    294.8
+   ],
+   "raw_text": "GBP -5.84"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    300.8,
+    87.3,
+    309.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    512.8,
+    300.8,
+    552.0,
+    309.7
+   ],
+   "raw_text": "GBP 5.51"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    475.5,
+    330.6,
+    547.3,
+    342.0
+   ],
+   "raw_text": "GBP 115.78"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0018-02-utility_bill.pdf",
+  "fax": "data/documents/kyc_onboarding/KYC-0018-02-utility_bill__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1662,
+    "height": 2345,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777769,
+      -0.007137,
+      7.007608
+     ],
+     [
+      0.007137,
+      2.777769,
+      0.878992
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

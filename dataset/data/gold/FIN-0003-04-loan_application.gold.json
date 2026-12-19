@@ -1,0 +1,221 @@
+{
+ "document_id": "FIN-0003-04-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0003",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "application_date": "2026-05-14",
+  "applicant_name": "Amara Paul Wojcik",
+  "date_of_birth": "1965-12-10",
+  "address": "190 Sycamore Grove, Singapore 769496, Singapore",
+  "phone": "+65 6389 9307",
+  "email": "amara.wojcik84@example.net",
+  "employer_name": "Harborview Retail Group Pte Ltd",
+  "job_title": "Data Analyst",
+  "employment_start_date": "2021-04-08",
+  "monthly_gross_income": 7933.33,
+  "loan_amount": 64600.0,
+  "loan_term_months": 24,
+  "loan_purpose": "Wedding",
+  "bank_account_number": "GB90SPEC50959964412723",
+  "currency": "SGD"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.9,
+    135.6,
+    115.4
+   ],
+   "raw_text": "Amara Paul Wojcik"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.9,
+    399.0,
+    115.4
+   ],
+   "raw_text": "10/12/1965"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    136.9,
+    280.8,
+    149.4
+   ],
+   "raw_text": "190 Sycamore Grove, Singapore 769496, Singapore"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    170.9,
+    105.6,
+    183.4
+   ],
+   "raw_text": "+65 6389 9307"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    170.9,
+    391.7,
+    183.4
+   ],
+   "raw_text": "amara.wojcik84@example.net"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    228.9,
+    197.9,
+    241.4
+   ],
+   "raw_text": "Harborview Retail Group Pte Ltd"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    228.9,
+    420.6,
+    241.4
+   ],
+   "raw_text": "Data Analyst"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    262.9,
+    92.2,
+    275.4
+   ],
+   "raw_text": "08/04/2021"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    262.9,
+    283.0,
+    275.4
+   ],
+   "raw_text": "7,933.33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.9,
+    84.8,
+    333.4
+   ],
+   "raw_text": "64,600.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    320.9,
+    235.3,
+    333.4
+   ],
+   "raw_text": "24"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    320.9,
+    394.8,
+    333.4
+   ],
+   "raw_text": "Wedding"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    354.9,
+    166.7,
+    367.4
+   ],
+   "raw_text": "GB90SPEC50959964412723"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    354.9,
+    403.8,
+    367.4
+   ],
+   "raw_text": "14/05/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0003-04-loan_application.pdf",
+  "noisy": "data/documents/loan_application/FIN-0003-04-loan_application__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777696,
+      0.021346,
+      0.037135
+     ],
+     [
+      -0.021346,
+      2.777696,
+      13.389799
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

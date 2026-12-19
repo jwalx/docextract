@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0007-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0007",
+ "slot": "loan_application",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-07-03",
+  "applicant_name": "Emeka Jean Hosseini",
+  "date_of_birth": "1976-12-18",
+  "address": "103 Lantern Court, Mainz 21753, Germany",
+  "phone": "+49 30 9365 0777",
+  "email": "emeka.hosseini32@example.net",
+  "employer_name": "Quayside Engineering AG",
+  "job_title": "Chef de Partie",
+  "employment_start_date": "2020-02-28",
+  "monthly_gross_income": 5175.0,
+  "loan_amount": 12600.0,
+  "loan_term_months": 12,
+  "loan_purpose": "Education",
+  "bank_account_number": "GB55SPEC52472932559103",
+  "currency": "EUR"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    121.0,
+    111.7
+   ],
+   "raw_text": "Emeka Jean Hosseini"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    399.2,
+    111.7
+   ],
+   "raw_text": "18 Dec 1976"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    200.7,
+    141.7
+   ],
+   "raw_text": "103 Lantern Court, Mainz 21753, Germany"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    109.8,
+    171.7
+   ],
+   "raw_text": "+49 30 9365 0777"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    366.4,
+    171.7
+   ],
+   "raw_text": "emeka.hosseini32@example.net"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    139.5,
+    225.7
+   ],
+   "raw_text": "Quayside Engineering AG"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    404.6,
+    225.7
+   ],
+   "raw_text": "Chef de Partie"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    89.0,
+    255.7
+   ],
+   "raw_text": "28 Feb 2020"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    281.6,
+    255.7
+   ],
+   "raw_text": "5.175,00"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    80.0,
+    309.7
+   ],
+   "raw_text": "12.600,00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.3,
+    309.7
+   ],
+   "raw_text": "12"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    389.7,
+    309.7
+   ],
+   "raw_text": "Education"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    150.0,
+    339.7
+   ],
+   "raw_text": "GB55SPEC52472932559103"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    390.7,
+    339.7
+   ],
+   "raw_text": "3 Jul 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0007-06-loan_application.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0007-06-loan_application__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

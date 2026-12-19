@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/prescription.json",
+  "title": "Prescription",
+  "type": "object",
+  "properties": {
+    "clinic_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Clinic"
+    },
+    "prescriber_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Prescriber"
+    },
+    "prescriber_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Prescriber id"
+    },
+    "patient_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient"
+    },
+    "patient_date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DOB (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "prescription_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "medications": {
+      "type": "array",
+      "description": "Medicines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Drug"
+          },
+          "strength": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Strength / form"
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Directions"
+          },
+          "quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Quantity to dispense"
+          }
+        },
+        "required": [
+          "name",
+          "strength",
+          "instructions",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "refills": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of refills"
+    }
+  },
+  "required": [
+    "clinic_name",
+    "prescriber_name",
+    "prescriber_id",
+    "patient_name",
+    "patient_date_of_birth",
+    "prescription_date",
+    "medications",
+    "refills"
+  ],
+  "additionalProperties": false
+}

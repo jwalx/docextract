@@ -1,0 +1,273 @@
+{
+ "document_id": "MED-0019-04-discharge_summary",
+ "doc_type": "discharge_summary",
+ "label": "discharge_summary",
+ "workflow": "medical_claim",
+ "case_id": "MED-0019",
+ "slot": "discharge_summary",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "hospital_name": "St. Aurelia General Hospital",
+  "patient_name": "Felix James Ivanova",
+  "patient_date_of_birth": "1972-08-26",
+  "medical_record_number": "MRN1644940",
+  "admission_date": "2026-09-08",
+  "discharge_date": "2026-09-13",
+  "attending_physician": "Dr Mateo Lindgren",
+  "primary_diagnosis_code": "N39.0",
+  "primary_diagnosis": "Urinary tract infection, site not specified",
+  "secondary_diagnosis_codes": [
+   "J18.9"
+  ],
+  "procedures": [
+   "Wrist cast application"
+  ],
+  "discharge_medications": [
+   {
+    "name": "Nitrofurantoin",
+    "strength": "100 mg capsule",
+    "instructions": "1 capsule twice daily for 5 days"
+   },
+   {
+    "name": "Metformin",
+    "strength": "500 mg tablet",
+    "instructions": "1 tablet twice daily with meals"
+   }
+  ],
+  "follow_up": "Outpatient clinic review in 2 weeks; repeat bloods before visit."
+ },
+ "schema": "schemas/discharge_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "discharge_summary"
+  }
+ ],
+ "fields": {
+  "hospital_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    40.8,
+    200.5,
+    55.4
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    74.8,
+    181.6,
+    84.2
+   ],
+   "raw_text": "Felix James Ivanova"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    370,
+    74.8,
+    412.0,
+    84.2
+   ],
+   "raw_text": "1972-08-26"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    89.8,
+    160.3,
+    99.2
+   ],
+   "raw_text": "MRN1644940"
+  },
+  "attending_physician": {
+   "page": 1,
+   "bbox": [
+    370,
+    89.8,
+    438.9,
+    99.2
+   ],
+   "raw_text": "Dr Mateo Lindgren"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    110,
+    104.8,
+    152.0,
+    114.2
+   ],
+   "raw_text": "2026-09-08"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    104.8,
+    412.0,
+    114.2
+   ],
+   "raw_text": "2026-09-13"
+  },
+  "primary_diagnosis": {
+   "page": 1,
+   "bbox": [
+    74.8,
+    149.4,
+    230.5,
+    159.3
+   ],
+   "raw_text": "Urinary tract infection, site not specified"
+  },
+  "primary_diagnosis_code": {
+   "page": 1,
+   "bbox": [
+    237.7,
+    149.4,
+    260.7,
+    159.3
+   ],
+   "raw_text": "N39.0"
+  },
+  "secondary_diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    85.0,
+    162.9,
+    104.8,
+    172.8
+   ],
+   "raw_text": "J18.9"
+  },
+  "procedures/0": {
+   "page": 1,
+   "bbox": [
+    57.1,
+    197.4,
+    140.5,
+    207.3
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "discharge_medications/0/name": {
+   "page": 1,
+   "bbox": [
+    43,
+    318.1,
+    90.1,
+    326.4
+   ],
+   "raw_text": "Nitrofurantoin"
+  },
+  "discharge_medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    153,
+    318.1,
+    203.5,
+    326.4
+   ],
+   "raw_text": "100 mg capsule"
+  },
+  "discharge_medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    273,
+    318.1,
+    373.7,
+    326.4
+   ],
+   "raw_text": "1 capsule twice daily for 5 days"
+  },
+  "discharge_medications/1/name": {
+   "page": 1,
+   "bbox": [
+    43,
+    332.1,
+    78.4,
+    340.4
+   ],
+   "raw_text": "Metformin"
+  },
+  "discharge_medications/1/strength": {
+   "page": 1,
+   "bbox": [
+    153,
+    332.1,
+    198.1,
+    340.4
+   ],
+   "raw_text": "500 mg tablet"
+  },
+  "discharge_medications/1/instructions": {
+   "page": 1,
+   "bbox": [
+    273,
+    332.1,
+    371.8,
+    340.4
+   ],
+   "raw_text": "1 tablet twice daily with meals"
+  },
+  "follow_up": {
+   "page": 1,
+   "bbox": [
+    40,
+    364.3,
+    281.0,
+    374.2
+   ],
+   "raw_text": "Outpatient clinic review in 2 weeks; repeat bloods before visit."
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0019-04-discharge_summary.pdf",
+  "fax": "data/documents/medical_claim/MED-0019-04-discharge_summary__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1678,
+    "height": 2357,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777632,
+      -0.028455,
+      24.023493
+     ],
+     [
+      0.028455,
+      2.777632,
+      0.589756
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

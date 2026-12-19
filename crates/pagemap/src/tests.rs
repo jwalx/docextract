@@ -33,7 +33,10 @@ fn groups_words_into_lines_left_to_right() {
 
 #[test]
 fn wide_gap_marks_key_value() {
-    let lines = group_lines(vec![w("Total", 10.0, 100.0, 40.0, 110.0), w("120.00", 400.0, 100.0, 440.0, 110.0)]);
+    let lines = group_lines(vec![
+        w("Total", 10.0, 100.0, 40.0, 110.0),
+        w("120.00", 400.0, 100.0, 440.0, 110.0),
+    ]);
     assert_eq!(lines[0].text(), "Total | 120.00");
     assert!(lines[0].is_key_value());
 }
@@ -58,7 +61,12 @@ fn every_word_survives_without_layout() {
         w("1", 295.0, 780.0, 305.0, 790.0),
     ];
     let out = build(input(words, vec![]));
-    let n: usize = out.page.blocks.iter().map(|b| b.lines.iter().map(|l| l.words.len()).sum::<usize>()).sum();
+    let n: usize = out
+        .page
+        .blocks
+        .iter()
+        .map(|b| b.lines.iter().map(|l| l.words.len()).sum::<usize>())
+        .sum();
     assert_eq!(n, 4);
     // Footer page number is furniture and is not in the LLM text.
     assert!(!out.text.text.contains("] 1\n"));
@@ -68,22 +76,43 @@ fn every_word_survives_without_layout() {
 
 #[test]
 fn ids_follow_reading_order_and_are_stable() {
-    let words = vec![w("Left", 60.0, 110.0, 100.0, 120.0), w("Right", 310.0, 110.0, 350.0, 120.0)];
+    let words = vec![
+        w("Left", 60.0, 110.0, 100.0, 120.0),
+        w("Right", 310.0, 110.0, 350.0, 120.0),
+    ];
     let regions = vec![
-        Region { kind: BlockKind::Paragraph, bbox: BBox::new(300.0, 100.0, 550.0, 400.0), score: 0.9, order: None },
-        Region { kind: BlockKind::Paragraph, bbox: BBox::new(50.0, 100.0, 280.0, 400.0), score: 0.9, order: None },
+        Region {
+            kind: BlockKind::Paragraph,
+            bbox: BBox::new(300.0, 100.0, 550.0, 400.0),
+            score: 0.9,
+            order: None,
+        },
+        Region {
+            kind: BlockKind::Paragraph,
+            bbox: BBox::new(50.0, 100.0, 280.0, 400.0),
+            score: 0.9,
+            order: None,
+        },
     ];
     let a = build(input(words.clone(), regions.clone()));
     let b = build(input(words, regions));
     assert_eq!(a.page.blocks[0].text(), "Left");
     assert_eq!(a.page.blocks[1].text(), "Right");
-    assert_eq!(serde_json::to_string(&a.page).unwrap(), serde_json::to_string(&b.page).unwrap());
+    assert_eq!(
+        serde_json::to_string(&a.page).unwrap(),
+        serde_json::to_string(&b.page).unwrap()
+    );
 }
 
 #[test]
 fn low_score_regions_are_ignored() {
     let words = vec![w("Text", 60.0, 110.0, 100.0, 120.0)];
-    let regions = vec![Region { kind: BlockKind::Table, bbox: BBox::new(50.0, 100.0, 280.0, 400.0), score: 0.1, order: None }];
+    let regions = vec![Region {
+        kind: BlockKind::Table,
+        bbox: BBox::new(50.0, 100.0, 280.0, 400.0),
+        score: 0.1,
+        order: None,
+    }];
     let out = build(input(words, regions));
     assert_eq!(out.page.blocks.len(), 1);
     assert_ne!(out.page.blocks[0].kind, BlockKind::Table);
@@ -92,15 +121,64 @@ fn low_score_regions_are_ignored() {
 #[test]
 fn table_cells_get_ids_and_open_tables_carry_over() {
     let cells = vec![
-        Cell { id: String::new(), row: 0, col: 0, rowspan: 1, colspan: 1, text: "Item".into(), bbox: BBox::new(50.0, 600.0, 200.0, 620.0), header: true },
-        Cell { id: String::new(), row: 0, col: 1, rowspan: 1, colspan: 1, text: "Qty".into(), bbox: BBox::new(200.0, 600.0, 300.0, 620.0), header: true },
-        Cell { id: String::new(), row: 1, col: 0, rowspan: 1, colspan: 1, text: "Bolt".into(), bbox: BBox::new(50.0, 620.0, 200.0, 640.0), header: false },
-        Cell { id: String::new(), row: 1, col: 1, rowspan: 1, colspan: 1, text: "4".into(), bbox: BBox::new(200.0, 620.0, 300.0, 640.0), header: false },
+        Cell {
+            id: String::new(),
+            row: 0,
+            col: 0,
+            rowspan: 1,
+            colspan: 1,
+            text: "Item".into(),
+            bbox: BBox::new(50.0, 600.0, 200.0, 620.0),
+            header: true,
+        },
+        Cell {
+            id: String::new(),
+            row: 0,
+            col: 1,
+            rowspan: 1,
+            colspan: 1,
+            text: "Qty".into(),
+            bbox: BBox::new(200.0, 600.0, 300.0, 620.0),
+            header: true,
+        },
+        Cell {
+            id: String::new(),
+            row: 1,
+            col: 0,
+            rowspan: 1,
+            colspan: 1,
+            text: "Bolt".into(),
+            bbox: BBox::new(50.0, 620.0, 200.0, 640.0),
+            header: false,
+        },
+        Cell {
+            id: String::new(),
+            row: 1,
+            col: 1,
+            rowspan: 1,
+            colspan: 1,
+            text: "4".into(),
+            bbox: BBox::new(200.0, 620.0, 300.0, 640.0),
+            header: false,
+        },
     ];
-    let table = Table { rows: 2, cols: 2, cells, open_at_bottom: true };
+    let table = Table {
+        rows: 2,
+        cols: 2,
+        cells,
+        open_at_bottom: true,
+    };
     let mut inp = input(
-        vec![w("Item", 55.0, 602.0, 90.0, 618.0), w("Qty", 205.0, 602.0, 230.0, 618.0)],
-        vec![Region { kind: BlockKind::Table, bbox: BBox::new(50.0, 600.0, 300.0, 760.0), score: 0.9, order: None }],
+        vec![
+            w("Item", 55.0, 602.0, 90.0, 618.0),
+            w("Qty", 205.0, 602.0, 230.0, 618.0),
+        ],
+        vec![Region {
+            kind: BlockKind::Table,
+            bbox: BBox::new(50.0, 600.0, 300.0, 760.0),
+            score: 0.9,
+            order: None,
+        }],
     );
     inp.tables = vec![RegionTable { region: 0, table }];
     let out = build(inp);
@@ -112,7 +190,10 @@ fn table_cells_get_ids_and_open_tables_carry_over() {
 #[test]
 fn carry_in_is_written_as_context() {
     let mut inp = input(vec![w("x", 60.0, 110.0, 100.0, 120.0)], vec![]);
-    inp.carry_in = Some(CarryOver { open_table: None, last_heading: Some("Line items".into()) });
+    inp.carry_in = Some(CarryOver {
+        open_table: None,
+        last_heading: Some("Line items".into()),
+    });
     let out = build(inp);
     assert!(out.text.text.starts_with("<context from previous page"));
     assert!(out.text.text.contains("Section: Line items"));

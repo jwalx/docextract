@@ -1,0 +1,623 @@
+{
+ "document_id": "LOG-0001-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0001",
+ "slot": "delivery",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "delivery_note_number": "DN210113",
+  "delivery_date": "2026-07-26",
+  "po_reference": "PO-2026-3834",
+  "supplier_name": "Ashgrove Electrical Wholesale Pvt Ltd",
+  "recipient_name": "Ashgrove Retail Group Pvt Ltd",
+  "delivery_address": "60 Thistle Gardens, Unit 11A, Jaipur 845435, India",
+  "carrier": "Kestrel Shipping Pvt Ltd",
+  "line_items": [
+   {
+    "item_code": "SKU-76297",
+    "description": "Safety helmet, white",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-23865",
+    "description": "Printer toner, black",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-73423",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "pack"
+   },
+   {
+    "item_code": "SKU-49200",
+    "description": "Hand sanitiser 5 L",
+    "quantity_ordered": 5,
+    "quantity_delivered": 5,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-17606",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-44238",
+    "description": "Label rolls 100x150 mm",
+    "quantity_ordered": 25,
+    "quantity_delivered": 25,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-21765",
+    "description": "Hi-vis vest, size L",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-44584",
+    "description": "LED panel light 600x600",
+    "quantity_ordered": 40,
+    "quantity_delivered": 40,
+    "unit": "each"
+   }
+  ],
+  "total_packages": 28,
+  "received_by": "Yara Ali Abernathy"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    319.6,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Ashgrove Electrical Wholesale Pvt Ltd"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    95.5,
+    107.3
+   ],
+   "raw_text": "DN210113"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    274.8,
+    107.3
+   ],
+   "raw_text": "26 Jul 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    465.8,
+    107.3
+   ],
+   "raw_text": "PO-2026-3834"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    202.5,
+    148.3
+   ],
+   "raw_text": "Ashgrove Retail Group Pvt Ltd"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    120.2,
+    193.0
+   ],
+   "raw_text": "60 Thistle Gardens Unit 11A Jaipur 845435 India"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    171.2,
+    473.8,
+    180.0
+   ],
+   "raw_text": "Kestrel Shipping Pvt Ltd"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.2,
+    90.3,
+    243.0
+   ],
+   "raw_text": "SKU-76297"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    234.2,
+    201.4,
+    243.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    234.2,
+    412.0,
+    243.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    234.2,
+    482.0,
+    243.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    234.2,
+    508.5,
+    243.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.1,
+    90.3,
+    257.9
+   ],
+   "raw_text": "SKU-23865"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    249.1,
+    194.7,
+    257.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    249.1,
+    412.0,
+    257.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    249.1,
+    482.0,
+    257.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    249.1,
+    508.5,
+    257.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    263.9,
+    90.3,
+    272.8
+   ],
+   "raw_text": "SKU-73423"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    263.9,
+    252.7,
+    272.8
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    395.8,
+    263.9,
+    412.0,
+    272.8
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    465.8,
+    263.9,
+    482.0,
+    272.8
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    263.9,
+    508.2,
+    272.8
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.8,
+    90.3,
+    287.7
+   ],
+   "raw_text": "SKU-49200"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    278.8,
+    189.9,
+    287.7
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    406.6,
+    278.8,
+    412.0,
+    287.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    476.6,
+    278.8,
+    482.0,
+    287.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    278.8,
+    508.5,
+    287.7
+   ],
+   "raw_text": "each"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.7,
+    90.3,
+    302.5
+   ],
+   "raw_text": "SKU-17606"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    293.7,
+    217.3,
+    302.5
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/4/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    395.8,
+    293.7,
+    412.0,
+    302.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    465.8,
+    293.7,
+    482.0,
+    302.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    293.7,
+    501.4,
+    302.5
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    308.6,
+    90.3,
+    317.4
+   ],
+   "raw_text": "SKU-44238"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    308.6,
+    215.9,
+    317.4
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/5/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    308.6,
+    412.0,
+    317.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/5/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    308.6,
+    482.0,
+    317.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    308.6,
+    501.4,
+    317.4
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    323.4,
+    90.3,
+    332.3
+   ],
+   "raw_text": "SKU-21765"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    323.4,
+    186.7,
+    332.3
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/6/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    323.4,
+    412.0,
+    332.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    323.4,
+    482.0,
+    332.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    323.4,
+    508.5,
+    332.3
+   ],
+   "raw_text": "each"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    338.3,
+    90.3,
+    347.2
+   ],
+   "raw_text": "SKU-44584"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    338.3,
+    217.7,
+    347.2
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/7/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    401.2,
+    338.3,
+    412.0,
+    347.2
+   ],
+   "raw_text": "40"
+  },
+  "line_items/7/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    471.2,
+    338.3,
+    482.0,
+    347.2
+   ],
+   "raw_text": "40"
+  },
+  "line_items/7/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    338.3,
+    508.5,
+    347.2
+   ],
+   "raw_text": "each"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    360.7,
+    136.5,
+    370.0
+   ],
+   "raw_text": "28"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    395.5,
+    295.0,
+    409.0
+   ],
+   "raw_text": "Yara Ali Abernathy"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0001-02-delivery_note.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0001-02-delivery_note__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

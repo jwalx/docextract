@@ -11,7 +11,7 @@ mod lines;
 mod order;
 mod text;
 
-pub use lines::{group_lines, LineGroup};
+pub use lines::{LineGroup, group_lines};
 pub use order::xy_cut_order;
 pub use text::{carry_out, write_page_text};
 
@@ -61,7 +61,18 @@ pub const MIN_WORD_COVER: f32 = 0.5;
 
 /// Builds the page model and page text.
 pub fn build(input: PageMapInput) -> PageMapOutput {
-    let PageMapInput { document_id, number, width, height, words, regions, tables, text_source, image_ref, carry_in } = input;
+    let PageMapInput {
+        document_id,
+        number,
+        width,
+        height,
+        words,
+        regions,
+        tables,
+        text_source,
+        image_ref,
+        carry_in,
+    } = input;
 
     // 1. Keep confident regions.
     let regions: Vec<(usize, Region)> = regions
@@ -98,7 +109,10 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
     let mut drafts: Vec<Draft> = Vec::new();
     for (i, (orig_idx, region)) in regions.iter().enumerate() {
         let ws = std::mem::take(&mut per_region[i]);
-        let table = tables.iter().find(|t| t.region == *orig_idx).map(|t| t.table.clone());
+        let table = tables
+            .iter()
+            .find(|t| t.region == *orig_idx)
+            .map(|t| t.table.clone());
         if ws.is_empty() && table.is_none() && region.kind != BlockKind::Figure {
             continue;
         }
@@ -108,18 +122,37 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
         if kind == BlockKind::Table && table.is_none() && groups.len() <= 1 {
             kind = BlockKind::Paragraph;
         }
-        drafts.push(Draft { kind, bbox: region.bbox, groups, table, score: region.score, model_order: region.order });
+        drafts.push(Draft {
+            kind,
+            bbox: region.bbox,
+            groups,
+            table,
+            score: region.score,
+            model_order: region.order,
+        });
     }
 
     // 4. Orphans form rule-based blocks, so a layout miss never drops text.
     let orphan_lines = group_lines(orphans);
     for block_lines in split_into_blocks(orphan_lines) {
         let bbox = BBox::union_all(block_lines.iter().map(|g| &g.bbox)).unwrap_or_default();
-        drafts.push(Draft { kind: BlockKind::Other, bbox, groups: block_lines, table: None, score: 1.0, model_order: None });
+        drafts.push(Draft {
+            kind: BlockKind::Other,
+            bbox,
+            groups: block_lines,
+            table: None,
+            score: 1.0,
+            model_order: None,
+        });
     }
 
     // 5. Classify rule-based blocks (and refine headers/footers) heuristically.
-    let median_h = median(drafts.iter().flat_map(|d| d.groups.iter().map(|g| g.bbox.height())).collect());
+    let median_h = median(
+        drafts
+            .iter()
+            .flat_map(|d| d.groups.iter().map(|g| g.bbox.height()))
+            .collect(),
+    );
     for d in drafts.iter_mut() {
         if d.kind == BlockKind::Other {
             d.kind = guess_kind(&d.bbox, &d.groups, width, height, median_h);
@@ -127,7 +160,8 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
     }
 
     // 6. Reading order: the model's when every region has one, otherwise XY-cut.
-    let order: Vec<usize> = if !drafts.is_empty() && drafts.iter().all(|d| d.model_order.is_some()) {
+    let order: Vec<usize> = if !drafts.is_empty() && drafts.iter().all(|d| d.model_order.is_some())
+    {
         let mut idx: Vec<usize> = (0..drafts.len()).collect();
         idx.sort_by_key(|&i| drafts[i].model_order.unwrap_or(u32::MAX));
         idx
@@ -136,8 +170,17 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
         xy_cut_order(&boxes)
     };
     // Furniture goes last so ids of content blocks stay stable.
-    let mut ordered: Vec<usize> = order.iter().copied().filter(|&i| !drafts[i].kind.is_furniture()).collect();
-    ordered.extend(order.iter().copied().filter(|&i| drafts[i].kind.is_furniture()));
+    let mut ordered: Vec<usize> = order
+        .iter()
+        .copied()
+        .filter(|&i| !drafts[i].kind.is_furniture())
+        .collect();
+    ordered.extend(
+        order
+            .iter()
+            .copied()
+            .filter(|&i| drafts[i].kind.is_furniture()),
+    );
 
     // 7. Assign ids.
     let mut blocks = Vec::with_capacity(drafts.len());
@@ -157,10 +200,18 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
             }
             t
         });
-        let level = (d.kind == BlockKind::Heading || d.kind == BlockKind::Title).then(|| {
-            if d.kind == BlockKind::Title { 1 } else { 2 }
+        let level = (d.kind == BlockKind::Heading || d.kind == BlockKind::Title)
+            .then(|| if d.kind == BlockKind::Title { 1 } else { 2 });
+        blocks.push(Block {
+            id: bid,
+            kind: d.kind,
+            bbox: d.bbox,
+            order: pos as u32,
+            lines,
+            table,
+            layout_score: d.score,
+            level,
         });
-        blocks.push(Block { id: bid, kind: d.kind, bbox: d.bbox, order: pos as u32, lines, table, layout_score: d.score, level });
     }
 
     let ocr_mean_confidence = {
@@ -187,12 +238,21 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
     };
     let text = write_page_text(&page, carry_in.as_ref());
     let carry_out = carry_out(&page);
-    PageMapOutput { page, text, carry_out }
+    PageMapOutput {
+        page,
+        text,
+        carry_out,
+    }
 }
 
 /// Groups lines into blocks by vertical gaps and horizontal overlap.
 fn split_into_blocks(mut lines: Vec<LineGroup>) -> Vec<Vec<LineGroup>> {
-    lines.sort_by(|a, b| a.bbox.y0.total_cmp(&b.bbox.y0).then(a.bbox.x0.total_cmp(&b.bbox.x0)));
+    lines.sort_by(|a, b| {
+        a.bbox
+            .y0
+            .total_cmp(&b.bbox.y0)
+            .then(a.bbox.x0.total_cmp(&b.bbox.x0))
+    });
     let mut blocks: Vec<Vec<LineGroup>> = Vec::new();
     'outer: for l in lines {
         let lh = l.bbox.height().max(1.0);
@@ -217,7 +277,10 @@ fn split_into_blocks(mut lines: Vec<LineGroup>) -> Vec<Vec<LineGroup>> {
 fn guess_kind(bbox: &BBox, lines: &[LineGroup], w: f32, h: f32, median_h: f32) -> BlockKind {
     let text: String = lines.iter().map(|g| g.text()).collect::<Vec<_>>().join(" ");
     let short = text.chars().count() < 80;
-    let is_page_number = text.trim().chars().all(|c| c.is_ascii_digit() || c.is_whitespace() || "/-.".contains(c))
+    let is_page_number = text
+        .trim()
+        .chars()
+        .all(|c| c.is_ascii_digit() || c.is_whitespace() || "/-.".contains(c))
         || text.to_lowercase().starts_with("page ");
     if bbox.y1 < h * 0.06 && short {
         return BlockKind::PageHeader;
@@ -227,12 +290,18 @@ fn guess_kind(bbox: &BBox, lines: &[LineGroup], w: f32, h: f32, median_h: f32) -
     }
     let mean_h = lines.iter().map(|g| g.bbox.height()).sum::<f32>() / lines.len().max(1) as f32;
     if lines.len() <= 2 && short && median_h > 0.0 && mean_h > median_h * 1.6 {
-        return if bbox.y0 < h * 0.25 && mean_h > median_h * 2.0 { BlockKind::Title } else { BlockKind::Heading };
+        return if bbox.y0 < h * 0.25 && mean_h > median_h * 2.0 {
+            BlockKind::Title
+        } else {
+            BlockKind::Heading
+        };
     }
     if lines.iter().all(|g| g.is_key_value()) {
         return BlockKind::KeyValue;
     }
-    if lines.len() == 1 && (text.trim_start().starts_with('•') || text.trim_start().starts_with("- ")) {
+    if lines.len() == 1
+        && (text.trim_start().starts_with('•') || text.trim_start().starts_with("- "))
+    {
         return BlockKind::ListItem;
     }
     let _ = w;

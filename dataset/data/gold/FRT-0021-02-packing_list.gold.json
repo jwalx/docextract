@@ -1,0 +1,382 @@
+{
+ "document_id": "FRT-0021-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0021",
+ "slot": "packing_list",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-42230",
+  "date": "2026-07-04",
+  "invoice_reference": "EXP/2026/9233",
+  "exporter_name": "Copperleaf Apparel GmbH",
+  "consignee_name": "Saffron Apparel PLC",
+  "line_items": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 1200,
+    "packages": 119,
+    "net_weight_kg": 144.0,
+    "gross_weight_kg": 227.52
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 100,
+    "packages": 10,
+    "net_weight_kg": 180.0,
+    "gross_weight_kg": 200.4
+   },
+   {
+    "description": "Power supply units, 650 W",
+    "hs_code": "850440",
+    "quantity": 50,
+    "packages": 2,
+    "net_weight_kg": 80.0,
+    "gross_weight_kg": 87.6
+   }
+  ],
+  "total_packages": 131,
+  "total_net_weight_kg": 404.0,
+  "total_gross_weight_kg": 515.52,
+  "total_volume_cbm": 2.45,
+  "container_numbers": [
+   "UTOU2637140"
+  ]
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    215.9,
+    82.9
+   ],
+   "raw_text": "Copperleaf Apparel GmbH"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    505.0,
+    82.0
+   ],
+   "raw_text": "PL-42230"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.1,
+    95.0
+   ],
+   "raw_text": "04.07.2026"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    532.4,
+    108.0
+   ],
+   "raw_text": "EXP/2026/9233"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    184.8,
+    145.0
+   ],
+   "raw_text": "Saffron Apparel PLC"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    178.1,
+    153.7,
+    186.4
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    178.1,
+    263.5,
+    186.4
+   ],
+   "raw_text": "481920"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    314.1,
+    178.1,
+    337.0,
+    186.4
+   ],
+   "raw_text": "1.200"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    361.7,
+    178.1,
+    377.0,
+    186.4
+   ],
+   "raw_text": "119"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    434.0,
+    178.1,
+    462.0,
+    186.4
+   ],
+   "raw_text": "144,00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    178.1,
+    552.0,
+    186.4
+   ],
+   "raw_text": "227,52"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    192.1,
+    151.5,
+    200.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    192.1,
+    263.5,
+    200.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    321.7,
+    192.1,
+    337.0,
+    200.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/packages": {
+   "page": 1,
+   "bbox": [
+    366.8,
+    192.1,
+    377.0,
+    200.4
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    434.0,
+    192.1,
+    462.0,
+    200.4
+   ],
+   "raw_text": "180,00"
+  },
+  "line_items/1/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    192.1,
+    552.0,
+    200.4
+   ],
+   "raw_text": "200,40"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    206.1,
+    149.4,
+    214.4
+   ],
+   "raw_text": "Power supply units, 650 W"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    206.1,
+    263.5,
+    214.4
+   ],
+   "raw_text": "850440"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    326.8,
+    206.1,
+    337.0,
+    214.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/2/packages": {
+   "page": 1,
+   "bbox": [
+    371.9,
+    206.1,
+    377.0,
+    214.4
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.1,
+    206.1,
+    462.0,
+    214.4
+   ],
+   "raw_text": "80,00"
+  },
+  "line_items/2/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.1,
+    206.1,
+    552.0,
+    214.4
+   ],
+   "raw_text": "87,60"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    539.1,
+    226.2,
+    555.3,
+    235.0
+   ],
+   "raw_text": "131"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    525.5,
+    239.2,
+    555.3,
+    248.0
+   ],
+   "raw_text": "404,00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    525.5,
+    252.2,
+    555.3,
+    261.0
+   ],
+   "raw_text": "515,52"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    530.9,
+    265.2,
+    555.3,
+    274.0
+   ],
+   "raw_text": "2,450"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    110,
+    286.2,
+    172.2,
+    295.0
+   ],
+   "raw_text": "UTOU2637140"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0021-02-packing_list.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0021-02-packing_list__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

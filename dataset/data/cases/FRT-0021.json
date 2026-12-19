@@ -1,0 +1,385 @@
+{
+ "case_id": "FRT-0021",
+ "workflow": "export_shipment",
+ "case_date": "2026-07-16",
+ "split": "test",
+ "scenario": "package_count_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "package_count_mismatch",
+   "intent": "mismatch",
+   "concept": "total_packages",
+   "slot": "packing_list"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FRT-0021-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0021-01-commercial_invoice.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0021-01-commercial_invoice__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0021-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0021-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0021-02-packing_list.pdf",
+    "clean_scan": "data/documents/export_shipment/FRT-0021-02-packing_list__clean_scan.pdf"
+   },
+   "gold": "data/gold/FRT-0021-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0021-03-bill_of_lading",
+   "slot": "transport_document",
+   "expected_label": "bill_of_lading",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0021-03-bill_of_lading.pdf",
+    "clean_scan": "data/documents/export_shipment/FRT-0021-03-bill_of_lading__clean_scan.pdf"
+   },
+   "gold": "data/gold/FRT-0021-03-bill_of_lading.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Copperleaf Apparel GmbH"
+     },
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Copperleaf Apparel GmbH"
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Copperleaf Apparel GmbH"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Saffron Apparel PLC"
+     },
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Saffron Apparel PLC"
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Saffron Apparel PLC"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/9233"
+     },
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/9233"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "FRT-0021-02-packing_list"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 132
+     },
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 131
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "total_packages",
+      "value": 132
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 515.52
+     },
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 515.52
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 515.52
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 404.0
+     },
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 404.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Hamburg (DEHAM)"
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_loading",
+      "value": "Hamburg (DEHAM)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Felixstowe (GBFXT)"
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_discharge",
+      "value": "Felixstowe (GBFXT)"
+     }
+    ]
+   },
+   {
+    "concept": "containers",
+    "kind": "identifier_set",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0021-02-packing_list",
+      "slot": "packing_list",
+      "field": "container_numbers",
+      "value": [
+       "UTOU2637140"
+      ]
+     },
+     {
+      "document": "FRT-0021-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "container_numbers",
+      "value": [
+       "UTOU2637140"
+      ]
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "folding cartons, corrugated",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0021-01-commercial_invoice": 1200,
+         "FRT-0021-02-packing_list": 1200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0021-01-commercial_invoice": "481920",
+         "FRT-0021-02-packing_list": "481920"
+        }
+       }
+      }
+     },
+     {
+      "key": "brake pad sets for vehicles",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0021-01-commercial_invoice": 100,
+         "FRT-0021-02-packing_list": 100
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0021-01-commercial_invoice": "870899",
+         "FRT-0021-02-packing_list": "870899"
+        }
+       }
+      }
+     },
+     {
+      "key": "power supply units, 650 w",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0021-01-commercial_invoice": 50,
+         "FRT-0021-02-packing_list": 50
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0021-01-commercial_invoice": "850440",
+         "FRT-0021-02-packing_list": "850440"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

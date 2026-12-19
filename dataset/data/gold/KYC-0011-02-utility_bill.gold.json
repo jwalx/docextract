@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0011-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0011",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Meridian Power & Gas AG",
+  "account_number": "AC299589122",
+  "customer_name": "Priya Lee Okafor",
+  "service_address": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany",
+  "bill_date": "2026-07-20",
+  "billing_period_start": "2026-04-26",
+  "billing_period_end": "2026-07-17",
+  "due_date": "2026-08-10",
+  "currency": "EUR",
+  "amount_due": 378.5,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 341.45
+   },
+   {
+    "description": "Standing charge",
+    "amount": 19.03
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 18.02
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    191.9,
+    59.4
+   ],
+   "raw_text": "Meridian Power & Gas AG"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    507.1,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "AC299589122"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    516.5,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "20.07.2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    516.5,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "10.08.2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    105.0,
+    149.3
+   ],
+   "raw_text": "Priya Lee Okafor"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    104.9,
+    194.0
+   ],
+   "raw_text": "206 Old Mill Street Flat 6 Leipzig 10717 Germany"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    94.0,
+    209.8,
+    135.0,
+    219.2
+   ],
+   "raw_text": "26.04.2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    153.0,
+    209.8,
+    194.0,
+    219.2
+   ],
+   "raw_text": "17.07.2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    257.2,
+    129.7,
+    266.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    257.2,
+    552.0,
+    266.0
+   ],
+   "raw_text": "€341,45"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    272.1,
+    98.4,
+    280.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    272.1,
+    552.0,
+    280.9
+   ],
+   "raw_text": "€19,03"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    286.9,
+    78.0,
+    295.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    286.9,
+    552.0,
+    295.8
+   ],
+   "raw_text": "€18,02"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    511.0,
+    316.7,
+    547.3,
+    328.1
+   ],
+   "raw_text": "€378,50"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0011-02-utility_bill.pdf",
+  "low_res": "data/documents/kyc_onboarding/KYC-0011-02-utility_bill__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

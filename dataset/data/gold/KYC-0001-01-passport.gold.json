@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0001-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0001",
+ "slot": "identity",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "DD2298476",
+  "surname": "PETROV",
+  "given_names": "MATEO DEVI",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1980-10-07",
+  "sex": "X",
+  "place_of_birth": "Utopia City",
+  "date_of_issue": "2021-04-09",
+  "date_of_expiry": "2031-04-07",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOPETROV<<MATEO<DEVI<<<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "DD22984766UTO8010074<3104079<<<<<<<<<<<<<<04"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    241.7,
+    43.7
+   ],
+   "raw_text": "DD2298476"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    131.4,
+    61.2
+   ],
+   "raw_text": "PETROV"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    143.9,
+    78.7
+   ],
+   "raw_text": "MATEO DEVI"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    219.8,
+    96.2
+   ],
+   "raw_text": "X"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    146.4,
+    113.7
+   ],
+   "raw_text": "07-OCT-1980"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    253.8,
+    113.7
+   ],
+   "raw_text": "Utopia City"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    145.6,
+    131.2
+   ],
+   "raw_text": "09-APR-2021"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    145.6,
+    148.7
+   ],
+   "raw_text": "07-APR-2031"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOPETROV<<MATEO<DEVI<<<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "DD22984766UTO8010074<3104079<<<<<<<<<<<<<<04"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0001-01-passport.pdf",
+  "photo": "data/documents/kyc_onboarding/KYC-0001-01-passport__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 914,
+    "height": 695,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.769346,
+      0.134316,
+      75.227328
+     ],
+     [
+      0.208148,
+      2.545769,
+      61.145639
+     ],
+     [
+      0.00065,
+      0.000418,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

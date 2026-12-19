@@ -14,17 +14,27 @@ fn to_reply(r: Result<serde_json::Value, StageError>) -> JobReply {
 
 /// Runs one job on the engine.
 pub async fn run_job(state: &AppState, job: &Job) -> JobReply {
-    let ctx = StageCtx { request_id: job.id.clone(), cancel: job.cancel.clone(), deadline: None };
+    let ctx = StageCtx {
+        request_id: job.id.clone(),
+        cancel: job.cancel.clone(),
+        deadline: None,
+    };
     let e = &state.engine;
     let bytes = job.bytes.clone();
     let name = job.file_name.as_deref();
     let r = match &job.kind {
-        JobKind::Extract { request } => e.extract(bytes, name, request, &ctx).await.map(|x| serde_json::to_value(x).unwrap_or_default()),
+        JobKind::Extract { request } => e
+            .extract(bytes, name, request, &ctx)
+            .await
+            .map(|x| serde_json::to_value(x).unwrap_or_default()),
         JobKind::Classify { mode } => e
             .classify(bytes, name, mode.unwrap_or(e.cfg.mode), &ctx)
             .await
             .map(|(c, _, _)| serde_json::to_value(c).unwrap_or_default()),
-        JobKind::Process { mode } => e.process(bytes, name, *mode, &ctx).await.map(|x| serde_json::to_value(x).unwrap_or_default()),
+        JobKind::Process { mode } => e
+            .process(bytes, name, *mode, &ctx)
+            .await
+            .map(|x| serde_json::to_value(x).unwrap_or_default()),
     };
     to_reply(r)
 }
@@ -39,14 +49,18 @@ pub async fn worker_loop(state: Arc<AppState>, n: usize) {
             }
             continue;
         }
-        state.running.lock().insert(job.id.clone(), job.cancel.clone());
+        state
+            .running
+            .lock()
+            .insert(job.id.clone(), job.cancel.clone());
         let started = Instant::now();
         tracing::info!(worker = n, job = %job.id, kind = job.kind.name(), tenant = %job.tenant, "job started");
         let reply = run_job(&state, &job).await;
         let secs = started.elapsed().as_secs_f64();
         state.running.lock().remove(&job.id);
         let status = if reply.is_ok() { "ok" } else { "error" };
-        metrics::counter!("dx_jobs_total", "kind" => job.kind.name(), "status" => status).increment(1);
+        metrics::counter!("dx_jobs_total", "kind" => job.kind.name(), "status" => status)
+            .increment(1);
         metrics::histogram!("dx_job_seconds", "kind" => job.kind.name()).record(secs);
         tracing::info!(worker = n, job = %job.id, status, seconds = secs, "job finished");
         if job.persisted {
@@ -55,7 +69,11 @@ pub async fn worker_loop(state: Arc<AppState>, n: usize) {
                 Err((409, _, _)) => (JobStatus::Cancelled, None, Some("cancelled".to_string())),
                 Err((_, code, msg)) => (JobStatus::Failed, None, Some(format!("{code}: {msg}"))),
             };
-            if let Err(e) = state.store.finish(&job.id, st, res.as_ref(), err.as_deref()).await {
+            if let Err(e) = state
+                .store
+                .finish(&job.id, st, res.as_ref(), err.as_deref())
+                .await
+            {
                 tracing::error!(job = %job.id, "could not record result: {e}");
             }
         }
@@ -76,14 +94,22 @@ pub async fn store_poller(state: Arc<AppState>) {
         }
         match state.store.claim(&state.cfg.node_id).await {
             Ok(Some(rec)) => {
-                let hash = rec.request["file_hash"].as_str().unwrap_or_default().to_string();
+                let hash = rec.request["file_hash"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
                 let bytes = match state.store.blob(&hash).await {
-                    Ok(Some(b64)) => base64::engine::general_purpose::STANDARD.decode(b64).unwrap_or_default(),
+                    Ok(Some(b64)) => base64::engine::general_purpose::STANDARD
+                        .decode(b64)
+                        .unwrap_or_default(),
                     _ => Vec::new(),
                 };
                 let kind: Option<JobKind> = serde_json::from_value(rec.request["job"].clone()).ok();
                 let (Some(kind), false) = (kind, bytes.is_empty()) else {
-                    let _ = state.store.finish(&rec.id, JobStatus::Failed, None, Some("job input missing")).await;
+                    let _ = state
+                        .store
+                        .finish(&rec.id, JobStatus::Failed, None, Some("job input missing"))
+                        .await;
                     continue;
                 };
                 let pages = rec.request["pages"].as_u64().unwrap_or(1) as u32;
@@ -99,7 +125,10 @@ pub async fn store_poller(state: Arc<AppState>) {
                 };
                 if state.queue.push(&rec.tenant, job, pages).is_err() {
                     // Put it back for another node or a later turn.
-                    let _ = state.store.finish(&rec.id, JobStatus::Queued, None, None).await;
+                    let _ = state
+                        .store
+                        .finish(&rec.id, JobStatus::Queued, None, None)
+                        .await;
                 }
             }
             Ok(None) => {}
@@ -111,7 +140,9 @@ pub async fn store_poller(state: Arc<AppState>) {
 /// Re-queues jobs left running by a node that stopped.
 pub async fn janitor(state: Arc<AppState>) {
     loop {
-        let cutoff = (chrono::Utc::now() - chrono::Duration::seconds(state.engine.cfg.document_timeout_secs as i64 + 300)).to_rfc3339();
+        let cutoff = (chrono::Utc::now()
+            - chrono::Duration::seconds(state.engine.cfg.document_timeout_secs as i64 + 300))
+        .to_rfc3339();
         match state.store.requeue_stale(&cutoff, 3).await {
             Ok(n) if n > 0 => tracing::warn!(jobs = n, "re-queued stale jobs"),
             Err(e) => tracing::warn!("janitor failed: {e}"),

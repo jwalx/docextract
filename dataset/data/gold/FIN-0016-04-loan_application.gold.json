@@ -1,0 +1,221 @@
+{
+ "document_id": "FIN-0016-04-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0016",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "application_date": "2026-07-26",
+  "applicant_name": "Grace James Eze",
+  "date_of_birth": "1988-02-20",
+  "address": "157 Foundry Street, Sharjah PO Box 10343, United Arab Emirates",
+  "phone": "+971 4 299 5628",
+  "email": "grace.eze73@example.com",
+  "employer_name": "Lumen Retail Group LLC",
+  "job_title": "Accounts Assistant",
+  "employment_start_date": "2024-08-10",
+  "monthly_gross_income": 31816.67,
+  "loan_amount": 101200.0,
+  "loan_term_months": 24,
+  "loan_purpose": "Debt consolidation",
+  "bank_account_number": "GB30SPEC98347639949072",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.9,
+    129.2,
+    115.4
+   ],
+   "raw_text": "Grace James Eze"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.9,
+    399.3,
+    115.4
+   ],
+   "raw_text": "20/02/1988"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    136.9,
+    360.9,
+    149.4
+   ],
+   "raw_text": "157 Foundry Street, Sharjah PO Box 10343, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    170.9,
+    112.5,
+    183.4
+   ],
+   "raw_text": "+971 4 299 5628"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    170.9,
+    378.1,
+    183.4
+   ],
+   "raw_text": "grace.eze73@example.com"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    228.9,
+    157.9,
+    241.4
+   ],
+   "raw_text": "Lumen Retail Group LLC"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    228.9,
+    451.7,
+    241.4
+   ],
+   "raw_text": "Accounts Assistant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    262.9,
+    92.2,
+    275.4
+   ],
+   "raw_text": "10/08/2024"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    262.9,
+    287.2,
+    275.4
+   ],
+   "raw_text": "31,816.67"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.9,
+    88.0,
+    333.4
+   ],
+   "raw_text": "101,200.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    320.9,
+    235.3,
+    333.4
+   ],
+   "raw_text": "24"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    320.9,
+    446.3,
+    333.4
+   ],
+   "raw_text": "Debt consolidation"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    354.9,
+    162.6,
+    367.4
+   ],
+   "raw_text": "GB30SPEC98347639949072"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    354.9,
+    404.4,
+    367.4
+   ],
+   "raw_text": "26/07/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0016-04-loan_application.pdf",
+  "low_res": "data/documents/loan_application/FIN-0016-04-loan_application__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

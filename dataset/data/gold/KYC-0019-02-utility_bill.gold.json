@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0019-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0019",
+ "slot": "proof_of_address",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Riverstone Water FZE",
+  "account_number": "AC383307802",
+  "customer_name": "Goran Rose Underwood",
+  "service_address": "32 Sycamore Grove, Dubai PO Box 67436, United Arab Emirates",
+  "bill_date": "2026-03-30",
+  "billing_period_start": "2026-01-03",
+  "billing_period_end": "2026-03-27",
+  "due_date": "2026-04-20",
+  "currency": "AED",
+  "amount_due": 340.07,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 291.14
+   },
+   {
+    "description": "Standing charge",
+    "amount": 39.7
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -6.96
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 16.19
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    157.3,
+    82.9
+   ],
+   "raw_text": "Riverstone Water FZE"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    510.8,
+    82.0
+   ],
+   "raw_text": "AC383307802"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.0,
+    95.0
+   ],
+   "raw_text": "30/03/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.0,
+    108.0
+   ],
+   "raw_text": "20/04/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    138.2,
+    170.3
+   ],
+   "raw_text": "Goran Rose Underwood"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    114.6,
+    204.0
+   ],
+   "raw_text": "32 Sycamore Grove Dubai PO Box 67436 United Arab Emirates"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    98.0,
+    219.8,
+    139.0,
+    229.2
+   ],
+   "raw_text": "03/01/2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    157.0,
+    219.8,
+    198.0,
+    229.2
+   ],
+   "raw_text": "27/03/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.2,
+    130.8,
+    276.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    509.0,
+    267.2,
+    552.0,
+    276.0
+   ],
+   "raw_text": "AED 291.14"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.1,
+    98.0,
+    290.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    513.3,
+    282.1,
+    552.0,
+    290.9
+   ],
+   "raw_text": "AED 39.70"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.9,
+    136.7,
+    305.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    514.7,
+    296.9,
+    552.0,
+    305.8
+   ],
+   "raw_text": "AED -6.96"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    311.8,
+    82.2,
+    320.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    513.3,
+    311.8,
+    552.0,
+    320.7
+   ],
+   "raw_text": "AED 16.19"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    491.1,
+    341.6,
+    547.3,
+    353.0
+   ],
+   "raw_text": "AED 340.07"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0019-02-utility_bill.pdf",
+  "photo": "data/documents/kyc_onboarding/KYC-0019-02-utility_bill__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.179977,
+      0.244658,
+      119.024396
+     ],
+     [
+      0.072124,
+      2.590978,
+      88.557723
+     ],
+     [
+      -3e-05,
+      0.00022,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

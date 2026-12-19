@@ -1,0 +1,447 @@
+{
+ "document_id": "FRT-0011-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0011",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/9758",
+  "invoice_date": "2026-04-30",
+  "exporter_name": "Redwood Trading Pvt Ltd",
+  "exporter_address": "31 Foundry Street, Unit 6A, Coimbatore 308041, India",
+  "exporter_tax_id": "28IMJLO9107T1Z6",
+  "consignee_name": "Saffron Trading LLC",
+  "consignee_address": "197 Kingfisher Drive, Abu Dhabi PO Box 24573, United Arab Emirates",
+  "country_of_origin": "India",
+  "incoterm": "FCA",
+  "port_of_loading": "Frankfurt (FRA)",
+  "port_of_discharge": "Hong Kong (HKG)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Roasted coffee beans, 1 kg bag",
+    "hs_code": "090121",
+    "quantity": 500,
+    "unit": "PCS",
+    "unit_price": 12.21,
+    "amount": 6105.0
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 500,
+    "unit": "PCS",
+    "unit_price": 19.33,
+    "amount": 9665.0
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 100,
+    "unit": "PCS",
+    "unit_price": 5.08,
+    "amount": 508.0
+   }
+  ],
+  "total_amount": 16278.0,
+  "total_packages": 72,
+  "net_weight_kg": 1440.0,
+  "gross_weight_kg": 1598.4
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    162.1,
+    78.0
+   ],
+   "raw_text": "Redwood Trading Pvt Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    125.8,
+    120.0
+   ],
+   "raw_text": "31 Foundry Street Unit 6A Coimbatore 308041 India"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    122.5,
+    142.9,
+    130.3
+   ],
+   "raw_text": "28IMJLO9107T1Z6"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/9758"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.3,
+    77.7
+   ],
+   "raw_text": "30/04/2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    319.3,
+    116.7
+   ],
+   "raw_text": "FCA"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.7,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    136.2,
+    156.0
+   ],
+   "raw_text": "Saffron Trading LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    148.2,
+    187.5
+   ],
+   "raw_text": "197 Kingfisher Drive Abu Dhabi PO Box 24573 United Arab Emirates"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    362.9,
+    154.4
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    371.8,
+    177.7
+   ],
+   "raw_text": "Hong Kong (HKG)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    321.3,
+    201.1
+   ],
+   "raw_text": "India"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    165.7,
+    241.4
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "090121"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "12.21"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "6,105.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    147.5,
+    255.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    259.5,
+    255.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    352.5,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "19.33"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "9,665.00"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    125.2,
+    269.4
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    259.5,
+    269.4
+   ],
+   "raw_text": "690912"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    352.5,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "5.08"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "508.00"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    492.0,
+    278.0,
+    555.3,
+    288.4
+   ],
+   "raw_text": "$16,278.00"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    301.2,
+    141.8,
+    310.0
+   ],
+   "raw_text": "72"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    314.2,
+    168.9,
+    323.0
+   ],
+   "raw_text": "1,440.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    327.2,
+    168.9,
+    336.0
+   ],
+   "raw_text": "1,598.40"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0011-01-commercial_invoice.pdf",
+  "fax": "data/documents/export_shipment/FRT-0011-01-commercial_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1700,
+    "height": 2371,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777263,
+      -0.053454,
+      45.658528
+     ],
+     [
+      0.053454,
+      2.777263,
+      0.302107
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

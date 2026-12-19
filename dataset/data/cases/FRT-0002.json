@@ -1,0 +1,334 @@
+{
+ "case_id": "FRT-0002",
+ "workflow": "export_shipment",
+ "case_date": "2026-03-18",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "FRT-0002-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0002-01-commercial_invoice.pdf",
+    "skew": "data/documents/export_shipment/FRT-0002-01-commercial_invoice__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0002-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0002-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0002-02-packing_list.pdf",
+    "skew": "data/documents/export_shipment/FRT-0002-02-packing_list__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0002-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0002-03-bill_of_lading",
+   "slot": "transport_document",
+   "expected_label": "bill_of_lading",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0002-03-bill_of_lading.pdf",
+    "clean_scan": "data/documents/export_shipment/FRT-0002-03-bill_of_lading__clean_scan.pdf"
+   },
+   "gold": "data/gold/FRT-0002-03-bill_of_lading.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Harborview Exports LLC"
+     },
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Harborview Exports LLC"
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Harborview Exports LLC"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Bluecrest Imports Pte Ltd"
+     },
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Bluecrest Imports Pte Ltd"
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Bluecrest Imports Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/4738"
+     },
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/4738"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 12
+     },
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 12
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "total_packages",
+      "value": 12
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 59.04
+     },
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 59.04
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 59.04
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 48.0
+     },
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 48.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Jebel Ali (AEJEA)"
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_loading",
+      "value": "Jebel Ali (AEJEA)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Singapore (SGSIN)"
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_discharge",
+      "value": "Singapore (SGSIN)"
+     }
+    ]
+   },
+   {
+    "concept": "containers",
+    "kind": "identifier_set",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0002-02-packing_list",
+      "slot": "packing_list",
+      "field": "container_numbers",
+      "value": [
+       "SPCU4681721"
+      ]
+     },
+     {
+      "document": "FRT-0002-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "container_numbers",
+      "value": [
+       "SPCU4681721"
+      ]
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "cotton t-shirts, knitted",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0002-01-commercial_invoice": 240,
+         "FRT-0002-02-packing_list": 240
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0002-01-commercial_invoice": "610910",
+         "FRT-0002-02-packing_list": "610910"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

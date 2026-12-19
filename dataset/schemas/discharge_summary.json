@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/discharge_summary.json",
+  "title": "Discharge summary",
+  "type": "object",
+  "properties": {
+    "hospital_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hospital"
+    },
+    "patient_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Patient"
+    },
+    "patient_date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DOB (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "medical_record_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "MRN"
+    },
+    "admission_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Admitted (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "discharge_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Discharged (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "attending_physician": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consultant / attending"
+    },
+    "primary_diagnosis_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ICD-10 code"
+    },
+    "primary_diagnosis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary diagnosis text"
+    },
+    "secondary_diagnosis_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other ICD-10 codes"
+    },
+    "procedures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Procedures performed"
+    },
+    "discharge_medications": {
+      "type": "array",
+      "description": "Medicines on discharge",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Drug"
+          },
+          "strength": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Strength / form"
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Directions"
+          }
+        },
+        "required": [
+          "name",
+          "strength",
+          "instructions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "follow_up": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Follow-up instructions"
+    }
+  },
+  "required": [
+    "hospital_name",
+    "patient_name",
+    "patient_date_of_birth",
+    "medical_record_number",
+    "admission_date",
+    "discharge_date",
+    "attending_physician",
+    "primary_diagnosis_code",
+    "primary_diagnosis",
+    "secondary_diagnosis_codes",
+    "procedures",
+    "discharge_medications",
+    "follow_up"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0020-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0020",
+ "slot": "insurance_card",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Utopia Mutual Health",
+  "member_name": "Dalia Maria Mensah",
+  "member_id": "MCI45365876",
+  "group_number": "GRP-5287",
+  "plan_name": "Premier Health",
+  "date_of_birth": "1985-07-28",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    112.4,
+    21.0
+   ],
+   "raw_text": "Utopia Mutual Health"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    142.0,
+    45.7
+   ],
+   "raw_text": "Dalia Maria Mensah"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    117.2,
+    59.7
+   ],
+   "raw_text": "MCI45365876"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-5287"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    116.1,
+    87.7
+   ],
+   "raw_text": "Premier Health"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.8,
+    101.7
+   ],
+   "raw_text": "1985-07-28"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.8,
+    115.7
+   ],
+   "raw_text": "2026-01-01"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0020-01-insurance_card.pdf",
+  "low_res": "data/documents/medical_claim/MED-0020-01-insurance_card__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 324,
+    "height": 204,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

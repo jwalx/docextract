@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/loan_application.json",
+  "title": "Personal loan application form",
+  "type": "object",
+  "properties": {
+    "application_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of application (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "applicant_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Applicant"
+    },
+    "date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DOB (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Home address"
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Phone"
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Email"
+    },
+    "employer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer"
+    },
+    "job_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Job title"
+    },
+    "employment_start_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employed since (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "monthly_gross_income": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Monthly gross income"
+    },
+    "loan_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Loan amount requested"
+    },
+    "loan_term_months": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Term in months"
+    },
+    "loan_purpose": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Purpose"
+    },
+    "bank_account_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Account number / IBAN for payout"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    }
+  },
+  "required": [
+    "application_date",
+    "applicant_name",
+    "date_of_birth",
+    "address",
+    "phone",
+    "email",
+    "employer_name",
+    "job_title",
+    "employment_start_date",
+    "monthly_gross_income",
+    "loan_amount",
+    "loan_term_months",
+    "loan_purpose",
+    "bank_account_number",
+    "currency"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0006-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0006",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Bluecrest Consulting AG",
+  "employer_address": "56 Old Mill Street, Flat 20, Freiburg 84400, Germany",
+  "letter_date": "2026-09-23",
+  "employee_name": "Callum Maria Zielinski",
+  "job_title": "Nurse Practitioner",
+  "employment_start_date": "2020-08-01",
+  "employment_type": "fixed-term",
+  "annual_salary": 43700.0,
+  "currency": "EUR",
+  "signatory_name": "Dalia Maria Jovanović",
+  "signatory_title": "Payroll Officer"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    200.0,
+    59.6
+   ],
+   "raw_text": "Bluecrest Consulting AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    105.7,
+    107.2
+   ],
+   "raw_text": "56 Old Mill Street Flat 20 Freiburg 84400 Germany"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    92.5,
+    148.5
+   ],
+   "raw_text": "23 Sep 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    242.4,
+    202.5
+   ],
+   "raw_text": "Callum Maria Zielinski"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    464.0,
+    191.6,
+    540.7,
+    202.5
+   ],
+   "raw_text": "Nurse Practitioner"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    206.5,
+    116.4,
+    217.4
+   ],
+   "raw_text": "1 Aug 2020."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    202.7,
+    206.5,
+    247.0,
+    217.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    408.0,
+    206.5,
+    457.9,
+    217.4
+   ],
+   "raw_text": "€43.700,00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    142.1,
+    364.2
+   ],
+   "raw_text": "Dalia Maria Jovanović"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    103.3,
+    378.2
+   ],
+   "raw_text": "Payroll Officer"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0006-04-employment_letter.pdf",
+  "photo": "data/documents/loan_application/FIN-0006-04-employment_letter__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.43439,
+      0.103102,
+      157.943498
+     ],
+     [
+      0.457671,
+      2.483976,
+      84.993772
+     ],
+     [
+      0.000153,
+      0.000143,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

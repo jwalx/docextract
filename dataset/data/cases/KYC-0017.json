@@ -1,0 +1,131 @@
+{
+ "case_id": "KYC-0017",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-08-13",
+ "split": "test",
+ "scenario": "missing_field",
+ "scenario_notes": [
+  {
+   "kind": "missing_field",
+   "intent": "missing",
+   "concept": "address",
+   "slot": "bank_statement"
+  }
+ ],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "KYC-0017-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0017-01-passport.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0017-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0017-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0017-02-utility_bill.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0017-02-utility_bill__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0017-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0017-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0017-03-bank_statement.pdf",
+    "fax": "data/documents/kyc_onboarding/KYC-0017-03-bank_statement__fax.tif"
+   },
+   "gold": "data/gold/KYC-0017-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0017-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "YARA MARIA AGARWAL"
+     },
+     {
+      "document": "KYC-0017-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Yara Maria Agarwal"
+     },
+     {
+      "document": "KYC-0017-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Yara Maria Agarwal"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "missing",
+    "severity": "low",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "KYC-0017-03-bank_statement"
+    ],
+    "values": [
+     {
+      "document": "KYC-0017-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "24 Copperfield Place, Abu Dhabi PO Box 26757, United Arab Emirates"
+     },
+     {
+      "document": "KYC-0017-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

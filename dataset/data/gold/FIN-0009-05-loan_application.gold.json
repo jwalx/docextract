@@ -1,0 +1,210 @@
+{
+ "document_id": "FIN-0009-05-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0009",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-03-13",
+  "applicant_name": "Hana Jean Hosseini",
+  "date_of_birth": "1982-12-19",
+  "address": "52 Granary Row, Mainz 64956, Germany",
+  "phone": "+49 30 2623 0316",
+  "email": "hana.hosseini42@example.org",
+  "employer_name": null,
+  "job_title": "Project Coordinator",
+  "employment_start_date": "2018-11-21",
+  "monthly_gross_income": 6233.33,
+  "loan_amount": 33400.0,
+  "loan_term_months": 12,
+  "loan_purpose": "Car purchase",
+  "bank_account_number": "GB14SPEC44040018632296",
+  "currency": "EUR"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    114.1,
+    111.7
+   ],
+   "raw_text": "Hana Jean Hosseini"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    394.2,
+    111.7
+   ],
+   "raw_text": "19.12.1982"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    192.0,
+    141.7
+   ],
+   "raw_text": "52 Granary Row, Mainz 64956, Germany"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    109.3,
+    171.7
+   ],
+   "raw_text": "+49 30 2623 0316"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    363.0,
+    171.7
+   ],
+   "raw_text": "hana.hosseini42@example.org"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    425.3,
+    225.7
+   ],
+   "raw_text": "Project Coordinator"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    85.0,
+    255.7
+   ],
+   "raw_text": "21.11.2018"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    282.0,
+    255.7
+   ],
+   "raw_text": "6.233,33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    80.4,
+    309.7
+   ],
+   "raw_text": "33.400,00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.5,
+    309.7
+   ],
+   "raw_text": "12"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    400.9,
+    309.7
+   ],
+   "raw_text": "Car purchase"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB14SPEC44040018632296"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    394.2,
+    339.7
+   ],
+   "raw_text": "13.03.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0009-05-loan_application.pdf",
+  "noisy": "data/documents/loan_application/FIN-0009-05-loan_application__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777712,
+      -0.019056,
+      17.042352
+     ],
+     [
+      0.019056,
+      2.777712,
+      0.354213
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

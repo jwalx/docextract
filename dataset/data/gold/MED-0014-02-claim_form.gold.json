@@ -1,0 +1,560 @@
+{
+ "document_id": "MED-0014-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0014",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Hana Ali Moreau",
+  "patient_date_of_birth": "1961-10-31",
+  "patient_address": "142 Quarry Hill, Sharjah PO Box 25235, United Arab Emirates",
+  "member_id": "MCI80169335",
+  "group_number": null,
+  "insured_name": "Hana Ali Moreau",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-247209",
+  "admission_date": "2026-09-29",
+  "discharge_date": "2026-10-05",
+  "diagnosis_codes": [
+   "I10",
+   "J18.9",
+   "A09"
+  ],
+  "services": [
+   {
+    "service_date": "2026-09-30",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 214.83
+   },
+   {
+    "service_date": "2026-10-01",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "charge": 86.61
+   },
+   {
+    "service_date": "2026-10-03",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 191.83
+   },
+   {
+    "service_date": "2026-10-03",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 148.51
+   },
+   {
+    "service_date": "2026-10-03",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 51.82
+   },
+   {
+    "service_date": "2026-10-04",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 565.76
+   },
+   {
+    "service_date": "2026-10-04",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 56.13
+   }
+  ],
+  "total_charges": 1315.49,
+  "currency": "AED",
+  "signature_date": "2026-10-19"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    123.3,
+    109.4
+   ],
+   "raw_text": "Hana Ali Moreau"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    344.9,
+    109.4
+   ],
+   "raw_text": "1961-10-31"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    486.3,
+    109.4
+   ],
+   "raw_text": "MCI80169335"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    341.0,
+    143.4
+   ],
+   "raw_text": "142 Quarry Hill, Sharjah PO Box 25235, United Arab Emirates"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    123.3,
+    177.4
+   ],
+   "raw_text": "Hana Ali Moreau"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    131.5,
+    225.4
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    355.3,
+    225.4
+   ],
+   "raw_text": "PRV-247209"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    93.8,
+    259.4
+   ],
+   "raw_text": "2026-09-29"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    225.3,
+    259.4
+   ],
+   "raw_text": "2026-10-05"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    313.5,
+    259.4
+   ],
+   "raw_text": "I10"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    327.5,
+    246.9,
+    347.7,
+    259.4
+   ],
+   "raw_text": "J18.9"
+  },
+  "diagnosis_codes/2": {
+   "page": 1,
+   "bbox": [
+    361.7,
+    246.9,
+    377.9,
+    259.4
+   ],
+   "raw_text": "A09"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    94.3,
+    312.9
+   ],
+   "raw_text": "2026-09-30"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    167.9,
+    312.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    301.1,
+    312.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    524.4,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "214.83"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    93.4,
+    332.9
+   ],
+   "raw_text": "2026-10-01"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    169.7,
+    332.9
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    359.0,
+    332.9
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "86.61"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    94.5,
+    352.9
+   ],
+   "raw_text": "2026-10-03"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    171.4,
+    352.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    305.4,
+    352.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    527.9,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "191.83"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    94.5,
+    372.9
+   ],
+   "raw_text": "2026-10-03"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    167.3,
+    372.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    305.0,
+    372.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    524.6,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "148.51"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    380.4,
+    94.5,
+    392.9
+   ],
+   "raw_text": "2026-10-03"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    380.4,
+    172.5,
+    392.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    380.4,
+    354.7,
+    392.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    527.4,
+    380.4,
+    551.0,
+    392.9
+   ],
+   "raw_text": "51.82"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    400.4,
+    94.5,
+    412.9
+   ],
+   "raw_text": "2026-10-04"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    400.4,
+    168.3,
+    412.9
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    400.4,
+    285.8,
+    412.9
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    519.3,
+    400.4,
+    551.0,
+    412.9
+   ],
+   "raw_text": "565.76"
+  },
+  "services/6/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    420.4,
+    94.5,
+    432.9
+   ],
+   "raw_text": "2026-10-04"
+  },
+  "services/6/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    420.4,
+    168.6,
+    432.9
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/6/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    420.4,
+    301.4,
+    432.9
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/6/charge": {
+   "page": 1,
+   "bbox": [
+    527.6,
+    420.4,
+    551.0,
+    432.9
+   ],
+   "raw_text": "56.13"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    462.9,
+    411.8,
+    475.4
+   ],
+   "raw_text": "1,315.49"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    462.9,
+    91.8,
+    475.4
+   ],
+   "raw_text": "2026-10-19"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0014-02-claim_form.pdf",
+  "skew": "data/documents/medical_claim/MED-0014-02-claim_form__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1780,
+    "height": 2427,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77362,
+      -0.151927,
+      128.202207
+     ],
+     [
+      0.151927,
+      2.77362,
+      0.518808
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

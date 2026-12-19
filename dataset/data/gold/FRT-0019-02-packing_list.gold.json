@@ -1,0 +1,370 @@
+{
+ "document_id": "FRT-0019-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0019",
+ "slot": "packing_list",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-42940",
+  "date": "2026-10-31",
+  "invoice_reference": "EXP/2026/3920",
+  "exporter_name": "Kestrel Foods Ltd",
+  "consignee_name": "Pinecone Electronics FZE",
+  "line_items": [
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 240,
+    "packages": 10,
+    "net_weight_kg": 432.0,
+    "gross_weight_kg": 472.56
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 240,
+    "packages": 12,
+    "net_weight_kg": 72.0,
+    "gross_weight_kg": 84.96
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 120,
+    "packages": 2,
+    "net_weight_kg": 3840.0,
+    "gross_weight_kg": 4148.4
+   }
+  ],
+  "total_packages": 24,
+  "total_net_weight_kg": 4344.0,
+  "total_gross_weight_kg": 4705.92,
+  "total_volume_cbm": 15.529,
+  "container_numbers": []
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    476.9,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Kestrel Foods Ltd"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    76.1,
+    107.3
+   ],
+   "raw_text": "PL-42940"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    261.7,
+    107.3
+   ],
+   "raw_text": "31/10/2026"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    451.6,
+    107.3
+   ],
+   "raw_text": "EXP/2026/3920"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    125.2,
+    185.2,
+    134.0
+   ],
+   "raw_text": "Pinecone Electronics FZE"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.1,
+    129.4,
+    175.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    167.1,
+    257.3,
+    175.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    167.1,
+    337.0,
+    175.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    167.1,
+    377.0,
+    175.4
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    167.1,
+    462.0,
+    175.4
+   ],
+   "raw_text": "432.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    167.1,
+    552.0,
+    175.4
+   ],
+   "raw_text": "472.56"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    181.1,
+    113.5,
+    189.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    181.1,
+    257.3,
+    189.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    181.1,
+    337.0,
+    189.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/1/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    181.1,
+    377.0,
+    189.4
+   ],
+   "raw_text": "12"
+  },
+  "line_items/1/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    443.8,
+    181.1,
+    462.0,
+    189.4
+   ],
+   "raw_text": "72.00"
+  },
+  "line_items/1/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    533.8,
+    181.1,
+    552.0,
+    189.4
+   ],
+   "raw_text": "84.96"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    195.1,
+    110.9,
+    203.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    195.1,
+    257.3,
+    203.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    195.1,
+    337.0,
+    203.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/2/packages": {
+   "page": 1,
+   "bbox": [
+    372.9,
+    195.1,
+    377.0,
+    203.4
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    433.7,
+    195.1,
+    462.0,
+    203.4
+   ],
+   "raw_text": "3,840.00"
+  },
+  "line_items/2/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    195.1,
+    552.0,
+    203.4
+   ],
+   "raw_text": "4,148.40"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    546.7,
+    215.2,
+    555.3,
+    224.0
+   ],
+   "raw_text": "24"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    525.2,
+    228.2,
+    555.3,
+    237.0
+   ],
+   "raw_text": "4,344.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    525.2,
+    241.2,
+    555.3,
+    250.0
+   ],
+   "raw_text": "4,705.92"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    531.6,
+    254.2,
+    555.3,
+    263.0
+   ],
+   "raw_text": "15.529"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0019-02-packing_list.pdf",
+  "fax": "data/documents/export_shipment/FRT-0019-02-packing_list__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1674,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777686,
+      -0.02257,
+      19.529798
+     ],
+     [
+      0.02257,
+      2.777686,
+      0.319011
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

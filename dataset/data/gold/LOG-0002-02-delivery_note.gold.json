@@ -1,0 +1,622 @@
+{
+ "document_id": "LOG-0002-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0002",
+ "slot": "delivery",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN521490",
+  "delivery_date": "2026-10-27",
+  "po_reference": "PO-2026-9572",
+  "supplier_name": "Vantage Components Limited",
+  "recipient_name": "Bluecrest Construction PLC",
+  "delivery_address": "6 Thistle Gardens, Flat 33, Leeds XY2 8YH, United Kingdom",
+  "carrier": "Ashgrove Shipping PLC",
+  "line_items": [
+   {
+    "item_code": "SKU-64585",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-69366",
+    "description": "Hi-vis vest, size L",
+    "quantity_ordered": 20,
+    "quantity_delivered": 20,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-84353",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_ordered": 40,
+    "quantity_delivered": 40,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-24133",
+    "description": "LED panel light 600x600",
+    "quantity_ordered": 40,
+    "quantity_delivered": 40,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-85463",
+    "description": "Safety helmet, white",
+    "quantity_ordered": 40,
+    "quantity_delivered": 40,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-12695",
+    "description": "Label rolls 100x150 mm",
+    "quantity_ordered": 5,
+    "quantity_delivered": 5,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-87726",
+    "description": "Printer toner, black",
+    "quantity_ordered": 5,
+    "quantity_delivered": 5,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-27560",
+    "description": "Extension lead, 4-way",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "each"
+   }
+  ],
+  "total_packages": 16,
+  "received_by": "Vera Lee Novak"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    212.0,
+    59.4
+   ],
+   "raw_text": "Vantage Components Limited"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    518.7,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "DN521490"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "27/10/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    505.6,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PO-2026-9572"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    145.8,
+    149.3
+   ],
+   "raw_text": "Bluecrest Construction PLC"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    99.9,
+    194.0
+   ],
+   "raw_text": "6 Thistle Gardens Flat 33 Leeds XY2 8YH United Kingdom"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    172.2,
+    450.2,
+    181.0
+   ],
+   "raw_text": "Ashgrove Shipping PLC"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    235.2,
+    80.9,
+    244.0
+   ],
+   "raw_text": "SKU-64585"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    235.2,
+    214.5,
+    244.0
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    235.2,
+    412.0,
+    244.0
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    235.2,
+    482.0,
+    244.0
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    235.2,
+    500.5,
+    244.0
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    250.1,
+    80.9,
+    258.9
+   ],
+   "raw_text": "SKU-69366"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    250.1,
+    170.5,
+    258.9
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    250.1,
+    412.0,
+    258.9
+   ],
+   "raw_text": "20"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    250.1,
+    482.0,
+    258.9
+   ],
+   "raw_text": "20"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    250.1,
+    504.4,
+    258.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    264.9,
+    80.9,
+    273.8
+   ],
+   "raw_text": "SKU-84353"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    264.9,
+    254.9,
+    273.8
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    264.9,
+    412.0,
+    273.8
+   ],
+   "raw_text": "40"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    264.9,
+    482.0,
+    273.8
+   ],
+   "raw_text": "40"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    264.9,
+    500.6,
+    273.8
+   ],
+   "raw_text": "box"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    279.8,
+    80.9,
+    288.7
+   ],
+   "raw_text": "SKU-24133"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    279.8,
+    195.6,
+    288.7
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    279.8,
+    412.0,
+    288.7
+   ],
+   "raw_text": "40"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    279.8,
+    482.0,
+    288.7
+   ],
+   "raw_text": "40"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    279.8,
+    504.4,
+    288.7
+   ],
+   "raw_text": "each"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    294.7,
+    80.9,
+    303.5
+   ],
+   "raw_text": "SKU-85463"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    294.7,
+    184.5,
+    303.5
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/4/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    294.7,
+    412.0,
+    303.5
+   ],
+   "raw_text": "40"
+  },
+  "line_items/4/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    294.7,
+    482.0,
+    303.5
+   ],
+   "raw_text": "40"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    294.7,
+    504.4,
+    303.5
+   ],
+   "raw_text": "each"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    309.6,
+    80.9,
+    318.4
+   ],
+   "raw_text": "SKU-12695"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    309.6,
+    194.8,
+    318.4
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/5/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    407.7,
+    309.6,
+    412.0,
+    318.4
+   ],
+   "raw_text": "5"
+  },
+  "line_items/5/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    477.7,
+    309.6,
+    482.0,
+    318.4
+   ],
+   "raw_text": "5"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    309.6,
+    499.3,
+    318.4
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    324.4,
+    80.9,
+    333.3
+   ],
+   "raw_text": "SKU-87726"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    324.4,
+    179.7,
+    333.3
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/6/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    407.7,
+    324.4,
+    412.0,
+    333.3
+   ],
+   "raw_text": "5"
+  },
+  "line_items/6/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    477.7,
+    324.4,
+    482.0,
+    333.3
+   ],
+   "raw_text": "5"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    324.4,
+    504.4,
+    333.3
+   ],
+   "raw_text": "each"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    339.3,
+    80.9,
+    348.2
+   ],
+   "raw_text": "SKU-27560"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    339.3,
+    188.2,
+    348.2
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/7/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    399.1,
+    339.3,
+    412.0,
+    348.2
+   ],
+   "raw_text": "100"
+  },
+  "line_items/7/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    469.1,
+    339.3,
+    482.0,
+    348.2
+   ],
+   "raw_text": "100"
+  },
+  "line_items/7/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    339.3,
+    504.4,
+    348.2
+   ],
+   "raw_text": "each"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    361.7,
+    134.1,
+    371.0
+   ],
+   "raw_text": "16"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    399.7,
+    252.9,
+    409.0
+   ],
+   "raw_text": "Vera Lee Novak"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0002-02-delivery_note.pdf",
+  "skew": "data/documents/supplier_payment/LOG-0002-02-delivery_note__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1888,
+    "height": 2499,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.76283,
+      0.287782,
+      0.288022
+     ],
+     [
+      -0.287782,
+      2.76283,
+      171.971832
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

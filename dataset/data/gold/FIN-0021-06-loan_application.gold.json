@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0021-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0021",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-08-29",
+  "applicant_name": "Emeka Kumar Lindqvist",
+  "date_of_birth": "1993-05-28",
+  "address": "236 Willow Terrace, Dubai PO Box 8341, United Arab Emirates",
+  "phone": "+971 4 608 7656",
+  "email": "emeka.lindqvist63@example.org",
+  "employer_name": "Starling Retail Group LLC",
+  "job_title": "Accounts Assistant",
+  "employment_start_date": "2024-12-11",
+  "monthly_gross_income": 19933.33,
+  "loan_amount": 174800.0,
+  "loan_term_months": 12,
+  "loan_purpose": "Home improvements",
+  "bank_account_number": "GB36SPEC82649724372758",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    129.3,
+    111.7
+   ],
+   "raw_text": "Emeka Kumar Lindqvist"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    400.7,
+    111.7
+   ],
+   "raw_text": "28 May 1993"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    271.7,
+    141.7
+   ],
+   "raw_text": "236 Willow Terrace, Dubai PO Box 8341, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    104.8,
+    171.7
+   ],
+   "raw_text": "+971 4 608 7656"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    370.6,
+    171.7
+   ],
+   "raw_text": "emeka.lindqvist63@example.org"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    134.0,
+    225.7
+   ],
+   "raw_text": "Starling Retail Group LLC"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    421.7,
+    225.7
+   ],
+   "raw_text": "Accounts Assistant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    89.3,
+    255.7
+   ],
+   "raw_text": "11 Dec 2024"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    286.6,
+    255.7
+   ],
+   "raw_text": "19,933.33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    85.0,
+    309.7
+   ],
+   "raw_text": "174,800.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.5,
+    309.7
+   ],
+   "raw_text": "12"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    430.6,
+    309.7
+   ],
+   "raw_text": "Home improvements"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB36SPEC82649724372758"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    398.8,
+    339.7
+   ],
+   "raw_text": "29 Aug 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0021-06-loan_application.pdf",
+  "noisy": "data/documents/loan_application/FIN-0021-06-loan_application__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1658,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777776,
+      0.003191,
+      0.657213
+     ],
+     [
+      -0.003191,
+      2.777776,
+      1.950695
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

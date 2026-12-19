@@ -1,0 +1,249 @@
+{
+ "document_id": "MED-0018-04-discharge_summary",
+ "doc_type": "discharge_summary",
+ "label": "discharge_summary",
+ "workflow": "medical_claim",
+ "case_id": "MED-0018",
+ "slot": "discharge_summary",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "hospital_name": "Northgate Community Hospital",
+  "patient_name": "Samir Paul Kapoor",
+  "patient_date_of_birth": "1992-05-04",
+  "medical_record_number": "MRN4712455",
+  "admission_date": "2026-05-03",
+  "discharge_date": "2026-05-05",
+  "attending_physician": "Dr Daniela Okoye",
+  "primary_diagnosis_code": "J45.909",
+  "primary_diagnosis": "Unspecified asthma, uncomplicated",
+  "secondary_diagnosis_codes": [
+   "A09"
+  ],
+  "procedures": [
+   "Chest X-ray, two views",
+   "CT scan, abdomen"
+  ],
+  "discharge_medications": [
+   {
+    "name": "Amlodipine",
+    "strength": "5 mg tablet",
+    "instructions": "1 tablet once daily"
+   }
+  ],
+  "follow_up": "Outpatient clinic review in 2 weeks; repeat bloods before visit."
+ },
+ "schema": "schemas/discharge_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "discharge_summary"
+  }
+ ],
+ "fields": {
+  "hospital_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    40.8,
+    285.3,
+    55.4
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    74.8,
+    192.9,
+    84.2
+   ],
+   "raw_text": "Samir Paul Kapoor"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    370,
+    74.8,
+    423.0,
+    84.2
+   ],
+   "raw_text": "4 May 1992"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    89.8,
+    170.8,
+    99.2
+   ],
+   "raw_text": "MRN4712455"
+  },
+  "attending_physician": {
+   "page": 1,
+   "bbox": [
+    370,
+    89.8,
+    449.2,
+    99.2
+   ],
+   "raw_text": "Dr Daniela Okoye"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    110,
+    104.8,
+    163.0,
+    114.2
+   ],
+   "raw_text": "3 May 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    104.8,
+    423.0,
+    114.2
+   ],
+   "raw_text": "5 May 2026"
+  },
+  "primary_diagnosis": {
+   "page": 1,
+   "bbox": [
+    83.1,
+    149.4,
+    253.6,
+    159.3
+   ],
+   "raw_text": "Unspecified asthma, uncomplicated"
+  },
+  "primary_diagnosis_code": {
+   "page": 1,
+   "bbox": [
+    263.3,
+    149.4,
+    299.3,
+    159.3
+   ],
+   "raw_text": "J45.909"
+  },
+  "secondary_diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    96.5,
+    162.9,
+    115.1,
+    172.8
+   ],
+   "raw_text": "A09"
+  },
+  "procedures/0": {
+   "page": 1,
+   "bbox": [
+    58.4,
+    197.4,
+    167.1,
+    207.3
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "procedures/1": {
+   "page": 1,
+   "bbox": [
+    58.4,
+    210.9,
+    146.8,
+    220.8
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "discharge_medications/0/name": {
+   "page": 1,
+   "bbox": [
+    43,
+    331.6,
+    88.0,
+    339.9
+   ],
+   "raw_text": "Amlodipine"
+  },
+  "discharge_medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    153,
+    331.6,
+    199.4,
+    339.9
+   ],
+   "raw_text": "5 mg tablet"
+  },
+  "discharge_medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    273,
+    331.6,
+    347.6,
+    339.9
+   ],
+   "raw_text": "1 tablet once daily"
+  },
+  "follow_up": {
+   "page": 1,
+   "bbox": [
+    40,
+    363.8,
+    337.9,
+    373.7
+   ],
+   "raw_text": "Outpatient clinic review in 2 weeks; repeat bloods before visit."
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0018-04-discharge_summary.pdf",
+  "low_res": "data/documents/medical_claim/MED-0018-04-discharge_summary__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

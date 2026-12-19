@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0002-04-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0002",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-05-12",
+  "applicant_name": "Nikhil Devi Xu",
+  "date_of_birth": "1991-09-01",
+  "address": "105 Lighthouse Close, Unit 14C, Sharjah PO Box 43313, United Arab Emirates",
+  "phone": "+971 4 727 5875",
+  "email": "nikhil.xu46@example.net",
+  "employer_name": "Redwood Construction LLC",
+  "job_title": "Store Manager",
+  "employment_start_date": "2025-01-14",
+  "monthly_gross_income": 32583.33,
+  "loan_amount": 27600.0,
+  "loan_term_months": 36,
+  "loan_purpose": "Car purchase",
+  "bank_account_number": "GB46SPEC44065272467842",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    94.4,
+    111.7
+   ],
+   "raw_text": "Nikhil Devi Xu"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    393.4,
+    111.7
+   ],
+   "raw_text": "1 Sep 1991"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    324.7,
+    141.7
+   ],
+   "raw_text": "105 Lighthouse Close, Unit 14C, Sharjah PO Box 43313, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    104.8,
+    171.7
+   ],
+   "raw_text": "+971 4 727 5875"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    343.6,
+    171.7
+   ],
+   "raw_text": "nikhil.xu46@example.net"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    142.2,
+    225.7
+   ],
+   "raw_text": "Redwood Construction LLC"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    407.6,
+    225.7
+   ],
+   "raw_text": "Store Manager"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    87.3,
+    255.7
+   ],
+   "raw_text": "14 Jan 2025"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    286.6,
+    255.7
+   ],
+   "raw_text": "32,583.33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    80.4,
+    309.7
+   ],
+   "raw_text": "27,600.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.5,
+    309.7
+   ],
+   "raw_text": "36"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    400.9,
+    309.7
+   ],
+   "raw_text": "Car purchase"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB46SPEC44065272467842"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    400.7,
+    339.7
+   ],
+   "raw_text": "12 May 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0002-04-loan_application.pdf",
+  "skew": "data/documents/loan_application/FIN-0002-04-loan_application__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1824,
+    "height": 2457,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.770104,
+      -0.206333,
+      174.155101
+     ],
+     [
+      0.206333,
+      2.770104,
+      0.801277
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

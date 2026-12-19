@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0025-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0025",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Ironbark Hospitality Private Limited",
+  "employer_address": "200 Quarry Hill, Coimbatore 538878, India",
+  "letter_date": "2026-07-18",
+  "employee_name": "Vera Jean Xu",
+  "job_title": "Site Engineer",
+  "employment_start_date": "2022-05-03",
+  "employment_type": "permanent full-time",
+  "annual_salary": 1950000,
+  "currency": "INR",
+  "signatory_name": "Callum Jean Moreau",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    278.7,
+    59.6
+   ],
+   "raw_text": "Ironbark Hospitality Private Limited"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    111.7,
+    96.2
+   ],
+   "raw_text": "200 Quarry Hill Coimbatore 538878 India"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    89.0,
+    137.5
+   ],
+   "raw_text": "18 Jul 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    200.9,
+    191.5
+   ],
+   "raw_text": "Vera Jean Xu"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    470.1,
+    180.6,
+    526.9,
+    191.5
+   ],
+   "raw_text": "Site Engineer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    195.5,
+    93.4,
+    206.4
+   ],
+   "raw_text": "3 May 2022."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    179.7,
+    195.5,
+    263.4,
+    206.4
+   ],
+   "raw_text": "permanent full-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    424.3,
+    195.5,
+    490.2,
+    206.4
+   ],
+   "raw_text": "₹1,950,000.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    135.1,
+    353.2
+   ],
+   "raw_text": "Callum Jean Moreau"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    94.5,
+    367.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0025-05-employment_letter.pdf",
+  "fax": "data/documents/loan_application/FIN-0025-05-employment_letter__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1656,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      -0.001156,
+      1.486804
+     ],
+     [
+      0.001156,
+      2.777778,
+      0.655914
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

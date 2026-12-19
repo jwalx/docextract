@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0009-02-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0009",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Ashgrove Retail Group GmbH",
+  "employer_address": "19 Old Mill Street, Bremen 66571, Germany",
+  "employee_name": "Hana Jean Hosseini",
+  "employee_id": "E28444",
+  "pay_period_start": "2026-02-01",
+  "pay_period_end": "2026-02-28",
+  "pay_date": "2026-02-28",
+  "currency": "EUR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 6233.33
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 1113.97
+   },
+   {
+    "description": "Social insurance",
+    "amount": 525.99
+   },
+   {
+    "description": "Pension",
+    "amount": 311.67
+   }
+  ],
+  "gross_pay": 6233.33,
+  "total_deductions": 1951.63,
+  "net_pay": 4281.7,
+  "ytd_gross": 12466.66
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    210.6,
+    59.4
+   ],
+   "raw_text": "Ashgrove Retail Group GmbH"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    100.6,
+    96.0
+   ],
+   "raw_text": "19 Old Mill Street Bremen 66571 Germany"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    489.0,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Hana Jean Hosseini"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    529.6,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E28444"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    513.0,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "28 Feb 2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    138.0,
+    135.0
+   ],
+   "raw_text": "1 Feb 2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    150.0,
+    126.2,
+    192.3,
+    135.0
+   ],
+   "raw_text": "28 Feb 2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    82.7,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    256.9,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "6,233.33"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.2,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "1,113.97"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.4,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "525.99"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    335.3,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "311.67"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    241.0,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "EUR 6,233.33"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    506.0,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "EUR 1,951.63"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    487.5,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "EUR 4,281.70"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    190.6,
+    250.5
+   ],
+   "raw_text": "EUR 12,466.66"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    104.2,
+    266.5
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0009-02-payslip.pdf",
+  "fax": "data/documents/loan_application/FIN-0009-02-payslip__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1698,
+    "height": 2371,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777302,
+      0.051423,
+      0.491674
+     ],
+     [
+      -0.051423,
+      2.777302,
+      31.510022
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

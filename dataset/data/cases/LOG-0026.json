@@ -1,0 +1,357 @@
+{
+ "case_id": "LOG-0026",
+ "workflow": "supplier_payment",
+ "case_date": "2026-02-13",
+ "split": "test",
+ "scenario": "missing_slot",
+ "scenario_notes": [
+  {
+   "kind": "missing_slot",
+   "intent": "incomplete",
+   "slot": "delivery"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "LOG-0026-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0026-01-purchase_order.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0026-01-purchase_order__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0026-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0026-02-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0026-02-invoice.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0026-02-invoice__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0026-02-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "missing",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [
+    "delivery"
+   ],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0026-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Ironbark Lab Supplies Ltd"
+     },
+     {
+      "document": "LOG-0026-02-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Ironbark Lab Supplies Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0026-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "GB487 9992 47"
+     },
+     {
+      "document": "LOG-0026-02-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "GB487 9992 47"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0026-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-1051"
+     },
+     {
+      "document": "LOG-0026-02-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-1051"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0026-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 7424.76
+     },
+     {
+      "document": "LOG-0026-02-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 7424.76
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 25,
+         "LOG-0026-02-invoice": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 3.54,
+         "LOG-0026-02-invoice": 3.54
+        }
+       }
+      }
+     },
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 50,
+         "LOG-0026-02-invoice": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 12.71,
+         "LOG-0026-02-invoice": 12.71
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 20,
+         "LOG-0026-02-invoice": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 10.64,
+         "LOG-0026-02-invoice": 10.64
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 20,
+         "LOG-0026-02-invoice": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 30.72,
+         "LOG-0026-02-invoice": 30.72
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 40,
+         "LOG-0026-02-invoice": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 53.66,
+         "LOG-0026-02-invoice": 53.66
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 40,
+         "LOG-0026-02-invoice": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 14.64,
+         "LOG-0026-02-invoice": 14.64
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 100,
+         "LOG-0026-02-invoice": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 18.0,
+         "LOG-0026-02-invoice": 18.0
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 2,
+         "LOG-0026-02-invoice": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 26.85,
+         "LOG-0026-02-invoice": 26.85
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 4,
+         "LOG-0026-02-invoice": 4
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0026-01-purchase_order": 12.6,
+         "LOG-0026-02-invoice": 12.6
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "incomplete"
+ }
+}

@@ -1,0 +1,394 @@
+{
+ "document_id": "LOG-0014-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0014",
+ "slot": "delivery",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN718543",
+  "delivery_date": "2026-02-08",
+  "po_reference": "PO-2026-9986",
+  "supplier_name": "Umber Office Solutions Private Limited",
+  "recipient_name": "Saffron Construction Pvt Ltd",
+  "delivery_address": "9 Lantern Court, Indore 332417, India",
+  "carrier": "Quayside Logistics Private Limited",
+  "line_items": [
+   {
+    "item_code": "SKU-75243",
+    "description": "Extension lead, 4-way",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-77913",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_ordered": 50,
+    "quantity_delivered": 50,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-22849",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-64656",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_ordered": 5,
+    "quantity_delivered": 5,
+    "unit": "pack"
+   }
+  ],
+  "total_packages": 27,
+  "received_by": "Jana Paul Fitzgerald"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    244.6,
+    82.9
+   ],
+   "raw_text": "Umber Office Solutions Private Limited"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    498.1,
+    82.0
+   ],
+   "raw_text": "DN718543"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.5,
+    95.0
+   ],
+   "raw_text": "8 Feb 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    511.7,
+    108.0
+   ],
+   "raw_text": "PO-2026-9986"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    159.5,
+    170.3
+   ],
+   "raw_text": "Saffron Construction Pvt Ltd"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    94.3,
+    204.0
+   ],
+   "raw_text": "9 Lantern Court Indore 332417 India"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    182.2,
+    492.6,
+    191.0
+   ],
+   "raw_text": "Quayside Logistics Private Limited"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    245.2,
+    84.1,
+    254.0
+   ],
+   "raw_text": "SKU-75243"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    245.2,
+    188.8,
+    254.0
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    245.2,
+    412.0,
+    254.0
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    245.2,
+    482.0,
+    254.0
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    245.2,
+    503.6,
+    254.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    260.1,
+    84.1,
+    268.9
+   ],
+   "raw_text": "SKU-77913"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    260.1,
+    198.0,
+    268.9
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    260.1,
+    412.0,
+    268.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    260.1,
+    482.0,
+    268.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    260.1,
+    499.8,
+    268.9
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.9,
+    84.1,
+    283.8
+   ],
+   "raw_text": "SKU-22849"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    274.9,
+    216.6,
+    283.8
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    274.9,
+    412.0,
+    283.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    274.9,
+    482.0,
+    283.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    274.9,
+    500.3,
+    283.8
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.8,
+    84.1,
+    298.7
+   ],
+   "raw_text": "SKU-64656"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    289.8,
+    224.9,
+    298.7
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    407.8,
+    289.8,
+    412.0,
+    298.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    477.8,
+    289.8,
+    482.0,
+    298.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    289.8,
+    504.0,
+    298.7
+   ],
+   "raw_text": "pack"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    312.2,
+    134.0,
+    321.5
+   ],
+   "raw_text": "27"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    350.2,
+    269.0,
+    359.5
+   ],
+   "raw_text": "Jana Paul Fitzgerald"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0014-02-delivery_note.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0014-02-delivery_note__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

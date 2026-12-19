@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0013-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0013",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "provider_name": "Oakmont Energy Corp.",
+  "account_number": "AC311129200",
+  "customer_name": "Tamsin Castellano",
+  "service_address": "100 Willow Terrace, Flat 34, Boise, ID 73433, United States",
+  "bill_date": "2025-09-15",
+  "billing_period_start": "2025-06-17",
+  "billing_period_end": "2025-09-12",
+  "due_date": "2025-10-06",
+  "currency": "USD",
+  "amount_due": 187.08,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 164.48
+   },
+   {
+    "description": "Standing charge",
+    "amount": 13.69
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 8.91
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    171.5,
+    59.4
+   ],
+   "raw_text": "Oakmont Energy Corp."
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    523.8,
+    71.2,
+    572.0,
+    80.0
+   ],
+   "raw_text": "AC311129200"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    531.0,
+    84.2,
+    572.0,
+    93.0
+   ],
+   "raw_text": "09/15/2025"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    531.0,
+    97.2,
+    572.0,
+    106.0
+   ],
+   "raw_text": "10/06/2025"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    111.6,
+    149.3
+   ],
+   "raw_text": "Tamsin Castellano"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    106.9,
+    205.0
+   ],
+   "raw_text": "100 Willow Terrace Flat 34 Boise ID 73433 United States"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    94.0,
+    220.8,
+    137.4,
+    230.2
+   ],
+   "raw_text": "06/17/2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    155.4,
+    220.8,
+    198.9,
+    230.2
+   ],
+   "raw_text": "09/12/2025"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    268.2,
+    129.7,
+    277.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    511.8,
+    268.2,
+    552.0,
+    277.0
+   ],
+   "raw_text": "USD 164.48"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    283.1,
+    98.4,
+    291.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    283.1,
+    552.0,
+    291.9
+   ],
+   "raw_text": "USD 13.69"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    297.9,
+    78.0,
+    306.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    297.9,
+    552.0,
+    306.8
+   ],
+   "raw_text": "USD 8.91"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    511.4,
+    327.7,
+    564.0,
+    339.1
+   ],
+   "raw_text": "USD 187.08"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill.pdf",
+  "photo": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.538783,
+      0.28578,
+      144.088591
+     ],
+     [
+      0.402106,
+      2.725331,
+      83.626814
+     ],
+     [
+      0.000203,
+      0.000336,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

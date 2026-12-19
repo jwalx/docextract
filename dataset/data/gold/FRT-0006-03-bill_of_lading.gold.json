@@ -1,0 +1,321 @@
+{
+ "document_id": "FRT-0006-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0006",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "UTOL649594298",
+  "shipper_name": "Bluecrest Imports Pvt Ltd",
+  "shipper_address": "22 Juniper Lane, Unit 9A, Pune 583987, India",
+  "consignee_name": "Umber Electronics Pte Ltd",
+  "consignee_address": "126 Maple Avenue, Singapore 556939, Singapore",
+  "notify_party": "Riverstone Global Forwarding Pte Ltd",
+  "carrier_name": "Utopia Ocean Lines",
+  "vessel_name": "MV UTOPIA BAY",
+  "voyage_number": "354S",
+  "port_of_loading": "Nhava Sheva (INNSA)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "container_numbers": [
+   "SPCU5689049",
+   "MRDU2987530"
+  ],
+  "seal_numbers": [
+   "SL1724053",
+   "SL2193430"
+  ],
+  "description_of_goods": "240 PCS LEATHER ANKLE BOOTS HS 640399; 240 PCS PLASTIC STORAGE CRATES HS 392690; 200 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1000 PCS WOODEN OFFICE DESKS HS 940360; 1200 PCS BRAKE PAD SETS FOR VEHICLES HS 870899",
+  "total_packages": 178,
+  "gross_weight_kg": 38101.2,
+  "measurement_cbm": 133.609,
+  "freight_terms": "PREPAID",
+  "shipped_on_board_date": "2026-10-25",
+  "date_of_issue": "2026-10-25",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    430.7,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Utopia Ocean Lines"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    157.9,
+    98.0
+   ],
+   "raw_text": "Bluecrest Imports Pvt Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    97.6,
+    138.4
+   ],
+   "raw_text": "22 Juniper Lane Unit 9A Pune 583987 India"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    394.2,
+    100.1
+   ],
+   "raw_text": "UTOL649594298"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    474.0,
+    130.7
+   ],
+   "raw_text": "PREPAID"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    160.0,
+    164.0
+   ],
+   "raw_text": "Umber Electronics Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    109.6,
+    194.4
+   ],
+   "raw_text": "126 Maple Avenue Singapore 556939 Singapore"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    469.4,
+    163.7
+   ],
+   "raw_text": "Riverstone Global Forwarding Pte Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    97.0,
+    228.4
+   ],
+   "raw_text": "MV UTOPIA BAY"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    188.2,
+    228.4
+   ],
+   "raw_text": "354S"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    388.1,
+    228.4
+   ],
+   "raw_text": "Nhava Sheva (INNSA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    509.5,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    91.0,
+    271.9
+   ],
+   "raw_text": "SPCU5689049"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL1724053"
+  },
+  "container_numbers/1": {
+   "page": 1,
+   "bbox": [
+    34,
+    287.6,
+    94.1,
+    295.9
+   ],
+   "raw_text": "MRDU2987530"
+  },
+  "seal_numbers/1": {
+   "page": 1,
+   "bbox": [
+    56,
+    298.0,
+    98.3,
+    305.8
+   ],
+   "raw_text": "SL2193430"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    210.8,
+    272.0
+   ],
+   "raw_text": "178"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    440.2,
+    331.9
+   ],
+   "raw_text": "240 PCS LEATHER ANKLE BOOTS HS 640399; 240 PCS PLASTIC STORAGE CRATES HS 392690; 200 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1000 PCS WOODEN OFFICE DESKS HS 940360; 1200 PCS BRAKE PAD SETS FOR VEHICLES HS 870899"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    494.8,
+    272.0
+   ],
+   "raw_text": "38,101.20"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    550.9,
+    272.0
+   ],
+   "raw_text": "133.609"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    85.9,
+    427.7
+   ],
+   "raw_text": "25/10/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    264.3,
+    427.7
+   ],
+   "raw_text": "25/10/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0006-03-bill_of_lading.pdf",
+  "fax": "data/documents/export_shipment/FRT-0006-03-bill_of_lading__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1682,
+    "height": 2359,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777601,
+      0.03133,
+      0.862065
+     ],
+     [
+      -0.03133,
+      2.777601,
+      19.401944
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -46,7 +46,9 @@ impl FieldKind {
     /// Default severity of a mismatch or missing value.
     pub fn default_severity(self) -> Severity {
         match self {
-            FieldKind::Person | FieldKind::Organisation | FieldKind::Address | FieldKind::Text => Severity::Low,
+            FieldKind::Person | FieldKind::Organisation | FieldKind::Address | FieldKind::Text => {
+                Severity::Low
+            }
             _ => Severity::High,
         }
     }
@@ -69,7 +71,11 @@ impl SlotDef {
     /// Upper bound on documents, `None` for unbounded.
     pub fn max(&self) -> Option<usize> {
         let hi = self.count.rsplit("..").next().unwrap_or("1");
-        if hi == "n" { None } else { hi.trim().parse().ok().or(Some(1)) }
+        if hi == "n" {
+            None
+        } else {
+            hi.trim().parse().ok().or(Some(1))
+        }
     }
 }
 
@@ -154,13 +160,15 @@ pub struct Workflow {
 
 impl Workflow {
     pub fn from_yaml(text: &str) -> StageResult<Self> {
-        let w: Workflow = serde_yaml::from_str(text).map_err(|e| StageError::InvalidInput(format!("workflow: {e}")))?;
+        let w: Workflow = serde_yaml::from_str(text)
+            .map_err(|e| StageError::InvalidInput(format!("workflow: {e}")))?;
         w.check()?;
         Ok(w)
     }
 
     pub fn load(path: &std::path::Path) -> StageResult<Self> {
-        let t = std::fs::read_to_string(path).map_err(|e| StageError::InvalidInput(format!("{}: {e}", path.display())))?;
+        let t = std::fs::read_to_string(path)
+            .map_err(|e| StageError::InvalidInput(format!("{}: {e}", path.display())))?;
         Self::from_yaml(&t)
     }
 
@@ -168,21 +176,31 @@ impl Workflow {
         for l in &self.links {
             for f in &l.fields {
                 if !self.documents.iter().any(|s| s.slot == f.slot()) {
-                    return Err(StageError::InvalidInput(format!("link {} refers to unknown slot {}", l.concept, f.slot())));
+                    return Err(StageError::InvalidInput(format!(
+                        "link {} refers to unknown slot {}",
+                        l.concept,
+                        f.slot()
+                    )));
                 }
             }
             if l.kind == FieldKind::Table && l.key.is_empty() {
-                return Err(StageError::InvalidInput(format!("table link {} needs a key per slot", l.concept)));
+                return Err(StageError::InvalidInput(format!(
+                    "table link {} needs a key per slot",
+                    l.concept
+                )));
             }
         }
         for r in &self.rules {
-            dx_verify::rules::parse(&r.expr).map_err(|e| StageError::InvalidInput(format!("rule {}: {e}", r.id)))?;
+            dx_verify::rules::parse(&r.expr)
+                .map_err(|e| StageError::InvalidInput(format!("rule {}: {e}", r.id)))?;
         }
         Ok(())
     }
 
     /// The slot that takes a document of `type_id`.
     pub fn slot_for(&self, type_id: &str) -> Option<&SlotDef> {
-        self.documents.iter().find(|s| s.types.iter().any(|t| t == type_id))
+        self.documents
+            .iter()
+            .find(|s| s.types.iter().any(|t| t == type_id))
     }
 }

@@ -1,0 +1,52 @@
+# Single-node deployment on CPU: the API plus three llama.cpp servers.
+#   scripts/pull_models.sh ./models     # once
+#   DX_API_KEYS=me:change-me docker compose up -d
+services:
+  api:
+    build: .
+    image: docextract:latest
+    ports: ["8000:8000"]
+    environment:
+      DX_API_KEYS: ${DX_API_KEYS:?set DX_API_KEYS, e.g. me:a-long-random-key}
+      DX_LLM_URL: http://llm:8080
+      DX_LLM_SLOTS: "2"
+      DX_VLM_URL: http://vlm:8080
+      DX_VLM_SLOTS: "1"
+      DX_EMBED_URL: http://embed:8080
+      DX_WORKERS: "4"
+      DX_CPU_WORKERS: "0"
+    volumes:
+      - ./models:/models:ro
+      - dx-data:/data
+    depends_on: [llm, vlm, embed]
+    restart: unless-stopped
+
+  # Text model for extraction and classification (Qwen3-4B-Instruct, Apache-2.0).
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      -m /models/llm/model.gguf --host 0.0.0.0 --port 8080
+      --ctx-size 16384 --parallel 2 --threads ${LLM_THREADS:-6} --jinja
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+
+  # Vision model for the second look at weak fields (Qwen3-VL-4B-Instruct, Apache-2.0).
+  vlm:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      -m /models/vlm/model.gguf --mmproj /models/vlm/mmproj.gguf --host 0.0.0.0 --port 8080
+      --ctx-size 8192 --parallel 1 --threads ${VLM_THREADS:-4} --jinja
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+
+  # Embeddings for classification retrieval (Qwen3-Embedding-0.6B, Apache-2.0).
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      -m /models/embed/model.gguf --host 0.0.0.0 --port 8080 --embedding --pooling last
+      --ctx-size 4096 --threads 2
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+
+volumes:
+  dx-data:

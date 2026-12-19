@@ -1,0 +1,63 @@
+{
+ "document_id": "UNK-0023-restaurant_menu",
+ "doc_type": "restaurant_menu",
+ "label": "unknown",
+ "workflow": "unknown",
+ "case_id": null,
+ "slot": null,
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "restaurant_menu",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/unknown/UNK-0023-restaurant_menu.pdf",
+  "low_res": "data/documents/unknown/UNK-0023-restaurant_menu__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

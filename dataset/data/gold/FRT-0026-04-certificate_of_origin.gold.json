@@ -1,0 +1,352 @@
+{
+ "document_id": "FRT-0026-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0026",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-893418",
+  "exporter_name": "Umber Trading PLC",
+  "exporter_address": "82 Riverside Walk, Cardiff ZX5 4UD, United Kingdom",
+  "consignee_name": "Quayside Electronics Inc.",
+  "consignee_address": "161 Maple Avenue, Unit 6A, Tucson, AZ 72298, United States",
+  "country_of_origin": "United Kingdom",
+  "transport_details": "By sea from Felixstowe (GBFXT) to Los Angeles (USLAX)",
+  "invoice_reference": "EXP/2026/2896",
+  "goods": [
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 50
+   },
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 240
+   },
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 1000
+   },
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 1000
+   },
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 1200
+   }
+  ],
+  "issuing_body": "Meridian Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-06-15"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    218.7,
+    50.8,
+    376.6,
+    60.2
+   ],
+   "raw_text": "Meridian Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    117.5,
+    92.0
+   ],
+   "raw_text": "Umber Trading PLC"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    101.0,
+    122.4
+   ],
+   "raw_text": "82 Riverside Walk Cardiff ZX5 4UD United Kingdom"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-893418"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    369.1,
+    127.9
+   ],
+   "raw_text": "United Kingdom"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    133.8,
+    162.0
+   ],
+   "raw_text": "Quayside Electronics Inc."
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    102.3,
+    212.4
+   ],
+   "raw_text": "161 Maple Avenue Unit 6A Tucson AZ 72298 United States"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    495.8,
+    160.4
+   ],
+   "raw_text": "By sea from Felixstowe (GBFXT) to Los Angeles (USLAX)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/2896"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    110.3,
+    249.0
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "392690"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    547.5,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "50"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    106.0,
+    263.9
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "640399"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "240"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    132.7,
+    278.8
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "481920"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "1,000"
+  },
+  "goods/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    284.8,
+    130.1,
+    293.7
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "goods/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    284.8,
+    364.5,
+    293.7
+   ],
+   "raw_text": "847130"
+  },
+  "goods/3/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    284.8,
+    556.0,
+    293.7
+   ],
+   "raw_text": "1,000"
+  },
+  "goods/4/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    299.7,
+    88.3,
+    308.5
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "goods/4/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    299.7,
+    364.5,
+    308.5
+   ],
+   "raw_text": "830140"
+  },
+  "goods/4/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    299.7,
+    556.0,
+    308.5
+   ],
+   "raw_text": "1,200"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    372.2,
+    152.0,
+    381.6
+   ],
+   "raw_text": "15/06/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0026-04-certificate_of_origin.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0026-04-certificate_of_origin__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

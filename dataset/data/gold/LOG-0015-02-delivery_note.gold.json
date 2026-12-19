@@ -1,0 +1,394 @@
+{
+ "document_id": "LOG-0015-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0015",
+ "slot": "delivery",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN335311",
+  "delivery_date": "2026-07-05",
+  "po_reference": "PO-2026-9250",
+  "supplier_name": "Redwood Lab Supplies Inc.",
+  "recipient_name": "Tidewater Hospitality Inc.",
+  "delivery_address": "72 Lighthouse Close, Unit 11B, Columbus, OH 96954, United States",
+  "carrier": "Windmill Shipping LLC",
+  "line_items": [
+   {
+    "item_code": "SKU-44492",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-80273",
+    "description": "Safety helmet, white",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-20939",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-56435",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_ordered": 4,
+    "quantity_delivered": 4,
+    "unit": "box"
+   }
+  ],
+  "total_packages": 8,
+  "received_by": "Bilal James Okafor"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    180.7,
+    82.9
+   ],
+   "raw_text": "Redwood Lab Supplies Inc."
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    477,
+    73.2,
+    514.8,
+    82.0
+   ],
+   "raw_text": "DN335311"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    477,
+    86.2,
+    516.0,
+    95.0
+   ],
+   "raw_text": "Jul 5, 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    477,
+    99.2,
+    528.5,
+    108.0
+   ],
+   "raw_text": "PO-2026-9250"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    146.9,
+    170.3
+   ],
+   "raw_text": "Tidewater Hospitality Inc."
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    110.4,
+    226.0
+   ],
+   "raw_text": "72 Lighthouse Close Unit 11B Columbus OH 96954 United States"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    204.2,
+    455.6,
+    213.0
+   ],
+   "raw_text": "Windmill Shipping LLC"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.2,
+    84.1,
+    276.0
+   ],
+   "raw_text": "SKU-44492"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    267.2,
+    198.0,
+    276.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    399.2,
+    267.2,
+    412.0,
+    276.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    469.2,
+    267.2,
+    482.0,
+    276.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    267.2,
+    499.8,
+    276.0
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.1,
+    84.1,
+    290.9
+   ],
+   "raw_text": "SKU-80273"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    282.1,
+    183.1,
+    290.9
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    399.2,
+    282.1,
+    412.0,
+    290.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    469.2,
+    282.1,
+    482.0,
+    290.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    282.1,
+    503.6,
+    290.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.9,
+    84.1,
+    305.8
+   ],
+   "raw_text": "SKU-20939"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    296.9,
+    216.6,
+    305.8
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    296.9,
+    412.0,
+    305.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    296.9,
+    482.0,
+    305.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    296.9,
+    500.3,
+    305.8
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    311.8,
+    84.1,
+    320.7
+   ],
+   "raw_text": "SKU-56435"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    311.8,
+    207.2,
+    320.7
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    407.8,
+    311.8,
+    412.0,
+    320.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    477.8,
+    311.8,
+    482.0,
+    320.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    311.8,
+    500.8,
+    320.7
+   ],
+   "raw_text": "box"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    334.2,
+    129.5,
+    343.5
+   ],
+   "raw_text": "8"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    372.2,
+    265.5,
+    381.5
+   ],
+   "raw_text": "Bilal James Okafor"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0015-02-delivery_note.pdf",
+  "skew": "data/documents/supplier_payment/LOG-0015-02-delivery_note__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1814,
+    "height": 2286,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.774019,
+      0.144462,
+      0.943491
+     ],
+     [
+      -0.144462,
+      2.774019,
+      88.693781
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

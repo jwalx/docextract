@@ -1,0 +1,237 @@
+{
+ "document_id": "MED-0018-06-prescription",
+ "doc_type": "prescription",
+ "label": "prescription",
+ "workflow": "medical_claim",
+ "case_id": "MED-0018",
+ "slot": "prescription",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "clinic_name": "Northgate Community Hospital",
+  "prescriber_name": "Dr Daniela Okoye",
+  "prescriber_id": "PRV-134460",
+  "patient_name": "Samir Paul Kapoor",
+  "patient_date_of_birth": "1992-05-04",
+  "prescription_date": "2026-05-04",
+  "medications": [
+   {
+    "name": "Amoxicillin",
+    "strength": "500 mg capsule",
+    "instructions": "1 capsule three times daily for 7 days",
+    "quantity": 21
+   },
+   {
+    "name": "Nitrofurantoin",
+    "strength": "100 mg capsule",
+    "instructions": "1 capsule twice daily for 5 days",
+    "quantity": 10
+   }
+  ],
+  "refills": 2
+ },
+ "schema": "schemas/prescription.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "prescription"
+  }
+ ],
+ "fields": {
+  "clinic_name": {
+   "page": 1,
+   "bbox": [
+    30,
+    30.4,
+    185.7,
+    42.9
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "prescriber_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    49.2,
+    140.1,
+    58.0
+   ],
+   "raw_text": "Dr Daniela Okoye"
+  },
+  "prescriber_id": {
+   "page": 1,
+   "bbox": [
+    92,
+    62.2,
+    134.3,
+    71.0
+   ],
+   "raw_text": "PRV-134460"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    92.0,
+    176.0,
+    107.6
+   ],
+   "raw_text": "Samir Paul Kapoor"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    80,
+    114.0,
+    133.0,
+    129.6
+   ],
+   "raw_text": "04/05/1992"
+  },
+  "prescription_date": {
+   "page": 1,
+   "bbox": [
+    80,
+    136.0,
+    132.1,
+    151.6
+   ],
+   "raw_text": "04/05/2026"
+  },
+  "medications/0/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    198.0,
+    87.8,
+    213.6
+   ],
+   "raw_text": "Amoxicillin"
+  },
+  "medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    95.8,
+    198.0,
+    174.1,
+    213.6
+   ],
+   "raw_text": "500 mg capsule"
+  },
+  "medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    219.0,
+    276.2,
+    234.6
+   ],
+   "raw_text": "1 capsule three times daily for 7 days"
+  },
+  "medications/0/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    238.5,
+    85.8,
+    254.1
+   ],
+   "raw_text": "21"
+  },
+  "medications/1/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    268.5,
+    108.5,
+    284.1
+   ],
+   "raw_text": "Nitrofurantoin"
+  },
+  "medications/1/strength": {
+   "page": 1,
+   "bbox": [
+    116.5,
+    268.5,
+    193.8,
+    284.1
+   ],
+   "raw_text": "100 mg capsule"
+  },
+  "medications/1/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    289.5,
+    242.5,
+    305.1
+   ],
+   "raw_text": "1 capsule twice daily for 5 days"
+  },
+  "medications/1/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    309.0,
+    85.7,
+    324.6
+   ],
+   "raw_text": "10"
+  },
+  "refills": {
+   "page": 1,
+   "bbox": [
+    70,
+    345.0,
+    75.5,
+    360.6
+   ],
+   "raw_text": "2"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0018-06-prescription.pdf",
+  "photo": "data/documents/medical_claim/MED-0018-06-prescription__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1171,
+    "height": 1536,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.344704,
+      0.037162,
+      181.591315
+     ],
+     [
+      0.413107,
+      2.222499,
+      69.313188
+     ],
+     [
+      0.000465,
+      -6.6e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

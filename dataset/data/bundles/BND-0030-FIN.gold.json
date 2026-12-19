@@ -1,0 +1,111 @@
+{
+ "bundle_id": "BND-0030-FIN",
+ "workflow": "loan_application",
+ "case_id": "FIN-0010",
+ "split": "test",
+ "pages": 8,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "payslip",
+   "doc_id": "FIN-0010-01-payslip",
+   "true_type": "payslip"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "unknown",
+   "doc_id": "UNK-0031-quotation",
+   "true_type": "quotation"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "label": "payslip",
+   "doc_id": "FIN-0010-02-payslip",
+   "true_type": "payslip"
+  },
+  {
+   "pages": [
+    4
+   ],
+   "label": "bank_statement",
+   "doc_id": "FIN-0010-03-bank_statement",
+   "true_type": "bank_statement"
+  },
+  {
+   "pages": [
+    5
+   ],
+   "label": "employment_letter",
+   "doc_id": "FIN-0010-04-employment_letter",
+   "true_type": "employment_letter"
+  },
+  {
+   "pages": [
+    6
+   ],
+   "label": "loan_application",
+   "doc_id": "FIN-0010-05-loan_application",
+   "true_type": "loan_application"
+  },
+  {
+   "pages": [
+    7
+   ],
+   "label": "tax_summary",
+   "doc_id": "FIN-0010-06-tax_summary",
+   "true_type": "tax_summary"
+  },
+  {
+   "pages": [
+    8
+   ],
+   "label": "id_card",
+   "doc_id": "FIN-0010-07-id_card",
+   "true_type": "id_card"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  },
+  {
+   "page": 2,
+   "label": "unknown"
+  },
+  {
+   "page": 3,
+   "label": "payslip"
+  },
+  {
+   "page": 4,
+   "label": "bank_statement"
+  },
+  {
+   "page": 5,
+   "label": "employment_letter"
+  },
+  {
+   "page": 6,
+   "label": "loan_application"
+  },
+  {
+   "page": 7,
+   "label": "tax_summary"
+  },
+  {
+   "page": 8,
+   "label": "id_card"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0030-FIN.pdf",
+  "noisy": "data/bundles/BND-0030-FIN__noisy.pdf"
+ }
+}

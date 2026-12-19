@@ -1,0 +1,558 @@
+{
+ "document_id": "MED-0017-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0017",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Hugo Kumar Jovanović",
+  "patient_date_of_birth": "1968-05-09",
+  "patient_address": "227 Lighthouse Close, Singapore 394065, Singapore",
+  "member_id": "MCI98602497",
+  "group_number": "GRP-3011",
+  "insured_name": "Hugo Kumar Jovanović",
+  "relationship_to_insured": "self",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_id": "PRV-336710",
+  "admission_date": "2026-01-20",
+  "discharge_date": "2026-01-21",
+  "diagnosis_codes": [
+   "A09",
+   "N39.0"
+  ],
+  "services": [
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 26.3
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 116.57
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 27.1
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "charge": 88.64
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 202.94
+   },
+   {
+    "service_date": "2026-01-20",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 1141.58
+   },
+   {
+    "service_date": "2026-01-21",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 671.01
+   }
+  ],
+  "total_charges": 2274.14,
+  "currency": "SGD",
+  "signature_date": "2026-02-05"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    126.8,
+    105.7
+   ],
+   "raw_text": "Hugo Kumar Jovanović"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    345.1,
+    105.7
+   ],
+   "raw_text": "09/05/1968"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    481.7,
+    105.7
+   ],
+   "raw_text": "MCI98602497"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    232.5,
+    135.7
+   ],
+   "raw_text": "227 Lighthouse Close, Singapore 394065, Singapore"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    466.7,
+    135.7
+   ],
+   "raw_text": "GRP-3011"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    126.8,
+    165.7
+   ],
+   "raw_text": "Hugo Kumar Jovanović"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.5,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    144.5,
+    209.7
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    346.4,
+    209.7
+   ],
+   "raw_text": "PRV-336710"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    87.4,
+    239.7
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    216.3,
+    239.7
+   ],
+   "raw_text": "21/01/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    316.0,
+    239.7
+   ],
+   "raw_text": "A09"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    330.0,
+    230.3,
+    351.7,
+    239.7
+   ],
+   "raw_text": "N39.0"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    84.0,
+    287.0
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    156.1,
+    287.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    226.3,
+    287.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "26.30"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    84.0,
+    301.9
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    156.1,
+    301.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    304.8,
+    301.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "116.57"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    84.0,
+    316.8
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    156.1,
+    316.8
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    270.1,
+    316.8
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "27.10"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    322.8,
+    84.0,
+    331.7
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    322.8,
+    156.1,
+    331.7
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    322.8,
+    307.5,
+    331.7
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    322.8,
+    552.0,
+    331.7
+   ],
+   "raw_text": "88.64"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    337.7,
+    84.0,
+    346.5
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    337.7,
+    156.1,
+    346.5
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    337.7,
+    267.6,
+    346.5
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    337.7,
+    552.0,
+    346.5
+   ],
+   "raw_text": "202.94"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    352.6,
+    84.0,
+    361.4
+   ],
+   "raw_text": "20/01/2026"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    352.6,
+    156.1,
+    361.4
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    352.6,
+    312.4,
+    361.4
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    352.6,
+    552.0,
+    361.4
+   ],
+   "raw_text": "1,141.58"
+  },
+  "services/6/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    367.4,
+    84.0,
+    376.3
+   ],
+   "raw_text": "21/01/2026"
+  },
+  "services/6/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    367.4,
+    156.1,
+    376.3
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/6/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    367.4,
+    256.1,
+    376.3
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/6/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    367.4,
+    552.0,
+    376.3
+   ],
+   "raw_text": "671.01"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    401.3,
+    411.2,
+    410.7
+   ],
+   "raw_text": "2,274.14"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    401.3,
+    87.4,
+    410.7
+   ],
+   "raw_text": "05/02/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0017-02-claim_form.pdf",
+  "fax": "data/documents/medical_claim/MED-0017-02-claim_form__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1696,
+    "height": 2369,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777345,
+      0.049044,
+      0.480324
+     ],
+     [
+      -0.049044,
+      2.777345,
+      29.783737
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

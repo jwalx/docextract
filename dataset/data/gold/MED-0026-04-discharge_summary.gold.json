@@ -1,0 +1,273 @@
+{
+ "document_id": "MED-0026-04-discharge_summary",
+ "doc_type": "discharge_summary",
+ "label": "discharge_summary",
+ "workflow": "medical_claim",
+ "case_id": "MED-0026",
+ "slot": "discharge_summary",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "prose",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "hospital_name": "Riverside Specimen Medical Centre",
+  "patient_name": "Jana Kumar Halvorsen",
+  "patient_date_of_birth": "1959-12-26",
+  "medical_record_number": "MRN2110097",
+  "admission_date": "2026-01-02",
+  "discharge_date": "2026-01-08",
+  "attending_physician": "Dr Hana Raman",
+  "primary_diagnosis_code": "A09",
+  "primary_diagnosis": "Infectious gastroenteritis and colitis, unspecified",
+  "secondary_diagnosis_codes": [
+   "K35.80"
+  ],
+  "procedures": [
+   "Wrist cast application"
+  ],
+  "discharge_medications": [
+   {
+    "name": "Ibuprofen",
+    "strength": "400 mg tablet",
+    "instructions": "1 tablet three times daily after food"
+   },
+   {
+    "name": "Amlodipine",
+    "strength": "5 mg tablet",
+    "instructions": "1 tablet once daily"
+   }
+  ],
+  "follow_up": "Outpatient clinic review in 2 weeks; repeat bloods before visit."
+ },
+ "schema": "schemas/discharge_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "discharge_summary"
+  }
+ ],
+ "fields": {
+  "hospital_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    40.8,
+    318.7,
+    55.4
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    74.8,
+    209.9,
+    84.2
+   ],
+   "raw_text": "Jana Kumar Halvorsen"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    370,
+    74.8,
+    421.9,
+    84.2
+   ],
+   "raw_text": "12/26/1959"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    89.8,
+    170.8,
+    99.2
+   ],
+   "raw_text": "MRN2110097"
+  },
+  "attending_physician": {
+   "page": 1,
+   "bbox": [
+    370,
+    89.8,
+    441.6,
+    99.2
+   ],
+   "raw_text": "Dr Hana Raman"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    110,
+    104.8,
+    161.9,
+    114.2
+   ],
+   "raw_text": "01/02/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    104.8,
+    421.9,
+    114.2
+   ],
+   "raw_text": "01/08/2026"
+  },
+  "primary_diagnosis": {
+   "page": 1,
+   "bbox": [
+    83.1,
+    149.4,
+    314.2,
+    159.3
+   ],
+   "raw_text": "Infectious gastroenteritis and colitis, unspecified"
+  },
+  "primary_diagnosis_code": {
+   "page": 1,
+   "bbox": [
+    324.0,
+    149.4,
+    342.5,
+    159.3
+   ],
+   "raw_text": "A09"
+  },
+  "secondary_diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    96.5,
+    162.9,
+    130.0,
+    172.8
+   ],
+   "raw_text": "K35.80"
+  },
+  "procedures/0": {
+   "page": 1,
+   "bbox": [
+    58.4,
+    197.4,
+    161.2,
+    207.3
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "discharge_medications/0/name": {
+   "page": 1,
+   "bbox": [
+    43,
+    318.1,
+    81.6,
+    326.4
+   ],
+   "raw_text": "Ibuprofen"
+  },
+  "discharge_medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    153,
+    318.1,
+    209.6,
+    326.4
+   ],
+   "raw_text": "400 mg tablet"
+  },
+  "discharge_medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    273,
+    318.1,
+    416.2,
+    326.4
+   ],
+   "raw_text": "1 tablet three times daily after food"
+  },
+  "discharge_medications/1/name": {
+   "page": 1,
+   "bbox": [
+    43,
+    332.1,
+    88.0,
+    340.4
+   ],
+   "raw_text": "Amlodipine"
+  },
+  "discharge_medications/1/strength": {
+   "page": 1,
+   "bbox": [
+    153,
+    332.1,
+    199.4,
+    340.4
+   ],
+   "raw_text": "5 mg tablet"
+  },
+  "discharge_medications/1/instructions": {
+   "page": 1,
+   "bbox": [
+    273,
+    332.1,
+    347.6,
+    340.4
+   ],
+   "raw_text": "1 tablet once daily"
+  },
+  "follow_up": {
+   "page": 1,
+   "bbox": [
+    40,
+    364.3,
+    337.9,
+    374.2
+   ],
+   "raw_text": "Outpatient clinic review in 2 weeks; repeat bloods before visit."
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0026-04-discharge_summary.pdf",
+  "fax": "data/documents/medical_claim/MED-0026-04-discharge_summary__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1718,
+    "height": 2214,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777689,
+      -0.022241,
+      17.834619
+     ],
+     [
+      0.022241,
+      2.777689,
+      0.229562
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

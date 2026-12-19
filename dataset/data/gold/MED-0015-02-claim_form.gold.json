@@ -1,0 +1,421 @@
+{
+ "document_id": "MED-0015-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0015",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Kofi Paul Coulibaly",
+  "patient_date_of_birth": "1997-10-01",
+  "patient_address": "64 Harbour View Road, Unit 19A, Glasgow ZX4 9ZZ, United Kingdom",
+  "member_id": "BHP29676648",
+  "group_number": "GRP-2466",
+  "insured_name": "Kofi Paul Coulibaly",
+  "relationship_to_insured": "self",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_id": "PRV-451734",
+  "admission_date": "2026-03-05",
+  "discharge_date": "2026-03-07",
+  "diagnosis_codes": [
+   "A09",
+   "I10"
+  ],
+  "services": [
+   {
+    "service_date": "2026-03-05",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 460.8
+   },
+   {
+    "service_date": "2026-03-05",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 34.54
+   },
+   {
+    "service_date": "2026-03-06",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 191.11
+   },
+   {
+    "service_date": "2026-03-07",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 34.86
+   }
+  ],
+  "total_charges": 721.31,
+  "currency": "GBP",
+  "signature_date": "2026-04-01"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    136.7,
+    109.4
+   ],
+   "raw_text": "Kofi Paul Coulibaly"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    343.1,
+    109.4
+   ],
+   "raw_text": "01/10/1997"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    491.5,
+    109.4
+   ],
+   "raw_text": "BHP29676648"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    363.3,
+    143.4
+   ],
+   "raw_text": "64 Harbour View Road, Unit 19A, Glasgow ZX4 9ZZ, United Kingdom"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    130.9,
+    476.8,
+    143.4
+   ],
+   "raw_text": "GRP-2466"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    136.7,
+    177.4
+   ],
+   "raw_text": "Kofi Paul Coulibaly"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    178.1,
+    225.4
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    355.1,
+    225.4
+   ],
+   "raw_text": "PRV-451734"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    96.0,
+    259.4
+   ],
+   "raw_text": "05/03/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    222.9,
+    259.4
+   ],
+   "raw_text": "07/03/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    317.8,
+    259.4
+   ],
+   "raw_text": "A09"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    331.8,
+    246.9,
+    343.6,
+    259.4
+   ],
+   "raw_text": "I10"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    96.0,
+    312.9
+   ],
+   "raw_text": "05/03/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    166.4,
+    312.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    331.0,
+    312.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    523.5,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "460.80"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    96.0,
+    332.9
+   ],
+   "raw_text": "05/03/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    169.4,
+    332.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    242.9,
+    332.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    526.8,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "34.54"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    94.4,
+    352.9
+   ],
+   "raw_text": "06/03/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    167.3,
+    352.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    305.0,
+    352.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "191.11"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    94.1,
+    372.9
+   ],
+   "raw_text": "07/03/2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    168.6,
+    372.9
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    301.4,
+    372.9
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    528.9,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "34.86"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    402.9,
+    405.2,
+    415.4
+   ],
+   "raw_text": "721.31"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    402.9,
+    93.0,
+    415.4
+   ],
+   "raw_text": "01/04/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0015-02-claim_form.pdf",
+  "noisy": "data/documents/medical_claim/MED-0015-02-claim_form__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1668,
+    "height": 2349,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777729,
+      0.016398,
+      0.11035
+     ],
+     [
+      -0.016398,
+      2.777729,
+      9.902515
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

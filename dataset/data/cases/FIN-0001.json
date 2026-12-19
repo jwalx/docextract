@@ -1,0 +1,306 @@
+{
+ "case_id": "FIN-0001",
+ "workflow": "loan_application",
+ "case_date": "2026-09-07",
+ "split": "dev",
+ "scenario": "name_typo",
+ "scenario_notes": [
+  {
+   "kind": "name_typo",
+   "intent": "mismatch",
+   "concept": "applicant_name",
+   "slot": "payslip"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "FIN-0001-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0001-01-payslip.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0001-01-payslip__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0001-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0001-02-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0001-02-bank_statement.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0001-02-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0001-02-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0001-03-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0001-03-employment_letter.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0001-03-employment_letter__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0001-03-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0001-04-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0001-04-loan_application.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0001-04-loan_application__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0001-04-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0001-05-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0001-05-passport.pdf",
+    "photo": "data/documents/loan_application/FIN-0001-05-passport__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0001-05-passport.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "not_provided",
+   "identity": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "FIN-0001-01-payslip"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Vera Anne Quinlan"
+     },
+     {
+      "document": "FIN-0001-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Vera Anne Quimlan"
+     },
+     {
+      "document": "FIN-0001-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Vera Anne Quinlan"
+     },
+     {
+      "document": "FIN-0001-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Vera Anne Quinlan"
+     },
+     {
+      "document": "FIN-0001-05-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "VERA ANNE QUINLAN"
+     }
+    ]
+   },
+   {
+    "concept": "date_of_birth",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "date_of_birth",
+      "value": "1984-06-25"
+     },
+     {
+      "document": "FIN-0001-05-passport",
+      "slot": "identity",
+      "field": "date_of_birth",
+      "value": "1984-06-25"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Pinecone Healthcare Services Pvt Ltd"
+     },
+     {
+      "document": "FIN-0001-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Pinecone Healthcare Services Pvt Ltd"
+     },
+     {
+      "document": "FIN-0001-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Pinecone Healthcare Services Pvt Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Data Analyst"
+     },
+     {
+      "document": "FIN-0001-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Data Analyst"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2022-12-05"
+     },
+     {
+      "document": "FIN-0001-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2022-12-05"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "78 Station Approach, Pune 277537, India"
+     },
+     {
+      "document": "FIN-0001-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "78 Station Approach, Pune 277537, India"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB96SPEC38265195208284"
+     },
+     {
+      "document": "FIN-0001-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB96SPEC38265195208284"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0001-04-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 147916.67
+     },
+     {
+      "document": "FIN-0001-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 147916.67
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

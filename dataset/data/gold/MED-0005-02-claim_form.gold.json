@@ -1,0 +1,385 @@
+{
+ "document_id": "MED-0005-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0005",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Daniela Jean Valdivia",
+  "patient_date_of_birth": "1981-10-06",
+  "patient_address": "8 Cedar Crescent, Singapore 685772, Singapore",
+  "member_id": "SPH11459193",
+  "group_number": "GRP-9223",
+  "insured_name": "Daniela Jean Valdivia",
+  "relationship_to_insured": "self",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_id": "PRV-138715",
+  "admission_date": "2026-01-28",
+  "discharge_date": "2026-01-30",
+  "diagnosis_codes": [
+   "N39.0",
+   "S52.501A",
+   "R07.9"
+  ],
+  "services": [
+   {
+    "service_date": "2026-01-28",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 1214.99
+   },
+   {
+    "service_date": "2026-01-29",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 20.29
+   },
+   {
+    "service_date": "2026-01-29",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 127.76
+   }
+  ],
+  "total_charges": 1363.04,
+  "currency": "SGD",
+  "signature_date": "2026-02-28"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    139.1,
+    105.7
+   ],
+   "raw_text": "Daniela Jean Valdivia"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    351.6,
+    105.7
+   ],
+   "raw_text": "6 Oct 1981"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    494.2,
+    105.7
+   ],
+   "raw_text": "SPH11459193"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    262.0,
+    135.7
+   ],
+   "raw_text": "8 Cedar Crescent, Singapore 685772, Singapore"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    475.3,
+    135.7
+   ],
+   "raw_text": "GRP-9223"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    139.1,
+    165.7
+   ],
+   "raw_text": "Daniela Jean Valdivia"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    317.5,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    203.5,
+    209.7
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    357.1,
+    209.7
+   ],
+   "raw_text": "PRV-138715"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    98.0,
+    239.7
+   ],
+   "raw_text": "28 Jan 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    226.8,
+    239.7
+   ],
+   "raw_text": "30 Jan 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    328.4,
+    239.7
+   ],
+   "raw_text": "N39.0"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    342.4,
+    230.3,
+    385.8,
+    239.7
+   ],
+   "raw_text": "S52.501A"
+  },
+  "diagnosis_codes/2": {
+   "page": 1,
+   "bbox": [
+    399.8,
+    230.3,
+    426.1,
+    239.7
+   ],
+   "raw_text": "R07.9"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    94.0,
+    287.0
+   ],
+   "raw_text": "28 Jan 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    164.8,
+    287.0
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    272.0,
+    287.0
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "1,214.99"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    94.0,
+    301.9
+   ],
+   "raw_text": "29 Jan 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    164.8,
+    301.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    234.3,
+    301.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "20.29"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    94.0,
+    316.8
+   ],
+   "raw_text": "29 Jan 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    164.8,
+    316.8
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    331.5,
+    316.8
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "127.76"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    341.8,
+    419.4,
+    351.2
+   ],
+   "raw_text": "1,363.04"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    341.8,
+    100.5,
+    351.2
+   ],
+   "raw_text": "28 Feb 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0005-02-claim_form.pdf",
+  "fax": "data/documents/medical_claim/MED-0005-02-claim_form__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1658,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777776,
+      -0.003241,
+      3.36511
+     ],
+     [
+      0.003241,
+      2.777776,
+      0.03587
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

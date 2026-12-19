@@ -15,10 +15,16 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::sync::{Arc, LazyLock};
 
-static PAGE_OF: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\bpage\s*(\d{1,3})\s*(?:of|/)\s*(\d{1,3})\b|\b(\d{1,3})\s*/\s*(\d{1,3})\b").expect("regex"));
-static IDENT: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?i)\b(?:invoice|inv|bill|order|po|statement|policy|claim|ref|reference|no|number|#)[\s.:#-]*([A-Z0-9][A-Z0-9/-]{3,})").expect("regex"));
-static TITLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^\s*(?:tax\s+)?(?:invoice|receipt|statement|bill of lading|purchase order|credit note|certificate|agreement|contract|application|form)\b").expect("regex"));
+static PAGE_OF: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\bpage\s*(\d{1,3})\s*(?:of|/)\s*(\d{1,3})\b|\b(\d{1,3})\s*/\s*(\d{1,3})\b")
+        .expect("regex")
+});
+static IDENT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:invoice|inv|bill|order|po|statement|policy|claim|ref|reference|no|number|#)[\s.:#-]*([A-Z0-9][A-Z0-9/-]{3,})").expect("regex")
+});
+static TITLE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^\s*(?:tax\s+)?(?:invoice|receipt|statement|bill of lading|purchase order|credit note|certificate|agreement|contract|application|form)\b").expect("regex")
+});
 
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
 pub struct SplitConfig {
@@ -78,20 +84,40 @@ pub fn identifiers(text: &str) -> Vec<String> {
 }
 
 fn looks_like_first_page(text: &str) -> bool {
-    text.lines().filter(|l| !l.trim().is_empty()).take(6).any(|l| TITLE.is_match(l))
+    text.lines()
+        .filter(|l| !l.trim().is_empty())
+        .take(6)
+        .any(|l| TITLE.is_match(l))
 }
 
 impl Splitter {
-    pub fn new(embed: Arc<dyn TextEmbedder>, llm: Option<Arc<dyn ChatModel>>, cfg: SplitConfig) -> Self {
+    pub fn new(
+        embed: Arc<dyn TextEmbedder>,
+        llm: Option<Arc<dyn ChatModel>>,
+        cfg: SplitConfig,
+    ) -> Self {
         Self { embed, llm, cfg }
     }
 
     /// Splits pages into segments.
-    pub async fn split(&self, pages: &[SplitPage], ctx: &StageCtx) -> StageResult<(Vec<Segment>, Vec<BreakScore>)> {
+    pub async fn split(
+        &self,
+        pages: &[SplitPage],
+        ctx: &StageCtx,
+    ) -> StageResult<(Vec<Segment>, Vec<BreakScore>)> {
         if pages.len() <= 1 {
-            return Ok((vec![Segment { pages: pages.iter().map(|p| p.number).collect(), classification: None }], vec![]));
+            return Ok((
+                vec![Segment {
+                    pages: pages.iter().map(|p| p.number).collect(),
+                    classification: None,
+                }],
+                vec![],
+            ));
         }
-        let texts: Vec<String> = pages.iter().map(|p| p.text.chars().take(3000).collect()).collect();
+        let texts: Vec<String> = pages
+            .iter()
+            .map(|p| p.text.chars().take(3000).collect())
+            .collect();
         let vecs = self.embed.embed(&texts, ctx).await?;
         let mut breaks = Vec::new();
         for i in 0..pages.len() - 1 {
@@ -135,10 +161,19 @@ impl Splitter {
                 cues.push("title block at the top".into());
             }
             let p = 1.0 / (1.0 + (-4.0 * score).exp());
-            let mut br = BreakScore { after: a.number, score: p, cues, boundary: p >= self.cfg.sure, asked_llm: false };
+            let mut br = BreakScore {
+                after: a.number,
+                score: p,
+                cues,
+                boundary: p >= self.cfg.sure,
+                asked_llm: false,
+            };
             if p > 1.0 - self.cfg.sure && p < self.cfg.sure {
                 if let Some(llm) = &self.llm {
-                    br.boundary = self.ask(llm.as_ref(), &a.text, &b.text, ctx).await.unwrap_or(p >= 0.5);
+                    br.boundary = self
+                        .ask(llm.as_ref(), &a.text, &b.text, ctx)
+                        .await
+                        .unwrap_or(p >= 0.5);
                     br.asked_llm = true;
                 } else {
                     br.boundary = p >= 0.5;
@@ -146,18 +181,41 @@ impl Splitter {
             }
             breaks.push(br);
         }
-        let mut segments = vec![Segment { pages: vec![pages[0].number], classification: None }];
+        let mut segments = vec![Segment {
+            pages: vec![pages[0].number],
+            classification: None,
+        }];
         for (i, br) in breaks.iter().enumerate() {
             if br.boundary {
-                segments.push(Segment { pages: vec![], classification: None });
+                segments.push(Segment {
+                    pages: vec![],
+                    classification: None,
+                });
             }
-            segments.last_mut().expect("non-empty").pages.push(pages[i + 1].number);
+            segments
+                .last_mut()
+                .expect("non-empty")
+                .pages
+                .push(pages[i + 1].number);
         }
         Ok((segments, breaks))
     }
 
-    async fn ask(&self, llm: &dyn ChatModel, a: &str, b: &str, ctx: &StageCtx) -> StageResult<bool> {
-        let tail: String = a.chars().rev().take(1500).collect::<Vec<_>>().into_iter().rev().collect();
+    async fn ask(
+        &self,
+        llm: &dyn ChatModel,
+        a: &str,
+        b: &str,
+        ctx: &StageCtx,
+    ) -> StageResult<bool> {
+        let tail: String = a
+            .chars()
+            .rev()
+            .take(1500)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+            .collect();
         let head: String = b.chars().take(1500).collect();
         let req = ChatRequest::new(
             "split",
@@ -169,7 +227,9 @@ impl Splitter {
         .with_schema(json!({"type": "object", "properties": {"new_document": {"type": "boolean"}}, "required": ["new_document"], "additionalProperties": false}))
         .with_max_tokens(20);
         let r = llm.chat(req, ctx).await?;
-        Ok(parse_json_reply(&r.content)?["new_document"].as_bool().unwrap_or(false))
+        Ok(parse_json_reply(&r.content)?["new_document"]
+            .as_bool()
+            .unwrap_or(false))
     }
 }
 
@@ -179,7 +239,10 @@ mod tests {
     use dx_embed::HashingEmbedder;
 
     fn p(n: u32, t: &str) -> SplitPage {
-        SplitPage { number: n, text: t.into() }
+        SplitPage {
+            number: n,
+            text: t.into(),
+        }
     }
 
     #[test]
@@ -187,17 +250,33 @@ mod tests {
         assert_eq!(page_numbering("Page 2 of 3"), Some((2, 3)));
         assert_eq!(page_numbering("footer 1/4"), Some((1, 4)));
         assert_eq!(page_numbering("ratio 5/3"), None);
-        assert_eq!(identifiers("Invoice No: INV-2024-001 and PO# 77812"), vec!["77812".to_string(), "INV-2024-001".to_string()]);
+        assert_eq!(
+            identifiers("Invoice No: INV-2024-001 and PO# 77812"),
+            vec!["77812".to_string(), "INV-2024-001".to_string()]
+        );
     }
 
     #[tokio::test]
     async fn splits_a_stack_of_invoices() {
-        let s = Splitter::new(Arc::new(HashingEmbedder::default()), None, SplitConfig::default());
+        let s = Splitter::new(
+            Arc::new(HashingEmbedder::default()),
+            None,
+            SplitConfig::default(),
+        );
         let pages = vec![
-            p(1, "TAX INVOICE\nInvoice No: INV-001\nBolts and nuts\nPage 1 of 2"),
-            p(2, "Invoice No: INV-001 continued\nWashers\nTotal 120\nPage 2 of 2"),
+            p(
+                1,
+                "TAX INVOICE\nInvoice No: INV-001\nBolts and nuts\nPage 1 of 2",
+            ),
+            p(
+                2,
+                "Invoice No: INV-001 continued\nWashers\nTotal 120\nPage 2 of 2",
+            ),
             p(3, "TAX INVOICE\nInvoice No: INV-002\nPaint\nPage 1 of 1"),
-            p(4, "BILL OF LADING\nShipper Acme\nConsignee Beta\nVessel MSC Anna"),
+            p(
+                4,
+                "BILL OF LADING\nShipper Acme\nConsignee Beta\nVessel MSC Anna",
+            ),
         ];
         let (segs, breaks) = s.split(&pages, &StageCtx::new("t")).await.unwrap();
         let groups: Vec<Vec<u32>> = segs.into_iter().map(|s| s.pages).collect();

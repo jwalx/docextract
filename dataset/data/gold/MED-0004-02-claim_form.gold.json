@@ -1,0 +1,466 @@
+{
+ "document_id": "MED-0004-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0004",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Samir Kumar Abernathy",
+  "patient_date_of_birth": "1986-04-16",
+  "patient_address": "212 Orchard Way, Flat 22, Tucson, AZ 44617, United States",
+  "member_id": "UMH26810164",
+  "group_number": "GRP-6894",
+  "insured_name": "Samir Kumar Abernathy",
+  "relationship_to_insured": "self",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_id": "PRV-879987",
+  "admission_date": "2026-04-16",
+  "discharge_date": "2026-04-21",
+  "diagnosis_codes": [
+   "J45.909",
+   "A09"
+  ],
+  "services": [
+   {
+    "service_date": "2026-04-16",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 125.65
+   },
+   {
+    "service_date": "2026-04-17",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 185.97
+   },
+   {
+    "service_date": "2026-04-18",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 260.42
+   },
+   {
+    "service_date": "2026-04-18",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 86.5
+   },
+   {
+    "service_date": "2026-04-19",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 159.05
+   }
+  ],
+  "total_charges": 817.59,
+  "currency": "USD",
+  "signature_date": "2026-05-16"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    133.0,
+    105.7
+   ],
+   "raw_text": "Samir Kumar Abernathy"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    96.3,
+    352.0,
+    105.7
+   ],
+   "raw_text": "1986-04-16"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    96.3,
+    500.0,
+    105.7
+   ],
+   "raw_text": "UMH26810164"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    263.2,
+    135.7
+   ],
+   "raw_text": "212 Orchard Way, Flat 22, Tucson, AZ 44617, United States"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    126.3,
+    481.5,
+    135.7
+   ],
+   "raw_text": "GRP-6894"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    133.0,
+    165.7
+   ],
+   "raw_text": "Samir Kumar Abernathy"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    156.3,
+    323.0,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    174.2,
+    209.7
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    200.3,
+    357.5,
+    209.7
+   ],
+   "raw_text": "PRV-879987"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    86.0,
+    239.7
+   ],
+   "raw_text": "2026-04-16"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    177.0,
+    230.3,
+    219.0,
+    239.7
+   ],
+   "raw_text": "2026-04-21"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    230.3,
+    338.3,
+    239.7
+   ],
+   "raw_text": "J45.909"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    352.3,
+    230.3,
+    367.8,
+    239.7
+   ],
+   "raw_text": "A09"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    82.7,
+    287.0
+   ],
+   "raw_text": "2026-04-16"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    159.4,
+    287.0
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    273.3,
+    287.0
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "125.65"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    82.7,
+    301.9
+   ],
+   "raw_text": "2026-04-17"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    159.4,
+    301.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    269.7,
+    301.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "185.97"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    82.7,
+    316.8
+   ],
+   "raw_text": "2026-04-18"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    159.4,
+    316.8
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    288.8,
+    316.8
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "260.42"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    322.8,
+    82.7,
+    331.7
+   ],
+   "raw_text": "2026-04-18"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    322.8,
+    159.4,
+    331.7
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    322.8,
+    302.5,
+    331.7
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    322.8,
+    552.0,
+    331.7
+   ],
+   "raw_text": "86.50"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    337.7,
+    82.7,
+    346.5
+   ],
+   "raw_text": "2026-04-19"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    337.7,
+    159.4,
+    346.5
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    337.7,
+    267.1,
+    346.5
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    337.7,
+    552.0,
+    346.5
+   ],
+   "raw_text": "159.05"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    396,
+    371.6,
+    420.8,
+    380.9
+   ],
+   "raw_text": "817.59"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    371.6,
+    86.0,
+    380.9
+   ],
+   "raw_text": "2026-05-16"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0004-02-claim_form.pdf",
+  "low_res": "data/documents/medical_claim/MED-0004-02-claim_form__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 816,
+    "height": 1056,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

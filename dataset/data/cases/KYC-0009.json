@@ -1,0 +1,137 @@
+{
+ "case_id": "KYC-0009",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-06-24",
+ "split": "test",
+ "scenario": "missing_field",
+ "scenario_notes": [
+  {
+   "kind": "missing_field",
+   "intent": "missing",
+   "concept": "address",
+   "slot": "bank_statement"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "KYC-0009-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0009-01-id_card.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0009-01-id_card__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0009-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0009-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0009-02-utility_bill.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0009-02-utility_bill__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0009-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0009-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0009-03-bank_statement__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0009-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0009-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Rania Maria QUINLAN"
+     },
+     {
+      "document": "KYC-0009-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Rania Maria Quinlan"
+     },
+     {
+      "document": "KYC-0009-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Rania Maria Quinlan"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "missing",
+    "severity": "low",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "KYC-0009-03-bank_statement"
+    ],
+    "values": [
+     {
+      "document": "KYC-0009-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "22 Cedar Crescent, Unit 12B, Singapore 475010, Singapore"
+     },
+     {
+      "document": "KYC-0009-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "22 Cedar Crescent, Unit 12B, Singapore 475010, Singapore"
+     },
+     {
+      "document": "KYC-0009-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": null
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

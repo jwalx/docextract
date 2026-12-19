@@ -1,0 +1,374 @@
+{
+ "document_id": "MED-0013-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0013",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Pellegrini, Zain Anne",
+  "patient_date_of_birth": "1989-05-15",
+  "patient_address": "14 Juniper Lane, Unit 12A, Singapore 295574, Singapore",
+  "member_id": "SPH86937355",
+  "group_number": "GRP-5369",
+  "insured_name": "Zain Anne Pellegrini",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-597694",
+  "admission_date": "2026-04-08",
+  "discharge_date": "2026-04-09",
+  "diagnosis_codes": [
+   "S52.501A",
+   "A09"
+  ],
+  "services": [
+   {
+    "service_date": "2026-04-08",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 222.63
+   },
+   {
+    "service_date": "2026-04-08",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 310.2
+   },
+   {
+    "service_date": "2026-04-09",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 70.51
+   }
+  ],
+  "total_charges": 603.34,
+  "currency": "SGD",
+  "signature_date": "2026-04-29"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    121.7,
+    105.7
+   ],
+   "raw_text": "Pellegrini, Zain Anne"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    349.6,
+    105.7
+   ],
+   "raw_text": "15 May 1989"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    483.0,
+    105.7
+   ],
+   "raw_text": "SPH86937355"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    251.5,
+    135.7
+   ],
+   "raw_text": "14 Juniper Lane, Unit 12A, Singapore 295574, Singapore"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    469.0,
+    135.7
+   ],
+   "raw_text": "GRP-5369"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    119.5,
+    165.7
+   ],
+   "raw_text": "Zain Anne Pellegrini"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.6,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    115.7,
+    209.7
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    349.1,
+    209.7
+   ],
+   "raw_text": "PRV-597694"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    85.0,
+    239.7
+   ],
+   "raw_text": "8 Apr 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    213.8,
+    239.7
+   ],
+   "raw_text": "9 Apr 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    337.9,
+    239.7
+   ],
+   "raw_text": "S52.501A"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    351.9,
+    230.3,
+    367.4,
+    239.7
+   ],
+   "raw_text": "A09"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    81.7,
+    287.0
+   ],
+   "raw_text": "8 Apr 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    159.4,
+    287.0
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    267.1,
+    287.0
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "222.63"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    81.7,
+    301.9
+   ],
+   "raw_text": "8 Apr 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    159.4,
+    301.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    288.8,
+    301.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "310.20"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    81.7,
+    316.8
+   ],
+   "raw_text": "9 Apr 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    159.4,
+    316.8
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    302.5,
+    316.8
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "70.51"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    341.8,
+    404.0,
+    351.2
+   ],
+   "raw_text": "603.34"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    341.8,
+    89.5,
+    351.2
+   ],
+   "raw_text": "29 Apr 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0013-02-claim_form.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0013-02-claim_form__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

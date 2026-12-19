@@ -1,0 +1,212 @@
+{
+ "document_id": "FRT-0009-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0009",
+ "slot": "certificate_of_origin",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-288664",
+  "exporter_name": "Vantage Electronics AG",
+  "exporter_address": "225 Lighthouse Close, Freiburg 49764, Germany",
+  "consignee_name": "Lumen Exports LLC",
+  "consignee_address": "122 Beacon Parade, Flat 35, Dubai PO Box 56053, United Arab Emirates",
+  "country_of_origin": "Germany",
+  "transport_details": "By air from Frankfurt (FRA) to Chicago O'Hare (ORD)",
+  "invoice_reference": "EXP/2026/9366",
+  "goods": [
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 500
+   }
+  ],
+  "issuing_body": "Harbour City Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-09-21"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    211.3,
+    50.8,
+    384.0,
+    60.2
+   ],
+   "raw_text": "Harbour City Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    128.8,
+    92.0
+   ],
+   "raw_text": "Vantage Electronics AG"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    111.2,
+    122.4
+   ],
+   "raw_text": "225 Lighthouse Close Freiburg 49764 Germany"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-288664"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    338.8,
+    127.9
+   ],
+   "raw_text": "Germany"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    117.5,
+    162.0
+   ],
+   "raw_text": "Lumen Exports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    111.2,
+    202.4
+   ],
+   "raw_text": "122 Beacon Parade Flat 35 Dubai PO Box 56053 United Arab Emirates"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    479.9,
+    160.4
+   ],
+   "raw_text": "By air from Frankfurt (FRA) to Chicago O'Hare (ORD)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/9366"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    110.3,
+    249.0
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "392690"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "500"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    312.7,
+    153.0,
+    322.1
+   ],
+   "raw_text": "2026-09-21"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0009-04-certificate_of_origin.pdf",
+  "fax": "data/documents/export_shipment/FRT-0009-04-certificate_of_origin__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1694,
+    "height": 2367,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777372,
+      0.047502,
+      0.121553
+     ],
+     [
+      -0.047502,
+      2.777372,
+      28.313372
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

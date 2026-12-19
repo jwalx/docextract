@@ -1,0 +1,63 @@
+{
+ "bundle_id": "BND-0002-KYC",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0009",
+ "split": "test",
+ "pages": 4,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "id_card",
+   "doc_id": "KYC-0009-01-id_card",
+   "true_type": "id_card"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "unknown",
+   "doc_id": "UNK-0003-cover_letter",
+   "true_type": "cover_letter"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "label": "utility_bill",
+   "doc_id": "KYC-0009-02-utility_bill",
+   "true_type": "utility_bill"
+  },
+  {
+   "pages": [
+    4
+   ],
+   "label": "bank_statement",
+   "doc_id": "KYC-0009-03-bank_statement",
+   "true_type": "bank_statement"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  },
+  {
+   "page": 2,
+   "label": "unknown"
+  },
+  {
+   "page": 3,
+   "label": "utility_bill"
+  },
+  {
+   "page": 4,
+   "label": "bank_statement"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0002-KYC.pdf",
+  "noisy": "data/bundles/BND-0002-KYC__noisy.pdf"
+ }
+}

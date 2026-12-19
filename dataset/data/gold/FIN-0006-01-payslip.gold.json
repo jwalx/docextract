@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0006-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0006",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Bluecrest Consulting AG",
+  "employer_address": "56 Old Mill Street, Flat 20, Freiburg 84400, Germany",
+  "employee_name": "Callum Maria Zielinski",
+  "employee_id": "E66004",
+  "pay_period_start": "2026-08-01",
+  "pay_period_end": "2026-08-31",
+  "pay_date": "2026-08-28",
+  "currency": "EUR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 3641.67
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 457.91
+   },
+   {
+    "description": "Social insurance",
+    "amount": 201.92
+   },
+   {
+    "description": "Pension",
+    "amount": 182.08
+   }
+  ],
+  "gross_pay": 3641.67,
+  "total_deductions": 841.91,
+  "net_pay": 2799.76,
+  "ytd_gross": 29133.36
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    189.3,
+    59.4
+   ],
+   "raw_text": "Bluecrest Consulting AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    102.1,
+    107.0
+   ],
+   "raw_text": "56 Old Mill Street Flat 20 Freiburg 84400 Germany"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    475.5,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Callum Maria Zielinski"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    528.8,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E66004"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    515.6,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "2026-08-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    139.7,
+    135.0
+   ],
+   "raw_text": "2026-08-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    126.2,
+    191.3,
+    135.0
+   ],
+   "raw_text": "2026-08-31"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    84.3,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    257.2,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "3.641,67"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.0,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "457,91"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.9,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "201,92"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    334.9,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "182,08"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    238.2,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "3.641,67 EUR"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    510.0,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "841,91 EUR"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    483.5,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "2.799,76 EUR"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    193.1,
+    250.5
+   ],
+   "raw_text": "29.133,36 EUR"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    107.0,
+    266.5
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0006-01-payslip.pdf",
+  "skew": "data/documents/loan_application/FIN-0006-01-payslip__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1834,
+    "height": 2463,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.769092,
+      -0.219491,
+      184.995953
+     ],
+     [
+      0.219491,
+      2.769092,
+      0.309793
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

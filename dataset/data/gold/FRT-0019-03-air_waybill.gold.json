@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0019-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0019",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "999-73134574",
+  "shipper_name": "Kestrel Foods Ltd",
+  "shipper_address": "99 Meadowbank Road, Norwich XY8 5GQ, United Kingdom",
+  "consignee_name": "Pinecone Electronics FZE",
+  "consignee_address": "132 Maple Avenue, Sharjah PO Box 26557, United Arab Emirates",
+  "issuing_carrier": "Veridian Air Cargo",
+  "airport_of_departure": "Hong Kong (HKG)",
+  "airport_of_destination": "Frankfurt (FRA)",
+  "flight_number": "VA142",
+  "flight_date": "2026-11-06",
+  "total_pieces": 24,
+  "gross_weight_kg": 4705.9,
+  "chargeable_weight_kg": 5024.7,
+  "nature_of_goods": "Brake pad sets for vehicles, Smartphones, 128 GB, Wooden office desks",
+  "date_of_issue": "2026-11-05"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    143.0,
+    43.4
+   ],
+   "raw_text": "999-73134574"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    119.5,
+    84.0
+   ],
+   "raw_text": "Kestrel Foods Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    123.6,
+    114.4
+   ],
+   "raw_text": "99 Meadowbank Road Norwich XY8 5GQ United Kingdom"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    392.9,
+    84.9
+   ],
+   "raw_text": "Veridian Air Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    155.0,
+    150.0
+   ],
+   "raw_text": "Pinecone Electronics FZE"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    124.9,
+    180.4
+   ],
+   "raw_text": "132 Maple Avenue Sharjah PO Box 26557 United Arab Emirates"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    104.1,
+    214.4
+   ],
+   "raw_text": "Hong Kong (HKG)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    229.0,
+    214.4
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    327.9,
+    214.4
+   ],
+   "raw_text": "VA142"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    481.6,
+    214.4
+   ],
+   "raw_text": "06/11/2026"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    45.8,
+    252.0
+   ],
+   "raw_text": "24"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    147.7,
+    252.0
+   ],
+   "raw_text": "4,705.9"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    238.7,
+    252.0
+   ],
+   "raw_text": "5,024.7"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    557.1,
+    263.0
+   ],
+   "raw_text": "Brake pad sets for vehicles, Smartphones, 128 GB, Wooden office desks"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    85.9,
+    357.7
+   ],
+   "raw_text": "05/11/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0019-03-air_waybill.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0019-03-air_waybill__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

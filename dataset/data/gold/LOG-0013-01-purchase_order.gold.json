@@ -1,0 +1,1168 @@
+{
+ "document_id": "LOG-0013-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0013",
+ "slot": "purchase_order",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-7899",
+  "order_date": "2026-03-09",
+  "buyer_name": "Harborview Analytics Private Limited",
+  "buyer_address": "214 Lighthouse Close, Indore 189032, India",
+  "supplier_name": "Ashgrove Industrial Supplies Private Limited",
+  "supplier_address": "236 Granary Row, Jaipur 774894, India",
+  "supplier_tax_id": "19EGEGH8995V1Z4",
+  "ship_to_address": "175 Cedar Crescent, Kochi 699719, India",
+  "delivery_date": "2026-03-26",
+  "payment_terms": "Net 60",
+  "currency": "INR",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-63710",
+    "description": "Hi-vis vest, size L",
+    "quantity": 5,
+    "unit": "each",
+    "unit_price": 6.84,
+    "amount": 34.2
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-29235",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 5,
+    "unit": "box",
+    "unit_price": 25.38,
+    "amount": 126.9
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-39015",
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 5,
+    "unit": "roll",
+    "unit_price": 14.77,
+    "amount": 73.85
+   },
+   {
+    "line_no": 4,
+    "item_code": "SKU-86294",
+    "description": "Label rolls 100x150 mm",
+    "quantity": 25,
+    "unit": "roll",
+    "unit_price": 9.68,
+    "amount": 242.0
+   },
+   {
+    "line_no": 5,
+    "item_code": "SKU-15924",
+    "description": "LED panel light 600x600",
+    "quantity": 20,
+    "unit": "each",
+    "unit_price": 23.89,
+    "amount": 477.8
+   },
+   {
+    "line_no": 6,
+    "item_code": "SKU-82833",
+    "description": "Extension lead, 4-way",
+    "quantity": 2,
+    "unit": "each",
+    "unit_price": 13.86,
+    "amount": 27.72
+   },
+   {
+    "line_no": 7,
+    "item_code": "SKU-58937",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 25,
+    "unit": "pack",
+    "unit_price": 5.53,
+    "amount": 138.25
+   },
+   {
+    "line_no": 8,
+    "item_code": "SKU-75733",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 20,
+    "unit": "bag",
+    "unit_price": 8.68,
+    "amount": 173.6
+   },
+   {
+    "line_no": 9,
+    "item_code": "SKU-57180",
+    "description": "Hand sanitiser 5 L",
+    "quantity": 5,
+    "unit": "each",
+    "unit_price": 20.78,
+    "amount": 103.9
+   },
+   {
+    "line_no": 10,
+    "item_code": "SKU-13084",
+    "description": "Printer toner, black",
+    "quantity": 2,
+    "unit": "each",
+    "unit_price": 42.76,
+    "amount": 85.52
+   },
+   {
+    "line_no": 11,
+    "item_code": "SKU-54142",
+    "description": "Safety helmet, white",
+    "quantity": 50,
+    "unit": "each",
+    "unit_price": 10.08,
+    "amount": 504.0
+   },
+   {
+    "line_no": 12,
+    "item_code": "SKU-25129",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 50,
+    "unit": "box",
+    "unit_price": 6.07,
+    "amount": 303.5
+   }
+  ],
+  "subtotal": 2291.24,
+  "tax_amount": 412.42,
+  "total": 2703.66
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    237.0,
+    82.9
+   ],
+   "raw_text": "Harborview Analytics Private Limited"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    114.6,
+    118.0
+   ],
+   "raw_text": "214 Lighthouse Close Indore 189032 India"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    511.7,
+    82.0
+   ],
+   "raw_text": "PO-2026-7899"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.0,
+    95.0
+   ],
+   "raw_text": "09/03/2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.0,
+    108.0
+   ],
+   "raw_text": "26/03/2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    224.7,
+    159.3
+   ],
+   "raw_text": "Ashgrove Industrial Supplies Private Limited"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    100.9,
+    193.0
+   ],
+   "raw_text": "236 Granary Row Jaipur 774894 India"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    68.8,
+    195.2,
+    142.9,
+    204.0
+   ],
+   "raw_text": "19EGEGH8995V1Z4"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    150.2,
+    377.0,
+    181.0
+   ],
+   "raw_text": "175 Cedar Crescent Kochi 699719 India"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    243.2,
+    53.1,
+    252.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    243.2,
+    106.1,
+    252.0
+   ],
+   "raw_text": "SKU-63710"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    243.2,
+    188.8,
+    252.0
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    243.2,
+    361.0,
+    252.0
+   ],
+   "raw_text": "5"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    243.2,
+    382.6,
+    252.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    243.2,
+    469.0,
+    252.0
+   ],
+   "raw_text": "6.84"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    243.2,
+    552.0,
+    252.0
+   ],
+   "raw_text": "34.20"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    258.1,
+    53.1,
+    266.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    258.1,
+    106.1,
+    266.9
+   ],
+   "raw_text": "SKU-29235"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    258.1,
+    269.3,
+    266.9
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    258.1,
+    361.0,
+    266.9
+   ],
+   "raw_text": "5"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    258.1,
+    379.8,
+    266.9
+   ],
+   "raw_text": "box"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    258.1,
+    469.0,
+    266.9
+   ],
+   "raw_text": "25.38"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    258.1,
+    552.0,
+    266.9
+   ],
+   "raw_text": "126.90"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    272.9,
+    53.1,
+    281.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    272.9,
+    106.1,
+    281.8
+   ],
+   "raw_text": "SKU-39015"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    272.9,
+    212.0,
+    281.8
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    272.9,
+    361.0,
+    281.8
+   ],
+   "raw_text": "5"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    272.9,
+    378.8,
+    281.8
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    272.9,
+    469.0,
+    281.8
+   ],
+   "raw_text": "14.77"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    272.9,
+    552.0,
+    281.8
+   ],
+   "raw_text": "73.85"
+  },
+  "line_items/3/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    287.8,
+    53.1,
+    296.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    287.8,
+    106.1,
+    296.7
+   ],
+   "raw_text": "SKU-86294"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    287.8,
+    210.8,
+    296.7
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    287.8,
+    361.0,
+    296.7
+   ],
+   "raw_text": "25"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    287.8,
+    378.8,
+    296.7
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    287.8,
+    469.0,
+    296.7
+   ],
+   "raw_text": "9.68"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    287.8,
+    552.0,
+    296.7
+   ],
+   "raw_text": "242.00"
+  },
+  "line_items/4/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    302.7,
+    53.1,
+    311.5
+   ],
+   "raw_text": "5"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    302.7,
+    106.1,
+    311.5
+   ],
+   "raw_text": "SKU-15924"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    302.7,
+    213.6,
+    311.5
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    302.7,
+    361.0,
+    311.5
+   ],
+   "raw_text": "20"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    302.7,
+    382.6,
+    311.5
+   ],
+   "raw_text": "each"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    302.7,
+    469.0,
+    311.5
+   ],
+   "raw_text": "23.89"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    302.7,
+    552.0,
+    311.5
+   ],
+   "raw_text": "477.80"
+  },
+  "line_items/5/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    317.6,
+    53.1,
+    326.4
+   ],
+   "raw_text": "6"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    317.6,
+    106.1,
+    326.4
+   ],
+   "raw_text": "SKU-82833"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    317.6,
+    202.8,
+    326.4
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    317.6,
+    361.0,
+    326.4
+   ],
+   "raw_text": "2"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    317.6,
+    382.6,
+    326.4
+   ],
+   "raw_text": "each"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    317.6,
+    469.0,
+    326.4
+   ],
+   "raw_text": "13.86"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    317.6,
+    552.0,
+    326.4
+   ],
+   "raw_text": "27.72"
+  },
+  "line_items/6/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    332.4,
+    53.1,
+    341.3
+   ],
+   "raw_text": "7"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    332.4,
+    106.1,
+    341.3
+   ],
+   "raw_text": "SKU-58937"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    332.4,
+    238.9,
+    341.3
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    332.4,
+    361.0,
+    341.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    332.4,
+    383.0,
+    341.3
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    332.4,
+    469.0,
+    341.3
+   ],
+   "raw_text": "5.53"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    332.4,
+    552.0,
+    341.3
+   ],
+   "raw_text": "138.25"
+  },
+  "line_items/7/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    347.3,
+    53.1,
+    356.2
+   ],
+   "raw_text": "8"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    347.3,
+    106.1,
+    356.2
+   ],
+   "raw_text": "SKU-75733"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    347.3,
+    230.6,
+    356.2
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    347.3,
+    361.0,
+    356.2
+   ],
+   "raw_text": "20"
+  },
+  "line_items/7/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    347.3,
+    379.3,
+    356.2
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/7/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    347.3,
+    469.0,
+    356.2
+   ],
+   "raw_text": "8.68"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    347.3,
+    552.0,
+    356.2
+   ],
+   "raw_text": "173.60"
+  },
+  "line_items/8/line_no": {
+   "page": 1,
+   "bbox": [
+    48.9,
+    362.2,
+    53.1,
+    371.0
+   ],
+   "raw_text": "9"
+  },
+  "line_items/8/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    362.2,
+    106.1,
+    371.0
+   ],
+   "raw_text": "SKU-57180"
+  },
+  "line_items/8/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    362.2,
+    189.6,
+    371.0
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/8/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    362.2,
+    361.0,
+    371.0
+   ],
+   "raw_text": "5"
+  },
+  "line_items/8/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    362.2,
+    382.6,
+    371.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/8/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    362.2,
+    469.0,
+    371.0
+   ],
+   "raw_text": "20.78"
+  },
+  "line_items/8/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    362.2,
+    552.0,
+    371.0
+   ],
+   "raw_text": "103.90"
+  },
+  "line_items/9/line_no": {
+   "page": 1,
+   "bbox": [
+    46.8,
+    377.1,
+    55.2,
+    385.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/9/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    377.1,
+    106.1,
+    385.9
+   ],
+   "raw_text": "SKU-13084"
+  },
+  "line_items/9/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    377.1,
+    192.4,
+    385.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/9/quantity": {
+   "page": 1,
+   "bbox": [
+    356.8,
+    377.1,
+    361.0,
+    385.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/9/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    377.1,
+    382.6,
+    385.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/9/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    377.1,
+    469.0,
+    385.9
+   ],
+   "raw_text": "42.76"
+  },
+  "line_items/9/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    377.1,
+    552.0,
+    385.9
+   ],
+   "raw_text": "85.52"
+  },
+  "line_items/10/line_no": {
+   "page": 1,
+   "bbox": [
+    46.8,
+    391.9,
+    55.2,
+    400.8
+   ],
+   "raw_text": "11"
+  },
+  "line_items/10/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    391.9,
+    106.1,
+    400.8
+   ],
+   "raw_text": "SKU-54142"
+  },
+  "line_items/10/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    391.9,
+    197.1,
+    400.8
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/10/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    391.9,
+    361.0,
+    400.8
+   ],
+   "raw_text": "50"
+  },
+  "line_items/10/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    391.9,
+    382.6,
+    400.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/10/unit_price": {
+   "page": 1,
+   "bbox": [
+    449.9,
+    391.9,
+    469.0,
+    400.8
+   ],
+   "raw_text": "10.08"
+  },
+  "line_items/10/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    391.9,
+    552.0,
+    400.8
+   ],
+   "raw_text": "504.00"
+  },
+  "line_items/11/line_no": {
+   "page": 1,
+   "bbox": [
+    46.8,
+    406.8,
+    55.2,
+    415.7
+   ],
+   "raw_text": "12"
+  },
+  "line_items/11/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    406.8,
+    106.1,
+    415.7
+   ],
+   "raw_text": "SKU-25129"
+  },
+  "line_items/11/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    406.8,
+    221.2,
+    415.7
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/11/quantity": {
+   "page": 1,
+   "bbox": [
+    352.5,
+    406.8,
+    361.0,
+    415.7
+   ],
+   "raw_text": "50"
+  },
+  "line_items/11/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    406.8,
+    379.8,
+    415.7
+   ],
+   "raw_text": "box"
+  },
+  "line_items/11/unit_price": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    406.8,
+    469.0,
+    415.7
+   ],
+   "raw_text": "6.07"
+  },
+  "line_items/11/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    406.8,
+    552.0,
+    415.7
+   ],
+   "raw_text": "303.50"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    514.8,
+    427.2,
+    553.3,
+    436.5
+   ],
+   "raw_text": "₹2,291.24"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    521.5,
+    441.2,
+    553.3,
+    450.5
+   ],
+   "raw_text": "₹412.42"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    512.6,
+    454.8,
+    553.3,
+    464.7
+   ],
+   "raw_text": "₹2,703.66"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    479.6,
+    132.9,
+    488.4
+   ],
+   "raw_text": "Net 60"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    495.6,
+    124.6,
+    504.4
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0013-01-purchase_order.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0013-01-purchase_order__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

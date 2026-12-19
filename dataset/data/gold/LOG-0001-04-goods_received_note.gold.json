@@ -1,0 +1,513 @@
+{
+ "document_id": "LOG-0001-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0001",
+ "slot": "grn",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "grn_number": "GRN-45466",
+  "received_date": "2026-07-26",
+  "po_reference": "PO-2026-3834",
+  "delivery_note_reference": "DN210113",
+  "supplier_name": "Ashgrove Electrical Wholesale Pvt Ltd",
+  "warehouse": "Coimbatore DC1",
+  "line_items": [
+   {
+    "item_code": "SKU-76297",
+    "description": "Safety helmet, white",
+    "quantity_received": 12,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-23865",
+    "description": "Printer toner, black",
+    "quantity_received": 10,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-73423",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_received": 100,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-49200",
+    "description": "Hand sanitiser 5 L",
+    "quantity_received": 5,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-17606",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_received": 100,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-44238",
+    "description": "Label rolls 100x150 mm",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-21765",
+    "description": "Hi-vis vest, size L",
+    "quantity_received": 10,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-44584",
+    "description": "LED panel light 600x600",
+    "quantity_received": 40,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Bilal Paul Nakamura"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    149.6,
+    84.0
+   ],
+   "raw_text": "GRN-45466"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    408.8,
+    84.0
+   ],
+   "raw_text": "26 Jul 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    159.7,
+    100.0
+   ],
+   "raw_text": "PO-2026-3834"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    406.6,
+    100.0
+   ],
+   "raw_text": "DN210113"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    239.4,
+    116.0
+   ],
+   "raw_text": "Ashgrove Electrical Wholesale Pvt Ltd"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    426.8,
+    116.0
+   ],
+   "raw_text": "Coimbatore DC1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    80.9,
+    169.0
+   ],
+   "raw_text": "SKU-76297"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    189.5,
+    169.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    80.9,
+    183.9
+   ],
+   "raw_text": "SKU-23865"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    184.7,
+    183.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    80.9,
+    198.8
+   ],
+   "raw_text": "SKU-73423"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    228.8,
+    198.8
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    204.8,
+    80.9,
+    213.7
+   ],
+   "raw_text": "SKU-49200"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    204.8,
+    179.1,
+    213.7
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/3/quantity_received": {
+   "page": 1,
+   "bbox": [
+    462.7,
+    204.8,
+    467.0,
+    213.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    204.8,
+    552.0,
+    213.7
+   ],
+   "raw_text": "0"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.7,
+    80.9,
+    228.5
+   ],
+   "raw_text": "SKU-17606"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    219.7,
+    202.5,
+    228.5
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/4/quantity_received": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    219.7,
+    467.0,
+    228.5
+   ],
+   "raw_text": "100"
+  },
+  "line_items/4/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    219.7,
+    552.0,
+    228.5
+   ],
+   "raw_text": "0"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.6,
+    80.9,
+    243.4
+   ],
+   "raw_text": "SKU-44238"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    234.6,
+    199.8,
+    243.4
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/5/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    234.6,
+    467.0,
+    243.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/5/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    234.6,
+    552.0,
+    243.4
+   ],
+   "raw_text": "0"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.4,
+    80.9,
+    258.3
+   ],
+   "raw_text": "SKU-21765"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    249.4,
+    175.5,
+    258.3
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/6/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    249.4,
+    467.0,
+    258.3
+   ],
+   "raw_text": "10"
+  },
+  "line_items/6/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    249.4,
+    552.0,
+    258.3
+   ],
+   "raw_text": "0"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    264.3,
+    80.9,
+    273.2
+   ],
+   "raw_text": "SKU-44584"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    264.3,
+    200.6,
+    273.2
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/7/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    264.3,
+    467.0,
+    273.2
+   ],
+   "raw_text": "40"
+  },
+  "line_items/7/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    264.3,
+    552.0,
+    273.2
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    305.5,
+    219.4,
+    319.0
+   ],
+   "raw_text": "Bilal Paul Nakamura"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0001-04-goods_received_note.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0001-04-goods_received_note__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

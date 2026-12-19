@@ -16,7 +16,13 @@ pub struct Weights {
 
 impl Default for Weights {
     fn default() -> Self {
-        Self { grounding: 0.40, ocr: 0.20, token_prob: 0.20, layout: 0.10, citation: 0.10 }
+        Self {
+            grounding: 0.40,
+            ocr: 0.20,
+            token_prob: 0.20,
+            layout: 0.10,
+            citation: 0.10,
+        }
     }
 }
 
@@ -45,7 +51,11 @@ pub const NOT_FOUND_CAP: f32 = 0.3;
 pub fn score(s: &Signals, w: &Weights) -> (f32, BTreeMap<String, f32>) {
     let k = if s.cited_ok { 1.0 } else { 0.4 };
     let p = s.token_prob.unwrap_or(NEUTRAL_TOKEN_PROB);
-    let mut c = w.grounding * s.grounding + w.ocr * s.ocr + w.token_prob * p + w.layout * s.layout + w.citation * k;
+    let mut c = w.grounding * s.grounding
+        + w.ocr * s.ocr
+        + w.token_prob * p
+        + w.layout * s.layout
+        + w.citation * k;
     c *= 0.7f32.powi(s.failed_rules as i32);
     if s.ambiguous {
         c *= 0.85;
@@ -124,7 +134,10 @@ impl Calibrator {
                 }
             }
         }
-        let points = blocks.iter().map(|b| (((b.2 + b.3) / 2.0), b.0 / b.1)).collect();
+        let points = blocks
+            .iter()
+            .map(|b| (((b.2 + b.3) / 2.0), b.0 / b.1))
+            .collect();
         Self { points }
     }
 }
@@ -135,17 +148,36 @@ mod tests {
 
     #[test]
     fn perfect_signals_score_high_and_penalties_bite() {
-        let s = Signals { grounding: 1.0, ocr: 1.0, token_prob: Some(1.0), layout: 1.0, cited_ok: true, ..Default::default() };
+        let s = Signals {
+            grounding: 1.0,
+            ocr: 1.0,
+            token_prob: Some(1.0),
+            layout: 1.0,
+            cited_ok: true,
+            ..Default::default()
+        };
         let (c, _) = score(&s, &Weights::default());
         assert!((c - 1.0).abs() < 1e-6);
-        let (c2, _) = score(&Signals { failed_rules: 1, ..s.clone() }, &Weights::default());
+        let (c2, _) = score(
+            &Signals {
+                failed_rules: 1,
+                ..s.clone()
+            },
+            &Weights::default(),
+        );
         assert!((c2 - 0.7).abs() < 1e-6);
         assert!((agree(0.8, 0.8) - 0.96).abs() < 1e-6);
     }
 
     #[test]
     fn calibrator_is_monotone() {
-        let cal = Calibrator::fit(vec![(0.2, false), (0.3, true), (0.4, false), (0.8, true), (0.9, true)]);
+        let cal = Calibrator::fit(vec![
+            (0.2, false),
+            (0.3, true),
+            (0.4, false),
+            (0.8, true),
+            (0.9, true),
+        ]);
         let mut last = -1.0;
         for i in 0..=10 {
             let y = cal.apply(i as f32 / 10.0);

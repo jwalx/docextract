@@ -1,0 +1,352 @@
+{
+ "document_id": "FRT-0006-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0006",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-984575",
+  "exporter_name": "Bluecrest Imports Pvt Ltd",
+  "exporter_address": "22 Juniper Lane, Unit 9A, Pune 583987, India",
+  "consignee_name": "Redwood Apparel Pte Ltd",
+  "consignee_address": "130 Foundry Street, Flat 20, Singapore 188270, Singapore",
+  "country_of_origin": "India",
+  "transport_details": "By sea from Nhava Sheva (INNSA) to Singapore (SGSIN)",
+  "invoice_reference": "EXP/2026/3646",
+  "goods": [
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 240
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 240
+   },
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 200
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 1000
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 1200
+   }
+  ],
+  "issuing_body": "Meridian Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-10-18"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    218.7,
+    50.8,
+    376.6,
+    60.2
+   ],
+   "raw_text": "Meridian Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    136.1,
+    92.0
+   ],
+   "raw_text": "Bluecrest Imports Pvt Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    92.5,
+    132.4
+   ],
+   "raw_text": "22 Juniper Lane Unit 9A Pune 583987 India"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-984575"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    322.2,
+    127.9
+   ],
+   "raw_text": "India"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    136.2,
+    162.0
+   ],
+   "raw_text": "Redwood Apparel Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    102.8,
+    202.4
+   ],
+   "raw_text": "130 Foundry Street Flat 20 Singapore 188270 Singapore"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    490.1,
+    160.4
+   ],
+   "raw_text": "By sea from Nhava Sheva (INNSA) to Singapore (SGSIN)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/3646"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    106.0,
+    249.0
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "640399"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "240"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    110.3,
+    263.9
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "392690"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "240"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    130.1,
+    278.8
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "847130"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "200"
+  },
+  "goods/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    284.8,
+    110.8,
+    293.7
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "goods/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    284.8,
+    364.5,
+    293.7
+   ],
+   "raw_text": "940360"
+  },
+  "goods/3/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    284.8,
+    556.0,
+    293.7
+   ],
+   "raw_text": "1,000"
+  },
+  "goods/4/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    299.7,
+    130.6,
+    308.5
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "goods/4/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    299.7,
+    364.5,
+    308.5
+   ],
+   "raw_text": "870899"
+  },
+  "goods/4/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    299.7,
+    556.0,
+    308.5
+   ],
+   "raw_text": "1,200"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    372.2,
+    152.0,
+    381.6
+   ],
+   "raw_text": "18/10/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0006-04-certificate_of_origin.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0006-04-certificate_of_origin__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1664,
+    "height": 2345,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77776,
+      0.009933,
+      0.823385
+     ],
+     [
+      -0.009933,
+      2.77776,
+      5.964666
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

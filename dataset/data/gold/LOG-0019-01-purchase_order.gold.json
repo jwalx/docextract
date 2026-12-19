@@ -1,0 +1,457 @@
+{
+ "document_id": "LOG-0019-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0019",
+ "slot": "purchase_order",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-8681",
+  "order_date": "2026-07-02",
+  "buyer_name": "Windmill Engineering Pte Ltd",
+  "buyer_address": "144 Meadowbank Road, Flat 22, Singapore 587714, Singapore",
+  "supplier_name": "Copperleaf Electrical Wholesale Pte Ltd",
+  "supplier_address": "110 Riverside Walk, Singapore 438306, Singapore",
+  "supplier_tax_id": "199731270U",
+  "ship_to_address": "17 Meadowbank Road, Singapore 306083, Singapore",
+  "delivery_date": "2026-07-13",
+  "payment_terms": "Net 45",
+  "currency": "SGD",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-45177",
+    "description": "Printer toner, black",
+    "quantity": 40,
+    "unit": "each",
+    "unit_price": 52.84,
+    "amount": 2113.6
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-83128",
+    "description": "Hand sanitiser 5 L",
+    "quantity": 40,
+    "unit": "each",
+    "unit_price": 21.28,
+    "amount": 851.2
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-85825",
+    "description": "Hi-vis vest, size L",
+    "quantity": 10,
+    "unit": "each",
+    "unit_price": 5.12,
+    "amount": 51.2
+   }
+  ],
+  "subtotal": 3016.0,
+  "tax_amount": 271.44,
+  "total": 3287.44
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    270.9,
+    59.4
+   ],
+   "raw_text": "Windmill Engineering Pte Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    139.6,
+    107.0
+   ],
+   "raw_text": "144 Meadowbank Road Flat 22 Singapore 587714 Singapore"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    494.1,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "PO-2026-8681"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "2026-07-02"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "2026-07-13"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    251.9,
+    149.3
+   ],
+   "raw_text": "Copperleaf Electrical Wholesale Pte Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    122.0,
+    183.0
+   ],
+   "raw_text": "110 Riverside Walk Singapore 438306 Singapore"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    75.5,
+    185.2,
+    130.4,
+    194.0
+   ],
+   "raw_text": "199731270U"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    140.2,
+    404.2,
+    171.0
+   ],
+   "raw_text": "17 Meadowbank Road Singapore 306083 Singapore"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    233.2,
+    53.7,
+    242.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    233.2,
+    112.3,
+    242.0
+   ],
+   "raw_text": "SKU-45177"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    233.2,
+    208.7,
+    242.0
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    233.2,
+    361.0,
+    242.0
+   ],
+   "raw_text": "40"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    233.2,
+    387.5,
+    242.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    233.2,
+    469.0,
+    242.0
+   ],
+   "raw_text": "52.84"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    233.2,
+    552.0,
+    242.0
+   ],
+   "raw_text": "2,113.60"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    248.1,
+    53.7,
+    256.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    248.1,
+    112.3,
+    256.9
+   ],
+   "raw_text": "SKU-83128"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    248.1,
+    203.9,
+    256.9
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    248.1,
+    361.0,
+    256.9
+   ],
+   "raw_text": "40"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    248.1,
+    387.5,
+    256.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    248.1,
+    469.0,
+    256.9
+   ],
+   "raw_text": "21.28"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    248.1,
+    552.0,
+    256.9
+   ],
+   "raw_text": "851.20"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    262.9,
+    53.7,
+    271.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    262.9,
+    112.3,
+    271.8
+   ],
+   "raw_text": "SKU-85825"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    262.9,
+    200.7,
+    271.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    262.9,
+    361.0,
+    271.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    262.9,
+    387.5,
+    271.8
+   ],
+   "raw_text": "each"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    450.1,
+    262.9,
+    469.0,
+    271.8
+   ],
+   "raw_text": "5.12"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    262.9,
+    552.0,
+    271.8
+   ],
+   "raw_text": "51.20"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    490.7,
+    283.3,
+    553.3,
+    292.7
+   ],
+   "raw_text": "SGD 3,016.00"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    499.3,
+    297.3,
+    553.3,
+    306.7
+   ],
+   "raw_text": "SGD 271.44"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    480.6,
+    310.9,
+    553.3,
+    320.8
+   ],
+   "raw_text": "SGD 3,287.44"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    335.7,
+    138.4,
+    344.5
+   ],
+   "raw_text": "Net 45"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    351.7,
+    128.5,
+    360.5
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0019-01-purchase_order.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0019-01-purchase_order__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

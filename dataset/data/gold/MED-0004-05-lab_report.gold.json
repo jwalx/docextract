@@ -1,0 +1,502 @@
+{
+ "document_id": "MED-0004-05-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0004",
+ "slot": "lab_report",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "lab_name": "Specimen Diagnostics",
+  "patient_name": "Samir Kumar Abernathy",
+  "patient_date_of_birth": "1986-04-16",
+  "medical_record_number": "MRN2914384",
+  "collection_date": "2026-04-16",
+  "report_date": "2026-04-17",
+  "ordering_physician": "Dr Rosa Okoye",
+  "results": [
+   {
+    "test_name": "Sodium",
+    "value": 142.6,
+    "unit": "mmol/L",
+    "reference_range": "135 - 145",
+    "flag": null
+   },
+   {
+    "test_name": "Creatinine",
+    "value": 89.2,
+    "unit": "umol/L",
+    "reference_range": "60 - 110",
+    "flag": null
+   },
+   {
+    "test_name": "C-reactive protein",
+    "value": 23.8,
+    "unit": "mg/L",
+    "reference_range": "0 - 5",
+    "flag": "H"
+   },
+   {
+    "test_name": "Haemoglobin",
+    "value": 13.4,
+    "unit": "g/dL",
+    "reference_range": "13 - 17",
+    "flag": null
+   },
+   {
+    "test_name": "Glucose (fasting)",
+    "value": 7.8,
+    "unit": "mmol/L",
+    "reference_range": "3.9 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "Potassium",
+    "value": 5.1,
+    "unit": "mmol/L",
+    "reference_range": "3.5 - 5.1",
+    "flag": null
+   },
+   {
+    "test_name": "White cell count",
+    "value": 13.3,
+    "unit": "x10^9/L",
+    "reference_range": "4 - 11",
+    "flag": "H"
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    156.8,
+    53.1
+   ],
+   "raw_text": "Specimen Diagnostics"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    208.5,
+    80.0
+   ],
+   "raw_text": "Samir Kumar Abernathy"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    427.0,
+    80.0
+   ],
+   "raw_text": "04/16/1986"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    173.5,
+    96.0
+   ],
+   "raw_text": "MRN2914384"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    436.6,
+    96.0
+   ],
+   "raw_text": "Dr Rosa Okoye"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    167.0,
+    112.0
+   ],
+   "raw_text": "04/16/2026"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    427.0,
+    112.0
+   ],
+   "raw_text": "04/17/2026"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    69.1,
+    167.0
+   ],
+   "raw_text": "Sodium"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    269.1,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "143"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    314.9,
+    167.0
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    400.3,
+    167.0
+   ],
+   "raw_text": "135 - 145"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    78.7,
+    181.9
+   ],
+   "raw_text": "Creatinine"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "89.2"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    312.5,
+    181.9
+   ],
+   "raw_text": "umol/L"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    396.0,
+    181.9
+   ],
+   "raw_text": "60 - 110"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    105.2,
+    196.8
+   ],
+   "raw_text": "C-reactive protein"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "23.8"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    305.6,
+    196.8
+   ],
+   "raw_text": "mg/L"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    383.1,
+    196.8
+   ],
+   "raw_text": "0 - 5"
+  },
+  "results/2/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    187.9,
+    527.6,
+    196.8
+   ],
+   "raw_text": "H"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    89.2,
+    211.7
+   ],
+   "raw_text": "Haemoglobin"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "13.4"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    303.3,
+    211.7
+   ],
+   "raw_text": "g/dL"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    391.7,
+    211.7
+   ],
+   "raw_text": "13 - 17"
+  },
+  "results/4/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.7,
+    100.7,
+    226.5
+   ],
+   "raw_text": "Glucose (fasting)"
+  },
+  "results/4/value": {
+   "page": 1,
+   "bbox": [
+    271.2,
+    217.7,
+    282.0,
+    226.5
+   ],
+   "raw_text": "7.8"
+  },
+  "results/4/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    217.7,
+    314.9,
+    226.5
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/4/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    217.7,
+    396.0,
+    226.5
+   ],
+   "raw_text": "3.9 - 5.6"
+  },
+  "results/4/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    217.7,
+    527.6,
+    226.5
+   ],
+   "raw_text": "H"
+  },
+  "results/5/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    232.6,
+    78.6,
+    241.4
+   ],
+   "raw_text": "Potassium"
+  },
+  "results/5/value": {
+   "page": 1,
+   "bbox": [
+    271.2,
+    232.6,
+    282.0,
+    241.4
+   ],
+   "raw_text": "5.1"
+  },
+  "results/5/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    232.6,
+    314.9,
+    241.4
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/5/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    232.6,
+    396.0,
+    241.4
+   ],
+   "raw_text": "3.5 - 5.1"
+  },
+  "results/6/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.4,
+    99.5,
+    256.3
+   ],
+   "raw_text": "White cell count"
+  },
+  "results/6/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    247.4,
+    282.0,
+    256.3
+   ],
+   "raw_text": "13.3"
+  },
+  "results/6/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    247.4,
+    315.7,
+    256.3
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/6/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    247.4,
+    387.4,
+    256.3
+   ],
+   "raw_text": "4 - 11"
+  },
+  "results/6/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    247.4,
+    527.6,
+    256.3
+   ],
+   "raw_text": "H"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0004-05-lab_report.pdf",
+  "low_res": "data/documents/medical_claim/MED-0004-05-lab_report__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 816,
+    "height": 1056,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "case_id": "FRT-0006",
+ "workflow": "export_shipment",
+ "case_date": "2026-10-26",
+ "split": "test",
+ "scenario": "consignee_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "consignee_mismatch",
+   "intent": "mismatch",
+   "concept": "consignee_name",
+   "slot": "transport_document"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "FRT-0006-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0006-01-commercial_invoice.pdf",
+    "photo": "data/documents/export_shipment/FRT-0006-01-commercial_invoice__photo.jpg"
+   },
+   "gold": "data/gold/FRT-0006-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0006-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0006-02-packing_list.pdf",
+    "photo": "data/documents/export_shipment/FRT-0006-02-packing_list__photo.jpg"
+   },
+   "gold": "data/gold/FRT-0006-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0006-03-bill_of_lading",
+   "slot": "transport_document",
+   "expected_label": "bill_of_lading",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0006-03-bill_of_lading.pdf",
+    "fax": "data/documents/export_shipment/FRT-0006-03-bill_of_lading__fax.tif"
+   },
+   "gold": "data/gold/FRT-0006-03-bill_of_lading.gold.json"
+  },
+  {
+   "doc_id": "FRT-0006-04-certificate_of_origin",
+   "slot": "certificate_of_origin",
+   "expected_label": "certificate_of_origin",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0006-04-certificate_of_origin.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0006-04-certificate_of_origin__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0006-04-certificate_of_origin.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Bluecrest Imports Pvt Ltd"
+     },
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Bluecrest Imports Pvt Ltd"
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Bluecrest Imports Pvt Ltd"
+     },
+     {
+      "document": "FRT-0006-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "exporter_name",
+      "value": "Bluecrest Imports Pvt Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "FRT-0006-03-bill_of_lading"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Redwood Apparel Pte Ltd"
+     },
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Redwood Apparel Pte Ltd"
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Umber Electronics Pte Ltd"
+     },
+     {
+      "document": "FRT-0006-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "consignee_name",
+      "value": "Redwood Apparel Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/3646"
+     },
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/3646"
+     },
+     {
+      "document": "FRT-0006-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "invoice_reference",
+      "value": "EXP/2026/3646"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 178
+     },
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 178
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "total_packages",
+      "value": 178
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 38101.2
+     },
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 38101.2
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 38101.2
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 35180.0
+     },
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 35180.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Nhava Sheva (INNSA)"
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_loading",
+      "value": "Nhava Sheva (INNSA)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Singapore (SGSIN)"
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_discharge",
+      "value": "Singapore (SGSIN)"
+     }
+    ]
+   },
+   {
+    "concept": "containers",
+    "kind": "identifier_set",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-02-packing_list",
+      "slot": "packing_list",
+      "field": "container_numbers",
+      "value": [
+       "SPCU5689049",
+       "MRDU2987530"
+      ]
+     },
+     {
+      "document": "FRT-0006-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "container_numbers",
+      "value": [
+       "SPCU5689049",
+       "MRDU2987530"
+      ]
+     }
+    ]
+   },
+   {
+    "concept": "country_of_origin",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0006-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "country_of_origin",
+      "value": "India"
+     },
+     {
+      "document": "FRT-0006-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "country_of_origin",
+      "value": "India"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "leather ankle boots",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": 240,
+         "FRT-0006-02-packing_list": 240,
+         "FRT-0006-04-certificate_of_origin": 240
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": "640399",
+         "FRT-0006-02-packing_list": "640399",
+         "FRT-0006-04-certificate_of_origin": "640399"
+        }
+       }
+      }
+     },
+     {
+      "key": "plastic storage crates",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": 240,
+         "FRT-0006-02-packing_list": 240,
+         "FRT-0006-04-certificate_of_origin": 240
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": "392690",
+         "FRT-0006-02-packing_list": "392690",
+         "FRT-0006-04-certificate_of_origin": "392690"
+        }
+       }
+      }
+     },
+     {
+      "key": "laptop computers, 14 inch",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": 200,
+         "FRT-0006-02-packing_list": 200,
+         "FRT-0006-04-certificate_of_origin": 200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": "847130",
+         "FRT-0006-02-packing_list": "847130",
+         "FRT-0006-04-certificate_of_origin": "847130"
+        }
+       }
+      }
+     },
+     {
+      "key": "wooden office desks",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": 1000,
+         "FRT-0006-02-packing_list": 1000,
+         "FRT-0006-04-certificate_of_origin": 1000
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": "940360",
+         "FRT-0006-02-packing_list": "940360",
+         "FRT-0006-04-certificate_of_origin": "940360"
+        }
+       }
+      }
+     },
+     {
+      "key": "brake pad sets for vehicles",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": 1200,
+         "FRT-0006-02-packing_list": 1200,
+         "FRT-0006-04-certificate_of_origin": 1200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0006-01-commercial_invoice": "870899",
+         "FRT-0006-02-packing_list": "870899",
+         "FRT-0006-04-certificate_of_origin": "870899"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

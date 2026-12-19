@@ -1,0 +1,297 @@
+{
+ "case_id": "FIN-0022",
+ "workflow": "loan_application",
+ "case_date": "2026-07-27",
+ "split": "test",
+ "scenario": "unknown_doc",
+ "scenario_notes": [
+  {
+   "kind": "unknown_doc",
+   "intent": "unknown_document"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FIN-0022-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0022-01-payslip.pdf",
+    "photo": "data/documents/loan_application/FIN-0022-01-payslip__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0022-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0022-02-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0022-02-bank_statement.pdf",
+    "low_res": "data/documents/loan_application/FIN-0022-02-bank_statement__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0022-02-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0022-03-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0022-03-employment_letter.pdf",
+    "skew": "data/documents/loan_application/FIN-0022-03-employment_letter__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0022-03-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0022-04-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0022-04-loan_application.pdf",
+    "low_res": "data/documents/loan_application/FIN-0022-04-loan_application__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0022-04-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0022-05-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0022-05-tax_summary.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0022-05-tax_summary__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0022-05-tax_summary.gold.json"
+  },
+  {
+   "doc_id": "FIN-0022-06-unknown",
+   "slot": null,
+   "expected_label": "unknown",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0022-06-unknown.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0022-06-unknown__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0022-06-unknown.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "filled",
+   "identity": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [
+    "FIN-0022-06-unknown"
+   ],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Kavya Devi Rossi"
+     },
+     {
+      "document": "FIN-0022-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Kavya Devi Rossi"
+     },
+     {
+      "document": "FIN-0022-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Kavya Devi Rossi"
+     },
+     {
+      "document": "FIN-0022-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Kavya Devi Rossi"
+     },
+     {
+      "document": "FIN-0022-05-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Kavya Devi Rossi"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Northwind Hospitality GmbH"
+     },
+     {
+      "document": "FIN-0022-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Northwind Hospitality GmbH"
+     },
+     {
+      "document": "FIN-0022-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Northwind Hospitality GmbH"
+     },
+     {
+      "document": "FIN-0022-05-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Northwind Hospitality GmbH"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Project Coordinator"
+     },
+     {
+      "document": "FIN-0022-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Project Coordinator"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2025-04-24"
+     },
+     {
+      "document": "FIN-0022-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2025-04-24"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "233 Willow Terrace, Flat 10, Mainz 27771, Germany"
+     },
+     {
+      "document": "FIN-0022-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "233 Willow Terrace, Flat 10, Mainz 27771, Germany"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB92SPEC70243444567635"
+     },
+     {
+      "document": "FIN-0022-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB92SPEC70243444567635"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0022-04-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 3733.33
+     },
+     {
+      "document": "FIN-0022-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 3733.33
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "document_id": "LOG-0006-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0006",
+ "slot": "grn",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "grn_number": "GRN-26179",
+  "received_date": "2026-04-17",
+  "po_reference": "PO-2026-3673",
+  "delivery_note_reference": "DN209372",
+  "supplier_name": "Saffron Hardware Limited",
+  "warehouse": "Glasgow DC2",
+  "line_items": [
+   {
+    "item_code": "SKU-45740",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_received": 12,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-41957",
+    "description": "Hand sanitiser 5 L",
+    "quantity_received": 50,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-37748",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_received": 4,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-84736",
+    "description": "Label rolls 100x150 mm",
+    "quantity_received": 4,
+    "quantity_rejected": 1
+   }
+  ],
+  "inspected_by": "Ines Rose Pellegrini"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    149.6,
+    84.0
+   ],
+   "raw_text": "GRN-26179"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    411.0,
+    84.0
+   ],
+   "raw_text": "17/04/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    159.7,
+    100.0
+   ],
+   "raw_text": "PO-2026-3673"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    406.6,
+    100.0
+   ],
+   "raw_text": "DN209372"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    198.9,
+    116.0
+   ],
+   "raw_text": "Saffron Hardware Limited"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    415.3,
+    116.0
+   ],
+   "raw_text": "Glasgow DC2"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    80.9,
+    169.0
+   ],
+   "raw_text": "SKU-45740"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    202.5,
+    169.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    80.9,
+    183.9
+   ],
+   "raw_text": "SKU-41957"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    179.1,
+    183.9
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.4,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    80.9,
+    198.8
+   ],
+   "raw_text": "SKU-37748"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    228.8,
+    198.8
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    462.7,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "4"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    204.8,
+    80.9,
+    213.7
+   ],
+   "raw_text": "SKU-84736"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    204.8,
+    199.8,
+    213.7
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/3/quantity_received": {
+   "page": 1,
+   "bbox": [
+    462.7,
+    204.8,
+    467.0,
+    213.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.7,
+    204.8,
+    552.0,
+    213.7
+   ],
+   "raw_text": "1"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    249.2,
+    180.7,
+    258.5
+   ],
+   "raw_text": "Ines Rose Pellegrini"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0006-04-goods_received_note.pdf",
+  "low_res": "data/documents/supplier_payment/LOG-0006-04-goods_received_note__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

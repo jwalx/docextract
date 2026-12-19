@@ -1,0 +1,397 @@
+{
+ "case_id": "FRT-0014",
+ "workflow": "export_shipment",
+ "case_date": "2026-09-06",
+ "split": "test",
+ "scenario": "container_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "container_mismatch",
+   "intent": "mismatch",
+   "concept": "containers",
+   "slot": "packing_list"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FRT-0014-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0014-01-commercial_invoice.pdf",
+    "skew": "data/documents/export_shipment/FRT-0014-01-commercial_invoice__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0014-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0014-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0014-02-packing_list.pdf",
+    "clean_scan": "data/documents/export_shipment/FRT-0014-02-packing_list__clean_scan.pdf"
+   },
+   "gold": "data/gold/FRT-0014-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0014-03-bill_of_lading",
+   "slot": "transport_document",
+   "expected_label": "bill_of_lading",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0014-03-bill_of_lading.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0014-03-bill_of_lading__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0014-03-bill_of_lading.gold.json"
+  },
+  {
+   "doc_id": "FRT-0014-04-certificate_of_origin",
+   "slot": "certificate_of_origin",
+   "expected_label": "certificate_of_origin",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0014-04-certificate_of_origin.pdf",
+    "skew": "data/documents/export_shipment/FRT-0014-04-certificate_of_origin__skew.pdf"
+   },
+   "gold": "data/gold/FRT-0014-04-certificate_of_origin.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Silverline Exports GmbH"
+     },
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Silverline Exports GmbH"
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Silverline Exports GmbH"
+     },
+     {
+      "document": "FRT-0014-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "exporter_name",
+      "value": "Silverline Exports GmbH"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Windmill Exports Ltd"
+     },
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Windmill Exports Ltd"
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Windmill Exports Ltd"
+     },
+     {
+      "document": "FRT-0014-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "consignee_name",
+      "value": "Windmill Exports Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/7356"
+     },
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/7356"
+     },
+     {
+      "document": "FRT-0014-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "invoice_reference",
+      "value": "EXP/2026/7356"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 4
+     },
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 4
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "total_packages",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 28.32
+     },
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 28.32
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 28.32
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 24.0
+     },
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 24.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Hamburg (DEHAM)"
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_loading",
+      "value": "Hamburg (DEHAM)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Felixstowe (GBFXT)"
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_discharge",
+      "value": "Felixstowe (GBFXT)"
+     }
+    ]
+   },
+   {
+    "concept": "containers",
+    "kind": "identifier_set",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "FRT-0014-02-packing_list",
+     "FRT-0014-03-bill_of_lading"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-02-packing_list",
+      "slot": "packing_list",
+      "field": "container_numbers",
+      "value": [
+       "UTOU7146246"
+      ]
+     },
+     {
+      "document": "FRT-0014-03-bill_of_lading",
+      "slot": "transport_document",
+      "field": "container_numbers",
+      "value": [
+       "UTOU7146176"
+      ]
+     }
+    ]
+   },
+   {
+    "concept": "country_of_origin",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0014-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "country_of_origin",
+      "value": "Germany"
+     },
+     {
+      "document": "FRT-0014-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "country_of_origin",
+      "value": "Germany"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "folding cartons, corrugated",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0014-01-commercial_invoice": 200,
+         "FRT-0014-02-packing_list": 200,
+         "FRT-0014-04-certificate_of_origin": 200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0014-01-commercial_invoice": "481920",
+         "FRT-0014-02-packing_list": "481920",
+         "FRT-0014-04-certificate_of_origin": "481920"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

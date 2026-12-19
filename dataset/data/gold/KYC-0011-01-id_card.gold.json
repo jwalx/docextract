@@ -1,0 +1,185 @@
+{
+ "document_id": "KYC-0011-01-id_card",
+ "doc_type": "id_card",
+ "label": "id_card",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0011",
+ "slot": "identity",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "document_number": "UT61C786351",
+  "surname": "OKAFOR",
+  "given_names": "Priya Lee",
+  "date_of_birth": "1988-04-24",
+  "sex": "X",
+  "nationality": "Utopian",
+  "place_of_birth": "Utopia City",
+  "address": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany",
+  "date_of_issue": "2016-03-17",
+  "date_of_expiry": "2026-03-15",
+  "issuing_authority": "Civil Registry of Utopia (specimen)"
+ },
+ "schema": "schemas/id_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "page": 1,
+   "bbox": [
+    66,
+    37.7,
+    94.2,
+    43.9
+   ],
+   "raw_text": "OKAFOR"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    66,
+    51.7,
+    93.6,
+    57.9
+   ],
+   "raw_text": "Priya Lee"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    66,
+    65.7,
+    100.4,
+    71.9
+   ],
+   "raw_text": "24.04.1988"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    162,
+    65.7,
+    166.1,
+    71.9
+   ],
+   "raw_text": "X"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    66,
+    79.7,
+    89.4,
+    85.9
+   ],
+   "raw_text": "Utopian"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    162,
+    79.7,
+    195.2,
+    85.9
+   ],
+   "raw_text": "Utopia City"
+  },
+  "document_number": {
+   "page": 1,
+   "bbox": [
+    66,
+    93.7,
+    112.8,
+    99.9
+   ],
+   "raw_text": "UT61C786351"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    162,
+    93.7,
+    196.4,
+    99.9
+   ],
+   "raw_text": "17.03.2016"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    66,
+    107.7,
+    100.4,
+    113.9
+   ],
+   "raw_text": "15.03.2026"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    8,
+    123.5,
+    136.4,
+    128.7
+   ],
+   "raw_text": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    8,
+    136.5,
+    94.8,
+    141.7
+   ],
+   "raw_text": "Civil Registry of Utopia (specimen)"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0011-01-id_card.pdf",
+  "noisy": "data/documents/kyc_onboarding/KYC-0011-01-id_card__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 679,
+    "height": 431,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777692,
+      0.021787,
+      0.343679
+     ],
+     [
+      -0.021787,
+      2.777692,
+      5.653652
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

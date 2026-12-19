@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0009-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0009",
+ "slot": "transport_document",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "999-82156535",
+  "shipper_name": "Vantage Electronics AG",
+  "shipper_address": "225 Lighthouse Close, Freiburg 49764, Germany",
+  "consignee_name": "Lumen Exports LLC",
+  "consignee_address": "122 Beacon Parade, Flat 35, Dubai PO Box 56053, United Arab Emirates",
+  "issuing_carrier": "Veridian Air Cargo",
+  "airport_of_departure": "Frankfurt (FRA)",
+  "airport_of_destination": "Chicago O'Hare (ORD)",
+  "flight_number": "VA640",
+  "flight_date": "2026-09-23",
+  "total_pieces": 25,
+  "gross_weight_kg": 609.0,
+  "chargeable_weight_kg": 825.4,
+  "nature_of_goods": "Plastic storage crates",
+  "date_of_issue": "2026-09-22"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    143.0,
+    43.4
+   ],
+   "raw_text": "999-82156535"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    147.2,
+    84.0
+   ],
+   "raw_text": "Vantage Electronics AG"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    121.2,
+    114.4
+   ],
+   "raw_text": "225 Lighthouse Close Freiburg 49764 Germany"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    392.9,
+    84.9
+   ],
+   "raw_text": "Veridian Air Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    126.7,
+    150.0
+   ],
+   "raw_text": "Lumen Exports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    120.6,
+    190.4
+   ],
+   "raw_text": "122 Beacon Parade Flat 35 Dubai PO Box 56053 United Arab Emirates"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    95.2,
+    214.4
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    256.9,
+    214.4
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    327.9,
+    214.4
+   ],
+   "raw_text": "VA640"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    481.3,
+    214.4
+   ],
+   "raw_text": "23.09.2026"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    45.8,
+    252.0
+   ],
+   "raw_text": "25"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    139.6,
+    252.0
+   ],
+   "raw_text": "609,0"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    230.6,
+    252.0
+   ],
+   "raw_text": "825,4"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    394.2,
+    252.0
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    85.5,
+    357.7
+   ],
+   "raw_text": "22.09.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0009-03-air_waybill.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0009-03-air_waybill__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

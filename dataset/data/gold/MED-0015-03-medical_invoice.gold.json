@@ -1,0 +1,437 @@
+{
+ "document_id": "MED-0015-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0015",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB9872243",
+  "invoice_date": "2026-03-12",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_address": "228 Station Approach, Norwich XY6 4PX, United Kingdom",
+  "provider_id": "PRV-451734",
+  "patient_name": "Kofi Paul Coulibaly",
+  "patient_date_of_birth": "1997-10-01",
+  "member_id": "BHP29676648",
+  "admission_date": "2026-03-05",
+  "discharge_date": "2026-03-07",
+  "line_items": [
+   {
+    "service_date": "2026-03-05",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 460.8
+   },
+   {
+    "service_date": "2026-03-05",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 34.54
+   },
+   {
+    "service_date": "2026-03-06",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "quantity": 1,
+    "amount": 191.11
+   },
+   {
+    "service_date": "2026-03-07",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 34.86
+   }
+  ],
+  "total_charges": 721.31,
+  "amount_due": 721.31,
+  "currency": "GBP"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    421.5,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    493.8,
+    35.4,
+    555.3,
+    60.7
+   ],
+   "raw_text": "228 Station Approach Norwich XY6 4PX United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    87.0,
+    107.3
+   ],
+   "raw_text": "HB9872243"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    266.2,
+    107.3
+   ],
+   "raw_text": "12 Mar 2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    441.2,
+    107.3
+   ],
+   "raw_text": "PRV-451734"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    127.2,
+    213.5,
+    136.0
+   ],
+   "raw_text": "Kofi Paul Coulibaly"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    127.2,
+    442.8,
+    136.0
+   ],
+   "raw_text": "1 Oct 1997"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    142.2,
+    195.5,
+    151.0
+   ],
+   "raw_text": "BHP29676648"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    142.2,
+    444.7,
+    151.0
+   ],
+   "raw_text": "5 Mar 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    157.2,
+    184.7,
+    166.0
+   ],
+   "raw_text": "7 Mar 2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    207.2,
+    82.7,
+    216.0
+   ],
+   "raw_text": "5 Mar 2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    207.2,
+    151.4,
+    216.0
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    207.2,
+    272.8,
+    216.0
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    207.2,
+    456.0,
+    216.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    207.2,
+    552.0,
+    216.0
+   ],
+   "raw_text": "460.80"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    222.1,
+    82.7,
+    230.9
+   ],
+   "raw_text": "5 Mar 2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    222.1,
+    151.4,
+    230.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    222.1,
+    211.9,
+    230.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    222.1,
+    456.0,
+    230.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    222.1,
+    552.0,
+    230.9
+   ],
+   "raw_text": "34.54"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    236.9,
+    82.7,
+    245.8
+   ],
+   "raw_text": "6 Mar 2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    236.9,
+    151.4,
+    245.8
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    236.9,
+    253.7,
+    245.8
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    236.9,
+    456.0,
+    245.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    236.9,
+    552.0,
+    245.8
+   ],
+   "raw_text": "191.11"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    251.8,
+    82.7,
+    260.7
+   ],
+   "raw_text": "7 Mar 2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    251.8,
+    151.4,
+    260.7
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    251.8,
+    252.5,
+    260.7
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    251.8,
+    456.0,
+    260.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    251.8,
+    552.0,
+    260.7
+   ],
+   "raw_text": "34.86"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    508.8,
+    272.2,
+    553.3,
+    281.5
+   ],
+   "raw_text": "GBP 721.31"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    505.3,
+    285.8,
+    553.3,
+    295.7
+   ],
+   "raw_text": "GBP 721.31"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    272.6,
+    106.5,
+    281.4
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0015-03-medical_invoice.pdf",
+  "noisy": "data/documents/medical_claim/MED-0015-03-medical_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1670,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777726,
+      0.016954,
+      0.877447
+     ],
+     [
+      -0.016954,
+      2.777726,
+      11.069317
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

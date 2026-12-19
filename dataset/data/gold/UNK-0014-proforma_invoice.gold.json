@@ -1,0 +1,63 @@
+{
+ "document_id": "UNK-0014-proforma_invoice",
+ "doc_type": "proforma_invoice",
+ "label": "unknown",
+ "workflow": "unknown",
+ "case_id": null,
+ "slot": null,
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "proforma_invoice",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/unknown/UNK-0014-proforma_invoice.pdf",
+  "noisy": "data/documents/unknown/UNK-0014-proforma_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1676,
+    "height": 2355,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777655,
+      0.026163,
+      0.021391
+     ],
+     [
+      -0.026163,
+      2.777655,
+      15.841229
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

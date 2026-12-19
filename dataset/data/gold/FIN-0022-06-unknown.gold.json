@@ -1,0 +1,63 @@
+{
+ "document_id": "FIN-0022-06-unknown",
+ "doc_type": "meeting_minutes",
+ "label": "unknown",
+ "workflow": "loan_application",
+ "case_id": "FIN-0022",
+ "slot": null,
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "meeting_minutes",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0022-06-unknown.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0022-06-unknown__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

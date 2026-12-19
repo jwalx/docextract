@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0001-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0001",
+ "slot": "proof_of_address",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Pinecone Power & Gas Pte Ltd",
+  "account_number": "AC459577131",
+  "customer_name": "Mateo Petrov",
+  "service_address": "198 Sycamore Grove, Singapore 799919, Singapore",
+  "bill_date": "2026-06-03",
+  "billing_period_start": "2026-03-04",
+  "billing_period_end": "2026-05-31",
+  "due_date": "2026-06-24",
+  "currency": "SGD",
+  "amount_due": 99.98,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 64.43
+   },
+   {
+    "description": "Standing charge",
+    "amount": 33.55
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -2.76
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 4.76
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    244.9,
+    82.9
+   ],
+   "raw_text": "Pinecone Power & Gas Pte Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    526.3,
+    82.0
+   ],
+   "raw_text": "AC459577131"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.7,
+    95.0
+   ],
+   "raw_text": "2026-06-03"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    514.7,
+    108.0
+   ],
+   "raw_text": "2026-06-24"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    112.0,
+    159.3
+   ],
+   "raw_text": "Mateo Petrov"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    129.7,
+    193.0
+   ],
+   "raw_text": "198 Sycamore Grove Singapore 799919 Singapore"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    208.8,
+    166.9,
+    218.2
+   ],
+   "raw_text": "2026-03-04"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.9,
+    208.8,
+    237.2,
+    218.2
+   ],
+   "raw_text": "2026-05-31"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    256.2,
+    151.8,
+    265.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    516.9,
+    256.2,
+    552.0,
+    265.0
+   ],
+   "raw_text": "S$64.43"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    271.1,
+    113.0,
+    279.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    516.9,
+    271.1,
+    552.0,
+    279.9
+   ],
+   "raw_text": "S$33.55"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.9,
+    158.3,
+    294.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    519.2,
+    285.9,
+    552.0,
+    294.8
+   ],
+   "raw_text": "S$-2.76"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    300.8,
+    87.3,
+    309.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    300.8,
+    552.0,
+    309.7
+   ],
+   "raw_text": "S$4.76"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    496.9,
+    330.6,
+    547.3,
+    342.0
+   ],
+   "raw_text": "S$99.98"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0001-02-utility_bill.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0001-02-utility_bill__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

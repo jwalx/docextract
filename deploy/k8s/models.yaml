@@ -1,0 +1,30 @@
+# One llama.cpp server per model. Scale the text model by replicas or slots.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: docextract-llm}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: docextract-llm}}
+  template:
+    metadata: {labels: {app: docextract-llm}}
+    spec:
+      containers:
+        - name: llama
+          image: ghcr.io/ggml-org/llama.cpp:server
+          args: ["-m", "/models/llm/model.gguf", "--host", "0.0.0.0", "--port", "8080", "--ctx-size", "16384", "--parallel", "2", "--jinja"]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /health, port: 8080}}
+          resources: {requests: {cpu: "6", memory: 6Gi}}
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}]
+      volumes:
+        - name: models
+          persistentVolumeClaim: {claimName: docextract-models}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: docextract-llm}
+spec:
+  selector: {app: docextract-llm}
+  ports: [{port: 8080}]
+# docextract-vlm and docextract-embed follow the same pattern with the
+# arguments shown in docker-compose.yml.

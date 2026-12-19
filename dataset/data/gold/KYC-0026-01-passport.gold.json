@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0026-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0026",
+ "slot": "identity",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "HK6957180",
+  "surname": "HALVORSEN",
+  "given_names": "DALIA ALI",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1985-07-20",
+  "sex": "M",
+  "place_of_birth": "Utopia City",
+  "date_of_issue": "2023-10-27",
+  "date_of_expiry": "2033-10-24",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOHALVORSEN<<DALIA<ALI<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "HK69571801UTO8507206M3310241<<<<<<<<<<<<<<02"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    241.4,
+    43.7
+   ],
+   "raw_text": "HK6957180"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    148.2,
+    61.2
+   ],
+   "raw_text": "HALVORSEN"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    133.9,
+    78.7
+   ],
+   "raw_text": "DALIA ALI"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    221.0,
+    96.2
+   ],
+   "raw_text": "M"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    142.9,
+    113.7
+   ],
+   "raw_text": "20-JUL-1985"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    253.8,
+    113.7
+   ],
+   "raw_text": "Utopia City"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    146.4,
+    131.2
+   ],
+   "raw_text": "27-OCT-2023"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    146.4,
+    148.7
+   ],
+   "raw_text": "24-OCT-2033"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOHALVORSEN<<DALIA<ALI<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "HK69571801UTO8507206M3310241<<<<<<<<<<<<<<02"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0026-01-passport.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0026-01-passport__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1018,
+    "height": 742,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.774298,
+      -0.138989,
+      34.928789
+     ],
+     [
+      0.138989,
+      2.774298,
+      0.815605
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

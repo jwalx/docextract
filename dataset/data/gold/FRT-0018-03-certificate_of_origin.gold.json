@@ -1,0 +1,352 @@
+{
+ "document_id": "FRT-0018-03-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0018",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-192241",
+  "exporter_name": "Silverline Exports Pte Ltd",
+  "exporter_address": "192 Kingfisher Drive, Unit 14C, Singapore 815722, Singapore",
+  "consignee_name": "Meridian Imports LLC",
+  "consignee_address": "102 Beacon Parade, Flat 13, Sharjah PO Box 82590, United Arab Emirates",
+  "country_of_origin": "Singapore",
+  "transport_details": "By sea from Singapore (SGSIN) to Jebel Ali (AEJEA)",
+  "invoice_reference": "EXP/2025/8915",
+  "goods": [
+   {
+    "description": "Cotton T-shirts, knitted",
+    "hs_code": "610910",
+    "quantity": 120
+   },
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 1000
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 200
+   },
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 1000
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 200
+   }
+  ],
+  "issuing_body": "Utopia Chamber of Commerce (fictional)",
+  "date_of_issue": "2025-12-30"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    222.9,
+    50.8,
+    372.4,
+    60.2
+   ],
+   "raw_text": "Utopia Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    135.7,
+    92.0
+   ],
+   "raw_text": "Silverline Exports Pte Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    109.4,
+    132.4
+   ],
+   "raw_text": "192 Kingfisher Drive Unit 14C Singapore 815722 Singapore"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-192241"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    342.2,
+    127.9
+   ],
+   "raw_text": "Singapore"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    126.0,
+    162.0
+   ],
+   "raw_text": "Meridian Imports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    115.0,
+    202.4
+   ],
+   "raw_text": "102 Beacon Parade Flat 13 Sharjah PO Box 82590 United Arab Emirates"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    476.3,
+    160.4
+   ],
+   "raw_text": "By sea from Singapore (SGSIN) to Jebel Ali (AEJEA)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2025/8915"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    118.6,
+    249.0
+   ],
+   "raw_text": "Cotton T-shirts, knitted"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "610910"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "120"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    88.3,
+    263.9
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "830140"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "1,000"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    110.3,
+    278.8
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "392690"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "200"
+  },
+  "goods/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    284.8,
+    130.1,
+    293.7
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "goods/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    284.8,
+    364.5,
+    293.7
+   ],
+   "raw_text": "847130"
+  },
+  "goods/3/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    284.8,
+    556.0,
+    293.7
+   ],
+   "raw_text": "1,000"
+  },
+  "goods/4/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    299.7,
+    113.1,
+    308.5
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "goods/4/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    299.7,
+    364.5,
+    308.5
+   ],
+   "raw_text": "690912"
+  },
+  "goods/4/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    299.7,
+    556.0,
+    308.5
+   ],
+   "raw_text": "200"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    372.2,
+    152.0,
+    381.6
+   ],
+   "raw_text": "30/12/2025"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0018-03-certificate_of_origin.pdf",
+  "fax": "data/documents/export_shipment/FRT-0018-03-certificate_of_origin__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1678,
+    "height": 2357,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777639,
+      -0.02774,
+      23.720458
+     ],
+     [
+      0.02774,
+      2.777639,
+      0.799478
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

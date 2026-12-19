@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0023-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0023",
+ "slot": "proof_of_address",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Ashgrove Broadband PLC",
+  "account_number": "AC885004201",
+  "customer_name": "Pavel Ueda",
+  "service_address": "202 Copperfield Place, Glasgow ZX8 8JR, United Kingdom",
+  "bill_date": "2025-12-06",
+  "billing_period_start": "2025-09-09",
+  "billing_period_end": "2025-12-03",
+  "due_date": "2025-12-27",
+  "currency": "GBP",
+  "amount_due": 124.48,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 112.08
+   },
+   {
+    "description": "Standing charge",
+    "amount": 11.46
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -4.99
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 5.93
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    164.9,
+    82.9
+   ],
+   "raw_text": "Ashgrove Broadband PLC"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    508.7,
+    82.0
+   ],
+   "raw_text": "AC885004201"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.9,
+    95.0
+   ],
+   "raw_text": "2025-12-06"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.9,
+    108.0
+   ],
+   "raw_text": "2025-12-27"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    84.3,
+    159.3
+   ],
+   "raw_text": "Pavel Ueda"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    115.3,
+    193.0
+   ],
+   "raw_text": "202 Copperfield Place Glasgow ZX8 8JR United Kingdom"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    94.0,
+    208.8,
+    136.0,
+    218.2
+   ],
+   "raw_text": "2025-09-09"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    154.0,
+    208.8,
+    196.0,
+    218.2
+   ],
+   "raw_text": "2025-12-03"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    256.2,
+    129.7,
+    265.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    512.0,
+    256.2,
+    552.0,
+    265.0
+   ],
+   "raw_text": "GBP 112.08"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    271.1,
+    98.4,
+    279.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    516.3,
+    271.1,
+    552.0,
+    279.9
+   ],
+   "raw_text": "GBP 11.46"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.9,
+    135.5,
+    294.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    518.0,
+    285.9,
+    552.0,
+    294.8
+   ],
+   "raw_text": "GBP -4.99"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    300.8,
+    78.0,
+    309.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    520.6,
+    300.8,
+    552.0,
+    309.7
+   ],
+   "raw_text": "GBP 5.93"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    494.9,
+    330.6,
+    547.3,
+    342.0
+   ],
+   "raw_text": "GBP 124.48"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0023-02-utility_bill.pdf",
+  "low_res": "data/documents/kyc_onboarding/KYC-0023-02-utility_bill__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

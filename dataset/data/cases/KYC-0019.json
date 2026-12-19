@@ -1,0 +1,122 @@
+{
+ "case_id": "KYC-0019",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-04-30",
+ "split": "dev",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "KYC-0019-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0019-01-passport.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0019-01-passport__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0019-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0019-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0019-02-utility_bill.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0019-02-utility_bill__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0019-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0019-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0019-03-bank_statement.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0019-03-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0019-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0019-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "GORAN ROSE UNDERWOOD"
+     },
+     {
+      "document": "KYC-0019-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Goran Rose Underwood"
+     },
+     {
+      "document": "KYC-0019-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Goran Rose Underwood"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0019-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "32 Sycamore Grove, Dubai PO Box 67436, United Arab Emirates"
+     },
+     {
+      "document": "KYC-0019-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "32 Sycamore Grove, Dubai PO Box 67436, United Arab Emirates"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "document_id": "MED-0019-07-unknown",
+ "doc_type": "quotation",
+ "label": "unknown",
+ "workflow": "medical_claim",
+ "case_id": "MED-0019",
+ "slot": null,
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "quotation",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0019-07-unknown.pdf",
+  "skew": "data/documents/medical_claim/MED-0019-07-unknown__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1914,
+    "height": 2362,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.763535,
+      0.280934,
+      0.108566
+     ],
+     [
+      -0.280934,
+      2.763535,
+      172.605839
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

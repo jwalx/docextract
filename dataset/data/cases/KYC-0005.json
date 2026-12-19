@@ -1,0 +1,134 @@
+{
+ "case_id": "KYC-0005",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-11-21",
+ "split": "test",
+ "scenario": "old_proof_of_address",
+ "scenario_notes": [
+  {
+   "kind": "old_proof_of_address",
+   "intent": "rule_fail",
+   "rule": "proof_of_address_recent"
+  }
+ ],
+ "country": "US",
+ "documents": [
+  {
+   "doc_id": "KYC-0005-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0005-01-id_card.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0005-01-id_card__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0005-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0005-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0005-02-utility_bill.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0005-02-utility_bill__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0005-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0005-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement.pdf",
+    "fax": "data/documents/kyc_onboarding/KYC-0005-03-bank_statement__fax.tif"
+   },
+   "gold": "data/gold/KYC-0005-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0005-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Chen Maria ROSSI"
+     },
+     {
+      "document": "KYC-0005-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Chen Maria Rossi"
+     },
+     {
+      "document": "KYC-0005-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Chen Maria Rossi"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0005-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States"
+     },
+     {
+      "document": "KYC-0005-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States"
+     },
+     {
+      "document": "KYC-0005-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": false
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

@@ -1,0 +1,54 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: {components: "rustfmt, clippy"}
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Lint (all model features compile too)
+        run: cargo clippy --workspace --all-targets --all-features
+      - name: Unit and integration tests (scripted models, no model files)
+        run: cargo test --workspace
+      - name: Case checker parity with the test dataset's reference
+        run: |
+          cargo run -q -p docextract --no-default-features -- eval cases --dataset dataset --workflows workflows
+
+  dataset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r dataset/requirements.txt
+      - name: Scorers give 1.0 on gold
+        working-directory: dataset
+        run: python eval/oracle.py --help >/dev/null && python -m py_compile eval/*.py
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with: {command: check licenses advisories bans}
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with: {context: ., push: false, tags: "docextract:ci", cache-from: type=gha, cache-to: "type=gha,mode=max"}

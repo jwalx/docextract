@@ -38,7 +38,11 @@ pub struct ExtractConfig {
 
 impl Default for ExtractConfig {
     fn default() -> Self {
-        Self { max_window_tokens: 6000, max_output_tokens: 3072, retries: 1 }
+        Self {
+            max_window_tokens: 6000,
+            max_output_tokens: 3072,
+            retries: 1,
+        }
     }
 }
 
@@ -73,14 +77,25 @@ impl Extractor {
     }
 
     /// Extracts one page.
-    pub async fn extract(&self, text: &PageText, schema: &CompiledSchema, hint: &TypeHint, ctx: &StageCtx) -> StageResult<ExtractOutput> {
+    pub async fn extract(
+        &self,
+        text: &PageText,
+        schema: &CompiledSchema,
+        hint: &TypeHint,
+        ctx: &StageCtx,
+    ) -> StageResult<ExtractOutput> {
         let windows = split_windows(&text.text, self.cfg.max_window_tokens);
         let mut replies = Vec::with_capacity(windows.len());
-        let mut out = ExtractOutput { windows: windows.len() as u32, ..Default::default() };
+        let mut out = ExtractOutput {
+            windows: windows.len() as u32,
+            ..Default::default()
+        };
         for (i, w) in windows.iter().enumerate() {
             ctx.check()?;
-            let note = (windows.len() > 1).then(|| format!("This is part {} of {} of the page.", i + 1, windows.len()));
-            let (reply, content, logprobs, pt, ct) = self.call(w, schema, hint, note.as_deref(), ctx).await?;
+            let note = (windows.len() > 1)
+                .then(|| format!("This is part {} of {} of the page.", i + 1, windows.len()));
+            let (reply, content, logprobs, pt, ct) =
+                self.call(w, schema, hint, note.as_deref(), ctx).await?;
             out.prompt_tokens += pt;
             out.completion_tokens += ct;
             replies.push((reply, content, logprobs));
@@ -93,12 +108,21 @@ impl Extractor {
         // Token probability of each value, from the window that produced it.
         for f in fields.iter_mut().filter(|f| !f.value.is_null()) {
             let needle = match &f.value {
-                Value::String(s) => serde_json::to_string(s).unwrap_or_default().trim_matches('"').to_string(),
+                Value::String(s) => serde_json::to_string(s)
+                    .unwrap_or_default()
+                    .trim_matches('"')
+                    .to_string(),
                 other => other.to_string(),
             };
-            f.token_prob = replies.iter().find_map(|(_, c, lp)| span_probability(c, lp, &needle));
+            f.token_prob = replies
+                .iter()
+                .find_map(|(_, c, lp)| span_probability(c, lp, &needle));
         }
-        out.drafts = DraftFields { page: text.page, fields, raw: merged };
+        out.drafts = DraftFields {
+            page: text.page,
+            fields,
+            raw: merged,
+        };
         Ok(out)
     }
 
@@ -112,7 +136,10 @@ impl Extractor {
     ) -> StageResult<(Value, String, Vec<dx_llm::TokenLogprob>, u32, u32)> {
         let req = ChatRequest::new(
             "extract",
-            vec![Message::system(SYSTEM_PROMPT), Message::user(user_prompt(hint, &schema.field_guide(), page_text, note))],
+            vec![
+                Message::system(SYSTEM_PROMPT),
+                Message::user(user_prompt(hint, &schema.field_guide(), page_text, note)),
+            ],
         )
         .with_schema(schema.cited.clone())
         .with_logprobs()
@@ -121,8 +148,18 @@ impl Extractor {
         for attempt in 0..=self.cfg.retries {
             match self.model.chat(req.clone(), ctx).await {
                 Ok(r) => match parse_json_reply(&r.content) {
-                    Ok(v) if v.is_object() => return Ok((v, r.content, r.logprobs, r.prompt_tokens, r.completion_tokens)),
-                    Ok(_) => last = Some(StageError::InvalidOutput("reply is not an object".into())),
+                    Ok(v) if v.is_object() => {
+                        return Ok((
+                            v,
+                            r.content,
+                            r.logprobs,
+                            r.prompt_tokens,
+                            r.completion_tokens,
+                        ));
+                    }
+                    Ok(_) => {
+                        last = Some(StageError::InvalidOutput("reply is not an object".into()))
+                    }
                     Err(e) => last = Some(e),
                 },
                 Err(e) if e.is_retryable() => last = Some(e),
@@ -179,7 +216,9 @@ fn merge_cited(a: Value, b: Value, path: &str, dis: &mut Vec<String>) -> Value {
     match (a, b) {
         (Value::Null, b) => b,
         (a, Value::Null) => a,
-        (Value::Object(ma), Value::Object(mb)) if ma.contains_key("value") && mb.contains_key("value") => {
+        (Value::Object(ma), Value::Object(mb))
+            if ma.contains_key("value") && mb.contains_key("value") =>
+        {
             let (va, vb) = (&ma["value"], &mb["value"]);
             if va.is_null() {
                 Value::Object(mb)
@@ -192,7 +231,11 @@ fn merge_cited(a: Value, b: Value, path: &str, dis: &mut Vec<String>) -> Value {
         }
         (Value::Object(mut ma), Value::Object(mb)) => {
             for (k, vb) in mb {
-                let p = if path.is_empty() { k.clone() } else { format!("{path}.{k}") };
+                let p = if path.is_empty() {
+                    k.clone()
+                } else {
+                    format!("{path}.{k}")
+                };
                 let va = ma.remove(&k).unwrap_or(Value::Null);
                 ma.insert(k, merge_cited(va, vb, &p, dis));
             }
@@ -215,7 +258,11 @@ fn merge_cited(a: Value, b: Value, path: &str, dis: &mut Vec<String>) -> Value {
 fn item_key(v: &Value) -> Value {
     match v {
         Value::Object(m) if m.contains_key("value") && m.contains_key("src") => m["value"].clone(),
-        Value::Object(m) => Value::Object(m.iter().map(|(k, v)| (k.clone(), item_key(v))).collect::<Map<_, _>>()),
+        Value::Object(m) => Value::Object(
+            m.iter()
+                .map(|(k, v)| (k.clone(), item_key(v)))
+                .collect::<Map<_, _>>(),
+        ),
         other => other.clone(),
     }
 }

@@ -1,0 +1,282 @@
+{
+ "document_id": "FRT-0020-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0020",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-981247",
+  "exporter_name": "Silverline Exports FZE",
+  "exporter_address": "26 Beacon Parade, Flat 4, Abu Dhabi PO Box 34027, United Arab Emirates",
+  "consignee_name": "Windmill Foods LLC",
+  "consignee_address": "14 Copperfield Place, Unit 17C, Omaha, NE 39983, United States",
+  "country_of_origin": "United Arab Emirates",
+  "transport_details": "By air from Mumbai (BOM) to Frankfurt (FRA)",
+  "invoice_reference": "EXP/2026/6501",
+  "goods": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 50
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 120
+   },
+   {
+    "description": "Roasted coffee beans, 1 kg bag",
+    "hs_code": "090121",
+    "quantity": 120
+   }
+  ],
+  "issuing_body": "Utopia Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-01-05"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    222.9,
+    50.8,
+    372.4,
+    60.2
+   ],
+   "raw_text": "Utopia Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    125.1,
+    92.0
+   ],
+   "raw_text": "Silverline Exports FZE"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    125.9,
+    132.4
+   ],
+   "raw_text": "26 Beacon Parade Flat 4 Abu Dhabi PO Box 34027 United Arab Emirates"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-981247"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    389.4,
+    127.9
+   ],
+   "raw_text": "United Arab Emirates"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    118.9,
+    162.0
+   ],
+   "raw_text": "Windmill Foods LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    108.5,
+    212.4
+   ],
+   "raw_text": "14 Copperfield Place Unit 17C Omaha NE 39983 United States"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    457.0,
+    160.4
+   ],
+   "raw_text": "By air from Mumbai (BOM) to Frankfurt (FRA)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/6501"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    132.7,
+    249.0
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "481920"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    547.5,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "50"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    113.1,
+    263.9
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "690912"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "120"
+  },
+  "goods/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    269.9,
+    144.7,
+    278.8
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag"
+  },
+  "goods/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    269.9,
+    364.5,
+    278.8
+   ],
+   "raw_text": "090121"
+  },
+  "goods/2/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    269.9,
+    556.0,
+    278.8
+   ],
+   "raw_text": "120"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    342.4,
+    152.0,
+    351.8
+   ],
+   "raw_text": "05/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0020-04-certificate_of_origin.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0020-04-certificate_of_origin__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

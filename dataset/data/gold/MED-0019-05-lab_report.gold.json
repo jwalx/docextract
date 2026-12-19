@@ -1,0 +1,579 @@
+{
+ "document_id": "MED-0019-05-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0019",
+ "slot": "lab_report",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "lab_name": "Harbourline Laboratory Services",
+  "patient_name": "Felix James Ivanova",
+  "patient_date_of_birth": "1972-08-26",
+  "medical_record_number": "MRN1644940",
+  "collection_date": "2026-09-08",
+  "report_date": "2026-09-09",
+  "ordering_physician": "Dr Mateo Lindgren",
+  "results": [
+   {
+    "test_name": "Creatinine",
+    "value": 99.5,
+    "unit": "umol/L",
+    "reference_range": "60 - 110",
+    "flag": null
+   },
+   {
+    "test_name": "HbA1c",
+    "value": 7.2,
+    "unit": "%",
+    "reference_range": "4 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "White cell count",
+    "value": 12.9,
+    "unit": "x10^9/L",
+    "reference_range": "4 - 11",
+    "flag": "H"
+   },
+   {
+    "test_name": "Haemoglobin",
+    "value": 17.2,
+    "unit": "g/dL",
+    "reference_range": "13 - 17",
+    "flag": "H"
+   },
+   {
+    "test_name": "Potassium",
+    "value": 3.3,
+    "unit": "mmol/L",
+    "reference_range": "3.5 - 5.1",
+    "flag": "L"
+   },
+   {
+    "test_name": "Glucose (fasting)",
+    "value": 9.6,
+    "unit": "mmol/L",
+    "reference_range": "3.9 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "Platelets",
+    "value": 156.9,
+    "unit": "x10^9/L",
+    "reference_range": "150 - 400",
+    "flag": null
+   },
+   {
+    "test_name": "C-reactive protein",
+    "value": 20.0,
+    "unit": "mg/L",
+    "reference_range": "0 - 5",
+    "flag": "H"
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    225.6,
+    53.1
+   ],
+   "raw_text": "Harbourline Laboratory Services"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    195.9,
+    80.0
+   ],
+   "raw_text": "Felix James Ivanova"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    425.7,
+    80.0
+   ],
+   "raw_text": "1972-08-26"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    175.1,
+    96.0
+   ],
+   "raw_text": "MRN1644940"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    452.1,
+    96.0
+   ],
+   "raw_text": "Dr Mateo Lindgren"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    165.7,
+    112.0
+   ],
+   "raw_text": "2026-09-08"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    425.7,
+    112.0
+   ],
+   "raw_text": "2026-09-09"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    78.4,
+    167.0
+   ],
+   "raw_text": "Creatinine"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    267.1,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "99.5"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    313.0,
+    167.0
+   ],
+   "raw_text": "umol/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    396.3,
+    167.0
+   ],
+   "raw_text": "60 - 110"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    67.5,
+    181.9
+   ],
+   "raw_text": "HbA1c"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    271.4,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "7.2"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    295.1,
+    181.9
+   ],
+   "raw_text": "%"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    390.0,
+    181.9
+   ],
+   "raw_text": "4 - 5.6"
+  },
+  "results/1/flag": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    173.1,
+    528.1,
+    181.9
+   ],
+   "raw_text": "H"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    99.2,
+    196.8
+   ],
+   "raw_text": "White cell count"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    267.1,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "12.9"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    316.5,
+    196.8
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    387.8,
+    196.8
+   ],
+   "raw_text": "4 - 11"
+  },
+  "results/2/flag": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    187.9,
+    528.1,
+    196.8
+   ],
+   "raw_text": "H"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    89.3,
+    211.7
+   ],
+   "raw_text": "Haemoglobin"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    267.1,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "17.2"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    304.1,
+    211.7
+   ],
+   "raw_text": "g/dL"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    392.1,
+    211.7
+   ],
+   "raw_text": "13 - 17"
+  },
+  "results/3/flag": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    202.8,
+    528.1,
+    211.7
+   ],
+   "raw_text": "H"
+  },
+  "results/4/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.7,
+    78.0,
+    226.5
+   ],
+   "raw_text": "Potassium"
+  },
+  "results/4/value": {
+   "page": 1,
+   "bbox": [
+    271.4,
+    217.7,
+    282.0,
+    226.5
+   ],
+   "raw_text": "3.3"
+  },
+  "results/4/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    217.7,
+    315.4,
+    226.5
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/4/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    217.7,
+    396.3,
+    226.5
+   ],
+   "raw_text": "3.5 - 5.1"
+  },
+  "results/4/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    217.7,
+    527.6,
+    226.5
+   ],
+   "raw_text": "L"
+  },
+  "results/5/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    232.6,
+    101.8,
+    241.4
+   ],
+   "raw_text": "Glucose (fasting)"
+  },
+  "results/5/value": {
+   "page": 1,
+   "bbox": [
+    271.4,
+    232.6,
+    282.0,
+    241.4
+   ],
+   "raw_text": "9.6"
+  },
+  "results/5/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    232.6,
+    315.4,
+    241.4
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/5/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    232.6,
+    396.3,
+    241.4
+   ],
+   "raw_text": "3.9 - 5.6"
+  },
+  "results/5/flag": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    232.6,
+    528.1,
+    241.4
+   ],
+   "raw_text": "H"
+  },
+  "results/6/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.4,
+    71.8,
+    256.3
+   ],
+   "raw_text": "Platelets"
+  },
+  "results/6/value": {
+   "page": 1,
+   "bbox": [
+    269.2,
+    247.4,
+    282.0,
+    256.3
+   ],
+   "raw_text": "157"
+  },
+  "results/6/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    247.4,
+    316.5,
+    256.3
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/6/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    247.4,
+    400.6,
+    256.3
+   ],
+   "raw_text": "150 - 400"
+  },
+  "results/7/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    262.3,
+    104.6,
+    271.2
+   ],
+   "raw_text": "C-reactive protein"
+  },
+  "results/7/value": {
+   "page": 1,
+   "bbox": [
+    267.1,
+    262.3,
+    282.0,
+    271.2
+   ],
+   "raw_text": "20.0"
+  },
+  "results/7/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    262.3,
+    306.4,
+    271.2
+   ],
+   "raw_text": "mg/L"
+  },
+  "results/7/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    262.3,
+    383.6,
+    271.2
+   ],
+   "raw_text": "0 - 5"
+  },
+  "results/7/flag": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    262.3,
+    528.1,
+    271.2
+   ],
+   "raw_text": "H"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0019-05-lab_report.pdf",
+  "skew": "data/documents/medical_claim/MED-0019-05-lab_report__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1884,
+    "height": 2495,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.763424,
+      0.282027,
+      0.534651
+     ],
+     [
+      -0.282027,
+      2.763424,
+      168.008339
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

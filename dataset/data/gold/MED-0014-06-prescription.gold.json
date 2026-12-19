@@ -1,0 +1,191 @@
+{
+ "document_id": "MED-0014-06-prescription",
+ "doc_type": "prescription",
+ "label": "prescription",
+ "workflow": "medical_claim",
+ "case_id": "MED-0014",
+ "slot": "prescription",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "clinic_name": "Harbourview Clinic",
+  "prescriber_name": "Dr Aditya Okoye",
+  "prescriber_id": "PRV-278858",
+  "patient_name": "Hana Ali Moreau",
+  "patient_date_of_birth": "1961-10-31",
+  "prescription_date": "2026-10-05",
+  "medications": [
+   {
+    "name": "Amoxicillin",
+    "strength": "500 mg capsule",
+    "instructions": "1 capsule three times daily for 7 days",
+    "quantity": 21
+   }
+  ],
+  "refills": 0
+ },
+ "schema": "schemas/prescription.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "prescription"
+  }
+ ],
+ "fields": {
+  "clinic_name": {
+   "page": 1,
+   "bbox": [
+    30,
+    30.4,
+    132.3,
+    42.9
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "prescriber_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    49.2,
+    139.0,
+    58.0
+   ],
+   "raw_text": "Dr Aditya Okoye"
+  },
+  "prescriber_id": {
+   "page": 1,
+   "bbox": [
+    92,
+    62.2,
+    136.9,
+    71.0
+   ],
+   "raw_text": "PRV-278858"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    92.0,
+    164.3,
+    107.6
+   ],
+   "raw_text": "Hana Ali Moreau"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    80,
+    114.0,
+    128.0,
+    129.6
+   ],
+   "raw_text": "31/10/1961"
+  },
+  "prescription_date": {
+   "page": 1,
+   "bbox": [
+    80,
+    136.0,
+    130.5,
+    151.6
+   ],
+   "raw_text": "05/10/2026"
+  },
+  "medications/0/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    198.0,
+    87.8,
+    213.6
+   ],
+   "raw_text": "Amoxicillin"
+  },
+  "medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    95.8,
+    198.0,
+    174.1,
+    213.6
+   ],
+   "raw_text": "500 mg capsule"
+  },
+  "medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    219.0,
+    276.2,
+    234.6
+   ],
+   "raw_text": "1 capsule three times daily for 7 days"
+  },
+  "medications/0/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    238.5,
+    85.8,
+    254.1
+   ],
+   "raw_text": "21"
+  },
+  "refills": {
+   "page": 1,
+   "bbox": [
+    70,
+    274.5,
+    75.4,
+    290.1
+   ],
+   "raw_text": "0"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0014-06-prescription.pdf",
+  "low_res": "data/documents/medical_claim/MED-0014-06-prescription__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 560,
+    "height": 794,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "document_id": "FIN-0017-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0017",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Ironbark Consulting AG",
+  "employer_address": "86 Maple Avenue, Mainz 26751, Germany",
+  "employee_name": "Rosa Lee Deshpande",
+  "employee_id": "E20477",
+  "pay_period_start": "2026-01-01",
+  "pay_period_end": "2026-01-31",
+  "pay_date": "2026-01-28",
+  "currency": "EUR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 3450.0
+   },
+   {
+    "description": "Overtime",
+    "amount": 152.64
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 702.73
+   },
+   {
+    "description": "Social insurance",
+    "amount": 300.37
+   },
+   {
+    "description": "Pension",
+    "amount": 180.13
+   }
+  ],
+  "gross_pay": 3602.64,
+  "total_deductions": 1183.23,
+  "net_pay": 2419.41,
+  "ytd_gross": 3602.64
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    223.9,
+    59.4
+   ],
+   "raw_text": "Ironbark Consulting AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    113.8,
+    96.0
+   ],
+   "raw_text": "86 Maple Avenue Mainz 26751 Germany"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    465.7,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Rosa Lee Deshpande"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    522.9,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E20477"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    506.6,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "28.01.2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    148.7,
+    135.0
+   ],
+   "raw_text": "01.01.2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    160.7,
+    126.2,
+    209.3,
+    135.0
+   ],
+   "raw_text": "31.01.2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    93.9,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    249.1,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "3.450,00"
+  },
+  "earnings/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    182.1,
+    82.6,
+    190.9
+   ],
+   "raw_text": "Overtime"
+  },
+  "earnings/1/amount": {
+   "page": 1,
+   "bbox": [
+    257.3,
+    182.1,
+    287.0,
+    190.9
+   ],
+   "raw_text": "152,64"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    355.6,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "702,73"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    377.5,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "300,37"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    341.1,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "180,13"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    228.5,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "3.602,64 EUR"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    493.5,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "1.183,23 EUR"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    465.0,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "2.419,41 EUR"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    198.1,
+    250.5
+   ],
+   "raw_text": "3.602,64 EUR"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    107.5,
+    266.5
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0017-01-payslip.pdf",
+  "photo": "data/documents/loan_application/FIN-0017-01-payslip__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.179637,
+      -0.048594,
+      201.728052
+     ],
+     [
+      0.037815,
+      2.240185,
+      152.676171
+     ],
+     [
+      9.4e-05,
+      -1.2e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

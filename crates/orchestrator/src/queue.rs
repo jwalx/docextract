@@ -32,7 +32,12 @@ pub enum PushError {
 impl<T> FairQueue<T> {
     pub fn new(capacity_pages: u32) -> Arc<Self> {
         Arc::new(Self {
-            inner: Mutex::new(Inner { queues: BTreeMap::new(), order: VecDeque::new(), pages: 0, closed: false }),
+            inner: Mutex::new(Inner {
+                queues: BTreeMap::new(),
+                order: VecDeque::new(),
+                pages: 0,
+                closed: false,
+            }),
             notify: Notify::new(),
             capacity_pages,
         })
@@ -45,7 +50,9 @@ impl<T> FairQueue<T> {
             return Err(PushError::Closed);
         }
         if g.pages + pages > self.capacity_pages && g.pages > 0 {
-            return Err(PushError::Full { queued_pages: g.pages });
+            return Err(PushError::Full {
+                queued_pages: g.pages,
+            });
         }
         g.pages += pages;
         let q = g.queues.entry(tenant.to_string()).or_default();
@@ -109,7 +116,12 @@ mod tests {
         q.push("a", 3, 2).unwrap();
         q.push("b", 10, 2).unwrap();
         assert_eq!(q.push("c", 99, 5), Err(PushError::Full { queued_pages: 8 }));
-        let order: Vec<i32> = vec![q.pop().await.unwrap(), q.pop().await.unwrap(), q.pop().await.unwrap(), q.pop().await.unwrap()];
+        let order: Vec<i32> = vec![
+            q.pop().await.unwrap(),
+            q.pop().await.unwrap(),
+            q.pop().await.unwrap(),
+            q.pop().await.unwrap(),
+        ];
         assert_eq!(order, vec![1, 10, 2, 3]);
         assert_eq!(q.queued_pages(), 0);
         q.close();

@@ -1,0 +1,548 @@
+{
+ "document_id": "MED-0021-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0021",
+ "slot": "claim_form",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Kofi Jean Sandoval",
+  "patient_date_of_birth": "2000-01-16",
+  "patient_address": "51 Beacon Parade, Flat 4, Singapore 632569, Singapore",
+  "member_id": "SPH43078312",
+  "group_number": "GRP-3668",
+  "insured_name": "Kofi Jean Sandoval",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-532216",
+  "admission_date": "2026-08-19",
+  "discharge_date": "2026-08-23",
+  "diagnosis_codes": [
+   "J18.9"
+  ],
+  "services": [
+   {
+    "service_date": "2026-08-19",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 469.91
+   },
+   {
+    "service_date": "2026-08-19",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 172.29
+   },
+   {
+    "service_date": "2026-08-20",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "charge": 88.34
+   },
+   {
+    "service_date": "2026-08-21",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 37.08
+   },
+   {
+    "service_date": "2026-08-22",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 219.9
+   },
+   {
+    "service_date": "2026-08-23",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 105.91
+   },
+   {
+    "service_date": "2026-08-23",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 1992.88
+   }
+  ],
+  "total_charges": 3086.31,
+  "currency": "SGD",
+  "signature_date": "2026-09-19"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    139.6,
+    109.4
+   ],
+   "raw_text": "Kofi Jean Sandoval"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    356.5,
+    109.4
+   ],
+   "raw_text": "16 Jan 2000"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    490.6,
+    109.4
+   ],
+   "raw_text": "SPH43078312"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    310.6,
+    143.4
+   ],
+   "raw_text": "51 Beacon Parade, Flat 4, Singapore 632569, Singapore"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    130.9,
+    475.4,
+    143.4
+   ],
+   "raw_text": "GRP-3668"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    139.6,
+    177.4
+   ],
+   "raw_text": "Kofi Jean Sandoval"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    131.5,
+    225.4
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    357.5,
+    225.4
+   ],
+   "raw_text": "PRV-532216"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    99.4,
+    259.4
+   ],
+   "raw_text": "19 Aug 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    231.8,
+    259.4
+   ],
+   "raw_text": "23 Aug 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    321.9,
+    259.4
+   ],
+   "raw_text": "J18.9"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    99.4,
+    312.9
+   ],
+   "raw_text": "19 Aug 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    166.4,
+    312.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    331.0,
+    312.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    527.3,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "469.91"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    99.4,
+    332.9
+   ],
+   "raw_text": "19 Aug 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    167.9,
+    332.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    301.1,
+    332.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    524.3,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "172.29"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    103.2,
+    352.9
+   ],
+   "raw_text": "20 Aug 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    169.7,
+    352.9
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    359.0,
+    352.9
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "88.34"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    101.8,
+    372.9
+   ],
+   "raw_text": "21 Aug 2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    169.4,
+    372.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    242.9,
+    372.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    529.0,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "37.08"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    380.4,
+    103.9,
+    392.9
+   ],
+   "raw_text": "22 Aug 2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    380.4,
+    167.3,
+    392.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    380.4,
+    305.0,
+    392.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    526.4,
+    380.4,
+    551.0,
+    392.9
+   ],
+   "raw_text": "219.90"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    400.4,
+    102.9,
+    412.9
+   ],
+   "raw_text": "23 Aug 2026"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    400.4,
+    172.5,
+    412.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    400.4,
+    354.7,
+    412.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    525.3,
+    400.4,
+    551.0,
+    412.9
+   ],
+   "raw_text": "105.91"
+  },
+  "services/6/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    420.4,
+    102.9,
+    432.9
+   ],
+   "raw_text": "23 Aug 2026"
+  },
+  "services/6/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    420.4,
+    166.2,
+    432.9
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/6/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    420.4,
+    364.0,
+    432.9
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/6/charge": {
+   "page": 1,
+   "bbox": [
+    520.5,
+    420.4,
+    551.0,
+    432.9
+   ],
+   "raw_text": "1,992.88"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    462.9,
+    412.5,
+    475.4
+   ],
+   "raw_text": "3,086.31"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    462.9,
+    99.4,
+    475.4
+   ],
+   "raw_text": "19 Sep 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0021-02-claim_form.pdf",
+  "noisy": "data/documents/medical_claim/MED-0021-02-claim_form__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777711,
+      -0.019333,
+      17.159466
+     ],
+     [
+      0.019333,
+      2.777711,
+      0.272605
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

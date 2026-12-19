@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0023-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0023",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "UTOL457726342",
+  "shipper_name": "Harborview Imports AG",
+  "shipper_address": "172 Sycamore Grove, Leipzig 21617, Germany",
+  "consignee_name": "Vantage Exports Pte Ltd",
+  "consignee_address": "49 Sycamore Grove, Singapore 726445, Singapore",
+  "notify_party": "Silverline Logistics Pte Ltd",
+  "carrier_name": "Meridian Maritime",
+  "vessel_name": "MV HARBOUR LIGHT",
+  "voyage_number": "573W",
+  "port_of_loading": "Hamburg (DEHAM)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "container_numbers": [
+   "MRDU8805545"
+  ],
+  "seal_numbers": [
+   "SL4607109"
+  ],
+  "description_of_goods": "500 PCS PLASTIC STORAGE CRATES HS 392690; 50 PCS POWER SUPPLY UNITS, 650 W HS 850440; 1000 PCS STEEL PADLOCKS HS 830140; 120 PCS WOODEN OFFICE DESKS HS 940360",
+  "total_packages": 66,
+  "gross_weight_kg": 5137.2,
+  "measurement_cbm": 19.387,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-07-22",
+  "date_of_issue": "2026-07-22",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Meridian Maritime"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    125.2,
+    98.0
+   ],
+   "raw_text": "Harborview Imports AG"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    103.0,
+    128.4
+   ],
+   "raw_text": "172 Sycamore Grove Leipzig 21617 Germany"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    380.5,
+    100.1
+   ],
+   "raw_text": "UTOL457726342"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.1,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    476.0,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    125.4,
+    164.0
+   ],
+   "raw_text": "Vantage Exports Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    99.0,
+    194.4
+   ],
+   "raw_text": "49 Sycamore Grove Singapore 726445 Singapore"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    400.4,
+    163.7
+   ],
+   "raw_text": "Silverline Logistics Pte Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    114.0,
+    228.4
+   ],
+   "raw_text": "MV HARBOUR LIGHT"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    187.4,
+    228.4
+   ],
+   "raw_text": "573W"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    368.5,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    498.3,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    86.0,
+    271.9
+   ],
+   "raw_text": "MRDU8805545"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    91.0,
+    281.8
+   ],
+   "raw_text": "SL4607109"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    203.1,
+    272.0
+   ],
+   "raw_text": "66"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    440.2,
+    311.9
+   ],
+   "raw_text": "500 PCS PLASTIC STORAGE CRATES HS 392690; 50 PCS POWER SUPPLY UNITS, 650 W HS 850440; 1000 PCS STEEL PADLOCKS HS 830140; 120 PCS WOODEN OFFICE DESKS HS 940360"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    481.3,
+    272.0
+   ],
+   "raw_text": "5.137,20"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    539.1,
+    272.0
+   ],
+   "raw_text": "19,387"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    74.5,
+    427.7
+   ],
+   "raw_text": "22.07.2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    252.9,
+    427.7
+   ],
+   "raw_text": "22.07.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0023-03-bill_of_lading.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0023-03-bill_of_lading__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1670,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777723,
+      0.017366,
+      0.704685
+     ],
+     [
+      -0.017366,
+      2.777723,
+      11.193091
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

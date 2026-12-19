@@ -1,0 +1,1127 @@
+{
+ "document_id": "FIN-0012-03-bank_statement",
+ "doc_type": "bank_statement",
+ "label": "bank_statement",
+ "workflow": "loan_application",
+ "case_id": "FIN-0012",
+ "slot": "bank_statement",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bank_name": "Meridian Savings Bank",
+  "account_holder_name": "Yusuf Paul Bergström",
+  "account_holder_address": "27 Old Mill Street, Norwich XY7 1AA, United Kingdom",
+  "account_number": "GB82SPEC48605012610175",
+  "currency": "GBP",
+  "statement_period_start": "2025-11-01",
+  "statement_period_end": "2026-01-14",
+  "opening_balance": 427.58,
+  "closing_balance": 4929.27,
+  "total_credits": 9778.05,
+  "total_debits": 5276.36,
+  "transactions": [
+   {
+    "date": "2025-11-02",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 282.47,
+    "credit": null,
+    "balance": 145.11
+   },
+   {
+    "date": "2025-11-12",
+    "description": "CARD PAYMENT CAFE",
+    "debit": 48.8,
+    "credit": null,
+    "balance": 96.31
+   },
+   {
+    "date": "2025-11-24",
+    "description": "CARD PAYMENT CAFE",
+    "debit": 247.33,
+    "credit": null,
+    "balance": -151.02
+   },
+   {
+    "date": "2025-11-25",
+    "description": "INTEREST PAID",
+    "debit": null,
+    "credit": 107.77,
+    "balance": -43.25
+   },
+   {
+    "date": "2025-11-27",
+    "description": "ONLINE PAYMENT REF",
+    "debit": 159.3,
+    "credit": null,
+    "balance": -202.55
+   },
+   {
+    "date": "2025-11-28",
+    "description": "SALARY MERIDIAN CONSTRUCTION ",
+    "debit": null,
+    "credit": 4731.29,
+    "balance": 4528.74
+   },
+   {
+    "date": "2025-12-01",
+    "description": "STANDING ORDER RENT",
+    "debit": 1059.81,
+    "credit": null,
+    "balance": 3468.93
+   },
+   {
+    "date": "2025-12-02",
+    "description": "CARD PAYMENT CAFE",
+    "debit": 189.83,
+    "credit": null,
+    "balance": 3279.1
+   },
+   {
+    "date": "2025-12-03",
+    "description": "ATM WITHDRAWAL",
+    "debit": 360.83,
+    "credit": null,
+    "balance": 2918.27
+   },
+   {
+    "date": "2025-12-04",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 14.63,
+    "credit": null,
+    "balance": 2903.64
+   },
+   {
+    "date": "2025-12-04",
+    "description": "ATM WITHDRAWAL",
+    "debit": 337.76,
+    "credit": null,
+    "balance": 2565.88
+   },
+   {
+    "date": "2025-12-10",
+    "description": "STANDING ORDER RENT",
+    "debit": 1177.7,
+    "credit": null,
+    "balance": 1388.18
+   },
+   {
+    "date": "2025-12-14",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 156.9,
+    "balance": 1545.08
+   },
+   {
+    "date": "2025-12-15",
+    "description": "MOBILE PHONE DD",
+    "debit": 164.71,
+    "credit": null,
+    "balance": 1380.37
+   },
+   {
+    "date": "2025-12-16",
+    "description": "CARD PAYMENT FUEL STN",
+    "debit": 385.68,
+    "credit": null,
+    "balance": 994.69
+   },
+   {
+    "date": "2025-12-21",
+    "description": "CARD PAYMENT FUEL STN",
+    "debit": 409.75,
+    "credit": null,
+    "balance": 584.94
+   },
+   {
+    "date": "2025-12-28",
+    "description": "SALARY MERIDIAN CONSTRUCTION ",
+    "debit": null,
+    "credit": 4647.23,
+    "balance": 5232.17
+   },
+   {
+    "date": "2025-12-31",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 134.86,
+    "balance": 5367.03
+   },
+   {
+    "date": "2026-01-08",
+    "description": "DIRECT DEBIT ENERGY",
+    "debit": 109.36,
+    "credit": null,
+    "balance": 5257.67
+   },
+   {
+    "date": "2026-01-10",
+    "description": "ATM WITHDRAWAL",
+    "debit": 328.4,
+    "credit": null,
+    "balance": 4929.27
+   }
+  ]
+ },
+ "schema": "schemas/bank_statement.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bank_statement"
+  }
+ ],
+ "fields": {
+  "bank_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    38.0,
+    181.1,
+    53.6
+   ],
+   "raw_text": "Meridian Savings Bank"
+  },
+  "account_holder_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    82.4,
+    124.7,
+    92.3
+   ],
+   "raw_text": "Yusuf Paul Bergström"
+  },
+  "account_holder_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    95.2,
+    100.6,
+    126.0
+   ],
+   "raw_text": "27 Old Mill Street Norwich XY7 1AA United Kingdom"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    459.4,
+    85.2,
+    555.3,
+    94.0
+   ],
+   "raw_text": "GB82SPEC48605012610175"
+  },
+  "statement_period_start": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    98.2,
+    555.3,
+    107.0
+   ],
+   "raw_text": "01/11/2025"
+  },
+  "statement_period_end": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    111.2,
+    555.3,
+    120.0
+   ],
+   "raw_text": "14/01/2026"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    540.9,
+    124.2,
+    555.3,
+    133.0
+   ],
+   "raw_text": "GBP"
+  },
+  "opening_balance": {
+   "page": 1,
+   "bbox": [
+    48.0,
+    172.8,
+    90.8,
+    182.2
+   ],
+   "raw_text": "GBP 427.58"
+  },
+  "total_credits": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    172.8,
+    222.5,
+    182.2
+   ],
+   "raw_text": "GBP 9,778.05"
+  },
+  "total_debits": {
+   "page": 1,
+   "bbox": [
+    297.6,
+    172.8,
+    347.3,
+    182.2
+   ],
+   "raw_text": "GBP 5,276.36"
+  },
+  "closing_balance": {
+   "page": 1,
+   "bbox": [
+    422.5,
+    172.8,
+    472.2,
+    182.2
+   ],
+   "raw_text": "GBP 4,929.27"
+  },
+  "transactions/0/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.1,
+    81.6,
+    225.4
+   ],
+   "raw_text": "02/11/2025"
+  },
+  "transactions/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    217.1,
+    205.0,
+    225.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/0/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    217.1,
+    397.0,
+    225.4
+   ],
+   "raw_text": "282.47"
+  },
+  "transactions/0/balance": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    217.1,
+    552.0,
+    225.4
+   ],
+   "raw_text": "145.11"
+  },
+  "transactions/1/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    231.1,
+    81.6,
+    239.4
+   ],
+   "raw_text": "12/11/2025"
+  },
+  "transactions/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    231.1,
+    183.7,
+    239.4
+   ],
+   "raw_text": "CARD PAYMENT CAFE"
+  },
+  "transactions/1/debit": {
+   "page": 1,
+   "bbox": [
+    378.8,
+    231.1,
+    397.0,
+    239.4
+   ],
+   "raw_text": "48.80"
+  },
+  "transactions/1/balance": {
+   "page": 1,
+   "bbox": [
+    533.8,
+    231.1,
+    552.0,
+    239.4
+   ],
+   "raw_text": "96.31"
+  },
+  "transactions/2/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    245.1,
+    81.6,
+    253.4
+   ],
+   "raw_text": "24/11/2025"
+  },
+  "transactions/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    245.1,
+    183.7,
+    253.4
+   ],
+   "raw_text": "CARD PAYMENT CAFE"
+  },
+  "transactions/2/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    245.1,
+    397.0,
+    253.4
+   ],
+   "raw_text": "247.33"
+  },
+  "transactions/2/balance": {
+   "page": 1,
+   "bbox": [
+    527.3,
+    245.1,
+    552.0,
+    253.4
+   ],
+   "raw_text": "-151.02"
+  },
+  "transactions/3/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    259.1,
+    81.6,
+    267.4
+   ],
+   "raw_text": "25/11/2025"
+  },
+  "transactions/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    259.1,
+    161.3,
+    267.4
+   ],
+   "raw_text": "INTEREST PAID"
+  },
+  "transactions/3/credit": {
+   "page": 1,
+   "bbox": [
+    449.7,
+    259.1,
+    472.0,
+    267.4
+   ],
+   "raw_text": "107.77"
+  },
+  "transactions/3/balance": {
+   "page": 1,
+   "bbox": [
+    531.3,
+    259.1,
+    552.0,
+    267.4
+   ],
+   "raw_text": "-43.25"
+  },
+  "transactions/4/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    273.1,
+    81.6,
+    281.4
+   ],
+   "raw_text": "27/11/2025"
+  },
+  "transactions/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    273.1,
+    185.9,
+    281.4
+   ],
+   "raw_text": "ONLINE PAYMENT REF"
+  },
+  "transactions/4/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    273.1,
+    397.0,
+    281.4
+   ],
+   "raw_text": "159.30"
+  },
+  "transactions/4/balance": {
+   "page": 1,
+   "bbox": [
+    527.3,
+    273.1,
+    552.0,
+    281.4
+   ],
+   "raw_text": "-202.55"
+  },
+  "transactions/5/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    287.1,
+    81.6,
+    295.4
+   ],
+   "raw_text": "28/11/2025"
+  },
+  "transactions/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    287.1,
+    229.2,
+    295.4
+   ],
+   "raw_text": "SALARY MERIDIAN CONSTRUCTION "
+  },
+  "transactions/5/credit": {
+   "page": 1,
+   "bbox": [
+    443.7,
+    287.1,
+    472.0,
+    295.4
+   ],
+   "raw_text": "4,731.29"
+  },
+  "transactions/5/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    287.1,
+    552.0,
+    295.4
+   ],
+   "raw_text": "4,528.74"
+  },
+  "transactions/6/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    301.1,
+    81.6,
+    309.4
+   ],
+   "raw_text": "01/12/2025"
+  },
+  "transactions/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    301.1,
+    191.3,
+    309.4
+   ],
+   "raw_text": "STANDING ORDER RENT"
+  },
+  "transactions/6/debit": {
+   "page": 1,
+   "bbox": [
+    368.7,
+    301.1,
+    397.0,
+    309.4
+   ],
+   "raw_text": "1,059.81"
+  },
+  "transactions/6/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    301.1,
+    552.0,
+    309.4
+   ],
+   "raw_text": "3,468.93"
+  },
+  "transactions/7/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    315.1,
+    81.6,
+    323.4
+   ],
+   "raw_text": "02/12/2025"
+  },
+  "transactions/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    315.1,
+    183.7,
+    323.4
+   ],
+   "raw_text": "CARD PAYMENT CAFE"
+  },
+  "transactions/7/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    315.1,
+    397.0,
+    323.4
+   ],
+   "raw_text": "189.83"
+  },
+  "transactions/7/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    315.1,
+    552.0,
+    323.4
+   ],
+   "raw_text": "3,279.10"
+  },
+  "transactions/8/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    329.1,
+    81.6,
+    337.4
+   ],
+   "raw_text": "03/12/2025"
+  },
+  "transactions/8/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    329.1,
+    177.2,
+    337.4
+   ],
+   "raw_text": "ATM WITHDRAWAL"
+  },
+  "transactions/8/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    329.1,
+    397.0,
+    337.4
+   ],
+   "raw_text": "360.83"
+  },
+  "transactions/8/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    329.1,
+    552.0,
+    337.4
+   ],
+   "raw_text": "2,918.27"
+  },
+  "transactions/9/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    343.1,
+    81.6,
+    351.4
+   ],
+   "raw_text": "04/12/2025"
+  },
+  "transactions/9/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    343.1,
+    194.4,
+    351.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/9/debit": {
+   "page": 1,
+   "bbox": [
+    378.8,
+    343.1,
+    397.0,
+    351.4
+   ],
+   "raw_text": "14.63"
+  },
+  "transactions/9/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    343.1,
+    552.0,
+    351.4
+   ],
+   "raw_text": "2,903.64"
+  },
+  "transactions/10/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    357.1,
+    81.6,
+    365.4
+   ],
+   "raw_text": "04/12/2025"
+  },
+  "transactions/10/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    357.1,
+    177.2,
+    365.4
+   ],
+   "raw_text": "ATM WITHDRAWAL"
+  },
+  "transactions/10/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    357.1,
+    397.0,
+    365.4
+   ],
+   "raw_text": "337.76"
+  },
+  "transactions/10/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    357.1,
+    552.0,
+    365.4
+   ],
+   "raw_text": "2,565.88"
+  },
+  "transactions/11/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    371.1,
+    81.6,
+    379.4
+   ],
+   "raw_text": "10/12/2025"
+  },
+  "transactions/11/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    371.1,
+    191.3,
+    379.4
+   ],
+   "raw_text": "STANDING ORDER RENT"
+  },
+  "transactions/11/debit": {
+   "page": 1,
+   "bbox": [
+    368.7,
+    371.1,
+    397.0,
+    379.4
+   ],
+   "raw_text": "1,177.70"
+  },
+  "transactions/11/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    371.1,
+    552.0,
+    379.4
+   ],
+   "raw_text": "1,388.18"
+  },
+  "transactions/12/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    385.1,
+    81.6,
+    393.4
+   ],
+   "raw_text": "14/12/2025"
+  },
+  "transactions/12/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    385.1,
+    196.2,
+    393.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/12/credit": {
+   "page": 1,
+   "bbox": [
+    449.7,
+    385.1,
+    472.0,
+    393.4
+   ],
+   "raw_text": "156.90"
+  },
+  "transactions/12/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    385.1,
+    552.0,
+    393.4
+   ],
+   "raw_text": "1,545.08"
+  },
+  "transactions/13/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    399.1,
+    81.6,
+    407.4
+   ],
+   "raw_text": "15/12/2025"
+  },
+  "transactions/13/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    399.1,
+    175.7,
+    407.4
+   ],
+   "raw_text": "MOBILE PHONE DD"
+  },
+  "transactions/13/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    399.1,
+    397.0,
+    407.4
+   ],
+   "raw_text": "164.71"
+  },
+  "transactions/13/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    399.1,
+    552.0,
+    407.4
+   ],
+   "raw_text": "1,380.37"
+  },
+  "transactions/14/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    413.1,
+    81.6,
+    421.4
+   ],
+   "raw_text": "16/12/2025"
+  },
+  "transactions/14/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    413.1,
+    197.9,
+    421.4
+   ],
+   "raw_text": "CARD PAYMENT FUEL STN"
+  },
+  "transactions/14/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    413.1,
+    397.0,
+    421.4
+   ],
+   "raw_text": "385.68"
+  },
+  "transactions/14/balance": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    413.1,
+    552.0,
+    421.4
+   ],
+   "raw_text": "994.69"
+  },
+  "transactions/15/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    427.1,
+    81.6,
+    435.4
+   ],
+   "raw_text": "21/12/2025"
+  },
+  "transactions/15/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    427.1,
+    197.9,
+    435.4
+   ],
+   "raw_text": "CARD PAYMENT FUEL STN"
+  },
+  "transactions/15/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    427.1,
+    397.0,
+    435.4
+   ],
+   "raw_text": "409.75"
+  },
+  "transactions/15/balance": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    427.1,
+    552.0,
+    435.4
+   ],
+   "raw_text": "584.94"
+  },
+  "transactions/16/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    441.1,
+    81.6,
+    449.4
+   ],
+   "raw_text": "28/12/2025"
+  },
+  "transactions/16/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    441.1,
+    229.2,
+    449.4
+   ],
+   "raw_text": "SALARY MERIDIAN CONSTRUCTION "
+  },
+  "transactions/16/credit": {
+   "page": 1,
+   "bbox": [
+    443.7,
+    441.1,
+    472.0,
+    449.4
+   ],
+   "raw_text": "4,647.23"
+  },
+  "transactions/16/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    441.1,
+    552.0,
+    449.4
+   ],
+   "raw_text": "5,232.17"
+  },
+  "transactions/17/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    455.1,
+    81.6,
+    463.4
+   ],
+   "raw_text": "31/12/2025"
+  },
+  "transactions/17/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    455.1,
+    196.2,
+    463.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/17/credit": {
+   "page": 1,
+   "bbox": [
+    449.7,
+    455.1,
+    472.0,
+    463.4
+   ],
+   "raw_text": "134.86"
+  },
+  "transactions/17/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    455.1,
+    552.0,
+    463.4
+   ],
+   "raw_text": "5,367.03"
+  },
+  "transactions/18/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    469.1,
+    81.6,
+    477.4
+   ],
+   "raw_text": "08/01/2026"
+  },
+  "transactions/18/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    469.1,
+    185.3,
+    477.4
+   ],
+   "raw_text": "DIRECT DEBIT ENERGY"
+  },
+  "transactions/18/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    469.1,
+    397.0,
+    477.4
+   ],
+   "raw_text": "109.36"
+  },
+  "transactions/18/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    469.1,
+    552.0,
+    477.4
+   ],
+   "raw_text": "5,257.67"
+  },
+  "transactions/19/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    483.1,
+    81.6,
+    491.4
+   ],
+   "raw_text": "10/01/2026"
+  },
+  "transactions/19/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    483.1,
+    177.2,
+    491.4
+   ],
+   "raw_text": "ATM WITHDRAWAL"
+  },
+  "transactions/19/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    483.1,
+    397.0,
+    491.4
+   ],
+   "raw_text": "328.40"
+  },
+  "transactions/19/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    483.1,
+    552.0,
+    491.4
+   ],
+   "raw_text": "4,929.27"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0012-03-bank_statement.pdf",
+  "photo": "data/documents/loan_application/FIN-0012-03-bank_statement__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.122716,
+      0.142065,
+      96.700572
+     ],
+     [
+      -0.062503,
+      2.077053,
+      313.253558
+     ],
+     [
+      -0.000103,
+      6.1e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

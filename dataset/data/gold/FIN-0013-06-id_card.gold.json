@@ -1,0 +1,185 @@
+{
+ "document_id": "FIN-0013-06-id_card",
+ "doc_type": "id_card",
+ "label": "id_card",
+ "workflow": "loan_application",
+ "case_id": "FIN-0013",
+ "slot": "identity",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "document_number": "UT35B547020",
+  "surname": "GARIBALDI",
+  "given_names": "Bilal Kumar",
+  "date_of_birth": "1989-06-11",
+  "sex": "F",
+  "nationality": "Utopian",
+  "place_of_birth": "Port Meridian",
+  "address": "217 Station Approach, Glasgow QX6 4NW, United Kingdom",
+  "date_of_issue": "2023-06-14",
+  "date_of_expiry": "2033-06-11",
+  "issuing_authority": "Civil Registry of Utopia (specimen)"
+ },
+ "schema": "schemas/id_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "page": 1,
+   "bbox": [
+    66,
+    37.7,
+    102.7,
+    43.9
+   ],
+   "raw_text": "GARIBALDI"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    66,
+    51.7,
+    100.4,
+    57.9
+   ],
+   "raw_text": "Bilal Kumar"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    66,
+    65.7,
+    100.6,
+    71.9
+   ],
+   "raw_text": "11/06/1989"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    162,
+    65.7,
+    165.5,
+    71.9
+   ],
+   "raw_text": "F"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    66,
+    79.7,
+    89.4,
+    85.9
+   ],
+   "raw_text": "Utopian"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    162,
+    79.7,
+    202.0,
+    85.9
+   ],
+   "raw_text": "Port Meridian"
+  },
+  "document_number": {
+   "page": 1,
+   "bbox": [
+    66,
+    93.7,
+    112.9,
+    99.9
+   ],
+   "raw_text": "UT35B547020"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    162,
+    93.7,
+    196.6,
+    99.9
+   ],
+   "raw_text": "14/06/2023"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    66,
+    107.7,
+    100.6,
+    113.9
+   ],
+   "raw_text": "11/06/2033"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    8,
+    123.5,
+    155.7,
+    128.7
+   ],
+   "raw_text": "217 Station Approach, Glasgow QX6 4NW, United Kingdom"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    8,
+    136.5,
+    94.8,
+    141.7
+   ],
+   "raw_text": "Civil Registry of Utopia (specimen)"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0013-06-id_card.pdf",
+  "skew": "data/documents/loan_application/FIN-0013-06-id_card__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 699,
+    "height": 465,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.772936,
+      -0.163941,
+      25.129766
+     ],
+     [
+      0.163941,
+      2.772936,
+      0.451618
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

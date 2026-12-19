@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/commercial_invoice.json",
+  "title": "Commercial invoice (export)",
+  "type": "object",
+  "properties": {
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice number"
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "exporter_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exporter / seller"
+    },
+    "exporter_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exporter address"
+    },
+    "exporter_tax_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exporter tax / EORI / IEC"
+    },
+    "consignee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee / buyer"
+    },
+    "consignee_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee address"
+    },
+    "country_of_origin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Country of origin"
+    },
+    "incoterm": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Incoterm code, e.g. FOB"
+    },
+    "port_of_loading": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Port or airport of loading"
+    },
+    "port_of_discharge": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Port or airport of discharge"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Goods",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "hs_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "HS code, digits only"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Unit"
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Unit price"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line total"
+          }
+        },
+        "required": [
+          "description",
+          "hs_code",
+          "quantity",
+          "unit",
+          "unit_price",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Invoice total"
+    },
+    "total_packages": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of packages"
+    },
+    "net_weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total net weight kg"
+    },
+    "gross_weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total gross weight kg"
+    }
+  },
+  "required": [
+    "invoice_number",
+    "invoice_date",
+    "exporter_name",
+    "exporter_address",
+    "exporter_tax_id",
+    "consignee_name",
+    "consignee_address",
+    "country_of_origin",
+    "incoterm",
+    "port_of_loading",
+    "port_of_discharge",
+    "currency",
+    "line_items",
+    "total_amount",
+    "total_packages",
+    "net_weight_kg",
+    "gross_weight_kg"
+  ],
+  "additionalProperties": false
+}

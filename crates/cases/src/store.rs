@@ -41,7 +41,10 @@ impl JobStatus {
         }
     }
     pub fn is_final(self) -> bool {
-        matches!(self, JobStatus::Succeeded | JobStatus::Failed | JobStatus::Cancelled)
+        matches!(
+            self,
+            JobStatus::Succeeded | JobStatus::Failed | JobStatus::Cancelled
+        )
     }
 }
 
@@ -98,15 +101,29 @@ impl Store {
     /// Connects and runs migrations. `sqlite://path?mode=rwc` or `postgres://...`.
     pub async fn connect(url: &str, max_connections: u32) -> StageResult<Self> {
         install_default_drivers();
-        let dialect = if url.starts_with("postgres") { Dialect::Postgres } else { Dialect::Sqlite };
+        let dialect = if url.starts_with("postgres") {
+            Dialect::Postgres
+        } else {
+            Dialect::Sqlite
+        };
         let pool = AnyPoolOptions::new()
-            .max_connections(if dialect == Dialect::Sqlite { 1.max(max_connections.min(4)) } else { max_connections })
+            .max_connections(if dialect == Dialect::Sqlite {
+                1.max(max_connections.min(4))
+            } else {
+                max_connections
+            })
             .connect(url)
             .await
             .map_err(db)?;
         if dialect == Dialect::Sqlite {
-            sqlx::query("PRAGMA journal_mode=WAL").execute(&pool).await.map_err(db)?;
-            sqlx::query("PRAGMA busy_timeout=5000").execute(&pool).await.map_err(db)?;
+            sqlx::query("PRAGMA journal_mode=WAL")
+                .execute(&pool)
+                .await
+                .map_err(db)?;
+            sqlx::query("PRAGMA busy_timeout=5000")
+                .execute(&pool)
+                .await
+                .map_err(db)?;
         }
         for m in MIGRATIONS {
             sqlx::query(m).execute(&pool).await.map_err(db)?;
@@ -123,7 +140,13 @@ impl Store {
     }
 
     /// Inserts a job, or returns the existing one with the same idempotency key.
-    pub async fn create_job(&self, tenant: &str, kind: &str, idem: Option<&str>, request: &serde_json::Value) -> StageResult<(JobRecord, bool)> {
+    pub async fn create_job(
+        &self,
+        tenant: &str,
+        kind: &str,
+        idem: Option<&str>,
+        request: &serde_json::Value,
+    ) -> StageResult<(JobRecord, bool)> {
         if let Some(k) = idem {
             if let Some(j) = self.job_by_key(tenant, k).await? {
                 return Ok((j, false));
@@ -143,15 +166,27 @@ impl Store {
         .execute(&self.pool)
         .await;
         match r {
-            Ok(_) => Ok((self.job(tenant, &id).await?.ok_or_else(|| StageError::Internal("job vanished".into()))?, true)),
+            Ok(_) => Ok((
+                self.job(tenant, &id)
+                    .await?
+                    .ok_or_else(|| StageError::Internal("job vanished".into()))?,
+                true,
+            )),
             // A concurrent insert with the same key won the race.
-            Err(_) if idem.is_some() => Ok((self.job_by_key(tenant, idem.unwrap_or_default()).await?.ok_or_else(|| StageError::Internal("job insert failed".into()))?, false)),
+            Err(_) if idem.is_some() => Ok((
+                self.job_by_key(tenant, idem.unwrap_or_default())
+                    .await?
+                    .ok_or_else(|| StageError::Internal("job insert failed".into()))?,
+                false,
+            )),
             Err(e) => Err(db(e)),
         }
     }
 
     fn row(r: &sqlx::any::AnyRow) -> StageResult<JobRecord> {
-        let get = |c: &str| -> StageResult<Option<String>> { r.try_get::<Option<String>, _>(c).map_err(db) };
+        let get = |c: &str| -> StageResult<Option<String>> {
+            r.try_get::<Option<String>, _>(c).map_err(db)
+        };
         Ok(JobRecord {
             id: get("id")?.unwrap_or_default(),
             tenant: get("tenant")?.unwrap_or_default(),
@@ -168,7 +203,12 @@ impl Store {
     }
 
     pub async fn job(&self, tenant: &str, id: &str) -> StageResult<Option<JobRecord>> {
-        let r = sqlx::query("SELECT * FROM jobs WHERE id = $1 AND tenant = $2").bind(id).bind(tenant).fetch_optional(&self.pool).await.map_err(db)?;
+        let r = sqlx::query("SELECT * FROM jobs WHERE id = $1 AND tenant = $2")
+            .bind(id)
+            .bind(tenant)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db)?;
         r.as_ref().map(Self::row).transpose()
     }
 
@@ -198,11 +238,22 @@ impl Store {
                  RETURNING *"
             }
         };
-        let r = sqlx::query(sql).bind(worker).bind(&t).fetch_optional(&self.pool).await.map_err(db)?;
+        let r = sqlx::query(sql)
+            .bind(worker)
+            .bind(&t)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db)?;
         r.as_ref().map(Self::row).transpose()
     }
 
-    pub async fn finish(&self, id: &str, status: JobStatus, result: Option<&serde_json::Value>, error: Option<&str>) -> StageResult<()> {
+    pub async fn finish(
+        &self,
+        id: &str,
+        status: JobStatus,
+        result: Option<&serde_json::Value>,
+        error: Option<&str>,
+    ) -> StageResult<()> {
         sqlx::query("UPDATE jobs SET status = $1, result = $2, error = $3, locked_by = NULL, updated_at = $4 WHERE id = $5")
             .bind(status.as_str())
             .bind(result.map(|r| r.to_string()))
@@ -228,7 +279,11 @@ impl Store {
     }
 
     /// Puts jobs left running by a crashed node back in the queue.
-    pub async fn requeue_stale(&self, older_than_rfc3339: &str, max_attempts: i64) -> StageResult<u64> {
+    pub async fn requeue_stale(
+        &self,
+        older_than_rfc3339: &str,
+        max_attempts: i64,
+    ) -> StageResult<u64> {
         let r = sqlx::query("UPDATE jobs SET status = CASE WHEN attempts >= $1 THEN 'failed' ELSE 'queued' END, locked_by = NULL WHERE status = 'running' AND updated_at < $2")
             .bind(max_attempts)
             .bind(older_than_rfc3339)
@@ -239,26 +294,50 @@ impl Store {
     }
 
     pub async fn queue_depth(&self) -> StageResult<i64> {
-        let r = sqlx::query("SELECT COUNT(*) AS n FROM jobs WHERE status = 'queued'").fetch_one(&self.pool).await.map_err(db)?;
+        let r = sqlx::query("SELECT COUNT(*) AS n FROM jobs WHERE status = 'queued'")
+            .fetch_one(&self.pool)
+            .await
+            .map_err(db)?;
         r.try_get::<i64, _>("n").map_err(db)
     }
 
     /// Stores uploaded bytes (base64) by content hash, for queued jobs.
     pub async fn put_blob(&self, hash: &str, data_b64: &str) -> StageResult<()> {
         let sql = match self.dialect {
-            Dialect::Postgres => "INSERT INTO blobs (hash, data, created_at) VALUES ($1, $2, $3) ON CONFLICT (hash) DO NOTHING",
-            Dialect::Sqlite => "INSERT OR IGNORE INTO blobs (hash, data, created_at) VALUES ($1, $2, $3)",
+            Dialect::Postgres => {
+                "INSERT INTO blobs (hash, data, created_at) VALUES ($1, $2, $3) ON CONFLICT (hash) DO NOTHING"
+            }
+            Dialect::Sqlite => {
+                "INSERT OR IGNORE INTO blobs (hash, data, created_at) VALUES ($1, $2, $3)"
+            }
         };
-        sqlx::query(sql).bind(hash).bind(data_b64).bind(now()).execute(&self.pool).await.map_err(db)?;
+        sqlx::query(sql)
+            .bind(hash)
+            .bind(data_b64)
+            .bind(now())
+            .execute(&self.pool)
+            .await
+            .map_err(db)?;
         Ok(())
     }
 
     pub async fn blob(&self, hash: &str) -> StageResult<Option<String>> {
-        let r = sqlx::query("SELECT data FROM blobs WHERE hash = $1").bind(hash).fetch_optional(&self.pool).await.map_err(db)?;
-        r.map(|r| r.try_get::<String, _>("data").map_err(db)).transpose()
+        let r = sqlx::query("SELECT data FROM blobs WHERE hash = $1")
+            .bind(hash)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db)?;
+        r.map(|r| r.try_get::<String, _>("data").map_err(db))
+            .transpose()
     }
 
-    pub async fn save_case(&self, tenant: &str, id: &str, workflow: &str, result: Option<&serde_json::Value>) -> StageResult<()> {
+    pub async fn save_case(
+        &self,
+        tenant: &str,
+        id: &str,
+        workflow: &str,
+        result: Option<&serde_json::Value>,
+    ) -> StageResult<()> {
         let t = now();
         let sql = match self.dialect {
             Dialect::Postgres => {
@@ -270,12 +349,29 @@ impl Store {
                  ON CONFLICT (id) DO UPDATE SET result = excluded.result, updated_at = excluded.updated_at"
             }
         };
-        sqlx::query(sql).bind(id).bind(tenant).bind(workflow).bind(result.map(|r| r.to_string())).bind(&t).execute(&self.pool).await.map_err(db)?;
+        sqlx::query(sql)
+            .bind(id)
+            .bind(tenant)
+            .bind(workflow)
+            .bind(result.map(|r| r.to_string()))
+            .bind(&t)
+            .execute(&self.pool)
+            .await
+            .map_err(db)?;
         Ok(())
     }
 
-    pub async fn case(&self, tenant: &str, id: &str) -> StageResult<Option<(String, Option<serde_json::Value>)>> {
-        let r = sqlx::query("SELECT workflow, result FROM cases WHERE id = $1 AND tenant = $2").bind(id).bind(tenant).fetch_optional(&self.pool).await.map_err(db)?;
+    pub async fn case(
+        &self,
+        tenant: &str,
+        id: &str,
+    ) -> StageResult<Option<(String, Option<serde_json::Value>)>> {
+        let r = sqlx::query("SELECT workflow, result FROM cases WHERE id = $1 AND tenant = $2")
+            .bind(id)
+            .bind(tenant)
+            .fetch_optional(&self.pool)
+            .await
+            .map_err(db)?;
         r.map(|r| {
             let wf: String = r.try_get("workflow").map_err(db)?;
             let res: Option<String> = r.try_get("result").map_err(db)?;
@@ -284,7 +380,13 @@ impl Store {
         .transpose()
     }
 
-    pub async fn add_feedback(&self, tenant: &str, document_id: &str, kind: &str, payload: &serde_json::Value) -> StageResult<String> {
+    pub async fn add_feedback(
+        &self,
+        tenant: &str,
+        document_id: &str,
+        kind: &str,
+        payload: &serde_json::Value,
+    ) -> StageResult<String> {
         let id = uuid::Uuid::new_v4().to_string();
         sqlx::query("INSERT INTO feedback (id, tenant, document_id, kind, payload, created_at) VALUES ($1, $2, $3, $4, $5, $6)")
             .bind(&id)

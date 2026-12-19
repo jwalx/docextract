@@ -1,0 +1,345 @@
+{
+ "case_id": "FIN-0025",
+ "workflow": "loan_application",
+ "case_date": "2026-07-25",
+ "split": "test",
+ "scenario": "missing_field",
+ "scenario_notes": [
+  {
+   "kind": "missing_field",
+   "intent": "missing",
+   "concept": "employer_name",
+   "slot": "loan_application"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "FIN-0025-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-01-payslip.pdf",
+    "fax": "data/documents/loan_application/FIN-0025-01-payslip__fax.tif"
+   },
+   "gold": "data/gold/FIN-0025-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0025-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-02-payslip.pdf",
+    "photo": "data/documents/loan_application/FIN-0025-02-payslip__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0025-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0025-03-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-03-payslip.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0025-03-payslip__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0025-03-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0025-04-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-04-bank_statement.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0025-04-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0025-04-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0025-05-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-05-employment_letter.pdf",
+    "fax": "data/documents/loan_application/FIN-0025-05-employment_letter__fax.tif"
+   },
+   "gold": "data/gold/FIN-0025-05-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0025-06-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-06-loan_application.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0025-06-loan_application__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0025-06-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0025-07-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0025-07-tax_summary.pdf",
+    "noisy": "data/documents/loan_application/FIN-0025-07-tax_summary__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0025-07-tax_summary.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "filled",
+   "identity": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Vera Jean Xu"
+     },
+     {
+      "document": "FIN-0025-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Vera Jean Xu"
+     },
+     {
+      "document": "FIN-0025-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Vera Jean Xu"
+     },
+     {
+      "document": "FIN-0025-03-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Vera Jean Xu"
+     },
+     {
+      "document": "FIN-0025-04-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Vera Jean Xu"
+     },
+     {
+      "document": "FIN-0025-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Vera Jean Xu"
+     },
+     {
+      "document": "FIN-0025-07-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Vera Jean Xu"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "missing",
+    "severity": "low",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "FIN-0025-06-loan_application"
+    ],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": null
+     },
+     {
+      "document": "FIN-0025-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ironbark Hospitality Private Limited"
+     },
+     {
+      "document": "FIN-0025-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ironbark Hospitality Private Limited"
+     },
+     {
+      "document": "FIN-0025-03-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ironbark Hospitality Private Limited"
+     },
+     {
+      "document": "FIN-0025-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Ironbark Hospitality Private Limited"
+     },
+     {
+      "document": "FIN-0025-07-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Ironbark Hospitality Private Limited"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Site Engineer"
+     },
+     {
+      "document": "FIN-0025-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Site Engineer"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2022-05-03"
+     },
+     {
+      "document": "FIN-0025-05-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2022-05-03"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "216 Copperfield Place, Coimbatore 383212, India"
+     },
+     {
+      "document": "FIN-0025-04-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "216 Copperfield Place, Coimbatore 383212, India"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB92SPEC56939887378577"
+     },
+     {
+      "document": "FIN-0025-04-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB92SPEC56939887378577"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0025-06-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 162500.0
+     },
+     {
+      "document": "FIN-0025-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 162500.0
+     },
+     {
+      "document": "FIN-0025-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 162500.0
+     },
+     {
+      "document": "FIN-0025-03-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 162500.0
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

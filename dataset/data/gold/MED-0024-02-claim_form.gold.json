@@ -1,0 +1,456 @@
+{
+ "document_id": "MED-0024-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0024",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Sven Ali Moreau",
+  "patient_date_of_birth": "1959-08-30",
+  "patient_address": "72 Willow Terrace, Tucson, AZ 73179, United States",
+  "member_id": "MCI11236678",
+  "group_number": "GRP-4171",
+  "insured_name": "Sven Ali Moreau",
+  "relationship_to_insured": "self",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_id": "PRV-894423",
+  "admission_date": "2026-04-20",
+  "discharge_date": "2026-04-24",
+  "diagnosis_codes": [
+   "E11.9"
+  ],
+  "services": [
+   {
+    "service_date": "2026-04-21",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 163.84
+   },
+   {
+    "service_date": "2026-04-21",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 318.71
+   },
+   {
+    "service_date": "2026-04-22",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 42.32
+   },
+   {
+    "service_date": "2026-04-22",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 210.11
+   },
+   {
+    "service_date": "2026-04-24",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 24.16
+   }
+  ],
+  "total_charges": 759.14,
+  "currency": "USD",
+  "signature_date": "2026-05-23"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    121.1,
+    109.4
+   ],
+   "raw_text": "Sven Ali Moreau"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    96.9,
+    355.2,
+    109.4
+   ],
+   "raw_text": "08/30/1959"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    96.9,
+    498.2,
+    109.4
+   ],
+   "raw_text": "MCI11236678"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    287.9,
+    143.4
+   ],
+   "raw_text": "72 Willow Terrace, Tucson, AZ 73179, United States"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    130.9,
+    485.4,
+    143.4
+   ],
+   "raw_text": "GRP-4171"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    121.1,
+    177.4
+   ],
+   "raw_text": "Sven Ali Moreau"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    164.9,
+    329.1,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    210.0,
+    225.4
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    212.9,
+    361.9,
+    225.4
+   ],
+   "raw_text": "PRV-894423"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    95.1,
+    259.4
+   ],
+   "raw_text": "04/20/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    177.0,
+    246.9,
+    227.9,
+    259.4
+   ],
+   "raw_text": "04/24/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    246.9,
+    331.0,
+    259.4
+   ],
+   "raw_text": "E11.9"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    93.7,
+    312.9
+   ],
+   "raw_text": "04/21/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    171.4,
+    312.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    305.4,
+    312.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    525.1,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "163.84"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    93.7,
+    332.9
+   ],
+   "raw_text": "04/21/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    166.4,
+    332.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    331.0,
+    332.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    526.5,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "318.71"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    95.9,
+    352.9
+   ],
+   "raw_text": "04/22/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    169.4,
+    352.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    242.9,
+    352.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    526.7,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "42.32"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    95.9,
+    372.9
+   ],
+   "raw_text": "04/22/2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    167.3,
+    372.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    305.0,
+    372.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    526.0,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "210.11"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    380.4,
+    94.9,
+    392.9
+   ],
+   "raw_text": "04/24/2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    380.4,
+    172.5,
+    392.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    380.4,
+    354.7,
+    392.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    528.5,
+    380.4,
+    551.0,
+    392.9
+   ],
+   "raw_text": "24.16"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    396,
+    422.9,
+    422.6,
+    435.4
+   ],
+   "raw_text": "759.14"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    422.9,
+    96.8,
+    435.4
+   ],
+   "raw_text": "05/23/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0024-02-claim_form.pdf",
+  "photo": "data/documents/medical_claim/MED-0024-02-claim_form__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.30461,
+      0.292855,
+      93.079969
+     ],
+     [
+      0.266942,
+      2.300888,
+      142.697433
+     ],
+     [
+      6.3e-05,
+      0.000146,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0012-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0012",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Zephyr Power & Gas Ltd",
+  "account_number": "AC359918011",
+  "customer_name": "Olivia Devi Rossi",
+  "service_address": "70 Station Approach, Cardiff QX2 6NN, United Kingdom",
+  "bill_date": "2026-03-22",
+  "billing_period_start": "2025-12-27",
+  "billing_period_end": "2026-03-19",
+  "due_date": "2026-04-12",
+  "currency": "GBP",
+  "amount_due": 146.14,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 125.28
+   },
+   {
+    "description": "Standing charge",
+    "amount": 18.02
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -4.12
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 6.96
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    204.1,
+    82.9
+   ],
+   "raw_text": "Zephyr Power & Gas Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    526.3,
+    82.0
+   ],
+   "raw_text": "AC359918011"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    520.1,
+    95.0
+   ],
+   "raw_text": "22 Mar 2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    518.5,
+    108.0
+   ],
+   "raw_text": "12 Apr 2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    129.2,
+    159.3
+   ],
+   "raw_text": "Olivia Devi Rossi"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    127.0,
+    193.0
+   ],
+   "raw_text": "70 Station Approach Cardiff QX2 6NN United Kingdom"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    208.8,
+    172.1,
+    218.2
+   ],
+   "raw_text": "27 Dec 2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    190.1,
+    208.8,
+    247.2,
+    218.2
+   ],
+   "raw_text": "19 Mar 2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    256.2,
+    151.8,
+    265.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    516.9,
+    256.2,
+    552.0,
+    265.0
+   ],
+   "raw_text": "£125.28"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    271.1,
+    113.0,
+    279.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    271.1,
+    552.0,
+    279.9
+   ],
+   "raw_text": "£18.02"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.9,
+    158.3,
+    294.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    524.6,
+    285.9,
+    552.0,
+    294.8
+   ],
+   "raw_text": "£-4.12"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    300.8,
+    87.3,
+    309.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    300.8,
+    552.0,
+    309.7
+   ],
+   "raw_text": "£6.96"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    497.2,
+    330.6,
+    547.3,
+    342.0
+   ],
+   "raw_text": "£146.14"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0012-02-utility_bill.pdf",
+  "fax": "data/documents/kyc_onboarding/KYC-0012-02-utility_bill__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1698,
+    "height": 2369,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777314,
+      -0.050773,
+      43.514641
+     ],
+     [
+      0.050773,
+      2.777314,
+      0.079219
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

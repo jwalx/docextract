@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0011-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0011",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "iso",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "998-15261326",
+  "shipper_name": "Redwood Trading Pvt Ltd",
+  "shipper_address": "31 Foundry Street, Unit 6A, Coimbatore 308041, India",
+  "consignee_name": "Saffron Trading LLC",
+  "consignee_address": "197 Kingfisher Drive, Abu Dhabi PO Box 24573, United Arab Emirates",
+  "issuing_carrier": "Specimen Airways Cargo",
+  "airport_of_departure": "Frankfurt (FRA)",
+  "airport_of_destination": "Hong Kong (HKG)",
+  "flight_number": "VA779",
+  "flight_date": "2026-05-05",
+  "total_pieces": 72,
+  "gross_weight_kg": 1598.4,
+  "chargeable_weight_kg": 1950.9,
+  "nature_of_goods": "Roasted coffee beans, 1 kg bag, Brake pad sets for vehicles, Ceramic lab crucibles",
+  "date_of_issue": "2026-05-04"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    111.7,
+    43.4
+   ],
+   "raw_text": "998-15261326"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    130.6,
+    84.0
+   ],
+   "raw_text": "Redwood Trading Pvt Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    98.8,
+    124.4
+   ],
+   "raw_text": "31 Foundry Street Unit 6A Coimbatore 308041 India"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    404.4,
+    84.9
+   ],
+   "raw_text": "Specimen Airways Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    113.9,
+    150.0
+   ],
+   "raw_text": "Saffron Trading LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    119.9,
+    180.4
+   ],
+   "raw_text": "197 Kingfisher Drive Abu Dhabi PO Box 24573 United Arab Emirates"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    87.1,
+    214.4
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    230.0,
+    214.4
+   ],
+   "raw_text": "Hong Kong (HKG)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    325.2,
+    214.4
+   ],
+   "raw_text": "VA779"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    472.8,
+    214.4
+   ],
+   "raw_text": "2026-05-05"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    43.5,
+    252.0
+   ],
+   "raw_text": "72"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    140.8,
+    252.0
+   ],
+   "raw_text": "1,598.4"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    231.8,
+    252.0
+   ],
+   "raw_text": "1,950.9"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    549.8,
+    263.0
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag, Brake pad sets for vehicles, Ceramic lab crucibles"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    76.0,
+    357.7
+   ],
+   "raw_text": "2026-05-04"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0011-03-air_waybill.pdf",
+  "fax": "data/documents/export_shipment/FRT-0011-03-air_waybill__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1670,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777714,
+      0.018776,
+      0.113895
+     ],
+     [
+      -0.018776,
+      2.777714,
+      11.616654
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

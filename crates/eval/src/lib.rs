@@ -46,15 +46,22 @@ pub struct Selection {
 }
 
 pub fn load_index(root: &Path, sel: &Selection) -> Result<Vec<IndexRow>, String> {
-    let text = std::fs::read_to_string(root.join("data/index/files.jsonl")).map_err(|e| format!("dataset index: {e}"))?;
-    let in_list = |v: &str, f: &Option<String>| f.as_ref().is_none_or(|f| f.split(',').any(|x| x == v));
+    let text = std::fs::read_to_string(root.join("data/index/files.jsonl"))
+        .map_err(|e| format!("dataset index: {e}"))?;
+    let in_list =
+        |v: &str, f: &Option<String>| f.as_ref().is_none_or(|f| f.split(',').any(|x| x == v));
     let mut rows: Vec<IndexRow> = text
         .lines()
         .filter(|l| !l.trim().is_empty())
         .filter_map(|l| serde_json::from_str::<IndexRow>(l).ok())
         .filter(|r| sel.include_bundles || r.label != "bundle")
         .filter(|r| in_list(&r.split, &sel.split) && in_list(&r.variant, &sel.variant))
-        .filter(|r| sel.workflow.is_none() || r.workflow.as_deref().is_some_and(|w| in_list(w, &sel.workflow)))
+        .filter(|r| {
+            sel.workflow.is_none()
+                || r.workflow
+                    .as_deref()
+                    .is_some_and(|w| in_list(w, &sel.workflow))
+        })
         .collect();
     if let Some(n) = sel.limit {
         rows.truncate(n);
@@ -64,7 +71,9 @@ pub fn load_index(root: &Path, sel: &Selection) -> Result<Vec<IndexRow>, String>
 
 fn stem(file: &str) -> String {
     let base = file.rsplit('/').next().unwrap_or(file);
-    base.rsplit_once('.').map(|(a, _)| a.to_string()).unwrap_or(base.to_string())
+    base.rsplit_once('.')
+        .map(|(a, _)| a.to_string())
+        .unwrap_or(base.to_string())
 }
 
 /// What to run for each file.
@@ -86,7 +95,15 @@ pub struct RunSummary {
 }
 
 /// Runs the engine over the selected files and writes predictions.
-pub async fn predict(engine: Arc<Engine>, root: &Path, out: &Path, task: Task, sel: &Selection, mode: Mode, concurrency: usize) -> Result<RunSummary, String> {
+pub async fn predict(
+    engine: Arc<Engine>,
+    root: &Path,
+    out: &Path,
+    task: Task,
+    sel: &Selection,
+    mode: Mode,
+    concurrency: usize,
+) -> Result<RunSummary, String> {
     std::fs::create_dir_all(out).map_err(|e| e.to_string())?;
     let mut rows = load_index(root, sel)?;
     if task == Task::Extract {
@@ -109,16 +126,35 @@ pub async fn predict(engine: Arc<Engine>, root: &Path, out: &Path, task: Task, s
                 let t = Instant::now();
                 let value: Result<Value, String> = match task {
                     Task::Extract => {
-                        let req = ExtractRequest { type_id: Some(r.doc_type.clone()), mode: Some(mode), ..Default::default() };
-                        engine.extract(bytes, name.as_deref(), &req, &ctx).await.map(|x| serde_json::to_value(x).unwrap_or_default()).map_err(|e| e.to_string())
+                        let req = ExtractRequest {
+                            type_id: Some(r.doc_type.clone()),
+                            mode: Some(mode),
+                            ..Default::default()
+                        };
+                        engine
+                            .extract(bytes, name.as_deref(), &req, &ctx)
+                            .await
+                            .map(|x| serde_json::to_value(x).unwrap_or_default())
+                            .map_err(|e| e.to_string())
                     }
-                    Task::Process => engine.process(bytes, name.as_deref(), Some(mode), &ctx).await.map(|x| serde_json::to_value(x).unwrap_or_default()).map_err(|e| e.to_string()),
-                    Task::Classify => engine.classify(bytes, name.as_deref(), mode, &ctx).await.map(|(c, _, _)| serde_json::to_value(c).unwrap_or_default()).map_err(|e| e.to_string()),
+                    Task::Process => engine
+                        .process(bytes, name.as_deref(), Some(mode), &ctx)
+                        .await
+                        .map(|x| serde_json::to_value(x).unwrap_or_default())
+                        .map_err(|e| e.to_string()),
+                    Task::Classify => engine
+                        .classify(bytes, name.as_deref(), mode, &ctx)
+                        .await
+                        .map(|(c, _, _)| serde_json::to_value(c).unwrap_or_default())
+                        .map_err(|e| e.to_string()),
                 };
                 match value {
                     Ok(mut v) => {
                         v["_client_latency_ms"] = serde_json::json!(t.elapsed().as_millis() as u64);
-                        let _ = std::fs::write(out.join(format!("{}.json", stem(&r.file))), serde_json::to_vec(&v).unwrap_or_default());
+                        let _ = std::fs::write(
+                            out.join(format!("{}.json", stem(&r.file))),
+                            serde_json::to_vec(&v).unwrap_or_default(),
+                        );
                         (true, r.pages)
                     }
                     Err(e) => write_err(&out, &r, &e),
@@ -138,7 +174,10 @@ pub async fn predict(engine: Arc<Engine>, root: &Path, out: &Path, task: Task, s
 
 fn write_err(out: &Path, r: &IndexRow, e: &str) -> (bool, u32) {
     tracing::warn!(file = %r.file, "prediction failed: {e}");
-    let _ = std::fs::write(out.join(format!("{}.json", stem(&r.file))), serde_json::json!({"_error": 500, "_body": e}).to_string());
+    let _ = std::fs::write(
+        out.join(format!("{}.json", stem(&r.file))),
+        serde_json::json!({"_error": 500, "_body": e}).to_string(),
+    );
     (false, r.pages)
 }
 
@@ -149,7 +188,9 @@ pub fn value_correct(pred: &Value, gold: &Value) -> bool {
     match (pred, gold) {
         (Value::Null, Value::Null) => true,
         (Value::Null, _) | (_, Value::Null) => false,
-        (Value::Number(a), Value::Number(b)) => (a.as_f64().unwrap_or(f64::NAN) - b.as_f64().unwrap_or(f64::NAN)).abs() <= 0.01,
+        (Value::Number(a), Value::Number(b)) => {
+            (a.as_f64().unwrap_or(f64::NAN) - b.as_f64().unwrap_or(f64::NAN)).abs() <= 0.01
+        }
         (a, b) => {
             let na = dx_crossdoc::norm_text(a);
             let nb = dx_crossdoc::norm_text(b);
@@ -169,20 +210,37 @@ pub fn value_correct(pred: &Value, gold: &Value) -> bool {
 
 /// Fits confidence calibration from predictions and gold. Returns the
 /// calibrator and the number of samples.
-pub fn calibrate(root: &Path, pred_dir: &Path, sel: &Selection) -> Result<(Calibrator, usize), String> {
+pub fn calibrate(
+    root: &Path,
+    pred_dir: &Path,
+    sel: &Selection,
+) -> Result<(Calibrator, usize), String> {
     let rows = load_index(root, sel)?;
     let mut samples = Vec::new();
-    for r in rows.iter().filter(|r| r.label != "unknown" && r.label != "bundle") {
+    for r in rows
+        .iter()
+        .filter(|r| r.label != "unknown" && r.label != "bundle")
+    {
         let Some(gold_path) = &r.gold else { continue };
-        let Ok(pred_text) = std::fs::read_to_string(pred_dir.join(format!("{}.json", stem(&r.file)))) else { continue };
-        let Ok(pred) = serde_json::from_str::<ExtractionResult>(&pred_text) else { continue };
-        let Ok(gold_text) = std::fs::read_to_string(root.join(gold_path)) else { continue };
+        let Ok(pred_text) =
+            std::fs::read_to_string(pred_dir.join(format!("{}.json", stem(&r.file))))
+        else {
+            continue;
+        };
+        let Ok(pred) = serde_json::from_str::<ExtractionResult>(&pred_text) else {
+            continue;
+        };
+        let Ok(gold_text) = std::fs::read_to_string(root.join(gold_path)) else {
+            continue;
+        };
         let gold: Value = serde_json::from_str(&gold_text).map_err(|e| e.to_string())?;
         for (path, f) in &pred.fields {
             if f.value.is_null() {
                 continue;
             }
-            let g = dx_schema::get_at(&gold["data"], path).cloned().unwrap_or(Value::Null);
+            let g = dx_schema::get_at(&gold["data"], path)
+                .cloned()
+                .unwrap_or(Value::Null);
             samples.push((f.confidence, value_correct(&f.value, &g)));
         }
     }
@@ -202,19 +260,37 @@ pub struct CaseParity {
     pub differences: Vec<String>,
 }
 
-pub fn check_cases_on_gold(root: &Path, workflows_dir: &Path, split: Option<&str>) -> Result<CaseParity, String> {
+pub fn check_cases_on_gold(
+    root: &Path,
+    workflows_dir: &Path,
+    split: Option<&str>,
+) -> Result<CaseParity, String> {
     let mut p = CaseParity::default();
-    let mut entries: Vec<PathBuf> = std::fs::read_dir(root.join("data/cases")).map_err(|e| e.to_string())?.flatten().map(|e| e.path()).collect();
+    let mut entries: Vec<PathBuf> = std::fs::read_dir(root.join("data/cases"))
+        .map_err(|e| e.to_string())?
+        .flatten()
+        .map(|e| e.path())
+        .collect();
     entries.sort();
     for path in entries {
-        let c: Value = serde_json::from_str(&std::fs::read_to_string(&path).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+        let c: Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).map_err(|e| e.to_string())?)
+                .map_err(|e| e.to_string())?;
         if split.is_some_and(|s| !s.split(',').any(|x| Some(x) == c["split"].as_str())) {
             continue;
         }
-        let wf = dx_crossdoc::Workflow::load(&workflows_dir.join(format!("{}.yaml", c["workflow"].as_str().unwrap_or_default()))).map_err(|e| e.to_string())?;
+        let wf = dx_crossdoc::Workflow::load(&workflows_dir.join(format!(
+            "{}.yaml",
+            c["workflow"].as_str().unwrap_or_default()
+        )))
+        .map_err(|e| e.to_string())?;
         let mut docs = Vec::new();
         for d in c["documents"].as_array().into_iter().flatten() {
-            let gold: Value = serde_json::from_str(&std::fs::read_to_string(root.join(d["gold"].as_str().unwrap_or_default())).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+            let gold: Value = serde_json::from_str(
+                &std::fs::read_to_string(root.join(d["gold"].as_str().unwrap_or_default()))
+                    .map_err(|e| e.to_string())?,
+            )
+            .map_err(|e| e.to_string())?;
             docs.push(dx_crossdoc::CaseInput {
                 document_id: d["doc_id"].as_str().unwrap_or_default().into(),
                 label: gold["label"].as_str().unwrap_or("unknown").into(),
@@ -230,24 +306,39 @@ pub fn check_cases_on_gold(root: &Path, workflows_dir: &Path, split: Option<&str
         if serde_json::to_value(r.status).ok().as_ref() == Some(&exp["status"]) {
             p.status_ok += 1;
         } else {
-            p.differences.push(format!("{id}: status {:?} vs {}", r.status, exp["status"]));
+            p.differences
+                .push(format!("{id}: status {:?} vs {}", r.status, exp["status"]));
         }
         for f in exp["flags"].as_array().into_iter().flatten() {
             p.flags += 1;
-            let got = r.flags.iter().find(|x| Some(x.concept.as_str()) == f["concept"].as_str()).and_then(|x| serde_json::to_value(x.status).ok());
+            let got = r
+                .flags
+                .iter()
+                .find(|x| Some(x.concept.as_str()) == f["concept"].as_str())
+                .and_then(|x| serde_json::to_value(x.status).ok());
             if got.as_ref() == Some(&f["status"]) {
                 p.flags_ok += 1;
             } else {
-                p.differences.push(format!("{id}: {} {:?} vs {}", f["concept"], got, f["status"]));
+                p.differences.push(format!(
+                    "{id}: {} {:?} vs {}",
+                    f["concept"], got, f["status"]
+                ));
             }
         }
         for rr in exp["rules"].as_array().into_iter().flatten() {
             p.rules += 1;
-            let got = r.rules.iter().find(|x| Some(x.rule.as_str()) == rr["rule"].as_str()).and_then(|x| serde_json::to_value(x.passed).ok());
+            let got = r
+                .rules
+                .iter()
+                .find(|x| Some(x.rule.as_str()) == rr["rule"].as_str())
+                .and_then(|x| serde_json::to_value(x.passed).ok());
             if got.as_ref() == Some(&rr["passed"]) {
                 p.rules_ok += 1;
             } else {
-                p.differences.push(format!("{id}: rule {} {:?} vs {}", rr["rule"], got, rr["passed"]));
+                p.differences.push(format!(
+                    "{id}: rule {} {:?} vs {}",
+                    rr["rule"], got, rr["passed"]
+                ));
             }
         }
     }
@@ -276,10 +367,43 @@ mod tests {
             json!({"file": "data/documents/a/X.pdf", "doc_id": "X", "variant": "clean_digital", "workflow": "w1", "split": "dev", "label": "invoice", "doc_type": "invoice", "pages": 1}),
             json!({"file": "data/bundles/B.pdf", "doc_id": "B", "variant": "clean_digital", "workflow": "w1", "split": "test", "label": "bundle", "doc_type": "bundle", "pages": 3}),
         ];
-        std::fs::write(d.path().join("data/index/files.jsonl"), rows.iter().map(|r| r.to_string()).collect::<Vec<_>>().join("\n")).unwrap();
-        assert_eq!(load_index(d.path(), &Selection::default()).unwrap().len(), 1);
-        assert_eq!(load_index(d.path(), &Selection { include_bundles: true, ..Default::default() }).unwrap().len(), 2);
-        assert_eq!(load_index(d.path(), &Selection { split: Some("test".into()), include_bundles: true, ..Default::default() }).unwrap().len(), 1);
+        std::fs::write(
+            d.path().join("data/index/files.jsonl"),
+            rows.iter()
+                .map(|r| r.to_string())
+                .collect::<Vec<_>>()
+                .join("\n"),
+        )
+        .unwrap();
+        assert_eq!(
+            load_index(d.path(), &Selection::default()).unwrap().len(),
+            1
+        );
+        assert_eq!(
+            load_index(
+                d.path(),
+                &Selection {
+                    include_bundles: true,
+                    ..Default::default()
+                }
+            )
+            .unwrap()
+            .len(),
+            2
+        );
+        assert_eq!(
+            load_index(
+                d.path(),
+                &Selection {
+                    split: Some("test".into()),
+                    include_bundles: true,
+                    ..Default::default()
+                }
+            )
+            .unwrap()
+            .len(),
+            1
+        );
         assert_eq!(stem("data/x/FRT-1__noisy.pdf"), "FRT-1__noisy");
     }
 }

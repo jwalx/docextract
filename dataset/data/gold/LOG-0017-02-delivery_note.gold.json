@@ -1,0 +1,337 @@
+{
+ "document_id": "LOG-0017-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0017",
+ "slot": "delivery",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN342141",
+  "delivery_date": "2026-11-03",
+  "po_reference": "PO-2026-3657",
+  "supplier_name": "Saffron Packaging GmbH",
+  "recipient_name": "Riverstone Consulting AG",
+  "delivery_address": "169 Orchard Way, Leipzig 95724, Germany",
+  "carrier": "Tidewater Express Lines AG",
+  "line_items": [
+   {
+    "item_code": "SKU-54947",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_ordered": 20,
+    "quantity_delivered": 20,
+    "unit": "pack"
+   },
+   {
+    "item_code": "SKU-73021",
+    "description": "Label rolls 100x150 mm",
+    "quantity_ordered": 50,
+    "quantity_delivered": 50,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-49257",
+    "description": "Hi-vis vest, size L",
+    "quantity_ordered": 40,
+    "quantity_delivered": 40,
+    "unit": "each"
+   }
+  ],
+  "total_packages": 21,
+  "received_by": "Wanjiru James Gallagher"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    163.0,
+    82.9
+   ],
+   "raw_text": "Saffron Packaging GmbH"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    497.1,
+    82.0
+   ],
+   "raw_text": "DN342141"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.9,
+    95.0
+   ],
+   "raw_text": "2026-11-03"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    510.2,
+    108.0
+   ],
+   "raw_text": "PO-2026-3657"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    140.2,
+    159.3
+   ],
+   "raw_text": "Riverstone Consulting AG"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    100.4,
+    193.0
+   ],
+   "raw_text": "169 Orchard Way Leipzig 95724 Germany"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    171.2,
+    466.7,
+    180.0
+   ],
+   "raw_text": "Tidewater Express Lines AG"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.2,
+    80.9,
+    243.0
+   ],
+   "raw_text": "SKU-54947"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    234.2,
+    223.8,
+    243.0
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    234.2,
+    412.0,
+    243.0
+   ],
+   "raw_text": "20"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    234.2,
+    482.0,
+    243.0
+   ],
+   "raw_text": "20"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    234.2,
+    504.0,
+    243.0
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.1,
+    80.9,
+    257.9
+   ],
+   "raw_text": "SKU-73021"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    249.1,
+    194.8,
+    257.9
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    249.1,
+    412.0,
+    257.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    249.1,
+    482.0,
+    257.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    249.1,
+    499.3,
+    257.9
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    263.9,
+    80.9,
+    272.8
+   ],
+   "raw_text": "SKU-49257"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    263.9,
+    170.5,
+    272.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.4,
+    263.9,
+    412.0,
+    272.8
+   ],
+   "raw_text": "40"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.4,
+    263.9,
+    482.0,
+    272.8
+   ],
+   "raw_text": "40"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    263.9,
+    504.4,
+    272.8
+   ],
+   "raw_text": "each"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    286.3,
+    134.1,
+    295.7
+   ],
+   "raw_text": "21"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    324.3,
+    286.6,
+    333.7
+   ],
+   "raw_text": "Wanjiru James Gallagher"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0017-02-delivery_note.pdf",
+  "low_res": "data/documents/supplier_payment/LOG-0017-02-delivery_note__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

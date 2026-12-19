@@ -17,7 +17,10 @@ mod queue;
 pub use build::{BuildReport, build_engine};
 pub use cache::PageCache;
 pub use config::EngineConfig;
-pub use engine::{ClassifyResult, Engine, ExtractRequest, Models, PreparedPage, ProcessResult, SegmentLabel, SegmentResult, generic_schema};
+pub use engine::{
+    ClassifyResult, Engine, ExtractRequest, Models, PreparedPage, ProcessResult, SegmentLabel,
+    SegmentResult, generic_schema,
+};
 pub use queue::{FairQueue, PushError};
 
 #[cfg(test)]

@@ -1,0 +1,51 @@
+{
+ "bundle_id": "BND-0005-KYC",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0006",
+ "split": "test",
+ "pages": 3,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "id_card",
+   "doc_id": "KYC-0006-01-id_card",
+   "true_type": "id_card"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "utility_bill",
+   "doc_id": "KYC-0006-02-utility_bill",
+   "true_type": "utility_bill"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "label": "bank_statement",
+   "doc_id": "KYC-0006-03-bank_statement",
+   "true_type": "bank_statement"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  },
+  {
+   "page": 2,
+   "label": "utility_bill"
+  },
+  {
+   "page": 3,
+   "label": "bank_statement"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0005-KYC.pdf",
+  "clean_scan": "data/bundles/BND-0005-KYC__clean_scan.pdf"
+ }
+}

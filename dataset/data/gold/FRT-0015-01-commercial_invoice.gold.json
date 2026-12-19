@@ -1,0 +1,311 @@
+{
+ "document_id": "FRT-0015-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0015",
+ "slot": "commercial_invoice",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/4979",
+  "invoice_date": "2026-09-30",
+  "exporter_name": "Harborview Apparel Limited",
+  "exporter_address": "35 Orchard Way, Flat 14, Bristol QX9 9LY, United Kingdom",
+  "exporter_tax_id": "GB638 7300 60",
+  "consignee_name": "Meridian Imports LLC",
+  "consignee_address": "17 Harbour View Road, Columbus, OH 78451, United States",
+  "country_of_origin": "United Kingdom",
+  "incoterm": "FCA",
+  "port_of_loading": "London Heathrow (LHR)",
+  "port_of_discharge": "Chicago O'Hare (ORD)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 1.12,
+    "amount": 134.4
+   }
+  ],
+  "total_amount": 134.4,
+  "total_packages": 2,
+  "net_weight_kg": 14.4,
+  "gross_weight_kg": 16.75
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    175.5,
+    78.0
+   ],
+   "raw_text": "Harborview Apparel Limited"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    110.2,
+    120.0
+   ],
+   "raw_text": "35 Orchard Way Flat 14 Bristol QX9 9LY United Kingdom"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    122.5,
+    132.7,
+    130.3
+   ],
+   "raw_text": "GB638 7300 60"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/4979"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.8,
+    77.7
+   ],
+   "raw_text": "2026-09-30"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    319.3,
+    116.7
+   ],
+   "raw_text": "FCA"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.7,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    143.4,
+    156.0
+   ],
+   "raw_text": "Meridian Imports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    136.6,
+    198.0
+   ],
+   "raw_text": "17 Harbour View Road Columbus OH 78451 United States"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    397.2,
+    154.4
+   ],
+   "raw_text": "London Heathrow (LHR)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    390.8,
+    177.7
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    365.9,
+    201.1
+   ],
+   "raw_text": "United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    149.7,
+    241.4
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "481920"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "1.12"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "134.40"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    489.6,
+    250.0,
+    555.3,
+    260.4
+   ],
+   "raw_text": "USD 134.40"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    273.2,
+    136.4,
+    282.0
+   ],
+   "raw_text": "2"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    286.2,
+    155.3,
+    295.0
+   ],
+   "raw_text": "14.40"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    299.2,
+    155.3,
+    308.0
+   ],
+   "raw_text": "16.75"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0015-01-commercial_invoice.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0015-01-commercial_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1664,
+    "height": 2347,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777759,
+      0.010249,
+      0.690622
+     ],
+     [
+      -0.010249,
+      2.777759,
+      7.059274
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

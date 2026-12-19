@@ -17,7 +17,11 @@ pub fn write_page_text(page: &PageModel, carry_in: Option<&CarryOver>) -> PageTe
                 let _ = writeln!(out, "Section: {h}");
             }
             if let Some(t) = &c.open_table {
-                let _ = writeln!(out, "Open table continues, columns: {}", t.header.join(" | "));
+                let _ = writeln!(
+                    out,
+                    "Open table continues, columns: {}",
+                    t.header.join(" | ")
+                );
             }
             out.push_str("</context>\n\n");
         }
@@ -43,7 +47,12 @@ pub fn write_page_text(page: &PageModel, carry_in: Option<&CarryOver>) -> PageTe
         }
     }
     let approx_tokens = approx_tokens(&out);
-    PageText { page: page.number, text: out, carry_over: carry_in.cloned(), approx_tokens }
+    PageText {
+        page: page.number,
+        text: out,
+        carry_over: carry_in.cloned(),
+        approx_tokens,
+    }
 }
 
 fn write_table(out: &mut String, block_id: &str, t: &Table) {
@@ -53,7 +62,12 @@ fn write_table(out: &mut String, block_id: &str, t: &Table) {
         for c in 0..t.cols {
             match t.cells.iter().find(|x| x.row == r && x.col == c) {
                 Some(cell) if !cell.text.trim().is_empty() => {
-                    let _ = write!(out, " [{}] {} |", cell.id, cell.text.trim().replace('|', "/"));
+                    let _ = write!(
+                        out,
+                        " [{}] {} |",
+                        cell.id,
+                        cell.text.trim().replace('|', "/")
+                    );
                 }
                 Some(_) | None => out.push_str("  |"),
             }
@@ -77,7 +91,11 @@ pub fn approx_tokens(s: &str) -> usize {
 /// What the next page needs to know: a table that runs off the bottom of this
 /// page, and the last heading seen.
 pub fn carry_out(page: &PageModel) -> CarryOver {
-    let content: Vec<_> = page.blocks.iter().filter(|b| !b.kind.is_furniture()).collect();
+    let content: Vec<_> = page
+        .blocks
+        .iter()
+        .filter(|b| !b.kind.is_furniture())
+        .collect();
     let last_heading = content
         .iter()
         .rev()
@@ -92,5 +110,8 @@ pub fn carry_out(page: &PageModel) -> CarryOver {
             header: t.header_texts(),
         })
     });
-    CarryOver { open_table, last_heading }
+    CarryOver {
+        open_table,
+        last_heading,
+    }
 }

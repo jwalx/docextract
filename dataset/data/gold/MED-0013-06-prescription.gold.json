@@ -1,0 +1,237 @@
+{
+ "document_id": "MED-0013-06-prescription",
+ "doc_type": "prescription",
+ "label": "prescription",
+ "workflow": "medical_claim",
+ "case_id": "MED-0013",
+ "slot": "prescription",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "clinic_name": "Harbourview Clinic",
+  "prescriber_name": "Dr Wanjiru Moreno",
+  "prescriber_id": "PRV-273828",
+  "patient_name": "Zain Anne Pellegrini",
+  "patient_date_of_birth": "1989-05-15",
+  "prescription_date": "2026-04-09",
+  "medications": [
+   {
+    "name": "Amlodipine",
+    "strength": "5 mg tablet",
+    "instructions": "1 tablet once daily",
+    "quantity": 30
+   },
+   {
+    "name": "Metformin",
+    "strength": "500 mg tablet",
+    "instructions": "1 tablet twice daily with meals",
+    "quantity": 60
+   }
+  ],
+  "refills": 0
+ },
+ "schema": "schemas/prescription.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "prescription"
+  }
+ ],
+ "fields": {
+  "clinic_name": {
+   "page": 1,
+   "bbox": [
+    30,
+    30.4,
+    124.3,
+    42.9
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "prescriber_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    49.2,
+    147.4,
+    58.0
+   ],
+   "raw_text": "Dr Wanjiru Moreno"
+  },
+  "prescriber_id": {
+   "page": 1,
+   "bbox": [
+    92,
+    62.2,
+    134.3,
+    71.0
+   ],
+   "raw_text": "PRV-273828"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    92.0,
+    179.4,
+    107.6
+   ],
+   "raw_text": "Zain Anne Pellegrini"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    80,
+    114.0,
+    143.9,
+    129.6
+   ],
+   "raw_text": "15 May 1989"
+  },
+  "prescription_date": {
+   "page": 1,
+   "bbox": [
+    80,
+    136.0,
+    135.8,
+    151.6
+   ],
+   "raw_text": "9 Apr 2026"
+  },
+  "medications/0/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    198.0,
+    87.5,
+    213.6
+   ],
+   "raw_text": "Amlodipine"
+  },
+  "medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    95.5,
+    198.0,
+    156.3,
+    213.6
+   ],
+   "raw_text": "5 mg tablet"
+  },
+  "medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    219.0,
+    171.9,
+    234.6
+   ],
+   "raw_text": "1 tablet once daily"
+  },
+  "medications/0/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    238.5,
+    86.9,
+    254.1
+   ],
+   "raw_text": "30"
+  },
+  "medications/1/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    268.5,
+    88.0,
+    284.1
+   ],
+   "raw_text": "Metformin"
+  },
+  "medications/1/strength": {
+   "page": 1,
+   "bbox": [
+    96.0,
+    268.5,
+    167.5,
+    284.1
+   ],
+   "raw_text": "500 mg tablet"
+  },
+  "medications/1/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    289.5,
+    234.6,
+    305.1
+   ],
+   "raw_text": "1 tablet twice daily with meals"
+  },
+  "medications/1/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    309.0,
+    85.9,
+    324.6
+   ],
+   "raw_text": "60"
+  },
+  "refills": {
+   "page": 1,
+   "bbox": [
+    70,
+    345.0,
+    75.4,
+    360.6
+   ],
+   "raw_text": "0"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0013-06-prescription.pdf",
+  "noisy": "data/documents/medical_claim/MED-0013-06-prescription__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1189,
+    "height": 1669,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777552,
+      0.035417,
+      0.50953
+     ],
+     [
+      -0.035417,
+      2.777552,
+      15.506824
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0020-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0020",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "999-78013121",
+  "shipper_name": "Silverline Exports FZE",
+  "shipper_address": "26 Beacon Parade, Flat 4, Abu Dhabi PO Box 34027, United Arab Emirates",
+  "consignee_name": "Windmill Foods LLC",
+  "consignee_address": "14 Copperfield Place, Unit 17C, Omaha, NE 39983, United States",
+  "issuing_carrier": "Veridian Air Cargo",
+  "airport_of_departure": "Mumbai (BOM)",
+  "airport_of_destination": "Frankfurt (FRA)",
+  "flight_number": "VA507",
+  "flight_date": "2026-01-09",
+  "total_pieces": 9,
+  "gross_weight_kg": 167.4,
+  "chargeable_weight_kg": 198.2,
+  "nature_of_goods": "Folding cartons, corrugated, Ceramic lab crucibles, Roasted coffee beans, 1 kg bag",
+  "date_of_issue": "2026-01-08"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    111.7,
+    43.4
+   ],
+   "raw_text": "999-78013121"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    119.1,
+    84.0
+   ],
+   "raw_text": "Silverline Exports FZE"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    119.9,
+    124.4
+   ],
+   "raw_text": "26 Beacon Parade Flat 4 Abu Dhabi PO Box 34027 United Arab Emirates"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    379.4,
+    84.9
+   ],
+   "raw_text": "Veridian Air Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    112.9,
+    150.0
+   ],
+   "raw_text": "Windmill Foods LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    102.5,
+    200.4
+   ],
+   "raw_text": "14 Copperfield Place Unit 17C Omaha NE 39983 United States"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    86.7,
+    214.4
+   ],
+   "raw_text": "Mumbai (BOM)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    220.9,
+    214.4
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    325.2,
+    214.4
+   ],
+   "raw_text": "VA507"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    471.9,
+    214.4
+   ],
+   "raw_text": "09/01/2026"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    39.2,
+    252.0
+   ],
+   "raw_text": "9"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    134.4,
+    252.0
+   ],
+   "raw_text": "167.4"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    225.4,
+    252.0
+   ],
+   "raw_text": "198.2"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    559.7,
+    263.0
+   ],
+   "raw_text": "Folding cartons, corrugated, Ceramic lab crucibles, Roasted coffee beans, 1 kg bag"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    75.0,
+    357.7
+   ],
+   "raw_text": "08/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0020-03-air_waybill.pdf",
+  "skew": "data/documents/export_shipment/FRT-0020-03-air_waybill__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1826,
+    "height": 2457,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.769927,
+      -0.208696,
+      176.202357
+     ],
+     [
+      0.208696,
+      2.769927,
+      0.172485
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

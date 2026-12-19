@@ -1,0 +1,128 @@
+{
+ "case_id": "KYC-0007",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-02-17",
+ "split": "dev",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "KYC-0007-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0007-01-id_card.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0007-01-id_card__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0007-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0007-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0007-02-utility_bill.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0007-02-utility_bill__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0007-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0007-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0007-03-bank_statement.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0007-03-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0007-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0007-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Daniela James XU"
+     },
+     {
+      "document": "KYC-0007-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Daniela James Xu"
+     },
+     {
+      "document": "KYC-0007-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Daniela James Xu"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0007-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "239 Sycamore Grove, Flat 31, Leipzig 14808, Germany"
+     },
+     {
+      "document": "KYC-0007-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "239 Sycamore Grove, Flat 31, Leipzig 14808, Germany"
+     },
+     {
+      "document": "KYC-0007-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "239 Sycamore Grove, Flat 31, Leipzig 14808, Germany"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

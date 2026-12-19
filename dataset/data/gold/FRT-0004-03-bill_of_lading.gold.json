@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0004-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0004",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "SPCL974377988",
+  "shipper_name": "Umber Manufacturing AG",
+  "shipper_address": "109 Station Approach, Unit 20C, Leipzig 53637, Germany",
+  "consignee_name": "Riverstone Exports Ltd",
+  "consignee_address": "31 Station Approach, Unit 9B, Cardiff QX5 8PA, United Kingdom",
+  "notify_party": "Riverstone Global Forwarding Ltd",
+  "carrier_name": "Meridian Maritime",
+  "vessel_name": "MV HARBOUR LIGHT",
+  "voyage_number": "697N",
+  "port_of_loading": "Hamburg (DEHAM)",
+  "port_of_discharge": "Felixstowe (GBFXT)",
+  "container_numbers": [
+   "SPCU4235463"
+  ],
+  "seal_numbers": [
+   "SL2701116"
+  ],
+  "description_of_goods": "100 PCS SMARTPHONES, 128 GB HS 851713; 500 PCS COTTON T-SHIRTS, KNITTED HS 610910; 120 PCS ROASTED COFFEE BEANS, 1 KG BAG HS 090121",
+  "total_packages": 36,
+  "gross_weight_kg": 298.08,
+  "measurement_cbm": 1.003,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-09-06",
+  "date_of_issue": "2026-09-06",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    466.5,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Meridian Maritime"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    126.1,
+    98.0
+   ],
+   "raw_text": "Umber Manufacturing AG"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    105.4,
+    138.4
+   ],
+   "raw_text": "109 Station Approach Unit 20C Leipzig 53637 Germany"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    373.0,
+    100.1
+   ],
+   "raw_text": "SPCL974377988"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.2,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    467.4,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    114.4,
+    164.0
+   ],
+   "raw_text": "Riverstone Exports Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    101.3,
+    204.4
+   ],
+   "raw_text": "31 Station Approach Unit 9B Cardiff QX5 8PA United Kingdom"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    423.6,
+    163.7
+   ],
+   "raw_text": "Riverstone Global Forwarding Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    101.4,
+    228.4
+   ],
+   "raw_text": "MV HARBOUR LIGHT"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    185.1,
+    228.4
+   ],
+   "raw_text": "697N"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    363.7,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    497.8,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    79.6,
+    271.9
+   ],
+   "raw_text": "SPCU4235463"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    89.2,
+    281.8
+   ],
+   "raw_text": "SL2701116"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    203.2,
+    272.0
+   ],
+   "raw_text": "36"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    433.2,
+    301.9
+   ],
+   "raw_text": "100 PCS SMARTPHONES, 128 GB HS 851713; 500 PCS COTTON T-SHIRTS, KNITTED HS 610910; 120 PCS ROASTED COFFEE BEANS, 1 KG BAG HS 090121"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    475.2,
+    272.0
+   ],
+   "raw_text": "298,08"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    535.1,
+    272.0
+   ],
+   "raw_text": "1,003"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    74.2,
+    427.7
+   ],
+   "raw_text": "6 Sep 2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    252.6,
+    427.7
+   ],
+   "raw_text": "6 Sep 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0004-03-bill_of_lading.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0004-03-bill_of_lading__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777712,
+      0.019122,
+      0.968805
+     ],
+     [
+      -0.019122,
+      2.777712,
+      11.720746
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,479 @@
+{
+ "case_id": "LOG-0004",
+ "workflow": "supplier_payment",
+ "case_date": "2026-03-29",
+ "split": "test",
+ "scenario": "lookalike_chars",
+ "scenario_notes": [
+  {
+   "kind": "lookalike_chars",
+   "intent": "match",
+   "concept": "supplier_tax_id",
+   "slot": "invoice",
+   "warning": "lookalike"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "LOG-0004-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0004-01-purchase_order.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0004-01-purchase_order__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0004-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0004-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0004-02-delivery_note.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0004-02-delivery_note__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0004-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0004-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0004-03-invoice.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0004-03-invoice__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0004-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0004-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Quayside Hardware AG"
+     },
+     {
+      "document": "LOG-0004-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Quayside Hardware AG"
+     },
+     {
+      "document": "LOG-0004-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Quayside Hardware AG"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [
+     "lookalike_characters"
+    ],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0004-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "DE282179908"
+     },
+     {
+      "document": "LOG-0004-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "DE2821799O8"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0004-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-5723"
+     },
+     {
+      "document": "LOG-0004-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-5723"
+     },
+     {
+      "document": "LOG-0004-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-5723"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0004-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "182 Thistle Gardens, Freiburg 14434, Germany"
+     },
+     {
+      "document": "LOG-0004-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "182 Thistle Gardens, Freiburg 14434, Germany"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0004-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 7686.66
+     },
+     {
+      "document": "LOG-0004-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 7686.66
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 20,
+         "LOG-0004-03-invoice": 20,
+         "LOG-0004-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 18.19,
+         "LOG-0004-03-invoice": 18.19
+        }
+       }
+      }
+     },
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 50,
+         "LOG-0004-03-invoice": 50,
+         "LOG-0004-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 14.48,
+         "LOG-0004-03-invoice": 14.48
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 4,
+         "LOG-0004-03-invoice": 4,
+         "LOG-0004-02-delivery_note": 4
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 15.78,
+         "LOG-0004-03-invoice": 15.78
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 4,
+         "LOG-0004-03-invoice": 4,
+         "LOG-0004-02-delivery_note": 4
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 10.84,
+         "LOG-0004-03-invoice": 10.84
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 50,
+         "LOG-0004-03-invoice": 50,
+         "LOG-0004-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 41.41,
+         "LOG-0004-03-invoice": 41.41
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 20,
+         "LOG-0004-03-invoice": 20,
+         "LOG-0004-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 6.16,
+         "LOG-0004-03-invoice": 6.16
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 50,
+         "LOG-0004-03-invoice": 50,
+         "LOG-0004-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 4.46,
+         "LOG-0004-03-invoice": 4.46
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 40,
+         "LOG-0004-03-invoice": 40,
+         "LOG-0004-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 21.92,
+         "LOG-0004-03-invoice": 21.92
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 10,
+         "LOG-0004-03-invoice": 10,
+         "LOG-0004-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 9.04,
+         "LOG-0004-03-invoice": 9.04
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 5,
+         "LOG-0004-03-invoice": 5,
+         "LOG-0004-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 15.82,
+         "LOG-0004-03-invoice": 15.82
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 40,
+         "LOG-0004-03-invoice": 40,
+         "LOG-0004-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 44.45,
+         "LOG-0004-03-invoice": 44.45
+        }
+       }
+      }
+     },
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 2,
+         "LOG-0004-03-invoice": 2,
+         "LOG-0004-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0004-01-purchase_order": 12.05,
+         "LOG-0004-03-invoice": 12.05
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

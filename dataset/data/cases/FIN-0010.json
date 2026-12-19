@@ -1,0 +1,354 @@
+{
+ "case_id": "FIN-0010",
+ "workflow": "loan_application",
+ "case_date": "2026-11-12",
+ "split": "test",
+ "scenario": "employer_name_variant",
+ "scenario_notes": [
+  {
+   "kind": "employer_name_variant",
+   "intent": "match",
+   "concept": "employer_name",
+   "slot": "payslip"
+  }
+ ],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "FIN-0010-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-01-payslip.pdf",
+    "photo": "data/documents/loan_application/FIN-0010-01-payslip__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0010-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0010-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-02-payslip.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0010-02-payslip__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0010-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0010-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-03-bank_statement.pdf",
+    "low_res": "data/documents/loan_application/FIN-0010-03-bank_statement__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0010-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0010-04-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-04-employment_letter.pdf",
+    "low_res": "data/documents/loan_application/FIN-0010-04-employment_letter__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0010-04-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0010-05-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-05-loan_application.pdf",
+    "low_res": "data/documents/loan_application/FIN-0010-05-loan_application__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0010-05-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0010-06-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-06-tax_summary.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0010-06-tax_summary__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0010-06-tax_summary.gold.json"
+  },
+  {
+   "doc_id": "FIN-0010-07-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0010-07-id_card.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0010-07-id_card__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0010-07-id_card.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "filled",
+   "identity": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Liam Lee Kowalczyk"
+     },
+     {
+      "document": "FIN-0010-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Liam Lee Kowalczyk"
+     },
+     {
+      "document": "FIN-0010-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Liam Lee Kowalczyk"
+     },
+     {
+      "document": "FIN-0010-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Liam Lee Kowalczyk"
+     },
+     {
+      "document": "FIN-0010-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Liam Lee Kowalczyk"
+     },
+     {
+      "document": "FIN-0010-06-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Liam Lee Kowalczyk"
+     },
+     {
+      "document": "FIN-0010-07-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Liam Lee KOWALCZYK"
+     }
+    ]
+   },
+   {
+    "concept": "date_of_birth",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "date_of_birth",
+      "value": "1974-03-14"
+     },
+     {
+      "document": "FIN-0010-07-id_card",
+      "slot": "identity",
+      "field": "date_of_birth",
+      "value": "1974-03-14"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Windmill Hospitality FZE"
+     },
+     {
+      "document": "FIN-0010-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Windmill Hospitality FZE"
+     },
+     {
+      "document": "FIN-0010-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "WINDMILL HOSPITALITY FZE"
+     },
+     {
+      "document": "FIN-0010-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Windmill Hospitality FZE"
+     },
+     {
+      "document": "FIN-0010-06-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Windmill Hospitality FZE"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Accounts Assistant"
+     },
+     {
+      "document": "FIN-0010-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Accounts Assistant"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2017-09-23"
+     },
+     {
+      "document": "FIN-0010-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2017-09-23"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "159 Quarry Hill, Unit 19B, Sharjah PO Box 94599, United Arab Emirates"
+     },
+     {
+      "document": "FIN-0010-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "159 Quarry Hill, Unit 19B, Sharjah PO Box 94599, United Arab Emirates"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB54SPEC77438190898482"
+     },
+     {
+      "document": "FIN-0010-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB54SPEC77438190898482"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0010-05-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 14183.33
+     },
+     {
+      "document": "FIN-0010-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 14183.33
+     },
+     {
+      "document": "FIN-0010-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 14183.33
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

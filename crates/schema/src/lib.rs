@@ -38,7 +38,10 @@ pub struct CompiledSchema {
 
 impl std::fmt::Debug for CompiledSchema {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("CompiledSchema").field("leaves", &self.leaves.len()).field("rules", &self.rules.len()).finish()
+        f.debug_struct("CompiledSchema")
+            .field("leaves", &self.leaves.len())
+            .field("rules", &self.rules.len())
+            .finish()
     }
 }
 
@@ -48,7 +51,9 @@ impl CompiledSchema {
     pub fn compile(schema: &Value) -> StageResult<Self> {
         let resolved = resolve_refs(schema, schema, 0)?;
         if resolved.get("type").and_then(Value::as_str) != Some("object") {
-            return Err(StageError::InvalidInput("the schema root must be an object".into()));
+            return Err(StageError::InvalidInput(
+                "the schema root must be an object".into(),
+            ));
         }
         // Optional fields that were not found come back as null, so the
         // validator accepts null wherever the schema does not require a value.
@@ -60,12 +65,19 @@ impl CompiledSchema {
         }
         let rules = rules::parse(&resolved)?;
         let cited = cite_schema(&resolved);
-        Ok(Self { original: resolved, cited, leaves, rules, validator: std::sync::Arc::new(validator) })
+        Ok(Self {
+            original: resolved,
+            cited,
+            leaves,
+            rules,
+            validator: std::sync::Arc::new(validator),
+        })
     }
 
     /// Parses YAML or JSON text and compiles it.
     pub fn from_text(text: &str) -> StageResult<Self> {
-        let v: Value = serde_yaml::from_str(text).map_err(|e| StageError::InvalidInput(format!("schema text: {e}")))?;
+        let v: Value = serde_yaml::from_str(text)
+            .map_err(|e| StageError::InvalidInput(format!("schema text: {e}")))?;
         Self::compile(&v)
     }
 
@@ -76,7 +88,11 @@ impl CompiledSchema {
             .iter_errors(data)
             .map(|e| {
                 let at = e.instance_path().to_string();
-                if at.is_empty() { e.to_string() } else { format!("{at}: {e}") }
+                if at.is_empty() {
+                    e.to_string()
+                } else {
+                    format!("{at}: {e}")
+                }
             })
             .collect()
     }
@@ -94,7 +110,12 @@ impl CompiledSchema {
         if let Some(props) = s.get_mut("properties").and_then(Value::as_object_mut) {
             props.retain(|k, _| top_level.contains(&k.as_str()));
         }
-        s["required"] = Value::Array(top_level.iter().map(|k| Value::String(k.to_string())).collect());
+        s["required"] = Value::Array(
+            top_level
+                .iter()
+                .map(|k| Value::String(k.to_string()))
+                .collect(),
+        );
         s
     }
 
@@ -197,7 +218,12 @@ fn optional_nullable(s: &Value) -> Value {
         let required: Vec<String> = o
             .get("required")
             .and_then(Value::as_array)
-            .map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect())
+            .map(|a| {
+                a.iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_string)
+                    .collect()
+            })
             .unwrap_or_default();
         if let Some(props) = o.get_mut("properties").and_then(Value::as_object_mut) {
             for (k, v) in props.iter_mut() {
@@ -220,7 +246,9 @@ fn optional_nullable(s: &Value) -> Value {
 /// recursion deeper than 16 levels are rejected.
 fn resolve_refs(node: &Value, root: &Value, depth: usize) -> StageResult<Value> {
     if depth > 16 {
-        return Err(StageError::InvalidInput("schema $ref nesting is too deep or recursive".into()));
+        return Err(StageError::InvalidInput(
+            "schema $ref nesting is too deep or recursive".into(),
+        ));
     }
     match node {
         Value::Object(m) => {
@@ -228,7 +256,9 @@ fn resolve_refs(node: &Value, root: &Value, depth: usize) -> StageResult<Value> 
                 let target = r
                     .strip_prefix('#')
                     .and_then(|p| root.pointer(p))
-                    .ok_or_else(|| StageError::InvalidInput(format!("unsupported or missing $ref {r}")))?;
+                    .ok_or_else(|| {
+                        StageError::InvalidInput(format!("unsupported or missing $ref {r}"))
+                    })?;
                 let mut merged = resolve_refs(target, root, depth + 1)?;
                 // Sibling keywords (such as a description) override the target.
                 if let Value::Object(mm) = &mut merged {
@@ -247,7 +277,11 @@ fn resolve_refs(node: &Value, root: &Value, depth: usize) -> StageResult<Value> 
             }
             Ok(Value::Object(out))
         }
-        Value::Array(a) => Ok(Value::Array(a.iter().map(|v| resolve_refs(v, root, depth)).collect::<StageResult<_>>()?)),
+        Value::Array(a) => Ok(Value::Array(
+            a.iter()
+                .map(|v| resolve_refs(v, root, depth))
+                .collect::<StageResult<_>>()?,
+        )),
         _ => Ok(node.clone()),
     }
 }

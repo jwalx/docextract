@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0014-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0014",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Kestrel Engineering Pte Ltd",
+  "employer_address": "42 Orchard Way, Singapore 500124, Singapore",
+  "letter_date": "2026-03-29",
+  "employee_name": "Ines Anne Santos",
+  "job_title": "Software Developer",
+  "employment_start_date": "2019-01-20",
+  "employment_type": "fixed-term",
+  "annual_salary": 98600.0,
+  "currency": "SGD",
+  "signatory_name": "Mateo James Brennan",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    220.4,
+    59.6
+   ],
+   "raw_text": "Kestrel Engineering Pte Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    105.7,
+    96.2
+   ],
+   "raw_text": "42 Orchard Way Singapore 500124 Singapore"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    94.2,
+    137.5
+   ],
+   "raw_text": "29 Mar 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    217.3,
+    191.5
+   ],
+   "raw_text": "Ines Anne Santos"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    450.3,
+    180.6,
+    534.5,
+    191.5
+   ],
+   "raw_text": "Software Developer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    195.5,
+    117.6,
+    206.4
+   ],
+   "raw_text": "20 Jan 2019."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    203.9,
+    195.5,
+    248.2,
+    206.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    409.2,
+    195.5,
+    464.9,
+    206.4
+   ],
+   "raw_text": "S$98,600.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    140.9,
+    353.2
+   ],
+   "raw_text": "Mateo James Brennan"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    104.7,
+    367.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0014-04-employment_letter.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0014-04-employment_letter__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

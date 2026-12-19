@@ -1,0 +1,604 @@
+{
+ "document_id": "LOG-0023-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0023",
+ "slot": "grn",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "grn_number": "GRN-89437",
+  "received_date": "2026-02-03",
+  "po_reference": "PO-2026-4690",
+  "delivery_note_reference": "DN247744",
+  "supplier_name": "Ashgrove Lab Supplies Limited",
+  "warehouse": "Cardiff DC3",
+  "line_items": [
+   {
+    "item_code": "SKU-27097",
+    "description": "Hand sanitiser 5 L",
+    "quantity_received": 50,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-83033",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_received": 5,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-53626",
+    "description": "Extension lead, 4-way",
+    "quantity_received": 2,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-89693",
+    "description": "Safety helmet, white",
+    "quantity_received": 50,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-18749",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_received": 4,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-40768",
+    "description": "LED panel light 600x600",
+    "quantity_received": 2,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-62221",
+    "description": "Printer toner, black",
+    "quantity_received": 4,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-84904",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_received": 5,
+    "quantity_rejected": 1
+   },
+   {
+    "item_code": "SKU-74103",
+    "description": "Hi-vis vest, size L",
+    "quantity_received": 100,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-49416",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_received": 2,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Rosa Ali Halvorsen"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    159.0,
+    84.0
+   ],
+   "raw_text": "GRN-89437"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    418.0,
+    84.0
+   ],
+   "raw_text": "3 Feb 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    171.2,
+    100.0
+   ],
+   "raw_text": "PO-2026-4690"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    415.4,
+    100.0
+   ],
+   "raw_text": "DN247744"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    241.1,
+    116.0
+   ],
+   "raw_text": "Ashgrove Lab Supplies Limited"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    419.0,
+    116.0
+   ],
+   "raw_text": "Cardiff DC3"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    90.3,
+    169.0
+   ],
+   "raw_text": "SKU-27097"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    194.9,
+    169.0
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    90.3,
+    183.9
+   ],
+   "raw_text": "SKU-83033"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    231.3,
+    183.9
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "5"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    90.3,
+    198.8
+   ],
+   "raw_text": "SKU-53626"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    211.7,
+    198.8
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    204.8,
+    90.3,
+    213.7
+   ],
+   "raw_text": "SKU-89693"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    204.8,
+    206.4,
+    213.7
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/3/quantity_received": {
+   "page": 1,
+   "bbox": [
+    456.2,
+    204.8,
+    467.0,
+    213.7
+   ],
+   "raw_text": "50"
+  },
+  "line_items/3/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    204.8,
+    552.0,
+    213.7
+   ],
+   "raw_text": "0"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.7,
+    90.3,
+    228.5
+   ],
+   "raw_text": "SKU-18749"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    219.7,
+    257.7,
+    228.5
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/4/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    219.7,
+    467.0,
+    228.5
+   ],
+   "raw_text": "4"
+  },
+  "line_items/4/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    219.7,
+    552.0,
+    228.5
+   ],
+   "raw_text": "0"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.6,
+    90.3,
+    243.4
+   ],
+   "raw_text": "SKU-40768"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    234.6,
+    222.7,
+    243.4
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/5/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    234.6,
+    467.0,
+    243.4
+   ],
+   "raw_text": "2"
+  },
+  "line_items/5/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    234.6,
+    552.0,
+    243.4
+   ],
+   "raw_text": "0"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.4,
+    90.3,
+    258.3
+   ],
+   "raw_text": "SKU-62221"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    249.4,
+    199.7,
+    258.3
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/6/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    249.4,
+    467.0,
+    258.3
+   ],
+   "raw_text": "4"
+  },
+  "line_items/6/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    249.4,
+    552.0,
+    258.3
+   ],
+   "raw_text": "0"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    264.3,
+    90.3,
+    273.2
+   ],
+   "raw_text": "SKU-84904"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    264.3,
+    296.0,
+    273.2
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/7/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    264.3,
+    467.0,
+    273.2
+   ],
+   "raw_text": "5"
+  },
+  "line_items/7/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    264.3,
+    552.0,
+    273.2
+   ],
+   "raw_text": "1"
+  },
+  "line_items/8/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    279.2,
+    90.3,
+    288.0
+   ],
+   "raw_text": "SKU-74103"
+  },
+  "line_items/8/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    279.2,
+    191.7,
+    288.0
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/8/quantity_received": {
+   "page": 1,
+   "bbox": [
+    450.8,
+    279.2,
+    467.0,
+    288.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/8/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    279.2,
+    552.0,
+    288.0
+   ],
+   "raw_text": "0"
+  },
+  "line_items/9/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    294.1,
+    90.3,
+    302.9
+   ],
+   "raw_text": "SKU-49416"
+  },
+  "line_items/9/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    294.1,
+    222.3,
+    302.9
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/9/quantity_received": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    294.1,
+    467.0,
+    302.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/9/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    546.6,
+    294.1,
+    552.0,
+    302.9
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    338.4,
+    194.1,
+    347.8
+   ],
+   "raw_text": "Rosa Ali Halvorsen"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0023-04-goods_received_note.pdf",
+  "skew": "data/documents/supplier_payment/LOG-0023-04-goods_received_note__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1824,
+    "height": 2455,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.770201,
+      -0.205024,
+      173.575121
+     ],
+     [
+      0.205024,
+      2.770201,
+      0.15003
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

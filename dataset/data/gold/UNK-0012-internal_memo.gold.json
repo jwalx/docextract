@@ -1,0 +1,63 @@
+{
+ "document_id": "UNK-0012-internal_memo",
+ "doc_type": "internal_memo",
+ "label": "unknown",
+ "workflow": "unknown",
+ "case_id": null,
+ "slot": null,
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "internal_memo",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/unknown/UNK-0012-internal_memo.pdf",
+  "skew": "data/documents/unknown/UNK-0012-internal_memo__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1872,
+    "height": 2489,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.764886,
+      0.267307,
+      0.296423
+     ],
+     [
+      -0.267307,
+      2.764886,
+      160.010228
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

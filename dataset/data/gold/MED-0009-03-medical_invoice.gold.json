@@ -1,0 +1,437 @@
+{
+ "document_id": "MED-0009-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0009",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "invoice_number": "HB9172499",
+  "invoice_date": "2026-09-29",
+  "provider_name": "Harbourview Clinic",
+  "provider_address": "30 Willow Terrace, Flat 2, Columbus, OH 79581, United States",
+  "provider_id": "PRV-963674",
+  "patient_name": "Callum Jean Novak",
+  "patient_date_of_birth": "1973-11-17",
+  "member_id": "SPH83350237",
+  "admission_date": "2026-09-23",
+  "discharge_date": "2026-09-28",
+  "line_items": [
+   {
+    "service_date": "2026-09-23",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 5,
+    "amount": 5702.9
+   },
+   {
+    "service_date": "2026-09-24",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 125.84
+   },
+   {
+    "service_date": "2026-09-26",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 165.97
+   },
+   {
+    "service_date": "2026-09-27",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "quantity": 1,
+    "amount": 1380.74
+   }
+  ],
+  "total_charges": 7375.45,
+  "amount_due": 3687.72,
+  "currency": "USD"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    134.3,
+    82.9
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    102.6,
+    140.0
+   ],
+   "raw_text": "30 Willow Terrace Flat 2 Columbus OH 79581 United States"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    477,
+    73.2,
+    517.3,
+    82.0
+   ],
+   "raw_text": "HB9172499"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    477,
+    86.2,
+    521.7,
+    95.0
+   ],
+   "raw_text": "Sep 29, 2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    477,
+    99.2,
+    519.8,
+    108.0
+   ],
+   "raw_text": "PRV-963674"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    160.2,
+    209.8,
+    169.0
+   ],
+   "raw_text": "Callum Jean Novak"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    160.2,
+    450.6,
+    169.0
+   ],
+   "raw_text": "Nov 17, 1973"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    175.2,
+    193.1,
+    184.0
+   ],
+   "raw_text": "SPH83350237"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    175.2,
+    449.4,
+    184.0
+   ],
+   "raw_text": "Sep 23, 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    190.2,
+    189.4,
+    199.0
+   ],
+   "raw_text": "Sep 28, 2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    240.2,
+    87.4,
+    249.0
+   ],
+   "raw_text": "Sep 23, 2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    240.2,
+    148.1,
+    249.0
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    240.2,
+    296.4,
+    249.0
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    240.2,
+    456.0,
+    249.0
+   ],
+   "raw_text": "5"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    240.2,
+    552.0,
+    249.0
+   ],
+   "raw_text": "5,702.90"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    255.1,
+    87.4,
+    263.9
+   ],
+   "raw_text": "Sep 24, 2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    255.1,
+    148.1,
+    263.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    255.1,
+    288.8,
+    263.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    255.1,
+    456.0,
+    263.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    255.1,
+    552.0,
+    263.9
+   ],
+   "raw_text": "125.84"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    269.9,
+    87.4,
+    278.8
+   ],
+   "raw_text": "Sep 26, 2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    269.9,
+    148.1,
+    278.8
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    269.9,
+    255.0,
+    278.8
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    269.9,
+    456.0,
+    278.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    269.9,
+    552.0,
+    278.8
+   ],
+   "raw_text": "165.97"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    284.8,
+    87.4,
+    293.7
+   ],
+   "raw_text": "Sep 27, 2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    284.8,
+    148.1,
+    293.7
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    284.8,
+    240.1,
+    293.7
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    284.8,
+    456.0,
+    293.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    284.8,
+    552.0,
+    293.7
+   ],
+   "raw_text": "1,380.74"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    520.6,
+    305.2,
+    570.0,
+    314.5
+   ],
+   "raw_text": "USD 7,375.45"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    517.3,
+    318.8,
+    570.0,
+    328.7
+   ],
+   "raw_text": "USD 3,687.72"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    305.6,
+    104.6,
+    314.4
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0009-03-medical_invoice.pdf",
+  "noisy": "data/documents/medical_claim/MED-0009-03-medical_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1706,
+    "height": 2204,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77777,
+      -0.006382,
+      5.529443
+     ],
+     [
+      0.006382,
+      2.77777,
+      0.050067
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

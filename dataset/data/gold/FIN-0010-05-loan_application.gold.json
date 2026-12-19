@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0010-05-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0010",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-11-12",
+  "applicant_name": "Liam Lee Kowalczyk",
+  "date_of_birth": "1974-03-14",
+  "address": "159 Quarry Hill, Unit 19B, Sharjah PO Box 94599, United Arab Emirates",
+  "phone": "+971 4 265 7372",
+  "email": "liam.kowalczyk2@example.com",
+  "employer_name": "Windmill Hospitality FZE",
+  "job_title": "Accounts Assistant",
+  "employment_start_date": "2017-09-23",
+  "monthly_gross_income": 14183.33,
+  "loan_amount": 115000.0,
+  "loan_term_months": 36,
+  "loan_purpose": "Home improvements",
+  "bank_account_number": "GB54SPEC77438190898482",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    122.0,
+    111.7
+   ],
+   "raw_text": "Liam Lee Kowalczyk"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    394.2,
+    111.7
+   ],
+   "raw_text": "14/03/1974"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    310.5,
+    141.7
+   ],
+   "raw_text": "159 Quarry Hill, Unit 19B, Sharjah PO Box 94599, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    105.3,
+    171.7
+   ],
+   "raw_text": "+971 4 265 7372"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    368.4,
+    171.7
+   ],
+   "raw_text": "liam.kowalczyk2@example.com"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    139.0,
+    225.7
+   ],
+   "raw_text": "Windmill Hospitality FZE"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    422.4,
+    225.7
+   ],
+   "raw_text": "Accounts Assistant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    85.0,
+    255.7
+   ],
+   "raw_text": "23/09/2017"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    286.1,
+    255.7
+   ],
+   "raw_text": "14,183.33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    84.5,
+    309.7
+   ],
+   "raw_text": "115,000.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.3,
+    309.7
+   ],
+   "raw_text": "36"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    428.9,
+    309.7
+   ],
+   "raw_text": "Home improvements"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    150.0,
+    339.7
+   ],
+   "raw_text": "GB54SPEC77438190898482"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    394.2,
+    339.7
+   ],
+   "raw_text": "12/11/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0010-05-loan_application.pdf",
+  "low_res": "data/documents/loan_application/FIN-0010-05-loan_application__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

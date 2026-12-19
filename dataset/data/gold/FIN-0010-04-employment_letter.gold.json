@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0010-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0010",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Windmill Hospitality FZE",
+  "employer_address": "89 Foundry Street, Abu Dhabi PO Box 41264, United Arab Emirates",
+  "letter_date": "2026-11-08",
+  "employee_name": "Liam Lee Kowalczyk",
+  "job_title": "Accounts Assistant",
+  "employment_start_date": "2017-09-23",
+  "employment_type": "permanent part-time",
+  "annual_salary": 170200.0,
+  "currency": "AED",
+  "signatory_name": "Liam Kumar Oyelaran",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    208.4,
+    59.6
+   ],
+   "raw_text": "Windmill Hospitality FZE"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    135.5,
+    96.2
+   ],
+   "raw_text": "89 Foundry Street Abu Dhabi PO Box 41264 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    89.6,
+    137.5
+   ],
+   "raw_text": "8 Nov 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    234.8,
+    191.5
+   ],
+   "raw_text": "Liam Lee Kowalczyk"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    461.1,
+    180.6,
+    541.8,
+    191.5
+   ],
+   "raw_text": "Accounts Assistant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    195.5,
+    119.3,
+    206.4
+   ],
+   "raw_text": "23 Sep 2017."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    205.6,
+    195.5,
+    291.1,
+    206.4
+   ],
+   "raw_text": "permanent part-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    452.0,
+    195.5,
+    526.1,
+    206.4
+   ],
+   "raw_text": "AED 170,200.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    143.8,
+    353.2
+   ],
+   "raw_text": "Liam Kumar Oyelaran"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    94.5,
+    367.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0010-04-employment_letter.pdf",
+  "low_res": "data/documents/loan_application/FIN-0010-04-employment_letter__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

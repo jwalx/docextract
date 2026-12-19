@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/id_card.json",
+  "title": "National identity card",
+  "type": "object",
+  "properties": {
+    "document_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Card number"
+    },
+    "surname": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Surname / family name"
+    },
+    "given_names": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Given names"
+    },
+    "date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of birth (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "sex": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sex as printed: F, M or X"
+    },
+    "nationality": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Nationality as printed"
+    },
+    "place_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of birth"
+    },
+    "address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Holder's address as one line"
+    },
+    "date_of_issue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of issue (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "date_of_expiry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of expiry (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "issuing_authority": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Issuing authority"
+    }
+  },
+  "required": [
+    "document_number",
+    "surname",
+    "given_names",
+    "date_of_birth",
+    "sex",
+    "nationality",
+    "place_of_birth",
+    "address",
+    "date_of_issue",
+    "date_of_expiry",
+    "issuing_authority"
+  ],
+  "additionalProperties": false
+}

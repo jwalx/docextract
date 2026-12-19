@@ -8,7 +8,11 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 #[derive(Parser)]
-#[command(name = "docextract", version, about = "Layout-aware document extraction to strict JSON, on CPU")]
+#[command(
+    name = "docextract",
+    version,
+    about = "Layout-aware document extraction to strict JSON, on CPU"
+)]
 struct Cli {
     /// Settings file (TOML). DX_* environment variables override it.
     #[arg(long, global = true, default_value = "docextract.toml")]
@@ -41,7 +45,11 @@ enum Cmd {
     Serve {
         #[arg(long, env = "DX_BIND", default_value = "0.0.0.0:8000")]
         bind: String,
-        #[arg(long, env = "DX_DATABASE_URL", default_value = "sqlite://docextract.db?mode=rwc")]
+        #[arg(
+            long,
+            env = "DX_DATABASE_URL",
+            default_value = "sqlite://docextract.db?mode=rwc"
+        )]
         database_url: String,
         /// `tenant:key,...` (plain or `tenant:sha256:<hex>`). Empty turns authentication off.
         #[arg(long, env = "DX_API_KEYS", default_value = "", hide_env_values = true)]
@@ -196,36 +204,83 @@ async fn engine(cfg_path: &Path) -> Result<Arc<dx_orchestrator::Engine>> {
 
 fn read_file(p: &Path) -> Result<(Vec<u8>, Option<String>)> {
     let bytes = std::fs::read(p).with_context(|| format!("reading {}", p.display()))?;
-    Ok((bytes, p.file_name().map(|s| s.to_string_lossy().to_string())))
+    Ok((
+        bytes,
+        p.file_name().map(|s| s.to_string_lossy().to_string()),
+    ))
 }
 
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
-    let filter = tracing_subscriber::EnvFilter::try_from_env("DX_LOG").unwrap_or_else(|_| "info".into());
+    let filter =
+        tracing_subscriber::EnvFilter::try_from_env("DX_LOG").unwrap_or_else(|_| "info".into());
     if cli.json_logs {
-        tracing_subscriber::fmt().with_env_filter(filter).json().with_writer(std::io::stderr).init();
+        tracing_subscriber::fmt()
+            .with_env_filter(filter)
+            .json()
+            .with_writer(std::io::stderr)
+            .init();
     } else {
-        tracing_subscriber::fmt().with_env_filter(filter).with_writer(std::io::stderr).init();
+        tracing_subscriber::fmt()
+            .with_env_filter(filter)
+            .with_writer(std::io::stderr)
+            .init();
     }
     match cli.cmd {
-        Cmd::Serve { bind, database_url, api_keys, workers, queue_pages, requests_per_minute } => {
+        Cmd::Serve {
+            bind,
+            database_url,
+            api_keys,
+            workers,
+            queue_pages,
+            requests_per_minute,
+        } => {
             let cfg = EngineConfig::load(Some(&cli.config)).map_err(|e| anyhow!(e))?;
             let (engine, report) = build_engine(cfg).await?;
             for n in &report.notes {
                 tracing::warn!("{n}");
             }
-            let metrics = metrics_exporter_prometheus::PrometheusBuilder::new().install_recorder().ok();
-            let scfg = dx_server::ServerConfig { bind, database_url, api_keys, workers, queue_pages, requests_per_minute, ..Default::default() };
-            let state = dx_server::start(engine, report, scfg, metrics).await.map_err(|e| anyhow!(e))?;
+            let metrics = metrics_exporter_prometheus::PrometheusBuilder::new()
+                .install_recorder()
+                .ok();
+            let scfg = dx_server::ServerConfig {
+                bind,
+                database_url,
+                api_keys,
+                workers,
+                queue_pages,
+                requests_per_minute,
+                ..Default::default()
+            };
+            let state = dx_server::start(engine, report, scfg, metrics)
+                .await
+                .map_err(|e| anyhow!(e))?;
             dx_server::serve(state).await?;
         }
-        Cmd::Extract { file, type_id, schema, mode, out } => {
+        Cmd::Extract {
+            file,
+            type_id,
+            schema,
+            mode,
+            out,
+        } => {
             let e = engine(&cli.config).await?;
-            let schema = schema.map(|p| -> Result<serde_json::Value> { Ok(serde_yaml_free(&std::fs::read_to_string(&p)?)?) }).transpose()?;
+            let schema = schema
+                .map(|p| -> Result<serde_json::Value> {
+                    Ok(serde_yaml_free(&std::fs::read_to_string(&p)?)?)
+                })
+                .transpose()?;
             let (bytes, name) = read_file(&file)?;
-            let req = ExtractRequest { type_id, schema, mode: mode.map(Into::into), pages: vec![] };
-            let r = e.extract(bytes, name.as_deref(), &req, &StageCtx::new("cli")).await?;
+            let req = ExtractRequest {
+                type_id,
+                schema,
+                mode: mode.map(Into::into),
+                pages: vec![],
+            };
+            let r = e
+                .extract(bytes, name.as_deref(), &req, &StageCtx::new("cli"))
+                .await?;
             write_out(out.as_deref(), &r)?;
         }
         Cmd::Pages { file, json } => {
@@ -234,11 +289,25 @@ async fn main() -> Result<()> {
             let (info, src) = e.open(bytes, name.as_deref())?;
             let mut carry = None;
             for n in 1..=src.page_count() {
-                let p = e.prepare_page(src.clone(), &info.hash, n, carry.take(), &StageCtx::new("cli")).await?;
+                let p = e
+                    .prepare_page(
+                        src.clone(),
+                        &info.hash,
+                        n,
+                        carry.take(),
+                        &StageCtx::new("cli"),
+                    )
+                    .await?;
                 if json {
                     println!("{}", serde_json::to_string_pretty(&p.model)?);
                 } else {
-                    println!("{}\n(source: {:?}, {} blocks, timings {:?})\n", p.text.text, p.model.text_source, p.model.blocks.len(), p.timings);
+                    println!(
+                        "{}\n(source: {:?}, {} blocks, timings {:?})\n",
+                        p.text.text,
+                        p.model.text_source,
+                        p.model.blocks.len(),
+                        p.timings
+                    );
                 }
                 carry = Some(p.carry_out);
             }
@@ -246,30 +315,57 @@ async fn main() -> Result<()> {
         Cmd::Classify { file, out } => {
             let e = engine(&cli.config).await?;
             let (bytes, name) = read_file(&file)?;
-            let (r, _, _) = e.classify(bytes, name.as_deref(), e.cfg.mode, &StageCtx::new("cli")).await?;
+            let (r, _, _) = e
+                .classify(bytes, name.as_deref(), e.cfg.mode, &StageCtx::new("cli"))
+                .await?;
             write_out(out.as_deref(), &r)?;
         }
         Cmd::Process { file, mode, out } => {
             let e = engine(&cli.config).await?;
             let (bytes, name) = read_file(&file)?;
-            let r = e.process(bytes, name.as_deref(), mode.map(Into::into), &StageCtx::new("cli")).await?;
+            let r = e
+                .process(
+                    bytes,
+                    name.as_deref(),
+                    mode.map(Into::into),
+                    &StageCtx::new("cli"),
+                )
+                .await?;
             write_out(out.as_deref(), &r)?;
         }
-        Cmd::Case { workflow, date, files, out } => {
+        Cmd::Case {
+            workflow,
+            date,
+            files,
+            out,
+        } => {
             let e = engine(&cli.config).await?;
-            let wf = dx_crossdoc::Workflow::load(&e.cfg.workflows_dir.join(format!("{workflow}.yaml")))?;
+            let wf =
+                dx_crossdoc::Workflow::load(&e.cfg.workflows_dir.join(format!("{workflow}.yaml")))?;
             let mut docs = Vec::new();
             for f in &files {
                 let (bytes, name) = read_file(f)?;
-                let pr = e.process(bytes, name.as_deref(), None, &StageCtx::new("cli")).await?;
-                let stem = f.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+                let pr = e
+                    .process(bytes, name.as_deref(), None, &StageCtx::new("cli"))
+                    .await?;
+                let stem = f
+                    .file_stem()
+                    .map(|s| s.to_string_lossy().to_string())
+                    .unwrap_or_default();
                 let n = pr.segments.len();
                 for (i, seg) in pr.segments.into_iter().enumerate() {
                     docs.push(dx_contracts::CaseDocument {
-                        id: if n == 1 { stem.clone() } else { format!("{stem}#{}", i + 1) },
+                        id: if n == 1 {
+                            stem.clone()
+                        } else {
+                            format!("{stem}#{}", i + 1)
+                        },
                         file_name: name.clone().unwrap_or_default(),
                         file_hash: pr.document_id.clone(),
-                        segment: dx_contracts::Segment { pages: seg.pages, classification: Some(seg.classification) },
+                        segment: dx_contracts::Segment {
+                            pages: seg.pages,
+                            classification: Some(seg.classification),
+                        },
                         slot: None,
                         result: Some(seg.result),
                     });
@@ -294,26 +390,59 @@ async fn main() -> Result<()> {
         Cmd::Info => {
             let cfg = EngineConfig::load(Some(&cli.config)).map_err(|e| anyhow!(e))?;
             let (_, report) = build_engine(cfg.clone()).await?;
-            println!("{}", serde_json::to_string_pretty(&serde_json::json!({"config": cfg, "models": report}))?);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(
+                    &serde_json::json!({"config": cfg, "models": report})
+                )?
+            );
         }
         Cmd::Eval { cmd } => run_eval(&cli.config, cmd).await?,
         Cmd::Contracts { out } => {
             std::fs::create_dir_all(&out)?;
-            let write = |name: &str, (i, o): (serde_json::Value, serde_json::Value)| -> Result<()> {
-                std::fs::write(out.join(format!("{name}.input.json")), serde_json::to_string_pretty(&i)?)?;
-                std::fs::write(out.join(format!("{name}.output.json")), serde_json::to_string_pretty(&o)?)?;
-                Ok(())
-            };
-            write(dx_pagemap::PageMapStage::NAME, stage_schemas::<dx_pagemap::PageMapStage>())?;
-            write(dx_verify::VerifyStage::NAME, stage_schemas::<dx_verify::VerifyStage>())?;
-            write(dx_extract::ExtractStage::NAME, stage_schemas::<dx_extract::ExtractStage>())?;
+            let write =
+                |name: &str, (i, o): (serde_json::Value, serde_json::Value)| -> Result<()> {
+                    std::fs::write(
+                        out.join(format!("{name}.input.json")),
+                        serde_json::to_string_pretty(&i)?,
+                    )?;
+                    std::fs::write(
+                        out.join(format!("{name}.output.json")),
+                        serde_json::to_string_pretty(&o)?,
+                    )?;
+                    Ok(())
+                };
+            write(
+                dx_pagemap::PageMapStage::NAME,
+                stage_schemas::<dx_pagemap::PageMapStage>(),
+            )?;
+            write(
+                dx_verify::VerifyStage::NAME,
+                stage_schemas::<dx_verify::VerifyStage>(),
+            )?;
+            write(
+                dx_extract::ExtractStage::NAME,
+                stage_schemas::<dx_extract::ExtractStage>(),
+            )?;
             let results = [
-                ("extraction_result", serde_json::to_value(schemars::schema_for!(dx_contracts::ExtractionResult))?),
-                ("case_result", serde_json::to_value(schemars::schema_for!(dx_contracts::CaseResult))?),
-                ("process_result", serde_json::to_value(schemars::schema_for!(dx_orchestrator::ProcessResult))?),
+                (
+                    "extraction_result",
+                    serde_json::to_value(schemars::schema_for!(dx_contracts::ExtractionResult))?,
+                ),
+                (
+                    "case_result",
+                    serde_json::to_value(schemars::schema_for!(dx_contracts::CaseResult))?,
+                ),
+                (
+                    "process_result",
+                    serde_json::to_value(schemars::schema_for!(dx_orchestrator::ProcessResult))?,
+                ),
             ];
             for (n, s) in results {
-                std::fs::write(out.join(format!("{n}.json")), serde_json::to_string_pretty(&s)?)?;
+                std::fs::write(
+                    out.join(format!("{n}.json")),
+                    serde_json::to_string_pretty(&s)?,
+                )?;
             }
             eprintln!("wrote contracts to {}", out.display());
         }
@@ -328,35 +457,92 @@ fn serde_yaml_free(text: &str) -> Result<serde_json::Value> {
 
 async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
     match cmd {
-        EvalCmd::Predict { dataset, out, task, split, variant, workflow, include_bundles, limit, mode, concurrency } => {
+        EvalCmd::Predict {
+            dataset,
+            out,
+            task,
+            split,
+            variant,
+            workflow,
+            include_bundles,
+            limit,
+            mode,
+            concurrency,
+        } => {
             let mut c = EngineConfig::load(Some(cfg)).map_err(|e| anyhow!(e))?;
             // The dataset's own catalog points at its schemas.
             if !c.catalog.exists() {
                 c.catalog = dataset.join("catalog/types.yaml");
             }
             let (e, _) = build_engine(c).await?;
-            let sel = dx_eval::Selection { split: Some(split), variant, workflow, include_bundles, limit };
+            let sel = dx_eval::Selection {
+                split: Some(split),
+                variant,
+                workflow,
+                include_bundles,
+                limit,
+            };
             let task = match task {
                 TaskArg::Extract => dx_eval::Task::Extract,
                 TaskArg::Process => dx_eval::Task::Process,
                 TaskArg::Classify => dx_eval::Task::Classify,
             };
-            let s = dx_eval::predict(Arc::new(e), &dataset, &out, task, &sel, mode.into(), concurrency).await.map_err(|e| anyhow!(e))?;
-            eprintln!("{} ok, {} errors, {} pages in {:.0} s -> {}", s.ok, s.errors, s.pages, s.seconds, out.display());
-            eprintln!("score with: python {}/eval/score_extraction.py --pred {} --split test", dataset.display(), out.display());
+            let s = dx_eval::predict(
+                Arc::new(e),
+                &dataset,
+                &out,
+                task,
+                &sel,
+                mode.into(),
+                concurrency,
+            )
+            .await
+            .map_err(|e| anyhow!(e))?;
+            eprintln!(
+                "{} ok, {} errors, {} pages in {:.0} s -> {}",
+                s.ok,
+                s.errors,
+                s.pages,
+                s.seconds,
+                out.display()
+            );
+            eprintln!(
+                "score with: python {}/eval/score_extraction.py --pred {} --split test",
+                dataset.display(),
+                out.display()
+            );
         }
-        EvalCmd::Calibrate { dataset, pred, split, out } => {
-            let sel = dx_eval::Selection { split: Some(split), ..Default::default() };
+        EvalCmd::Calibrate {
+            dataset,
+            pred,
+            split,
+            out,
+        } => {
+            let sel = dx_eval::Selection {
+                split: Some(split),
+                ..Default::default()
+            };
             let (cal, n) = dx_eval::calibrate(&dataset, &pred, &sel).map_err(|e| anyhow!(e))?;
             std::fs::write(&out, serde_json::to_string_pretty(&cal)?)?;
-            eprintln!("fitted on {n} fields -> {} (set DX_CALIBRATION to use it)", out.display());
+            eprintln!(
+                "fitted on {n} fields -> {} (set DX_CALIBRATION to use it)",
+                out.display()
+            );
         }
-        EvalCmd::Cases { dataset, workflows, split } => {
-            let p = dx_eval::check_cases_on_gold(&dataset, &workflows, split.as_deref()).map_err(|e| anyhow!(e))?;
+        EvalCmd::Cases {
+            dataset,
+            workflows,
+            split,
+        } => {
+            let p = dx_eval::check_cases_on_gold(&dataset, &workflows, split.as_deref())
+                .map_err(|e| anyhow!(e))?;
             for d in p.differences.iter().take(30) {
                 eprintln!("{d}");
             }
-            println!("cases {}/{}  flags {}/{}  rules {}/{}", p.status_ok, p.cases, p.flags_ok, p.flags, p.rules_ok, p.rules);
+            println!(
+                "cases {}/{}  flags {}/{}  rules {}/{}",
+                p.status_ok, p.cases, p.flags_ok, p.flags, p.rules_ok, p.rules
+            );
             if p.status_ok != p.cases {
                 std::process::exit(1);
             }

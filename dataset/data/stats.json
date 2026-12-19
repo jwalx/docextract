@@ -1,0 +1,216 @@
+{
+ "totals": {
+  "cases": 130,
+  "documents": 587,
+  "files": 1234,
+  "bundles": 30,
+  "pages_clean_digital": 614,
+  "labelled_fields": 20945
+ },
+ "documents_by_workflow": {
+  "kyc_onboarding": 79,
+  "supplier_payment": 94,
+  "medical_claim": 132,
+  "export_shipment": 94,
+  "loan_application": 148,
+  "unknown": 40
+ },
+ "documents_by_type": {
+  "passport": 17,
+  "utility_bill": 24,
+  "bank_statement": 52,
+  "id_card": 18,
+  "unknown:internal_memo": 7,
+  "unknown:cover_letter": 9,
+  "unknown:quotation": 10,
+  "purchase_order": 26,
+  "delivery_note": 24,
+  "invoice": 26,
+  "goods_received_note": 16,
+  "unknown:proforma_invoice": 9,
+  "insurance_card": 26,
+  "claim_form": 26,
+  "medical_invoice": 26,
+  "discharge_summary": 23,
+  "lab_report": 19,
+  "prescription": 10,
+  "commercial_invoice": 26,
+  "packing_list": 24,
+  "air_waybill": 9,
+  "certificate_of_origin": 16,
+  "bill_of_lading": 17,
+  "unknown:restaurant_menu": 8,
+  "payslip": 52,
+  "employment_letter": 24,
+  "loan_application": 26,
+  "tax_summary": 9,
+  "unknown:meeting_minutes": 8
+ },
+ "documents_by_split": {
+  "dev": 133,
+  "test": 454
+ },
+ "files_by_variant": {
+  "clean_digital": 617,
+  "photo": 83,
+  "clean_scan": 130,
+  "skew": 121,
+  "noisy": 106,
+  "low_res": 98,
+  "fax": 79
+ },
+ "files_by_workflow_and_variant": {
+  "kyc_onboarding": {
+   "clean_digital": 85,
+   "photo": 10,
+   "clean_scan": 20,
+   "skew": 20,
+   "noisy": 14,
+   "low_res": 13,
+   "fax": 8
+  },
+  "supplier_payment": {
+   "clean_digital": 100,
+   "clean_scan": 21,
+   "skew": 19,
+   "noisy": 17,
+   "low_res": 16,
+   "fax": 14,
+   "photo": 13
+  },
+  "medical_claim": {
+   "clean_digital": 138,
+   "photo": 21,
+   "clean_scan": 28,
+   "skew": 26,
+   "noisy": 24,
+   "low_res": 23,
+   "fax": 16
+  },
+  "export_shipment": {
+   "clean_digital": 100,
+   "clean_scan": 20,
+   "skew": 19,
+   "noisy": 18,
+   "low_res": 16,
+   "fax": 14,
+   "photo": 13
+  },
+  "loan_application": {
+   "clean_digital": 154,
+   "clean_scan": 31,
+   "photo": 20,
+   "skew": 31,
+   "noisy": 27,
+   "low_res": 24,
+   "fax": 21
+  },
+  "unknown": {
+   "clean_digital": 40,
+   "clean_scan": 10,
+   "skew": 6,
+   "noisy": 6,
+   "low_res": 6,
+   "fax": 6,
+   "photo": 6
+  }
+ },
+ "documents_by_content_tag": {
+  "card": 61,
+  "table": 380,
+  "multi_page": 27,
+  "out_of_catalogue": 51,
+  "handwriting": 38,
+  "form": 130,
+  "prose": 47
+ },
+ "documents_by_layout": {
+  "A": 192,
+  "B": 248,
+  "C": 147
+ },
+ "cases_by_workflow": {
+  "kyc_onboarding": 26,
+  "supplier_payment": 26,
+  "medical_claim": 26,
+  "export_shipment": 26,
+  "loan_application": 26
+ },
+ "cases_by_status": {
+  "complete": 44,
+  "needs_review": 75,
+  "incomplete": 11
+ },
+ "cases_by_scenario": {
+  "kyc_onboarding": {
+   "middle_name_missing": 2,
+   "address_mismatch": 2,
+   "clean": 8,
+   "missing_slot": 2,
+   "old_proof_of_address": 2,
+   "name_typo": 2,
+   "missing_field": 2,
+   "expired_id": 2,
+   "unknown_doc": 3,
+   "address_abbrev": 1
+  },
+  "supplier_payment": {
+   "clean": 7,
+   "unknown_doc": 2,
+   "po_ref_typo": 2,
+   "lookalike_chars": 1,
+   "supplier_suffix": 2,
+   "price_change": 2,
+   "qty_short": 2,
+   "missing_field": 2,
+   "tax_id_mismatch": 2,
+   "missing_slot": 2,
+   "total_over_tolerance": 2
+  },
+  "medical_claim": {
+   "diagnosis_mismatch": 2,
+   "missing_field": 2,
+   "clean": 7,
+   "member_id_typo": 2,
+   "total_mismatch": 2,
+   "unknown_doc": 2,
+   "discharge_date_mismatch": 2,
+   "dob_mismatch": 2,
+   "name_order": 2,
+   "missing_slot": 3
+  },
+  "export_shipment": {
+   "missing_field": 2,
+   "clean": 6,
+   "invoice_ref_typo": 2,
+   "package_count_mismatch": 2,
+   "hs_code_mismatch": 2,
+   "consignee_mismatch": 2,
+   "origin_mismatch": 2,
+   "container_mismatch": 2,
+   "unknown_doc": 2,
+   "missing_slot": 2,
+   "weight_mismatch": 2
+  },
+  "loan_application": {
+   "name_typo": 2,
+   "unknown_doc": 2,
+   "clean": 6,
+   "account_mismatch": 2,
+   "start_date_mismatch": 2,
+   "currency_mismatch": 2,
+   "missing_field": 2,
+   "employer_name_variant": 2,
+   "salary_not_in_statement": 2,
+   "income_overstated": 2,
+   "missing_slot": 2
+  }
+ },
+ "expected_flags_by_status": {
+  "partial_match": 2,
+  "match": 894,
+  "mismatch": 48,
+  "missing": 12,
+  "not_comparable": 2
+ }
+}

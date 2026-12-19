@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0010-06-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0010",
+ "slot": "tax_summary",
+ "split": "test",
+ "layout": "B",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Windmill Hospitality FZE",
+  "employer_tax_id": "TRN 796157686032956",
+  "employee_name": "Liam Lee Kowalczyk",
+  "employee_tax_reference": "TR-3533628",
+  "total_gross_pay": 161229.91,
+  "total_tax_withheld": 27409.08,
+  "total_social_contributions": 9673.79,
+  "currency": "AED"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    514.7,
+    67.2,
+    545.3,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    319.9,
+    110.2
+   ],
+   "raw_text": "Windmill Hospitality FZE"
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    317.2,
+    126.2
+   ],
+   "raw_text": "TRN 796157686032956"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    300.6,
+    142.2
+   ],
+   "raw_text": "Liam Lee Kowalczyk"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    265.1,
+    158.2
+   ],
+   "raw_text": "TR-3533628"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    454.1,
+    175.4,
+    539.3,
+    185.3
+   ],
+   "raw_text": "AED 161,229.91"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    460.8,
+    195.4,
+    539.3,
+    205.3
+   ],
+   "raw_text": "AED 27,409.08"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    467.4,
+    215.4,
+    539.3,
+    225.3
+   ],
+   "raw_text": "AED 9,673.79"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    109.9,
+    249.6,
+    126.6,
+    257.9
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0010-06-tax_summary.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0010-06-tax_summary__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,536 @@
+{
+ "document_id": "LOG-0009-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0009",
+ "slot": "purchase_order",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-2284",
+  "order_date": "2026-05-22",
+  "buyer_name": "Northwind Software PLC",
+  "buyer_address": "111 Willow Terrace, Norwich ZX6 4BN, United Kingdom",
+  "supplier_name": "Harborview Textiles PLC",
+  "supplier_address": "56 Copperfield Place, Cardiff XY3 3DB, United Kingdom",
+  "supplier_tax_id": "GB665 2340 98",
+  "ship_to_address": "202 Old Mill Street, Norwich ZX4 6GT, United Kingdom",
+  "delivery_date": "2026-06-10",
+  "payment_terms": "Net 30",
+  "currency": "GBP",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-55082",
+    "description": "Safety helmet, white",
+    "quantity": 12,
+    "unit": "each",
+    "unit_price": 19.8,
+    "amount": 237.6
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-47906",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 10,
+    "unit": "pack",
+    "unit_price": 7.33,
+    "amount": 73.3
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-29206",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 5,
+    "unit": "box",
+    "unit_price": 8.52,
+    "amount": 42.6
+   },
+   {
+    "line_no": 4,
+    "item_code": "SKU-69517",
+    "description": "Printer toner, black",
+    "quantity": 12,
+    "unit": "each",
+    "unit_price": 38.49,
+    "amount": 461.88
+   }
+  ],
+  "subtotal": 815.38,
+  "tax_amount": 163.08,
+  "total": 978.46
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    205.5,
+    82.9
+   ],
+   "raw_text": "Northwind Software PLC"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    121.8,
+    118.0
+   ],
+   "raw_text": "111 Willow Terrace Norwich ZX6 4BN United Kingdom"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    528.1,
+    82.0
+   ],
+   "raw_text": "PO-2026-2284"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.7,
+    95.0
+   ],
+   "raw_text": "2026-05-22"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    514.7,
+    108.0
+   ],
+   "raw_text": "2026-06-10"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    170.5,
+    159.3
+   ],
+   "raw_text": "Harborview Textiles PLC"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    127.8,
+    193.0
+   ],
+   "raw_text": "56 Copperfield Place Cardiff XY3 3DB United Kingdom"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    72.8,
+    195.2,
+    139.2,
+    204.0
+   ],
+   "raw_text": "GB665 2340 98"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    150.2,
+    389.2,
+    181.0
+   ],
+   "raw_text": "202 Old Mill Street Norwich ZX4 6GT United Kingdom"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    243.2,
+    53.7,
+    252.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    243.2,
+    112.3,
+    252.0
+   ],
+   "raw_text": "SKU-55082"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    243.2,
+    215.4,
+    252.0
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    243.2,
+    361.0,
+    252.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    243.2,
+    387.5,
+    252.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    243.2,
+    469.0,
+    252.0
+   ],
+   "raw_text": "19.80"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    243.2,
+    552.0,
+    252.0
+   ],
+   "raw_text": "237.60"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    258.1,
+    53.7,
+    266.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    258.1,
+    112.3,
+    266.9
+   ],
+   "raw_text": "SKU-47906"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    258.1,
+    266.7,
+    266.9
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    258.1,
+    361.0,
+    266.9
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    258.1,
+    387.2,
+    266.9
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    450.1,
+    258.1,
+    469.0,
+    266.9
+   ],
+   "raw_text": "7.33"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    258.1,
+    552.0,
+    266.9
+   ],
+   "raw_text": "73.30"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    272.9,
+    53.7,
+    281.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    272.9,
+    112.3,
+    281.8
+   ],
+   "raw_text": "SKU-29206"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    272.9,
+    240.3,
+    281.8
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    355.6,
+    272.9,
+    361.0,
+    281.8
+   ],
+   "raw_text": "5"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    272.9,
+    382.6,
+    281.8
+   ],
+   "raw_text": "box"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    450.1,
+    272.9,
+    469.0,
+    281.8
+   ],
+   "raw_text": "8.52"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    272.9,
+    552.0,
+    281.8
+   ],
+   "raw_text": "42.60"
+  },
+  "line_items/3/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    287.8,
+    53.7,
+    296.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    287.8,
+    112.3,
+    296.7
+   ],
+   "raw_text": "SKU-69517"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    287.8,
+    208.7,
+    296.7
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    287.8,
+    361.0,
+    296.7
+   ],
+   "raw_text": "12"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    287.8,
+    387.5,
+    296.7
+   ],
+   "raw_text": "each"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    287.8,
+    469.0,
+    296.7
+   ],
+   "raw_text": "38.49"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    287.8,
+    552.0,
+    296.7
+   ],
+   "raw_text": "461.88"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    308.2,
+    553.3,
+    317.5
+   ],
+   "raw_text": "£815.38"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    322.2,
+    553.3,
+    331.5
+   ],
+   "raw_text": "£163.08"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    510.0,
+    335.8,
+    553.3,
+    345.7
+   ],
+   "raw_text": "£978.46"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    360.6,
+    138.4,
+    369.4
+   ],
+   "raw_text": "Net 30"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    376.6,
+    127.5,
+    385.4
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0009-01-purchase_order.pdf",
+  "noisy": "data/documents/supplier_payment/LOG-0009-01-purchase_order__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1686,
+    "height": 2363,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777516,
+      0.038099,
+      0.037408
+     ],
+     [
+      -0.038099,
+      2.777516,
+      23.4528
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

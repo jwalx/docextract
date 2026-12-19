@@ -1,0 +1,237 @@
+{
+ "document_id": "MED-0019-06-prescription",
+ "doc_type": "prescription",
+ "label": "prescription",
+ "workflow": "medical_claim",
+ "case_id": "MED-0019",
+ "slot": "prescription",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "clinic_name": "St. Aurelia General Hospital",
+  "prescriber_name": "Dr Mateo Lindgren",
+  "prescriber_id": "PRV-904924",
+  "patient_name": "Felix James Ivanova",
+  "patient_date_of_birth": "1972-08-26",
+  "prescription_date": "2026-09-13",
+  "medications": [
+   {
+    "name": "Amoxicillin",
+    "strength": "500 mg capsule",
+    "instructions": "1 capsule three times daily for 7 days",
+    "quantity": 21
+   },
+   {
+    "name": "Amlodipine",
+    "strength": "5 mg tablet",
+    "instructions": "1 tablet once daily",
+    "quantity": 30
+   }
+  ],
+  "refills": 1
+ },
+ "schema": "schemas/prescription.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "prescription"
+  }
+ ],
+ "fields": {
+  "clinic_name": {
+   "page": 1,
+   "bbox": [
+    30,
+    30.4,
+    176.0,
+    42.9
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "prescriber_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    49.2,
+    146.1,
+    58.0
+   ],
+   "raw_text": "Dr Mateo Lindgren"
+  },
+  "prescriber_id": {
+   "page": 1,
+   "bbox": [
+    92,
+    62.2,
+    136.9,
+    71.0
+   ],
+   "raw_text": "PRV-904924"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    92.0,
+    184.6,
+    107.6
+   ],
+   "raw_text": "Felix James Ivanova"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    80,
+    114.0,
+    132.6,
+    129.6
+   ],
+   "raw_text": "26/08/1972"
+  },
+  "prescription_date": {
+   "page": 1,
+   "bbox": [
+    80,
+    136.0,
+    131.3,
+    151.6
+   ],
+   "raw_text": "13/09/2026"
+  },
+  "medications/0/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    198.0,
+    87.8,
+    213.6
+   ],
+   "raw_text": "Amoxicillin"
+  },
+  "medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    95.8,
+    198.0,
+    174.1,
+    213.6
+   ],
+   "raw_text": "500 mg capsule"
+  },
+  "medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    219.0,
+    276.2,
+    234.6
+   ],
+   "raw_text": "1 capsule three times daily for 7 days"
+  },
+  "medications/0/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    238.5,
+    85.8,
+    254.1
+   ],
+   "raw_text": "21"
+  },
+  "medications/1/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    268.5,
+    87.5,
+    284.1
+   ],
+   "raw_text": "Amlodipine"
+  },
+  "medications/1/strength": {
+   "page": 1,
+   "bbox": [
+    95.5,
+    268.5,
+    156.3,
+    284.1
+   ],
+   "raw_text": "5 mg tablet"
+  },
+  "medications/1/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    289.5,
+    171.9,
+    305.1
+   ],
+   "raw_text": "1 tablet once daily"
+  },
+  "medications/1/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    309.0,
+    86.9,
+    324.6
+   ],
+   "raw_text": "30"
+  },
+  "refills": {
+   "page": 1,
+   "bbox": [
+    70,
+    345.0,
+    74.3,
+    360.6
+   ],
+   "raw_text": "1"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0019-06-prescription.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0019-06-prescription__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1167,
+    "height": 1653,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

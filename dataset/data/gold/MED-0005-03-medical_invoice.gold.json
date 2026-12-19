@@ -1,0 +1,380 @@
+{
+ "document_id": "MED-0005-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0005",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB4483309",
+  "invoice_date": "2026-01-31",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_address": "197 Granary Row, Flat 17, Singapore 500786, Singapore",
+  "provider_id": "PRV-138715",
+  "patient_name": "Daniela Jean Valdivia",
+  "patient_date_of_birth": "1981-10-06",
+  "member_id": "SPH11459193",
+  "admission_date": "2026-01-28",
+  "discharge_date": "2026-01-30",
+  "line_items": [
+   {
+    "service_date": "2026-01-28",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "quantity": 1,
+    "amount": 1214.99
+   },
+   {
+    "service_date": "2026-01-29",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 20.29
+   },
+   {
+    "service_date": "2026-01-29",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 27.76
+   }
+  ],
+  "total_charges": 1263.04,
+  "amount_due": 631.52,
+  "currency": "SGD"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    244.8,
+    59.4
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    102.3,
+    107.0
+   ],
+   "raw_text": "197 Granary Row Flat 17 Singapore 500786 Singapore"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    515.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "HB4483309"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    514.3,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "31 Jan 2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    513.0,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PRV-138715"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    217.4,
+    137.0
+   ],
+   "raw_text": "Daniela Jean Valdivia"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    442.5,
+    137.0
+   ],
+   "raw_text": "6 Oct 1981"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    193.1,
+    152.0
+   ],
+   "raw_text": "SPH11459193"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    445.9,
+    152.0
+   ],
+   "raw_text": "28 Jan 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    185.9,
+    167.0
+   ],
+   "raw_text": "30 Jan 2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    83.9,
+    217.0
+   ],
+   "raw_text": "28 Jan 2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    148.1,
+    217.0
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    240.1,
+    217.0
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "1,214.99"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    83.9,
+    231.9
+   ],
+   "raw_text": "29 Jan 2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    148.1,
+    231.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    210.3,
+    231.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "20.29"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    83.9,
+    246.8
+   ],
+   "raw_text": "29 Jan 2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    148.1,
+    246.8
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    288.8,
+    246.8
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "27.76"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    504.0,
+    258.3,
+    553.3,
+    267.7
+   ],
+   "raw_text": "SGD 1,263.04"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    508.0,
+    271.9,
+    553.3,
+    281.8
+   ],
+   "raw_text": "SGD 631.52"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    258.7,
+    104.5,
+    267.5
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0005-03-medical_invoice.pdf",
+  "fax": "data/documents/medical_claim/MED-0005-03-medical_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1658,
+    "height": 2343,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777774,
+      0.00466,
+      0.039402
+     ],
+     [
+      -0.00466,
+      2.777774,
+      3.388885
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

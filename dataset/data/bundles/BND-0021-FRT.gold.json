@@ -1,0 +1,63 @@
+{
+ "bundle_id": "BND-0021-FRT",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0015",
+ "split": "dev",
+ "pages": 4,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "commercial_invoice",
+   "doc_id": "FRT-0015-01-commercial_invoice",
+   "true_type": "commercial_invoice"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "packing_list",
+   "doc_id": "FRT-0015-02-packing_list",
+   "true_type": "packing_list"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "label": "air_waybill",
+   "doc_id": "FRT-0015-03-air_waybill",
+   "true_type": "air_waybill"
+  },
+  {
+   "pages": [
+    4
+   ],
+   "label": "certificate_of_origin",
+   "doc_id": "FRT-0015-04-certificate_of_origin",
+   "true_type": "certificate_of_origin"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  },
+  {
+   "page": 2,
+   "label": "packing_list"
+  },
+  {
+   "page": 3,
+   "label": "air_waybill"
+  },
+  {
+   "page": 4,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0021-FRT.pdf",
+  "skew": "data/bundles/BND-0021-FRT__skew.pdf"
+ }
+}

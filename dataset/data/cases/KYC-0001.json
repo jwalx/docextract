@@ -1,0 +1,131 @@
+{
+ "case_id": "KYC-0001",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-07-17",
+ "split": "dev",
+ "scenario": "middle_name_missing",
+ "scenario_notes": [
+  {
+   "kind": "middle_name_missing",
+   "intent": "partial_match",
+   "concept": "holder_name",
+   "slot": "proof_of_address"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "KYC-0001-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0001-01-passport.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0001-01-passport__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0001-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0001-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0001-02-utility_bill.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0001-02-utility_bill__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0001-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0001-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0001-03-bank_statement.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0001-03-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0001-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "partial_match",
+    "severity": null,
+    "warnings": [
+     "name_part_missing"
+    ],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0001-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "MATEO DEVI PETROV"
+     },
+     {
+      "document": "KYC-0001-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Mateo Petrov"
+     },
+     {
+      "document": "KYC-0001-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Mateo Devi Petrov"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0001-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "198 Sycamore Grove, Singapore 799919, Singapore"
+     },
+     {
+      "document": "KYC-0001-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "198 Sycamore Grove, Singapore 799919, Singapore"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

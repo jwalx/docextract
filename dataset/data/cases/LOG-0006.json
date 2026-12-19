@@ -1,0 +1,425 @@
+{
+ "case_id": "LOG-0006",
+ "workflow": "supplier_payment",
+ "case_date": "2026-05-13",
+ "split": "test",
+ "scenario": "price_change",
+ "scenario_notes": [
+  {
+   "kind": "price_change",
+   "intent": "mismatch",
+   "concept": "items",
+   "slot": "invoice",
+   "row": "Label rolls 100x150 mm"
+  },
+  {
+   "kind": "price_change",
+   "intent": "mismatch",
+   "concept": "order_total",
+   "slot": "invoice"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "LOG-0006-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0006-01-purchase_order.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0006-01-purchase_order__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0006-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0006-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0006-02-delivery_note.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0006-02-delivery_note__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0006-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0006-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0006-03-invoice.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0006-03-invoice__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0006-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0006-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0006-04-goods_received_note.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0006-04-goods_received_note__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0006-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0006-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Saffron Hardware Limited"
+     },
+     {
+      "document": "LOG-0006-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Saffron Hardware Limited"
+     },
+     {
+      "document": "LOG-0006-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Saffron Hardware Limited"
+     },
+     {
+      "document": "LOG-0006-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Saffron Hardware Limited"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0006-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "GB766 5659 25"
+     },
+     {
+      "document": "LOG-0006-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "GB766 5659 25"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0006-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-3673"
+     },
+     {
+      "document": "LOG-0006-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-3673"
+     },
+     {
+      "document": "LOG-0006-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-3673"
+     },
+     {
+      "document": "LOG-0006-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-3673"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0006-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN209372"
+     },
+     {
+      "document": "LOG-0006-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN209372"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0006-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "95 Sycamore Grove, Glasgow QX1 1XJ, United Kingdom"
+     },
+     {
+      "document": "LOG-0006-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "95 Sycamore Grove, Glasgow QX1 1XJ, United Kingdom"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0006-01-purchase_order",
+     "LOG-0006-03-invoice"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0006-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 1976.47
+     },
+     {
+      "document": "LOG-0006-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 1987.8
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0006-01-purchase_order",
+     "LOG-0006-03-invoice"
+    ],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 12,
+         "LOG-0006-03-invoice": 12,
+         "LOG-0006-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 14.44,
+         "LOG-0006-03-invoice": 14.44
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 50,
+         "LOG-0006-03-invoice": 50,
+         "LOG-0006-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 27.69,
+         "LOG-0006-03-invoice": 27.69
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 4,
+         "LOG-0006-03-invoice": 4,
+         "LOG-0006-02-delivery_note": 4
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 6.57,
+         "LOG-0006-03-invoice": 6.57
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "mismatch",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-01-purchase_order": 4,
+         "LOG-0006-03-invoice": 4,
+         "LOG-0006-02-delivery_note": 4
+        }
+       },
+       "unit_price": {
+        "status": "mismatch",
+        "values": {
+         "LOG-0006-01-purchase_order": 15.75,
+         "LOG-0006-03-invoice": 18.11
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-45740",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-02-delivery_note": 12,
+         "LOG-0006-04-goods_received_note": 12
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-41957",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-02-delivery_note": 50,
+         "LOG-0006-04-goods_received_note": 50
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-37748",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-02-delivery_note": 4,
+         "LOG-0006-04-goods_received_note": 4
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-84736",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0006-02-delivery_note": 4,
+         "LOG-0006-04-goods_received_note": 4
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

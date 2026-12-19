@@ -1,0 +1,234 @@
+{
+ "document_id": "FRT-0009-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0009",
+ "slot": "packing_list",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-20052",
+  "date": "2026-09-20",
+  "invoice_reference": "EXP/2026/9366",
+  "exporter_name": "Vantage Electronics AG",
+  "consignee_name": "Lumen Exports LLC",
+  "line_items": [
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 500,
+    "packages": 25,
+    "net_weight_kg": 550.0,
+    "gross_weight_kg": 609.0
+   }
+  ],
+  "total_packages": 25,
+  "total_net_weight_kg": 550.0,
+  "total_gross_weight_kg": 609.0,
+  "total_volume_cbm": 2.444,
+  "container_numbers": []
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    174.8,
+    59.4
+   ],
+   "raw_text": "Vantage Electronics AG"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    523.2,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "PL-20052"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    516.5,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "20.09.2026"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    501.3,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "EXP/2026/9366"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    165.0,
+    135.0
+   ],
+   "raw_text": "Lumen Exports LLC"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    168.1,
+    111.6,
+    176.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    168.1,
+    257.3,
+    176.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    168.1,
+    337.0,
+    176.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    168.1,
+    377.0,
+    176.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    168.1,
+    462.0,
+    176.4
+   ],
+   "raw_text": "550.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    168.1,
+    552.0,
+    176.4
+   ],
+   "raw_text": "609.00"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    546.7,
+    188.2,
+    555.3,
+    197.0
+   ],
+   "raw_text": "25"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    531.6,
+    201.2,
+    555.3,
+    210.0
+   ],
+   "raw_text": "550.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    531.6,
+    214.2,
+    555.3,
+    223.0
+   ],
+   "raw_text": "609.00"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    535.9,
+    227.2,
+    555.3,
+    236.0
+   ],
+   "raw_text": "2.444"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0009-02-packing_list.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0009-02-packing_list__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1662,
+    "height": 2345,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777762,
+      -0.00926,
+      7.903362
+     ],
+     [
+      0.00926,
+      2.777762,
+      0.249526
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

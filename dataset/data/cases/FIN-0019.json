@@ -1,0 +1,221 @@
+{
+ "case_id": "FIN-0019",
+ "workflow": "loan_application",
+ "case_date": "2026-10-29",
+ "split": "dev",
+ "scenario": "missing_slot",
+ "scenario_notes": [
+  {
+   "kind": "missing_slot",
+   "intent": "incomplete",
+   "slot": "employment_letter"
+  }
+ ],
+ "country": "US",
+ "documents": [
+  {
+   "doc_id": "FIN-0019-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0019-01-payslip.pdf",
+    "fax": "data/documents/loan_application/FIN-0019-01-payslip__fax.tif"
+   },
+   "gold": "data/gold/FIN-0019-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0019-02-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0019-02-bank_statement.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0019-02-bank_statement__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0019-02-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0019-03-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0019-03-loan_application.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0019-03-loan_application__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0019-03-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0019-04-tax_summary",
+   "slot": "tax_summary",
+   "expected_label": "tax_summary",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0019-04-tax_summary.pdf",
+    "photo": "data/documents/loan_application/FIN-0019-04-tax_summary__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0019-04-tax_summary.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "missing",
+   "tax_summary": "filled",
+   "identity": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [
+    "employment_letter"
+   ],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0019-03-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Goran Paul Jaramillo"
+     },
+     {
+      "document": "FIN-0019-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Goran Paul Jaramillo"
+     },
+     {
+      "document": "FIN-0019-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Goran Paul Jaramillo"
+     },
+     {
+      "document": "FIN-0019-04-tax_summary",
+      "slot": "tax_summary",
+      "field": "employee_name",
+      "value": "Goran Paul Jaramillo"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0019-03-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Tidewater Hospitality Inc."
+     },
+     {
+      "document": "FIN-0019-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Tidewater Hospitality Inc."
+     },
+     {
+      "document": "FIN-0019-04-tax_summary",
+      "slot": "tax_summary",
+      "field": "employer_name",
+      "value": "Tidewater Hospitality Inc."
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0019-03-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "4 Quarry Hill, Unit 2A, Boise, ID 14185, United States"
+     },
+     {
+      "document": "FIN-0019-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "4 Quarry Hill, Unit 2A, Boise, ID 14185, United States"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0019-03-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB73SPEC36070978921787"
+     },
+     {
+      "document": "FIN-0019-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB73SPEC36070978921787"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0019-03-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 6933.33
+     },
+     {
+      "document": "FIN-0019-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 6933.33
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": null,
+    "error": "AttributeError"
+   }
+  ],
+  "status": "incomplete"
+ }
+}

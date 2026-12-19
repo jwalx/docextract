@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0003-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0003",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Saffron Energy Pvt Ltd",
+  "account_number": "AC634794248",
+  "customer_name": "Elif Rose Lambert",
+  "service_address": "152 Meadowbank Road, Kochi 529514, India",
+  "bill_date": "2026-09-30",
+  "billing_period_start": "2026-07-04",
+  "billing_period_end": "2026-09-27",
+  "due_date": "2026-10-21",
+  "currency": "INR",
+  "amount_due": 278.49,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 239.76
+   },
+   {
+    "description": "Standing charge",
+    "amount": 25.47
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 13.26
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    219.6,
+    59.4
+   ],
+   "raw_text": "Saffron Energy Pvt Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    494.9,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "AC634794248"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    506.3,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "30/09/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    506.3,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "21/10/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    134.5,
+    149.3
+   ],
+   "raw_text": "Elif Rose Lambert"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    139.6,
+    183.0
+   ],
+   "raw_text": "152 Meadowbank Road Kochi 529514 India"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    198.8,
+    166.5,
+    208.2
+   ],
+   "raw_text": "04/07/2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    198.8,
+    236.4,
+    208.2
+   ],
+   "raw_text": "27/09/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    246.2,
+    151.8,
+    255.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    516.9,
+    246.2,
+    552.0,
+    255.0
+   ],
+   "raw_text": "₹239.76"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    261.1,
+    113.0,
+    269.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    261.1,
+    552.0,
+    269.9
+   ],
+   "raw_text": "₹25.47"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.9,
+    87.3,
+    284.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    275.9,
+    552.0,
+    284.8
+   ],
+   "raw_text": "₹13.26"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    497.2,
+    305.7,
+    547.3,
+    317.1
+   ],
+   "raw_text": "₹278.49"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0003-02-utility_bill.pdf",
+  "noisy": "data/documents/kyc_onboarding/KYC-0003-02-utility_bill__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1666,
+    "height": 2347,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777751,
+      0.012287,
+      0.83503
+     ],
+     [
+      -0.012287,
+      2.777751,
+      7.669518
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

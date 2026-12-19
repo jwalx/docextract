@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0021-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0021",
+ "slot": "insurance_card",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Specimen Health Assurance",
+  "member_name": "Kofi Jean Sandoval",
+  "member_id": "SPH43078312",
+  "group_number": "GRP-3668",
+  "plan_name": "Gold Family",
+  "date_of_birth": "2000-01-16",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    143.7,
+    21.0
+   ],
+   "raw_text": "Specimen Health Assurance"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    138.0,
+    45.7
+   ],
+   "raw_text": "Kofi Jean Sandoval"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    118.6,
+    59.7
+   ],
+   "raw_text": "SPH43078312"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-3668"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    104.7,
+    87.7
+   ],
+   "raw_text": "Gold Family"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.5,
+    101.7
+   ],
+   "raw_text": "16/01/2000"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.5,
+    115.7
+   ],
+   "raw_text": "01/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0021-01-insurance_card.pdf",
+  "photo": "data/documents/medical_claim/MED-0021-01-insurance_card__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 627,
+    "height": 439,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.333592,
+      -0.078945,
+      62.737132
+     ],
+     [
+      0.114271,
+      1.923865,
+      74.179004
+     ],
+     [
+      0.000414,
+      -0.000353,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

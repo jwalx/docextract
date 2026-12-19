@@ -26,25 +26,46 @@ rules:
 "#;
 
 fn doc(id: &str, label: &str, data: Value) -> CaseInput {
-    CaseInput { document_id: id.into(), label: label.into(), slot: None, data, fields: Default::default() }
+    CaseInput {
+        document_id: id.into(),
+        label: label.into(),
+        slot: None,
+        data,
+        fields: Default::default(),
+    }
 }
 
 #[test]
 fn checks_a_three_way_match() {
     let wf = Workflow::from_yaml(WF).unwrap();
     let docs = vec![
-        doc("po", "purchase_order", json!({"supplier_name": "Acme Industries Pvt. Ltd.", "po_number": "PO-7781", "total": 1000.0, "order_date": "2026-01-02",
-            "line_items": [{"description": "Bolt", "quantity": 4}, {"description": "Nut", "quantity": 8}]})),
-        doc("inv", "invoice", json!({"supplier_name": "ACME INDUSTRIES PRIVATE LIMITED", "po_reference": "PO 778I", "total": 1004.0, "invoice_date": "05/01/2026",
-            "line_items": [{"description": "bolt", "quantity": 4}, {"description": "Nut", "quantity": 6}]})),
-        doc("dn", "delivery_note", json!({"supplier_name": "Acme Industries", "po_reference": "PO-7781"})),
+        doc(
+            "po",
+            "purchase_order",
+            json!({"supplier_name": "Acme Industries Pvt. Ltd.", "po_number": "PO-7781", "total": 1000.0, "order_date": "2026-01-02",
+            "line_items": [{"description": "Bolt", "quantity": 4}, {"description": "Nut", "quantity": 8}]}),
+        ),
+        doc(
+            "inv",
+            "invoice",
+            json!({"supplier_name": "ACME INDUSTRIES PRIVATE LIMITED", "po_reference": "PO 778I", "total": 1004.0, "invoice_date": "05/01/2026",
+            "line_items": [{"description": "bolt", "quantity": 4}, {"description": "Nut", "quantity": 6}]}),
+        ),
+        doc(
+            "dn",
+            "delivery_note",
+            json!({"supplier_name": "Acme Industries", "po_reference": "PO-7781"}),
+        ),
         doc("x", "unknown", json!({})),
     ];
     let r = check_case(&wf, "c1", Some("2026-01-20"), &docs);
     let f = |c: &str| r.flags.iter().find(|x| x.concept == c).unwrap();
     assert_eq!(f("supplier_name").status, FlagStatus::Match);
     assert_eq!(f("po_number").status, FlagStatus::Match);
-    assert_eq!(f("po_number").warnings, vec!["lookalike_characters".to_string()]);
+    assert_eq!(
+        f("po_number").warnings,
+        vec!["lookalike_characters".to_string()]
+    );
     assert_eq!(f("order_total").status, FlagStatus::Match);
     assert_eq!(f("items").status, FlagStatus::Mismatch);
     assert_eq!(r.rules[0].passed, Some(true));
@@ -69,21 +90,73 @@ fn odd_one_out_and_incomplete() {
     assert_eq!(po.severity, Some(Severity::High));
     let r2 = check_case(&wf, "c", None, &docs[..1]);
     assert_eq!(r2.status, CaseStatus::Incomplete);
-    assert_eq!(r2.completeness.missing_required, vec!["invoice".to_string(), "delivery".to_string()]);
+    assert_eq!(
+        r2.completeness.missing_required,
+        vec!["invoice".to_string(), "delivery".to_string()]
+    );
 }
 
 #[test]
 fn comparisons_by_kind() {
     use FieldKind::*;
     let c = |k, a: Value, b: Value| compare(k, &a, &b, None, None, None).0;
-    assert_eq!(c(Person, json!("Quinlan, Vera Anne"), json!("VERA ANNE QUINLAN")), FlagStatus::Match);
-    assert_eq!(c(Person, json!("Vera Quinlan"), json!("Vera Anne Quinlan")), FlagStatus::PartialMatch);
-    assert_eq!(c(Person, json!("Vera Anne Quimlan"), json!("Vera Anne Quinlan")), FlagStatus::Mismatch);
-    assert_eq!(c(Date, json!("2025-04-03"), json!("03/04/2025")), FlagStatus::Match);
-    assert_eq!(c(Address, json!("12 Main Road, Pune"), json!("12 Main Rd Pune")), FlagStatus::Match);
-    assert_eq!(c(Address, json!("14 Main Road, Pune"), json!("12 Main Rd Pune")), FlagStatus::Mismatch);
-    assert_eq!(c(IdentifierSet, json!(["MSCU1234565", "TGHU0000001"]), json!(["TGHU0000001", "MSCU1234565"])), FlagStatus::Match);
-    let cur = compare(Amount, &json!(10), &json!(10), None, Some("USD"), Some("EUR")).0;
+    assert_eq!(
+        c(
+            Person,
+            json!("Quinlan, Vera Anne"),
+            json!("VERA ANNE QUINLAN")
+        ),
+        FlagStatus::Match
+    );
+    assert_eq!(
+        c(Person, json!("Vera Quinlan"), json!("Vera Anne Quinlan")),
+        FlagStatus::PartialMatch
+    );
+    assert_eq!(
+        c(
+            Person,
+            json!("Vera Anne Quimlan"),
+            json!("Vera Anne Quinlan")
+        ),
+        FlagStatus::Mismatch
+    );
+    assert_eq!(
+        c(Date, json!("2025-04-03"), json!("03/04/2025")),
+        FlagStatus::Match
+    );
+    assert_eq!(
+        c(
+            Address,
+            json!("12 Main Road, Pune"),
+            json!("12 Main Rd Pune")
+        ),
+        FlagStatus::Match
+    );
+    assert_eq!(
+        c(
+            Address,
+            json!("14 Main Road, Pune"),
+            json!("12 Main Rd Pune")
+        ),
+        FlagStatus::Mismatch
+    );
+    assert_eq!(
+        c(
+            IdentifierSet,
+            json!(["MSCU1234565", "TGHU0000001"]),
+            json!(["TGHU0000001", "MSCU1234565"])
+        ),
+        FlagStatus::Match
+    );
+    let cur = compare(
+        Amount,
+        &json!(10),
+        &json!(10),
+        None,
+        Some("USD"),
+        Some("EUR"),
+    )
+    .0;
     assert_eq!(cur, FlagStatus::NotComparable);
     assert!(Workflow::from_yaml("id: x\nname: x\ndocuments: []\nlinks: [{concept: a, kind: text, fields: [nope.f, nope.g]}]").is_err());
 }

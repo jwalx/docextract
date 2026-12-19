@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0009-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0009",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Lumen Water Pte Ltd",
+  "account_number": "AC942291357",
+  "customer_name": "Rania Maria Quinlan",
+  "service_address": "22 Cedar Crescent, Unit 12B, Singapore 475010, Singapore",
+  "bill_date": "2026-05-17",
+  "billing_period_start": "2026-02-11",
+  "billing_period_end": "2026-05-14",
+  "due_date": "2026-06-07",
+  "currency": "SGD",
+  "amount_due": 161.68,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 128.61
+   },
+   {
+    "description": "Standing charge",
+    "amount": 30.9
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -5.53
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 7.7
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    207.6,
+    59.4
+   ],
+   "raw_text": "Lumen Water Pte Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    494.9,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "AC942291357"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "2026-05-17"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    505.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "2026-06-07"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    148.3,
+    149.3
+   ],
+   "raw_text": "Rania Maria Quinlan"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    119.2,
+    194.0
+   ],
+   "raw_text": "22 Cedar Crescent Unit 12B Singapore 475010 Singapore"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    209.8,
+    166.9,
+    219.2
+   ],
+   "raw_text": "2026-02-11"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.9,
+    209.8,
+    237.2,
+    219.2
+   ],
+   "raw_text": "2026-05-14"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    257.2,
+    151.8,
+    266.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    511.5,
+    257.2,
+    552.0,
+    266.0
+   ],
+   "raw_text": "S$128.61"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    272.1,
+    113.0,
+    280.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    516.9,
+    272.1,
+    552.0,
+    280.9
+   ],
+   "raw_text": "S$30.90"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    286.9,
+    158.3,
+    295.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    519.2,
+    286.9,
+    552.0,
+    295.8
+   ],
+   "raw_text": "S$-5.53"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    301.8,
+    87.3,
+    310.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    301.8,
+    552.0,
+    310.7
+   ],
+   "raw_text": "S$7.70"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    489.3,
+    331.6,
+    547.3,
+    343.0
+   ],
+   "raw_text": "S$161.68"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0009-02-utility_bill.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0009-02-utility_bill__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1730,
+    "height": 2393,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.776331,
+      0.089633,
+      0.693433
+     ],
+     [
+      -0.089633,
+      2.776331,
+      54.294498
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

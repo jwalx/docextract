@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0004-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0004",
+ "slot": "payslip",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Ashgrove Retail Group LLC",
+  "employer_address": "170 Thistle Gardens, Unit 3A, Abu Dhabi PO Box 6565, United Arab Emirates",
+  "employee_name": "Aditya Paul Jovanović",
+  "employee_id": "E17939",
+  "pay_period_start": "2025-11-01",
+  "pay_period_end": "2025-11-30",
+  "pay_date": "2025-11-28",
+  "currency": "AED",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 36033.33
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 5433.62
+   },
+   {
+    "description": "Social insurance",
+    "amount": 1556.69
+   },
+   {
+    "description": "Pension",
+    "amount": 1801.67
+   }
+  ],
+  "gross_pay": 36033.33,
+  "total_deductions": 8791.98,
+  "net_pay": 27241.35,
+  "ytd_gross": 396366.63
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    211.5,
+    59.4
+   ],
+   "raw_text": "Ashgrove Retail Group LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    125.9,
+    107.0
+   ],
+   "raw_text": "170 Thistle Gardens Unit 3A Abu Dhabi PO Box 6565 United Arab Emirates"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    478.3,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Aditya Paul Jovanović"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    528.8,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E17939"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    515.6,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "2025-11-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    139.7,
+    135.0
+   ],
+   "raw_text": "2025-11-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    126.2,
+    191.3,
+    135.0
+   ],
+   "raw_text": "2025-11-30"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    84.3,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    253.0,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "36,033.33"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.0,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "5,433.62"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.9,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "1,556.69"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    334.9,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "1,801.67"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    233.3,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "AED 36,033.33"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    502.8,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "AED 8,791.98"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    478.0,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "AED 27,241.35"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    197.8,
+    250.5
+   ],
+   "raw_text": "AED 396,366.63"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    107.5,
+    266.5
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0004-01-payslip.pdf",
+  "low_res": "data/documents/loan_application/FIN-0004-01-payslip__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

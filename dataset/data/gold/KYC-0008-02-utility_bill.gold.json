@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0008-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0008",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Saffron Power & Gas Pte Ltd",
+  "account_number": "AC379579075",
+  "customer_name": "Nikhil Paul Bergström",
+  "service_address": "76 Lantern Court, Singapore 685111, Singapore",
+  "bill_date": "2026-02-16",
+  "billing_period_start": "2025-11-22",
+  "billing_period_end": "2026-02-13",
+  "due_date": "2026-03-09",
+  "currency": "SGD",
+  "amount_due": 127.35,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 106.43
+   },
+   {
+    "description": "Standing charge",
+    "amount": 14.86
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 6.06
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    378.2,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Saffron Power & Gas Pte Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    113.8,
+    107.3
+   ],
+   "raw_text": "AC379579075"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    275.8,
+    107.3
+   ],
+   "raw_text": "2026-02-16"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    450.8,
+    107.3
+   ],
+   "raw_text": "2026-03-09"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    157.3,
+    148.3
+   ],
+   "raw_text": "Nikhil Paul Bergström"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    118.2,
+    182.0
+   ],
+   "raw_text": "76 Lantern Court Singapore 685111 Singapore"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    197.8,
+    166.9,
+    207.2
+   ],
+   "raw_text": "2025-11-22"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.9,
+    197.8,
+    237.2,
+    207.2
+   ],
+   "raw_text": "2026-02-13"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    245.2,
+    151.8,
+    254.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    501.0,
+    245.2,
+    552.0,
+    254.0
+   ],
+   "raw_text": "SGD 106.43"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    260.1,
+    113.0,
+    268.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    506.4,
+    260.1,
+    552.0,
+    268.9
+   ],
+   "raw_text": "SGD 14.86"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.9,
+    87.3,
+    283.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    511.8,
+    274.9,
+    552.0,
+    283.8
+   ],
+   "raw_text": "SGD 6.06"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    474.9,
+    304.7,
+    547.3,
+    316.1
+   ],
+   "raw_text": "SGD 127.35"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0008-02-utility_bill.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0008-02-utility_bill__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "document_id": "KYC-0025-01-passport",
+ "doc_type": "passport",
+ "label": "passport",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0025",
+ "slot": "identity",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "passport_number": "GD3027496",
+  "surname": "AGARWAL",
+  "given_names": "ZOFIA ALI",
+  "nationality": "UTOPIAN",
+  "date_of_birth": "1966-12-08",
+  "sex": "M",
+  "place_of_birth": "Utopia City",
+  "date_of_issue": "2025-01-14",
+  "date_of_expiry": "2035-01-12",
+  "issuing_authority": "Utopia Passport Office (specimen)",
+  "mrz_line1": "P<UTOAGARWAL<<ZOFIA<ALI<<<<<<<<<<<<<<<<<<<<<",
+  "mrz_line2": "GD30274968UTO6612083M3501128<<<<<<<<<<<<<<06"
+ },
+ "schema": "schemas/passport.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  }
+ ],
+ "fields": {
+  "passport_number": {
+   "page": 1,
+   "bbox": [
+    196,
+    36.4,
+    241.7,
+    43.7
+   ],
+   "raw_text": "GD3027496"
+  },
+  "surname": {
+   "page": 1,
+   "bbox": [
+    100,
+    53.9,
+    139.6,
+    61.2
+   ],
+   "raw_text": "AGARWAL"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    100,
+    71.4,
+    134.2,
+    78.7
+   ],
+   "raw_text": "ZOFIA ALI"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    100,
+    88.9,
+    131.2,
+    96.2
+   ],
+   "raw_text": "UTOPIAN"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    215,
+    88.9,
+    221.0,
+    96.2
+   ],
+   "raw_text": "M"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    100,
+    106.4,
+    146.5,
+    113.7
+   ],
+   "raw_text": "08-DEC-1966"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    215,
+    106.4,
+    253.8,
+    113.7
+   ],
+   "raw_text": "Utopia City"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    100,
+    123.9,
+    143.9,
+    131.2
+   ],
+   "raw_text": "14-JAN-2025"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    215,
+    123.9,
+    334.4,
+    131.2
+   ],
+   "raw_text": "Utopia Passport Office (specimen)"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    100,
+    141.4,
+    143.9,
+    148.7
+   ],
+   "raw_text": "12-JAN-2035"
+  },
+  "mrz_line1": {
+   "page": 1,
+   "bbox": [
+    10,
+    210.9,
+    211.3,
+    218.8
+   ],
+   "raw_text": "P<UTOAGARWAL<<ZOFIA<ALI<<<<<<<<<<<<<<<<<<<<<"
+  },
+  "mrz_line2": {
+   "page": 1,
+   "bbox": [
+    10,
+    226.9,
+    211.3,
+    234.8
+   ],
+   "raw_text": "GD30274968UTO6612083M3501128<<<<<<<<<<<<<<06"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0025-01-passport.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0025-01-passport__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 984,
+    "height": 692,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

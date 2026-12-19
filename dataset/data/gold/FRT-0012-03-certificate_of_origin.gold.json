@@ -1,0 +1,247 @@
+{
+ "document_id": "FRT-0012-03-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0012",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-476388",
+  "exporter_name": "Pinecone Electronics Pte Ltd",
+  "exporter_address": "152 Harbour View Road, Singapore 626739, Singapore",
+  "consignee_name": "Copperleaf Exports PLC",
+  "consignee_address": "40 Willow Terrace, Leeds XY3 1SF, United Kingdom",
+  "country_of_origin": "Singapore",
+  "transport_details": "By sea from Singapore (SGSIN) to Felixstowe (GBFXT)",
+  "invoice_reference": "EXP/2026/7000",
+  "goods": [
+   {
+    "description": "Steel padlocks",
+    "hs_code": "830140",
+    "quantity": 200
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 240
+   }
+  ],
+  "issuing_body": "Harbour City Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-04-02"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    211.3,
+    50.8,
+    384.0,
+    60.2
+   ],
+   "raw_text": "Harbour City Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    145.6,
+    92.0
+   ],
+   "raw_text": "Pinecone Electronics Pte Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    119.9,
+    122.4
+   ],
+   "raw_text": "152 Harbour View Road Singapore 626739 Singapore"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-476388"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    342.2,
+    127.9
+   ],
+   "raw_text": "Singapore"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    131.7,
+    162.0
+   ],
+   "raw_text": "Copperleaf Exports PLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    101.4,
+    192.4
+   ],
+   "raw_text": "40 Willow Terrace Leeds XY3 1SF United Kingdom"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    484.5,
+    160.4
+   ],
+   "raw_text": "By sea from Singapore (SGSIN) to Felixstowe (GBFXT)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/7000"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    88.3,
+    249.0
+   ],
+   "raw_text": "Steel padlocks"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "830140"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "200"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    113.1,
+    263.9
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "690912"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "240"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    327.6,
+    152.0,
+    336.9
+   ],
+   "raw_text": "2 Apr 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0012-03-certificate_of_origin.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0012-03-certificate_of_origin__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

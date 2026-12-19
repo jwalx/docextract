@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0011-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0011",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Pinecone Retail Group Inc.",
+  "employer_address": "148 Beacon Parade, Omaha, NE 40076, United States",
+  "letter_date": "2026-08-03",
+  "employee_name": "Kavya Rose Eze",
+  "job_title": "Store Manager",
+  "employment_start_date": "2019-06-15",
+  "employment_type": "permanent part-time",
+  "annual_salary": 61100.0,
+  "currency": "USD",
+  "signatory_name": "Ximena Rose Lindqvist",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    214.2,
+    59.6
+   ],
+   "raw_text": "Pinecone Retail Group Inc."
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    109.5,
+    107.2
+   ],
+   "raw_text": "148 Beacon Parade Omaha NE 40076 United States"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    89.6,
+    148.5
+   ],
+   "raw_text": "3 Aug 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    213.2,
+    202.5
+   ],
+   "raw_text": "Kavya Rose Eze"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    191.6,
+    505.1,
+    202.5
+   ],
+   "raw_text": "Store Manager"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    191.6,
+    559.6,
+    217.4
+   ],
+   "raw_text": "15 Jun 2019."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    149.9,
+    206.5,
+    235.4,
+    217.4
+   ],
+   "raw_text": "permanent part-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    396.3,
+    206.5,
+    464.6,
+    217.4
+   ],
+   "raw_text": "USD 61,100.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    145.0,
+    364.2
+   ],
+   "raw_text": "Ximena Rose Lindqvist"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    104.7,
+    378.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0011-03-employment_letter.pdf",
+  "fax": "data/documents/loan_application/FIN-0011-03-employment_letter__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1740,
+    "height": 2232,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777314,
+      0.050775,
+      0.035272
+     ],
+     [
+      -0.050775,
+      2.777314,
+      31.720805
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

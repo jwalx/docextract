@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0011-05-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0011",
+ "slot": "tax_summary",
+ "split": "test",
+ "layout": "B",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Pinecone Retail Group Inc.",
+  "employer_tax_id": "56-6089965",
+  "employee_name": "Kavya Rose Eze",
+  "employee_tax_reference": "TR-9661832",
+  "total_gross_pay": 59063.19,
+  "total_tax_withheld": 10040.74,
+  "total_social_contributions": 3543.79,
+  "currency": "USD"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    531.4,
+    67.2,
+    562.0,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    329.0,
+    110.2
+   ],
+   "raw_text": "Pinecone Retail Group Inc."
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    264.8,
+    126.2
+   ],
+   "raw_text": "56-6089965"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    281.2,
+    142.2
+   ],
+   "raw_text": "Kavya Rose Eze"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    265.1,
+    158.2
+   ],
+   "raw_text": "TR-9661832"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    476.8,
+    175.4,
+    556.0,
+    185.3
+   ],
+   "raw_text": "USD 59,063.19"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    476.8,
+    195.4,
+    556.0,
+    205.3
+   ],
+   "raw_text": "USD 10,040.74"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    483.4,
+    215.4,
+    556.0,
+    225.3
+   ],
+   "raw_text": "USD 3,543.79"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    109.9,
+    249.6,
+    127.0,
+    257.9
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0011-05-tax_summary.pdf",
+  "skew": "data/documents/loan_application/FIN-0011-05-tax_summary__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1866,
+    "height": 2326,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.769524,
+      0.213975,
+      0.791517
+     ],
+     [
+      -0.213975,
+      2.769524,
+      131.744773
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,599 @@
+{
+ "document_id": "LOG-0021-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0021",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-15883",
+  "invoice_date": "2026-01-08",
+  "due_date": "2026-02-07",
+  "po_reference": "PO-2025-7909",
+  "supplier_name": "Starling Textiles Ltd",
+  "supplier_address": "11 Thistle Gardens, Norwich ZX8 1EG, United Kingdom",
+  "supplier_tax_id": "GB801 7076 95",
+  "buyer_name": "Kestrel Retail Group Ltd",
+  "buyer_address": "90 Maple Avenue, Bristol ZX6 3BN, United Kingdom",
+  "currency": "GBP",
+  "line_items": [
+   {
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 100,
+    "unit_price": 15.95,
+    "amount": 1595.0
+   },
+   {
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 100,
+    "unit_price": 11.63,
+    "amount": 1163.0
+   },
+   {
+    "description": "Hi-vis vest, size L",
+    "quantity": 50,
+    "unit_price": 4.97,
+    "amount": 248.5
+   },
+   {
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 20,
+    "unit_price": 20.92,
+    "amount": 418.4
+   },
+   {
+    "description": "Safety helmet, white",
+    "quantity": 25,
+    "unit_price": 13.86,
+    "amount": 346.5
+   },
+   {
+    "description": "Extension lead, 4-way",
+    "quantity": 25,
+    "unit_price": 16.09,
+    "amount": 402.25
+   },
+   {
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 25,
+    "unit_price": 10.26,
+    "amount": 256.5
+   },
+   {
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 25,
+    "unit_price": 3.09,
+    "amount": 77.25
+   }
+  ],
+  "subtotal": 4507.4,
+  "tax_amount": 901.48,
+  "total": 5408.88,
+  "bank_iban": "GB06SPEC75549229774533",
+  "payment_terms": "30 days from invoice"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    177.4,
+    82.9
+   ],
+   "raw_text": "Starling Textiles Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    120.2,
+    118.0
+   ],
+   "raw_text": "11 Thistle Gardens Norwich ZX8 1EG United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    537.4,
+    82.0
+   ],
+   "raw_text": "INV-2026-15883"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.7,
+    95.0
+   ],
+   "raw_text": "2026-01-08"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    514.7,
+    108.0
+   ],
+   "raw_text": "2026-02-07"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    112.2,
+    528.1,
+    121.0
+   ],
+   "raw_text": "PO-2025-7909"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    72.8,
+    137.2,
+    139.2,
+    146.0
+   ],
+   "raw_text": "GB801 7076 95"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    166.4,
+    169.5,
+    176.3
+   ],
+   "raw_text": "Kestrel Retail Group Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    179.2,
+    113.8,
+    210.0
+   ],
+   "raw_text": "90 Maple Avenue Bristol ZX6 3BN United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.2,
+    147.3,
+    258.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    249.2,
+    372.0,
+    258.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    249.2,
+    457.0,
+    258.0
+   ],
+   "raw_text": "15.95"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    249.2,
+    552.0,
+    258.0
+   ],
+   "raw_text": "1,595.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    264.1,
+    169.5,
+    272.9
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    264.1,
+    372.0,
+    272.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    264.1,
+    457.0,
+    272.9
+   ],
+   "raw_text": "11.63"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    264.1,
+    552.0,
+    272.9
+   ],
+   "raw_text": "1,163.00"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.9,
+    116.7,
+    287.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    278.9,
+    372.0,
+    287.8
+   ],
+   "raw_text": "50"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    278.9,
+    457.0,
+    287.8
+   ],
+   "raw_text": "4.97"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    278.9,
+    552.0,
+    287.8
+   ],
+   "raw_text": "248.50"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.8,
+    221.0,
+    302.7
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    293.8,
+    372.0,
+    302.7
+   ],
+   "raw_text": "20"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    293.8,
+    457.0,
+    302.7
+   ],
+   "raw_text": "20.92"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    293.8,
+    552.0,
+    302.7
+   ],
+   "raw_text": "418.40"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    308.7,
+    131.4,
+    317.5
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    308.7,
+    372.0,
+    317.5
+   ],
+   "raw_text": "25"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    308.7,
+    457.0,
+    317.5
+   ],
+   "raw_text": "13.86"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    308.7,
+    552.0,
+    317.5
+   ],
+   "raw_text": "346.50"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    323.6,
+    136.7,
+    332.4
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    323.6,
+    372.0,
+    332.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/5/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    323.6,
+    457.0,
+    332.4
+   ],
+   "raw_text": "16.09"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    323.6,
+    552.0,
+    332.4
+   ],
+   "raw_text": "402.25"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    338.4,
+    156.3,
+    347.3
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/6/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    338.4,
+    372.0,
+    347.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    338.4,
+    457.0,
+    347.3
+   ],
+   "raw_text": "10.26"
+  },
+  "line_items/6/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    338.4,
+    552.0,
+    347.3
+   ],
+   "raw_text": "256.50"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    353.3,
+    182.7,
+    362.2
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/7/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    353.3,
+    372.0,
+    362.2
+   ],
+   "raw_text": "25"
+  },
+  "line_items/7/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    353.3,
+    457.0,
+    362.2
+   ],
+   "raw_text": "3.09"
+  },
+  "line_items/7/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    353.3,
+    552.0,
+    362.2
+   ],
+   "raw_text": "77.25"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    507.5,
+    373.7,
+    553.3,
+    383.0
+   ],
+   "raw_text": "£4,507.40"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    387.7,
+    553.3,
+    397.0
+   ],
+   "raw_text": "£901.48"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    499.8,
+    401.3,
+    553.3,
+    411.2
+   ],
+   "raw_text": "£5,408.88"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    424.1,
+    169.2,
+    432.9
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    437.1,
+    225.8,
+    445.9
+   ],
+   "raw_text": "GB06SPEC75549229774533"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    450.1,
+    112.5,
+    458.9
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0021-03-invoice.pdf",
+  "noisy": "data/documents/supplier_payment/LOG-0021-03-invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1678,
+    "height": 2357,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777638,
+      0.027824,
+      0.326945
+     ],
+     [
+      -0.027824,
+      2.777638,
+      17.342493
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

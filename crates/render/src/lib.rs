@@ -8,14 +8,14 @@
 //! Otherwise the page goes to OCR.
 
 mod image_source;
-mod tiff_source;
 #[cfg(feature = "pdfium")]
 mod pdf;
+mod tiff_source;
 
 pub use image_source::ImageSource;
-pub use tiff_source::TiffSource;
 #[cfg(feature = "pdfium")]
 pub use pdf::{PdfSource, PdfiumLib};
+pub use tiff_source::TiffSource;
 
 use dx_contracts::{BBox, RenderedPage, StageResult, Word};
 
@@ -45,15 +45,27 @@ pub struct TextLayerRules {
 
 impl Default for TextLayerRules {
     fn default() -> Self {
-        Self { min_chars: 20, max_bad_ratio: 0.05, min_vertical_spread: 0.05 }
+        Self {
+            min_chars: 20,
+            max_bad_ratio: 0.05,
+            min_vertical_spread: 0.05,
+        }
     }
 }
 
 /// Decides whether a page's native text can be used instead of OCR.
 /// Returns (ok, reasons when not ok).
-pub fn check_text_layer(words: &[Word], page_height: f32, rules: &TextLayerRules) -> (bool, Vec<String>) {
+pub fn check_text_layer(
+    words: &[Word],
+    page_height: f32,
+    rules: &TextLayerRules,
+) -> (bool, Vec<String>) {
     let mut reasons = Vec::new();
-    let chars: Vec<char> = words.iter().flat_map(|w| w.text.chars()).filter(|c| !c.is_whitespace()).collect();
+    let chars: Vec<char> = words
+        .iter()
+        .flat_map(|w| w.text.chars())
+        .filter(|c| !c.is_whitespace())
+        .collect();
     if chars.len() < rules.min_chars {
         reasons.push(format!("only {} characters in the text layer", chars.len()));
     }
@@ -62,11 +74,19 @@ pub fn check_text_layer(words: &[Word], page_height: f32, rules: &TextLayerRules
         .filter(|c| **c == '\u{FFFD}' || ('\u{E000}'..='\u{F8FF}').contains(*c) || (c.is_control()))
         .count();
     if !chars.is_empty() && bad as f32 / chars.len() as f32 > rules.max_bad_ratio {
-        reasons.push(format!("{bad} unreadable characters (font without a Unicode map)"));
+        reasons.push(format!(
+            "{bad} unreadable characters (font without a Unicode map)"
+        ));
     }
     if let Some(u) = BBox::union_all(words.iter().map(|w| &w.bbox)) {
-        if page_height > 0.0 && u.height() / page_height < rules.min_vertical_spread && words.len() > 3 {
-            reasons.push("text is confined to a thin strip (likely a scan with a stamp or header only)".into());
+        if page_height > 0.0
+            && u.height() / page_height < rules.min_vertical_spread
+            && words.len() > 3
+        {
+            reasons.push(
+                "text is confined to a thin strip (likely a scan with a stamp or header only)"
+                    .into(),
+            );
         }
     }
     (reasons.is_empty(), reasons)
@@ -130,11 +150,15 @@ mod tests {
     #[test]
     fn text_layer_rules() {
         let w = |t: &str, y: f32| Word::new(t, BBox::new(10.0, y, 100.0, y + 10.0));
-        let good: Vec<Word> = (0..10).map(|i| w("Invoice", 50.0 + i as f32 * 60.0)).collect();
+        let good: Vec<Word> = (0..10)
+            .map(|i| w("Invoice", 50.0 + i as f32 * 60.0))
+            .collect();
         assert!(check_text_layer(&good, 800.0, &TextLayerRules::default()).0);
         let empty = vec![w("x", 10.0)];
         assert!(!check_text_layer(&empty, 800.0, &TextLayerRules::default()).0);
-        let garbled: Vec<Word> = (0..10).map(|i| w("\u{E001}\u{E002}ab", 50.0 + i as f32 * 60.0)).collect();
+        let garbled: Vec<Word> = (0..10)
+            .map(|i| w("\u{E001}\u{E002}ab", 50.0 + i as f32 * 60.0))
+            .collect();
         let (ok, why) = check_text_layer(&garbled, 800.0, &TextLayerRules::default());
         assert!(!ok && why[0].contains("unreadable"));
     }

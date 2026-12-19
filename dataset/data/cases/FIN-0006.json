@@ -1,0 +1,296 @@
+{
+ "case_id": "FIN-0006",
+ "workflow": "loan_application",
+ "case_date": "2026-10-10",
+ "split": "test",
+ "scenario": "account_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "account_mismatch",
+   "intent": "mismatch",
+   "concept": "account_number",
+   "slot": "loan_application"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FIN-0006-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0006-01-payslip.pdf",
+    "skew": "data/documents/loan_application/FIN-0006-01-payslip__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0006-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0006-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0006-02-payslip.pdf",
+    "noisy": "data/documents/loan_application/FIN-0006-02-payslip__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0006-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0006-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0006-03-bank_statement.pdf",
+    "skew": "data/documents/loan_application/FIN-0006-03-bank_statement__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0006-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0006-04-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0006-04-employment_letter.pdf",
+    "photo": "data/documents/loan_application/FIN-0006-04-employment_letter__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0006-04-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0006-05-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0006-05-loan_application.pdf",
+    "photo": "data/documents/loan_application/FIN-0006-05-loan_application__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0006-05-loan_application.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "not_provided",
+   "identity": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Callum Maria Zielinski"
+     },
+     {
+      "document": "FIN-0006-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Callum Maria Zielinski"
+     },
+     {
+      "document": "FIN-0006-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Callum Maria Zielinski"
+     },
+     {
+      "document": "FIN-0006-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Callum Maria Zielinski"
+     },
+     {
+      "document": "FIN-0006-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Callum Maria Zielinski"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Bluecrest Consulting AG"
+     },
+     {
+      "document": "FIN-0006-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Bluecrest Consulting AG"
+     },
+     {
+      "document": "FIN-0006-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Bluecrest Consulting AG"
+     },
+     {
+      "document": "FIN-0006-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Bluecrest Consulting AG"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Nurse Practitioner"
+     },
+     {
+      "document": "FIN-0006-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Nurse Practitioner"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2020-08-01"
+     },
+     {
+      "document": "FIN-0006-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2020-08-01"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "187 Riverside Walk, Unit 7A, Leipzig 92124, Germany"
+     },
+     {
+      "document": "FIN-0006-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "187 Riverside Walk, Unit 7A, Leipzig 92124, Germany"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "FIN-0006-03-bank_statement",
+     "FIN-0006-05-loan_application"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB58SPEC84897827111177"
+     },
+     {
+      "document": "FIN-0006-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB26SPEC94078569383812"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0006-05-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 3641.67
+     },
+     {
+      "document": "FIN-0006-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 3641.67
+     },
+     {
+      "document": "FIN-0006-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 3641.67
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

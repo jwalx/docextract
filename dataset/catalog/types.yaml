@@ -1,0 +1,577 @@
+# Document type catalog for the DocExtract test set (DocExtract catalog format).
+- id: id_card
+  name: National identity card
+  family: identity
+  description: A government-style identity card showing the holder's name, date of birth, card number and validity
+    dates. Card-sized, with a photo area. In this test set every card is a SPECIMEN of the fictional state of Utopia.
+  key_fields:
+  - document_number
+  - surname
+  - given_names
+  - date_of_birth
+  - date_of_expiry
+  keywords:
+  - identity card
+  - ID card
+  - card no
+  - date of expiry
+  - nationality
+  negative_keywords:
+  - passport
+  - MRZ P<
+  confusable_with:
+  - passport
+  - insurance_card
+  schema: schemas/id_card.json
+  examples: []
+  thumbnails: []
+- id: passport
+  name: Passport data page
+  family: identity
+  description: The personal data page of a passport, with a machine readable zone (two lines starting P<). In this
+    test set every passport is a SPECIMEN issued by the fictional state of Utopia (code UTO).
+  key_fields:
+  - passport_number
+  - surname
+  - given_names
+  - date_of_birth
+  - date_of_expiry
+  keywords:
+  - passport
+  - passport no
+  - P<UTO
+  - nationality
+  - authority
+  negative_keywords:
+  - identity card
+  confusable_with:
+  - id_card
+  schema: schemas/passport.json
+  examples: []
+  thumbnails: []
+- id: utility_bill
+  name: Utility bill
+  family: household
+  description: A bill from an energy, water or broadband provider to a named customer at a service address, for
+    a billing period. Used as proof of address.
+  key_fields:
+  - provider_name
+  - customer_name
+  - service_address
+  - bill_date
+  - amount_due
+  keywords:
+  - account number
+  - billing period
+  - amount due
+  - meter
+  - kWh
+  - service address
+  negative_keywords:
+  - statement of account
+  - invoice to
+  confusable_with:
+  - invoice
+  - bank_statement
+  schema: schemas/utility_bill.json
+  examples: []
+  thumbnails: []
+- id: bank_statement
+  name: Bank statement
+  family: banking
+  description: 'A bank''s statement of one account for a period: holder, account number, opening and closing balance
+    and a table of dated transactions. Often several pages.'
+  key_fields:
+  - bank_name
+  - account_holder_name
+  - account_number
+  - statement_period_end
+  - closing_balance
+  keywords:
+  - statement
+  - opening balance
+  - closing balance
+  - IBAN
+  - sort code
+  - transactions
+  negative_keywords:
+  - invoice
+  - amount due
+  confusable_with:
+  - utility_bill
+  - payslip
+  schema: schemas/bank_statement.json
+  examples: []
+  thumbnails: []
+- id: purchase_order
+  name: Purchase order
+  family: procurement
+  description: A buyer's request to a supplier to deliver goods at agreed prices. Issued by the buyer before an
+    invoice. Not a quotation (from the supplier) and not an invoice (asks for payment).
+  key_fields:
+  - po_number
+  - buyer_name
+  - supplier_name
+  - order_date
+  - line_items
+  - total
+  keywords:
+  - purchase order
+  - PO number
+  - P.O.
+  - order date
+  - ship to
+  - deliver to
+  negative_keywords:
+  - tax invoice
+  - amount due
+  - quotation
+  confusable_with:
+  - invoice
+  - delivery_note
+  - quotation
+  schema: schemas/purchase_order.json
+  examples: []
+  thumbnails: []
+- id: invoice
+  name: Supplier invoice
+  family: procurement
+  description: A supplier's request for payment for goods or services delivered, with an invoice number, amounts,
+    tax and payment details. Not a purchase order and not a quotation or pro forma.
+  key_fields:
+  - invoice_number
+  - invoice_date
+  - supplier_name
+  - total
+  keywords:
+  - invoice
+  - tax invoice
+  - invoice number
+  - amount due
+  - due date
+  - bank details
+  negative_keywords:
+  - purchase order
+  - quotation
+  - pro forma
+  confusable_with:
+  - purchase_order
+  - quotation
+  - commercial_invoice
+  - medical_invoice
+  schema: schemas/invoice.json
+  examples: []
+  thumbnails: []
+- id: delivery_note
+  name: Delivery note
+  family: procurement
+  description: A note that travels with goods from the supplier, listing what was shipped against an order; signed
+    on receipt. Shows quantities, not prices.
+  key_fields:
+  - delivery_note_number
+  - delivery_date
+  - po_reference
+  - line_items
+  keywords:
+  - delivery note
+  - dispatch note
+  - packing slip
+  - delivered
+  - received by
+  negative_keywords:
+  - invoice
+  - unit price
+  confusable_with:
+  - purchase_order
+  - goods_received_note
+  - packing_list
+  schema: schemas/delivery_note.json
+  examples: []
+  thumbnails: []
+- id: goods_received_note
+  name: Goods received note
+  family: procurement
+  description: The buyer's own internal record of goods received into its warehouse against a purchase order, with
+    accepted and rejected quantities.
+  key_fields:
+  - grn_number
+  - received_date
+  - po_reference
+  - line_items
+  keywords:
+  - goods received note
+  - GRN
+  - received into
+  - rejected
+  - warehouse
+  negative_keywords:
+  - invoice
+  confusable_with:
+  - delivery_note
+  schema: schemas/goods_received_note.json
+  examples: []
+  thumbnails: []
+- id: insurance_card
+  name: Health insurance member card
+  family: medical
+  description: A health insurer's member card with member name, member id, group number and plan. Card-sized; SPECIMEN
+    in this set.
+  key_fields:
+  - insurer_name
+  - member_name
+  - member_id
+  keywords:
+  - member ID
+  - group
+  - plan
+  - health
+  - insurance card
+  - Rx
+  negative_keywords:
+  - passport
+  confusable_with:
+  - id_card
+  schema: schemas/insurance_card.json
+  examples: []
+  thumbnails: []
+- id: claim_form
+  name: Health insurance claim form
+  family: medical
+  description: A claim form submitted to a health insurer for treatment, with patient and insured details, diagnosis
+    codes (ICD-10) and itemised services. Often filled in by hand.
+  key_fields:
+  - patient_name
+  - member_id
+  - diagnosis_codes
+  - total_charges
+  keywords:
+  - claim form
+  - insured
+  - member id
+  - diagnosis
+  - ICD
+  - patient signature
+  negative_keywords:
+  - invoice number
+  confusable_with:
+  - medical_invoice
+  - loan_application
+  schema: schemas/claim_form.json
+  examples: []
+  thumbnails: []
+- id: medical_invoice
+  name: Hospital itemised bill
+  family: medical
+  description: A hospital or clinic's itemised bill for a patient's stay or visit, with service codes, charges and
+    amount due.
+  key_fields:
+  - provider_name
+  - patient_name
+  - total_charges
+  keywords:
+  - itemised bill
+  - statement of charges
+  - patient account
+  - service code
+  - amount due
+  negative_keywords:
+  - claim form
+  confusable_with:
+  - claim_form
+  - invoice
+  schema: schemas/medical_invoice.json
+  examples: []
+  thumbnails: []
+- id: discharge_summary
+  name: Discharge summary
+  family: medical
+  description: 'A clinical letter written when a patient leaves hospital: dates, diagnoses, procedures, medicines
+    on discharge and follow-up.'
+  key_fields:
+  - patient_name
+  - admission_date
+  - discharge_date
+  - primary_diagnosis_code
+  keywords:
+  - discharge summary
+  - admitted
+  - discharged
+  - diagnosis
+  - follow-up
+  - medications on discharge
+  negative_keywords:
+  - amount due
+  confusable_with:
+  - lab_report
+  - prescription
+  schema: schemas/discharge_summary.json
+  examples: []
+  thumbnails: []
+- id: lab_report
+  name: Laboratory report
+  family: medical
+  description: 'A laboratory''s result report for a patient sample: tests, values, units and reference ranges.'
+  key_fields:
+  - lab_name
+  - patient_name
+  - collection_date
+  - results
+  keywords:
+  - laboratory
+  - specimen
+  - reference range
+  - result
+  - collected
+  negative_keywords:
+  - invoice
+  confusable_with:
+  - discharge_summary
+  schema: schemas/lab_report.json
+  examples: []
+  thumbnails: []
+- id: prescription
+  name: Prescription
+  family: medical
+  description: A prescriber's order for medicines for a named patient, with drug, strength, directions and quantity.
+    Often handwritten.
+  key_fields:
+  - prescriber_name
+  - patient_name
+  - medications
+  keywords:
+  - Rx
+  - prescription
+  - sig
+  - dispense
+  - refills
+  - prescriber
+  negative_keywords:
+  - invoice
+  confusable_with:
+  - discharge_summary
+  schema: schemas/prescription.json
+  examples: []
+  thumbnails: []
+- id: commercial_invoice
+  name: Commercial invoice (export)
+  family: trade
+  description: 'An exporter''s invoice for international shipment: exporter, consignee, Incoterm, ports, HS codes,
+    origin, weights. Used for customs. Not a domestic supplier invoice and not a pro forma.'
+  key_fields:
+  - invoice_number
+  - exporter_name
+  - consignee_name
+  - line_items
+  - total_amount
+  keywords:
+  - commercial invoice
+  - HS code
+  - Incoterms
+  - country of origin
+  - port of loading
+  - consignee
+  negative_keywords:
+  - pro forma
+  - quotation
+  confusable_with:
+  - invoice
+  - packing_list
+  - proforma_invoice
+  schema: schemas/commercial_invoice.json
+  examples: []
+  thumbnails: []
+- id: packing_list
+  name: Packing list
+  family: trade
+  description: A list of packages in an export shipment with contents, weights and dimensions; no prices.
+  key_fields:
+  - packing_list_number
+  - invoice_reference
+  - total_packages
+  - total_gross_weight_kg
+  keywords:
+  - packing list
+  - carton
+  - net weight
+  - gross weight
+  - dimensions
+  - CBM
+  negative_keywords:
+  - unit price
+  - amount due
+  confusable_with:
+  - commercial_invoice
+  - delivery_note
+  schema: schemas/packing_list.json
+  examples: []
+  thumbnails: []
+- id: bill_of_lading
+  name: Ocean bill of lading
+  family: trade
+  description: 'A sea carrier''s receipt and contract of carriage for goods shipped on a vessel: shipper, consignee,
+    notify party, vessel, voyage, ports, containers and seals.'
+  key_fields:
+  - bl_number
+  - shipper_name
+  - consignee_name
+  - vessel_name
+  - port_of_loading
+  keywords:
+  - bill of lading
+  - B/L
+  - shipper
+  - notify party
+  - vessel
+  - port of discharge
+  - shipped on board
+  negative_keywords:
+  - air waybill
+  confusable_with:
+  - air_waybill
+  - commercial_invoice
+  schema: schemas/bill_of_lading.json
+  examples: []
+  thumbnails: []
+- id: air_waybill
+  name: Air waybill
+  family: trade
+  description: 'An air carrier''s consignment note: 11-digit AWB number, shipper, consignee, airports, flight, pieces
+    and weights.'
+  key_fields:
+  - awb_number
+  - shipper_name
+  - consignee_name
+  - airport_of_departure
+  - gross_weight_kg
+  keywords:
+  - air waybill
+  - AWB
+  - airport of departure
+  - chargeable weight
+  - flight
+  negative_keywords:
+  - bill of lading
+  - vessel
+  confusable_with:
+  - bill_of_lading
+  schema: schemas/air_waybill.json
+  examples: []
+  thumbnails: []
+- id: certificate_of_origin
+  name: Certificate of origin
+  family: trade
+  description: A certificate, usually issued by a chamber of commerce, stating the country where exported goods
+    were made.
+  key_fields:
+  - certificate_number
+  - exporter_name
+  - country_of_origin
+  keywords:
+  - certificate of origin
+  - chamber of commerce
+  - country of origin
+  - certify
+  negative_keywords:
+  - invoice
+  confusable_with:
+  - commercial_invoice
+  schema: schemas/certificate_of_origin.json
+  examples: []
+  thumbnails: []
+- id: payslip
+  name: Payslip
+  family: employment
+  description: 'An employer''s pay statement for one pay period: employee, gross pay, deductions and net pay.'
+  key_fields:
+  - employer_name
+  - employee_name
+  - pay_date
+  - gross_pay
+  - net_pay
+  keywords:
+  - payslip
+  - pay slip
+  - net pay
+  - gross pay
+  - deductions
+  - pay period
+  - YTD
+  negative_keywords:
+  - invoice
+  confusable_with:
+  - tax_summary
+  - bank_statement
+  schema: schemas/payslip.json
+  examples: []
+  thumbnails: []
+- id: employment_letter
+  name: Employment verification letter
+  family: employment
+  description: A letter from an employer confirming a person's job title, start date, employment type and salary.
+  key_fields:
+  - employer_name
+  - employee_name
+  - job_title
+  - annual_salary
+  keywords:
+  - to whom it may concern
+  - confirm
+  - employed
+  - annual salary
+  - position
+  negative_keywords:
+  - invoice
+  confusable_with:
+  - loan_application
+  schema: schemas/employment_letter.json
+  examples: []
+  thumbnails: []
+- id: loan_application
+  name: Personal loan application form
+  family: lending
+  description: 'An application form for a personal loan: applicant details, employment, income, amount and term
+    requested. Often handwritten.'
+  key_fields:
+  - applicant_name
+  - date_of_birth
+  - loan_amount
+  - monthly_gross_income
+  keywords:
+  - loan application
+  - applicant
+  - loan amount
+  - term
+  - monthly income
+  - purpose
+  negative_keywords:
+  - claim
+  confusable_with:
+  - claim_form
+  - employment_letter
+  schema: schemas/loan_application.json
+  examples: []
+  thumbnails: []
+- id: tax_summary
+  name: Annual earnings and tax summary
+  family: employment
+  description: An employer's end-of-year summary of an employee's pay and the tax withheld (a fictional, generic
+    layout, not a real government form).
+  key_fields:
+  - tax_year
+  - employer_name
+  - employee_name
+  - total_gross_pay
+  - total_tax_withheld
+  keywords:
+  - end of year
+  - tax year
+  - total pay
+  - tax deducted
+  - earnings summary
+  negative_keywords:
+  - payslip for period
+  confusable_with:
+  - payslip
+  schema: schemas/tax_summary.json
+  examples: []
+  thumbnails: []

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/purchase_order.json",
+  "title": "Purchase order",
+  "type": "object",
+  "properties": {
+    "po_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Purchase order number"
+    },
+    "order_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "buyer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Buyer"
+    },
+    "buyer_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Buyer address as one line"
+    },
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier"
+    },
+    "supplier_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier address"
+    },
+    "supplier_tax_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier VAT / tax id"
+    },
+    "ship_to_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery address"
+    },
+    "delivery_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Requested delivery date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "payment_terms": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Payment terms"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Order lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line_no": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Line number"
+          },
+          "item_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item / SKU code"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity ordered"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Unit of measure"
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Unit price"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line total"
+          }
+        },
+        "required": [
+          "line_no",
+          "item_code",
+          "description",
+          "quantity",
+          "unit",
+          "unit_price",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "subtotal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Subtotal before tax"
+    },
+    "tax_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Tax"
+    },
+    "total": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Order total"
+    }
+  },
+  "required": [
+    "po_number",
+    "order_date",
+    "buyer_name",
+    "buyer_address",
+    "supplier_name",
+    "supplier_address",
+    "supplier_tax_id",
+    "ship_to_address",
+    "delivery_date",
+    "payment_terms",
+    "currency",
+    "line_items",
+    "subtotal",
+    "tax_amount",
+    "total"
+  ],
+  "additionalProperties": false
+}

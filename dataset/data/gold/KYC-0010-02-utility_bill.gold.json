@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0010-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0010",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Pinecone Water AG",
+  "account_number": "AC157315208",
+  "customer_name": "Beatriz Kumar Moreau",
+  "service_address": "219 Station Approach, Freiburg 89206, Germany",
+  "bill_date": "2026-03-03",
+  "billing_period_start": "2025-12-03",
+  "billing_period_end": "2026-02-28",
+  "due_date": "2026-03-24",
+  "currency": "EUR",
+  "amount_due": 144.43,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 117.61
+   },
+   {
+    "description": "Standing charge",
+    "amount": 22.31
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -2.37
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 6.88
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    170.2,
+    82.9
+   ],
+   "raw_text": "Pinecone Water AG"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    526.3,
+    82.0
+   ],
+   "raw_text": "AC157315208"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    514.1,
+    95.0
+   ],
+   "raw_text": "03.03.2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    514.1,
+    108.0
+   ],
+   "raw_text": "24.03.2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    160.1,
+    159.3
+   ],
+   "raw_text": "Beatriz Kumar Moreau"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    132.4,
+    193.0
+   ],
+   "raw_text": "219 Station Approach Freiburg 89206 Germany"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    208.8,
+    166.1,
+    218.2
+   ],
+   "raw_text": "03.12.2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.1,
+    208.8,
+    235.7,
+    218.2
+   ],
+   "raw_text": "28.02.2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    256.2,
+    151.8,
+    265.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    502.1,
+    256.2,
+    552.0,
+    265.0
+   ],
+   "raw_text": "117,61 EUR"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    271.1,
+    113.0,
+    279.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    507.5,
+    271.1,
+    552.0,
+    279.9
+   ],
+   "raw_text": "22,31 EUR"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.9,
+    158.3,
+    294.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    509.8,
+    285.9,
+    552.0,
+    294.8
+   ],
+   "raw_text": "-2,37 EUR"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    300.8,
+    87.3,
+    309.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    512.9,
+    300.8,
+    552.0,
+    309.7
+   ],
+   "raw_text": "6,88 EUR"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    476.1,
+    330.6,
+    547.3,
+    342.0
+   ],
+   "raw_text": "144,43 EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0010-02-utility_bill.pdf",
+  "noisy": "data/documents/kyc_onboarding/KYC-0010-02-utility_bill__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1682,
+    "height": 2359,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777596,
+      -0.031737,
+      27.415716
+     ],
+     [
+      0.031737,
+      2.777596,
+      0.627716
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

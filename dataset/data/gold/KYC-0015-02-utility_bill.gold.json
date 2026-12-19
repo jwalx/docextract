@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0015-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0015",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Redwood Energy LLC",
+  "account_number": "AC935336366",
+  "customer_name": "Wanjiru Maria Iyer",
+  "service_address": "36 Thistle Gardens, Abu Dhabi PO Box 5773, United Arab Emirates",
+  "bill_date": "2026-09-07",
+  "billing_period_start": "2026-06-09",
+  "billing_period_end": "2026-09-04",
+  "due_date": "2026-09-28",
+  "currency": "AED",
+  "amount_due": 345.52,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 297.04
+   },
+   {
+    "description": "Standing charge",
+    "amount": 37.28
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -5.25
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 16.45
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    425.3,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Redwood Energy LLC"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    113.8,
+    107.3
+   ],
+   "raw_text": "AC935336366"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    274.8,
+    107.3
+   ],
+   "raw_text": "07/09/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    449.8,
+    107.3
+   ],
+   "raw_text": "28/09/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    138.4,
+    139.3,
+    148.3
+   ],
+   "raw_text": "Wanjiru Maria Iyer"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    151.2,
+    141.8,
+    182.0
+   ],
+   "raw_text": "36 Thistle Gardens Abu Dhabi PO Box 5773 United Arab Emirates"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    197.8,
+    166.5,
+    207.2
+   ],
+   "raw_text": "09/06/2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    197.8,
+    236.4,
+    207.2
+   ],
+   "raw_text": "04/09/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    245.2,
+    151.8,
+    254.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    501.8,
+    245.2,
+    552.0,
+    254.0
+   ],
+   "raw_text": "AED 297.04"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    260.1,
+    113.0,
+    268.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    507.2,
+    260.1,
+    552.0,
+    268.9
+   ],
+   "raw_text": "AED 37.28"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    274.9,
+    158.3,
+    283.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    509.6,
+    274.9,
+    552.0,
+    283.8
+   ],
+   "raw_text": "AED -5.25"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.8,
+    87.3,
+    298.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    507.2,
+    289.8,
+    552.0,
+    298.7
+   ],
+   "raw_text": "AED 16.45"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    475.8,
+    319.6,
+    547.3,
+    331.0
+   ],
+   "raw_text": "AED 345.52"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0015-02-utility_bill.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0015-02-utility_bill__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1788,
+    "height": 2433,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.773059,
+      -0.161845,
+      136.544761
+     ],
+     [
+      0.161845,
+      2.773059,
+      0.802336
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

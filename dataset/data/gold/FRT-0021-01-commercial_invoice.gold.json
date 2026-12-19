@@ -1,0 +1,447 @@
+{
+ "document_id": "FRT-0021-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0021",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/9233",
+  "invoice_date": "2026-07-04",
+  "exporter_name": "Copperleaf Apparel GmbH",
+  "exporter_address": "6 Old Mill Street, Mainz 92749, Germany",
+  "exporter_tax_id": "DE722136835",
+  "consignee_name": "Saffron Apparel PLC",
+  "consignee_address": "79 Thistle Gardens, Bristol QX1 9GG, United Kingdom",
+  "country_of_origin": "Germany",
+  "incoterm": "EXW",
+  "port_of_loading": "Hamburg (DEHAM)",
+  "port_of_discharge": "Felixstowe (GBFXT)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 1200,
+    "unit": "PCS",
+    "unit_price": 0.74,
+    "amount": 888.0
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 100,
+    "unit": "PCS",
+    "unit_price": 40.43,
+    "amount": 4043.0
+   },
+   {
+    "description": "Power supply units, 650 W",
+    "hs_code": "850440",
+    "quantity": 50,
+    "unit": "PCS",
+    "unit_price": 48.48,
+    "amount": 2424.0
+   }
+  ],
+  "total_amount": 7355.0,
+  "total_packages": 132,
+  "net_weight_kg": 404.0,
+  "gross_weight_kg": 515.52
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    133.7,
+    78.0
+   ],
+   "raw_text": "Copperleaf Apparel GmbH"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    97.3,
+    109.5
+   ],
+   "raw_text": "6 Old Mill Street Mainz 92749 Germany"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    116.5,
+    119.8
+   ],
+   "raw_text": "DE722136835"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    358.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/9233"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    474.5,
+    77.7
+   ],
+   "raw_text": "2026-07-04"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    318.7,
+    116.7
+   ],
+   "raw_text": "EXW"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    447.9,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    111.1,
+    156.0
+   ],
+   "raw_text": "Saffron Apparel PLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    105.3,
+    187.5
+   ],
+   "raw_text": "79 Thistle Gardens Bristol QX1 9GG United Kingdom"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    363.7,
+    154.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    363.9,
+    177.7
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    331.5,
+    201.1
+   ],
+   "raw_text": "Germany"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    128.4,
+    241.4
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    253.3,
+    241.4
+   ],
+   "raw_text": "481920"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "1,200"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    349.1,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "0.74"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    533.7,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "888.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    125.4,
+    255.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    253.3,
+    255.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    349.1,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "40.43"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "4,043.00"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    125.6,
+    269.4
+   ],
+   "raw_text": "Power supply units, 650 W"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    253.3,
+    269.4
+   ],
+   "raw_text": "850440"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    322.9,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    349.1,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "48.48"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "2,424.00"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    499.8,
+    278.0,
+    555.3,
+    288.4
+   ],
+   "raw_text": "USD 7,355.00"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    301.2,
+    143.9,
+    310.0
+   ],
+   "raw_text": "132"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    314.2,
+    154.7,
+    323.0
+   ],
+   "raw_text": "404.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    327.2,
+    154.7,
+    336.0
+   ],
+   "raw_text": "515.52"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0021-01-commercial_invoice.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0021-01-commercial_invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777702,
+      -0.020498,
+      17.652425
+     ],
+     [
+      0.020498,
+      2.777702,
+      0.929289
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

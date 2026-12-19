@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0026-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0026",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "UTOL668876130",
+  "shipper_name": "Umber Trading PLC",
+  "shipper_address": "82 Riverside Walk, Cardiff ZX5 4UD, United Kingdom",
+  "consignee_name": "Quayside Electronics Inc.",
+  "consignee_address": "161 Maple Avenue, Unit 6A, Tucson, AZ 72298, United States",
+  "notify_party": "Bluecrest Express Lines Inc.",
+  "carrier_name": "Specimen Container Line",
+  "vessel_name": "MV HARBOUR LIGHT",
+  "voyage_number": "530S",
+  "port_of_loading": "Felixstowe (GBFXT)",
+  "port_of_discharge": "Los Angeles (USLAX)",
+  "container_numbers": [
+   "MRDU2232282"
+  ],
+  "seal_numbers": [
+   "SL5619981"
+  ],
+  "description_of_goods": "50 PCS PLASTIC STORAGE CRATES HS 392690; 240 PCS LEATHER ANKLE BOOTS HS 640399; 1000 PCS FOLDING CARTONS, CORRUGATED HS 481920; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1200 PCS STEEL PADLOCKS HS 830140",
+  "total_packages": 186,
+  "gross_weight_kg": 3255.48,
+  "measurement_cbm": 13.198,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-06-18",
+  "date_of_issue": "2026-06-18",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    392.6,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Specimen Container Line"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    127.5,
+    98.0
+   ],
+   "raw_text": "Umber Trading PLC"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    107.1,
+    128.4
+   ],
+   "raw_text": "82 Riverside Walk Cardiff ZX5 4UD United Kingdom"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    394.2,
+    100.1
+   ],
+   "raw_text": "UTOL668876130"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    476.3,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    155.5,
+    164.0
+   ],
+   "raw_text": "Quayside Electronics Inc."
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    109.6,
+    214.4
+   ],
+   "raw_text": "161 Maple Avenue Unit 6A Tucson AZ 72298 United States"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    427.5,
+    163.7
+   ],
+   "raw_text": "Bluecrest Express Lines Inc."
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    115.6,
+    228.4
+   ],
+   "raw_text": "MV HARBOUR LIGHT"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    188.2,
+    228.4
+   ],
+   "raw_text": "530S"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    379.4,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    518.5,
+    228.4
+   ],
+   "raw_text": "Los Angeles (USLAX)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    94.1,
+    271.9
+   ],
+   "raw_text": "MRDU2232282"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL5619981"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    210.8,
+    272.0
+   ],
+   "raw_text": "186"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    436.9,
+    331.9
+   ],
+   "raw_text": "50 PCS PLASTIC STORAGE CRATES HS 392690; 240 PCS LEATHER ANKLE BOOTS HS 640399; 1000 PCS FOLDING CARTONS, CORRUGATED HS 481920; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1200 PCS STEEL PADLOCKS HS 830140"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    489.4,
+    272.0
+   ],
+   "raw_text": "3,255.48"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    545.5,
+    272.0
+   ],
+   "raw_text": "13.198"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    85.9,
+    427.7
+   ],
+   "raw_text": "18/06/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    264.3,
+    427.7
+   ],
+   "raw_text": "18/06/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0026-03-bill_of_lading.pdf",
+  "fax": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1656,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777777,
+      0.001394,
+      0.413036
+     ],
+     [
+      -0.001394,
+      2.777777,
+      1.415287
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -25,8 +25,20 @@ pub struct BuildReport {
     pub notes: Vec<String>,
 }
 
-fn llama(url: &str, model: &str, key: Option<String>, vision: bool, slots: usize) -> StageResult<Arc<dyn ChatModel>> {
-    let m = LlamaServer::new(LlamaServerConfig { url: url.into(), model: model.into(), api_key: key, vision, timeout_secs: 600 })?;
+fn llama(
+    url: &str,
+    model: &str,
+    key: Option<String>,
+    vision: bool,
+    slots: usize,
+) -> StageResult<Arc<dyn ChatModel>> {
+    let m = LlamaServer::new(LlamaServerConfig {
+        url: url.into(),
+        model: model.into(),
+        api_key: key,
+        vision,
+        timeout_secs: 600,
+    })?;
     Ok(Arc::new(Limited::new(m, slots)))
 }
 
@@ -35,18 +47,46 @@ fn llama(url: &str, model: &str, key: Option<String>, vision: bool, slots: usize
 /// second look); a missing required piece is an error.
 pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport)> {
     let mut notes = Vec::new();
-    let llm = llama(&cfg.llm_url, &cfg.llm_model, cfg.llm_api_key.clone(), false, cfg.llm_slots)?;
+    let llm = llama(
+        &cfg.llm_url,
+        &cfg.llm_model,
+        cfg.llm_api_key.clone(),
+        false,
+        cfg.llm_slots,
+    )?;
 
     let (vision, vision_name) = match cfg.model_set {
         ModelSet::Ocria => {
-            let url = cfg.ocria_url.clone().ok_or_else(|| StageError::InvalidInput("model_set = ocria needs DX_OCRIA_URL".into()))?;
+            let url = cfg.ocria_url.clone().ok_or_else(|| {
+                StageError::InvalidInput("model_set = ocria needs DX_OCRIA_URL".into())
+            })?;
             notes.push("OCRia selected: its licence requires a commercial agreement with LlamaIndex for document-extraction products".into());
-            (Some(llama(&url, &cfg.ocria_model, cfg.llm_api_key.clone(), true, cfg.vlm_slots)?), Some(cfg.ocria_model.clone()))
+            (
+                Some(llama(
+                    &url,
+                    &cfg.ocria_model,
+                    cfg.llm_api_key.clone(),
+                    true,
+                    cfg.vlm_slots,
+                )?),
+                Some(cfg.ocria_model.clone()),
+            )
         }
         ModelSet::Open => match &cfg.vlm_url {
-            Some(url) => (Some(llama(url, &cfg.vlm_model, cfg.llm_api_key.clone(), true, cfg.vlm_slots)?), Some(cfg.vlm_model.clone())),
+            Some(url) => (
+                Some(llama(
+                    url,
+                    &cfg.vlm_model,
+                    cfg.llm_api_key.clone(),
+                    true,
+                    cfg.vlm_slots,
+                )?),
+                Some(cfg.vlm_model.clone()),
+            ),
             None => {
-                notes.push("no vision model configured: the second look at weak fields is off".into());
+                notes.push(
+                    "no vision model configured: the second look at weak fields is off".into(),
+                );
                 (None, None)
             }
         },
@@ -69,13 +109,32 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
 
     let classifier = if cfg.catalog.exists() {
         let catalog = Catalog::load(&cfg.catalog)?;
-        Some(Arc::new(Classifier::new(catalog, embed.clone(), Some(Arc::new(ThumbEmbedder)), llm.clone(), ClassifyConfig::default()).await?))
+        Some(Arc::new(
+            Classifier::new(
+                catalog,
+                embed.clone(),
+                Some(Arc::new(ThumbEmbedder)),
+                llm.clone(),
+                ClassifyConfig::default(),
+            )
+            .await?,
+        ))
     } else {
-        notes.push(format!("no catalog at {}: classification is off; extraction needs an explicit schema", cfg.catalog.display()));
+        notes.push(format!(
+            "no catalog at {}: classification is off; extraction needs an explicit schema",
+            cfg.catalog.display()
+        ));
         None
     };
-    let catalog_types = classifier.as_ref().map(|c| c.catalog().types.len()).unwrap_or(0);
-    let splitter = Some(Arc::new(Splitter::new(embed.clone(), Some(llm.clone()), SplitConfig::default())));
+    let catalog_types = classifier
+        .as_ref()
+        .map(|c| c.catalog().types.len())
+        .unwrap_or(0);
+    let splitter = Some(Arc::new(Splitter::new(
+        embed.clone(),
+        Some(llm.clone()),
+        SplitConfig::default(),
+    )));
     let rereader = vision.map(|v| Arc::new(Rereader::new(v, llm.clone(), RereadConfig::default())));
     let extractor = Extractor::new(llm, ExtractConfig::default());
 
@@ -90,12 +149,22 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
         pdf: cfg!(feature = "pdfium"),
         notes,
     };
-    let models = Models { ocr, layout, extractor, rereader, classifier, splitter };
+    let models = Models {
+        ocr,
+        layout,
+        extractor,
+        rereader,
+        classifier,
+        splitter,
+    };
     Ok((Engine::new(cfg, models), report))
 }
 
 #[allow(unused_variables)]
-fn make_ocr(cfg: &EngineConfig, notes: &mut Vec<String>) -> StageResult<(Arc<dyn OcrEngine>, String)> {
+fn make_ocr(
+    cfg: &EngineConfig,
+    notes: &mut Vec<String>,
+) -> StageResult<(Arc<dyn OcrEngine>, String)> {
     #[cfg(feature = "oar")]
     if let Some(dir) = &cfg.ocr_model_dir {
         let e = dx_ocr::OarOcr::new(&dx_ocr::OarOcrConfig::from_dir(dir))?;
@@ -106,10 +175,18 @@ fn make_ocr(cfg: &EngineConfig, notes: &mut Vec<String>) -> StageResult<(Arc<dyn
 }
 
 #[allow(unused_variables)]
-fn make_layout(cfg: &EngineConfig, notes: &mut Vec<String>) -> StageResult<(Arc<dyn LayoutEngine>, String)> {
+fn make_layout(
+    cfg: &EngineConfig,
+    notes: &mut Vec<String>,
+) -> StageResult<(Arc<dyn LayoutEngine>, String)> {
     #[cfg(feature = "onnx")]
     if let Some(m) = &cfg.layout_model {
-        let e = dx_layout::HeronOnnx::new(dx_layout::HeronConfig { model: m.clone(), input_size: 640, threshold: 0.4, threads: 2 })?;
+        let e = dx_layout::HeronOnnx::new(dx_layout::HeronConfig {
+            model: m.clone(),
+            input_size: 640,
+            threshold: 0.4,
+            threads: 2,
+        })?;
         return Ok((Arc::new(e), "heron".into()));
     }
     notes.push("no layout model: blocks come from text geometry".into());

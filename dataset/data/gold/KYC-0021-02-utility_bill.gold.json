@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0021-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0021",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Zephyr Power & Gas FZE",
+  "account_number": "AC229808419",
+  "customer_name": "Amara Rose Garibaldi",
+  "service_address": "89 Granary Row, Unit 9A, Sharjah PO Box 9261, United Arab Emirates",
+  "bill_date": "2026-09-06",
+  "billing_period_start": "2026-06-13",
+  "billing_period_end": "2026-09-03",
+  "due_date": "2026-09-27",
+  "currency": "AED",
+  "amount_due": 307.59,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 275.46
+   },
+   {
+    "description": "Standing charge",
+    "amount": 17.48
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 14.65
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    207.3,
+    82.9
+   ],
+   "raw_text": "Zephyr Power & Gas FZE"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    526.3,
+    82.0
+   ],
+   "raw_text": "AC229808419"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    513.8,
+    95.0
+   ],
+   "raw_text": "06/09/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    513.8,
+    108.0
+   ],
+   "raw_text": "27/09/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    156.0,
+    159.3
+   ],
+   "raw_text": "Amara Rose Garibaldi"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    131.0,
+    204.0
+   ],
+   "raw_text": "89 Granary Row Unit 9A Sharjah PO Box 9261 United Arab Emirates"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    219.8,
+    166.5,
+    229.2
+   ],
+   "raw_text": "13/06/2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    219.8,
+    236.4,
+    229.2
+   ],
+   "raw_text": "03/09/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.2,
+    151.8,
+    276.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    501.8,
+    267.2,
+    552.0,
+    276.0
+   ],
+   "raw_text": "AED 275.46"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.1,
+    113.0,
+    290.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    507.2,
+    282.1,
+    552.0,
+    290.9
+   ],
+   "raw_text": "AED 17.48"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.9,
+    87.3,
+    305.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    507.2,
+    296.9,
+    552.0,
+    305.8
+   ],
+   "raw_text": "AED 14.65"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    475.8,
+    326.7,
+    547.3,
+    338.1
+   ],
+   "raw_text": "AED 307.59"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0021-02-utility_bill.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0021-02-utility_bill__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1738,
+    "height": 2397,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.775981,
+      0.099893,
+      0.477872
+     ],
+     [
+      -0.099893,
+      2.775981,
+      59.49668
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

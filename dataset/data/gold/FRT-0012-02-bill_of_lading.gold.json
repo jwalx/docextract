@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0012-02-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0012",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "UTOL638846605",
+  "shipper_name": "Pinecone Electronics Pte Ltd",
+  "shipper_address": "152 Harbour View Road, Singapore 626739, Singapore",
+  "consignee_name": "Copperleaf Exports PLC",
+  "consignee_address": "40 Willow Terrace, Leeds XY3 1SF, United Kingdom",
+  "notify_party": "Bluecrest Global Forwarding Ltd",
+  "carrier_name": "Specimen Container Line",
+  "vessel_name": "MV MERIDIAN DAWN",
+  "voyage_number": "629W",
+  "port_of_loading": "Singapore (SGSIN)",
+  "port_of_discharge": "Felixstowe (GBFXT)",
+  "container_numbers": [
+   "DXTU3759890"
+  ],
+  "seal_numbers": [
+   "SL5825805"
+  ],
+  "description_of_goods": "200 PCS STEEL PADLOCKS HS 830140; 240 PCS CERAMIC LAB CRUCIBLES HS 690912",
+  "total_packages": 16,
+  "gross_weight_kg": 102.48,
+  "measurement_cbm": 0.374,
+  "freight_terms": "PREPAID",
+  "shipped_on_board_date": "2026-04-03",
+  "date_of_issue": "2026-04-03",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    392.6,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Specimen Container Line"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    171.8,
+    98.0
+   ],
+   "raw_text": "Pinecone Electronics Pte Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    130.0,
+    128.4
+   ],
+   "raw_text": "152 Harbour View Road Singapore 626739 Singapore"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    394.2,
+    100.1
+   ],
+   "raw_text": "UTOL638846605"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    474.0,
+    130.7
+   ],
+   "raw_text": "PREPAID"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    147.6,
+    164.0
+   ],
+   "raw_text": "Copperleaf Exports PLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    106.9,
+    194.4
+   ],
+   "raw_text": "40 Willow Terrace Leeds XY3 1SF United Kingdom"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    446.1,
+    163.7
+   ],
+   "raw_text": "Bluecrest Global Forwarding Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    116.8,
+    228.4
+   ],
+   "raw_text": "MV MERIDIAN DAWN"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    191.0,
+    228.4
+   ],
+   "raw_text": "629W"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    375.7,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    513.3,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    92.0,
+    271.9
+   ],
+   "raw_text": "DXTU3759890"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL5825805"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    205.4,
+    272.0
+   ],
+   "raw_text": "16"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    430.3,
+    291.9
+   ],
+   "raw_text": "200 PCS STEEL PADLOCKS HS 830140; 240 PCS CERAMIC LAB CRUCIBLES HS 690912"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    481.3,
+    272.0
+   ],
+   "raw_text": "102.48"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    540.1,
+    272.0
+   ],
+   "raw_text": "0.374"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    85.9,
+    427.7
+   ],
+   "raw_text": "03/04/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    264.3,
+    427.7
+   ],
+   "raw_text": "03/04/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0012-02-bill_of_lading.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0012-02-bill_of_lading__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

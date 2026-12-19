@@ -1,0 +1,415 @@
+{
+ "document_id": "LOG-0015-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0015",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "invoice_number": "INV-2026-43063",
+  "invoice_date": "2026-07-10",
+  "due_date": "2026-08-09",
+  "po_reference": "PO-2026-9249",
+  "supplier_name": "Redwood Lab Supplies Inc.",
+  "supplier_address": "100 Cedar Crescent, Omaha, NE 45163, United States",
+  "supplier_tax_id": "51-2682271",
+  "buyer_name": "Tidewater Hospitality Inc.",
+  "buyer_address": "75 Old Mill Street, Tucson, AZ 59058, United States",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 100,
+    "unit_price": 18.49,
+    "amount": 1849.0
+   },
+   {
+    "description": "Safety helmet, white",
+    "quantity": 100,
+    "unit_price": 12.75,
+    "amount": 1275.0
+   },
+   {
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 12,
+    "unit_price": 8.17,
+    "amount": 98.04
+   },
+   {
+    "description": "Nitrile gloves, size M (100)",
+    "quantity": 4,
+    "unit_price": 13.69,
+    "amount": 54.76
+   }
+  ],
+  "subtotal": 3276.8,
+  "tax_amount": 237.57,
+  "total": 3514.37,
+  "bank_iban": "GB89SPEC99459797073385",
+  "payment_terms": "30 days from invoice"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    251.8,
+    59.4
+   ],
+   "raw_text": "Redwood Lab Supplies Inc."
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    124.6,
+    107.0
+   ],
+   "raw_text": "100 Cedar Crescent Omaha NE 45163 United States"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    502.5,
+    71.2,
+    572.0,
+    80.0
+   ],
+   "raw_text": "INV-2026-43063"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    523.0,
+    84.2,
+    572.0,
+    93.0
+   ],
+   "raw_text": "07/10/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    523.0,
+    97.2,
+    572.0,
+    106.0
+   ],
+   "raw_text": "08/09/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    510.8,
+    110.2,
+    572.0,
+    119.0
+   ],
+   "raw_text": "PO-2026-9249"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    127.4,
+    135.2,
+    179.2,
+    144.0
+   ],
+   "raw_text": "51-2682271"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    164.4,
+    178.4,
+    174.3
+   ],
+   "raw_text": "Tidewater Hospitality Inc."
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    177.2,
+    113.8,
+    219.0
+   ],
+   "raw_text": "75 Old Mill Street Tucson AZ 59058 United States"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    258.2,
+    147.3,
+    267.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    258.2,
+    372.0,
+    267.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    258.2,
+    457.0,
+    267.0
+   ],
+   "raw_text": "18.49"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    258.2,
+    552.0,
+    267.0
+   ],
+   "raw_text": "1,849.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    273.1,
+    131.4,
+    281.9
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    355.8,
+    273.1,
+    372.0,
+    281.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    273.1,
+    457.0,
+    281.9
+   ],
+   "raw_text": "12.75"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    273.1,
+    552.0,
+    281.9
+   ],
+   "raw_text": "1,275.00"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    287.9,
+    169.5,
+    296.8
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    361.2,
+    287.9,
+    372.0,
+    296.8
+   ],
+   "raw_text": "12"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    438.1,
+    287.9,
+    457.0,
+    296.8
+   ],
+   "raw_text": "8.17"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    287.9,
+    552.0,
+    296.8
+   ],
+   "raw_text": "98.04"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    302.8,
+    156.3,
+    311.7
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    366.6,
+    302.8,
+    372.0,
+    311.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    432.7,
+    302.8,
+    457.0,
+    311.7
+   ],
+   "raw_text": "13.69"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    302.8,
+    552.0,
+    311.7
+   ],
+   "raw_text": "54.76"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    507.8,
+    323.2,
+    570.0,
+    332.5
+   ],
+   "raw_text": "USD 3,276.80"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    516.4,
+    337.2,
+    570.0,
+    346.5
+   ],
+   "raw_text": "USD 237.57"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    497.4,
+    350.8,
+    570.0,
+    360.7
+   ],
+   "raw_text": "USD 3,514.37"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    373.6,
+    169.2,
+    382.4
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    386.6,
+    225.8,
+    395.4
+   ],
+   "raw_text": "GB89SPEC99459797073385"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    399.6,
+    113.2,
+    408.4
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0015-03-invoice.pdf",
+  "noisy": "data/documents/supplier_payment/LOG-0015-03-invoice__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1728,
+    "height": 2222,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777581,
+      -0.033035,
+      27.141931
+     ],
+     [
+      0.033035,
+      2.777581,
+      0.969112
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

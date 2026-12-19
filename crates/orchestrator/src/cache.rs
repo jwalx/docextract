@@ -12,7 +12,14 @@ pub struct PageCache {
 
 impl PageCache {
     pub fn new(capacity: u64) -> Self {
-        Self { inner: (capacity > 0).then(|| Cache::builder().max_capacity(capacity).time_to_idle(std::time::Duration::from_secs(24 * 3600)).build()) }
+        Self {
+            inner: (capacity > 0).then(|| {
+                Cache::builder()
+                    .max_capacity(capacity)
+                    .time_to_idle(std::time::Duration::from_secs(24 * 3600))
+                    .build()
+            }),
+        }
     }
 
     pub fn key(&self, page: &PageModel, schema_hash: &str, mode: Mode, model: &str) -> String {
@@ -20,7 +27,11 @@ impl PageCache {
         let mut p = page.clone();
         p.document_id.clear();
         p.number = 0;
-        let mode = if mode == Mode::Accurate { "accurate" } else { "quick" };
+        let mode = if mode == Mode::Accurate {
+            "accurate"
+        } else {
+            "quick"
+        };
         cache_key(&[&json_hash(&p), schema_hash, mode, model])
     }
 

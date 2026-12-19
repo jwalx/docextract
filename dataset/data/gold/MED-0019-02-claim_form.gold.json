@@ -1,0 +1,374 @@
+{
+ "document_id": "MED-0019-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0019",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Felix James Ivanova",
+  "patient_date_of_birth": "1972-08-26",
+  "patient_address": "55 Kingfisher Drive, Coimbatore 248301, India",
+  "member_id": "UMH51969010",
+  "group_number": "GRP-9850",
+  "insured_name": "Felix James Ivanova",
+  "relationship_to_insured": "self",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_id": "PRV-697293",
+  "admission_date": "2026-09-08",
+  "discharge_date": "2026-09-13",
+  "diagnosis_codes": [
+   "N39.0",
+   "J18.9"
+  ],
+  "services": [
+   {
+    "service_date": "2026-09-10",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 199.47
+   },
+   {
+    "service_date": "2026-09-11",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 34.56
+   },
+   {
+    "service_date": "2026-09-13",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 18.91
+   }
+  ],
+  "total_charges": 252.94,
+  "currency": "INR",
+  "signature_date": "2026-10-05"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    115.6,
+    105.7
+   ],
+   "raw_text": "Felix James Ivanova"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    345.1,
+    105.7
+   ],
+   "raw_text": "26/08/1972"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    486.0,
+    105.7
+   ],
+   "raw_text": "UMH51969010"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    212.1,
+    135.7
+   ],
+   "raw_text": "55 Kingfisher Drive, Coimbatore 248301, India"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    466.7,
+    135.7
+   ],
+   "raw_text": "GRP-9850"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    115.6,
+    165.7
+   ],
+   "raw_text": "Felix James Ivanova"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.5,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    144.5,
+    209.7
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    346.4,
+    209.7
+   ],
+   "raw_text": "PRV-697293"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    87.4,
+    239.7
+   ],
+   "raw_text": "08/09/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    216.3,
+    239.7
+   ],
+   "raw_text": "13/09/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    323.4,
+    239.7
+   ],
+   "raw_text": "N39.0"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    337.4,
+    230.3,
+    356.2,
+    239.7
+   ],
+   "raw_text": "J18.9"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    84.0,
+    287.0
+   ],
+   "raw_text": "10/09/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    156.1,
+    287.0
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    267.6,
+    287.0
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "199.47"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    84.0,
+    301.9
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    156.1,
+    301.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    304.8,
+    301.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "34.56"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    84.0,
+    316.8
+   ],
+   "raw_text": "13/09/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    156.1,
+    316.8
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    226.3,
+    316.8
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "18.91"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    341.8,
+    404.4,
+    351.2
+   ],
+   "raw_text": "252.94"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    341.8,
+    87.4,
+    351.2
+   ],
+   "raw_text": "05/10/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0019-02-claim_form.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0019-02-claim_form__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

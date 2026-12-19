@@ -1,0 +1,56 @@
+{
+ "bundle_id": "BND-0003-KYC",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0016",
+ "split": "test",
+ "pages": 4,
+ "segments": [
+  {
+   "pages": [
+    1
+   ],
+   "label": "passport",
+   "doc_id": "KYC-0016-01-passport",
+   "true_type": "passport"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "label": "utility_bill",
+   "doc_id": "KYC-0016-02-utility_bill",
+   "true_type": "utility_bill"
+  },
+  {
+   "pages": [
+    3,
+    4
+   ],
+   "label": "bank_statement",
+   "doc_id": "KYC-0016-03-bank_statement",
+   "true_type": "bank_statement"
+  }
+ ],
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "passport"
+  },
+  {
+   "page": 2,
+   "label": "utility_bill"
+  },
+  {
+   "page": 3,
+   "label": "bank_statement"
+  },
+  {
+   "page": 4,
+   "label": "bank_statement"
+  }
+ ],
+ "files": {
+  "clean_digital": "data/bundles/BND-0003-KYC.pdf",
+  "skew": "data/bundles/BND-0003-KYC__skew.pdf"
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0005-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0005",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Ironbark Consulting Inc.",
+  "employer_address": "82 Riverside Walk, Tucson, AZ 44610, United States",
+  "letter_date": "2026-04-14",
+  "employee_name": "Pavel James Sandoval",
+  "job_title": "Senior Consultant",
+  "employment_start_date": "2020-12-29",
+  "employment_type": "permanent part-time",
+  "annual_salary": 74100.0,
+  "currency": "USD",
+  "signatory_name": "Ines Lee Nakamura",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    201.3,
+    59.6
+   ],
+   "raw_text": "Ironbark Consulting Inc."
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    107.5,
+    107.2
+   ],
+   "raw_text": "82 Riverside Walk Tucson AZ 44610 United States"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    95.7,
+    148.5
+   ],
+   "raw_text": "Apr 14, 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    237.1,
+    202.5
+   ],
+   "raw_text": "Pavel James Sandoval"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    456.1,
+    191.6,
+    531.7,
+    202.5
+   ],
+   "raw_text": "Senior Consultant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    206.5,
+    98.9,
+    217.4
+   ],
+   "raw_text": "Dec 29, 2020."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    185.2,
+    206.5,
+    270.6,
+    217.4
+   ],
+   "raw_text": "permanent part-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    431.6,
+    206.5,
+    499.8,
+    217.4
+   ],
+   "raw_text": "USD 74,100.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    128.7,
+    364.2
+   ],
+   "raw_text": "Ines Lee Nakamura"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    94.5,
+    378.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0005-03-employment_letter.pdf",
+  "fax": "data/documents/loan_application/FIN-0005-03-employment_letter__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1720,
+    "height": 2216,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777666,
+      -0.024911,
+      19.899068
+     ],
+     [
+      0.024911,
+      2.777666,
+      0.421369
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

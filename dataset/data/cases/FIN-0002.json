@@ -1,0 +1,314 @@
+{
+ "case_id": "FIN-0002",
+ "workflow": "loan_application",
+ "case_date": "2026-05-12",
+ "split": "test",
+ "scenario": "unknown_doc",
+ "scenario_notes": [
+  {
+   "kind": "unknown_doc",
+   "intent": "unknown_document"
+  }
+ ],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "FIN-0002-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0002-01-payslip.pdf",
+    "skew": "data/documents/loan_application/FIN-0002-01-payslip__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0002-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0002-02-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0002-02-bank_statement.pdf",
+    "skew": "data/documents/loan_application/FIN-0002-02-bank_statement__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0002-02-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0002-03-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0002-03-employment_letter.pdf",
+    "skew": "data/documents/loan_application/FIN-0002-03-employment_letter__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0002-03-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0002-04-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0002-04-loan_application.pdf",
+    "skew": "data/documents/loan_application/FIN-0002-04-loan_application__skew.pdf"
+   },
+   "gold": "data/gold/FIN-0002-04-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0002-05-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0002-05-passport.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0002-05-passport__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0002-05-passport.gold.json"
+  },
+  {
+   "doc_id": "FIN-0002-06-unknown",
+   "slot": null,
+   "expected_label": "unknown",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0002-06-unknown.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0002-06-unknown__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0002-06-unknown.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "not_provided",
+   "identity": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [
+    "FIN-0002-06-unknown"
+   ],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Nikhil Devi Xu"
+     },
+     {
+      "document": "FIN-0002-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Nikhil Devi Xu"
+     },
+     {
+      "document": "FIN-0002-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Nikhil Devi Xu"
+     },
+     {
+      "document": "FIN-0002-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Nikhil Devi Xu"
+     },
+     {
+      "document": "FIN-0002-05-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "NIKHIL DEVI XU"
+     }
+    ]
+   },
+   {
+    "concept": "date_of_birth",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "date_of_birth",
+      "value": "1991-09-01"
+     },
+     {
+      "document": "FIN-0002-05-passport",
+      "slot": "identity",
+      "field": "date_of_birth",
+      "value": "1991-09-01"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Redwood Construction LLC"
+     },
+     {
+      "document": "FIN-0002-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Redwood Construction LLC"
+     },
+     {
+      "document": "FIN-0002-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Redwood Construction LLC"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Store Manager"
+     },
+     {
+      "document": "FIN-0002-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Store Manager"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2025-01-14"
+     },
+     {
+      "document": "FIN-0002-03-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2025-01-14"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "105 Lighthouse Close, Unit 14C, Sharjah PO Box 43313, United Arab Emirates"
+     },
+     {
+      "document": "FIN-0002-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "105 Lighthouse Close, Unit 14C, Sharjah PO Box 43313, United Arab Emirates"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB46SPEC44065272467842"
+     },
+     {
+      "document": "FIN-0002-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB46SPEC44065272467842"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0002-04-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 32583.33
+     },
+     {
+      "document": "FIN-0002-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 32583.33
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

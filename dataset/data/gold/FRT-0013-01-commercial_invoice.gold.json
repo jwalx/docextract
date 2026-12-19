@@ -1,0 +1,515 @@
+{
+ "document_id": "FRT-0013-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0013",
+ "slot": "commercial_invoice",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/4580",
+  "invoice_date": "2026-11-09",
+  "exporter_name": "Silverline Manufacturing Private Limited",
+  "exporter_address": "169 Beacon Parade, Pune 430844, India",
+  "exporter_tax_id": "23WQJDL3958G1Z0",
+  "consignee_name": "Vantage Exports GmbH",
+  "consignee_address": "53 Harbour View Road, Bremen 50558, Germany",
+  "country_of_origin": "India",
+  "incoterm": "DDP",
+  "port_of_loading": "Nhava Sheva (INNSA)",
+  "port_of_discharge": "Hamburg (DEHAM)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 50,
+    "unit": "PCS",
+    "unit_price": 59.54,
+    "amount": 2977.0
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 100,
+    "unit": "PCS",
+    "unit_price": 8.09,
+    "amount": 809.0
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 500,
+    "unit": "PCS",
+    "unit_price": 363.86,
+    "amount": 181930.0
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 1000,
+    "unit": "PCS",
+    "unit_price": 193.06,
+    "amount": 193060.0
+   }
+  ],
+  "total_amount": 378776.0,
+  "total_packages": 101,
+  "net_weight_kg": 32330.0,
+  "gross_weight_kg": 34977.0
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    235.5,
+    78.0
+   ],
+   "raw_text": "Silverline Manufacturing Private Limited"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    123.8,
+    109.5
+   ],
+   "raw_text": "169 Beacon Parade Pune 430844 India"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    148.6,
+    119.8
+   ],
+   "raw_text": "23WQJDL3958G1Z0"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/4580"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.3,
+    77.7
+   ],
+   "raw_text": "09/11/2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    320.9,
+    116.7
+   ],
+   "raw_text": "DDP"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.7,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    152.5,
+    156.0
+   ],
+   "raw_text": "Vantage Exports GmbH"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    136.6,
+    187.5
+   ],
+   "raw_text": "53 Harbour View Road Bremen 50558 Germany"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    388.1,
+    154.4
+   ],
+   "raw_text": "Nhava Sheva (INNSA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    377.3,
+    177.7
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    321.3,
+    201.1
+   ],
+   "raw_text": "India"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    118.7,
+    241.4
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "640399"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    320.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "59.54"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "2,977.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    125.2,
+    255.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    259.5,
+    255.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    352.5,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "8.09"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "809.00"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    127.0,
+    269.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    259.5,
+    269.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    352.5,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    426.0,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "363.86"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    507.7,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "1,81,930.00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    275.1,
+    121.9,
+    283.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    275.1,
+    259.5,
+    283.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    308.1,
+    275.1,
+    331.0,
+    283.4
+   ],
+   "raw_text": "1,000"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    275.1,
+    352.5,
+    283.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    426.0,
+    275.1,
+    454.0,
+    283.4
+   ],
+   "raw_text": "193.06"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    507.7,
+    275.1,
+    556.0,
+    283.4
+   ],
+   "raw_text": "1,93,060.00"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    461.1,
+    292.0,
+    555.3,
+    302.4
+   ],
+   "raw_text": "USD 3,78,776.00"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    315.2,
+    147.2,
+    324.0
+   ],
+   "raw_text": "101"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    328.2,
+    174.3,
+    337.0
+   ],
+   "raw_text": "32,330.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    341.2,
+    174.3,
+    350.0
+   ],
+   "raw_text": "34,977.00"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0013-01-commercial_invoice.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0013-01-commercial_invoice__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

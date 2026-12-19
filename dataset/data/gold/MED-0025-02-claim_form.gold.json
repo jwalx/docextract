@@ -1,0 +1,456 @@
+{
+ "document_id": "MED-0025-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0025",
+ "slot": "claim_form",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Amara James Deshpande",
+  "patient_date_of_birth": "1971-12-06",
+  "patient_address": "93 Willow Terrace, Flat 18, Pune 241142, India",
+  "member_id": "MCI72264288",
+  "group_number": "GRP-2609",
+  "insured_name": "Amara James Deshpande",
+  "relationship_to_insured": "self",
+  "provider_name": "Northgate Community Hospital",
+  "provider_id": "PRV-107089",
+  "admission_date": "2026-08-12",
+  "discharge_date": "2026-08-18",
+  "diagnosis_codes": [
+   "S52.501A"
+  ],
+  "services": [
+   {
+    "service_date": "2026-08-13",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 35.57
+   },
+   {
+    "service_date": "2026-08-13",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 216.0
+   },
+   {
+    "service_date": "2026-08-14",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 169.46
+   },
+   {
+    "service_date": "2026-08-15",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 508.64
+   },
+   {
+    "service_date": "2026-08-17",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 282.27
+   }
+  ],
+  "total_charges": 1211.94,
+  "currency": "INR",
+  "signature_date": "2026-08-29"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    173.6,
+    109.4
+   ],
+   "raw_text": "Amara James Deshpande"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    345.5,
+    109.4
+   ],
+   "raw_text": "06/12/1971"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    489.2,
+    109.4
+   ],
+   "raw_text": "MCI72264288"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    252.8,
+    143.4
+   ],
+   "raw_text": "93 Willow Terrace, Flat 18, Pune 241142, India"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    130.9,
+    475.4,
+    143.4
+   ],
+   "raw_text": "GRP-2609"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    173.6,
+    177.4
+   ],
+   "raw_text": "Amara James Deshpande"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    196.7,
+    225.4
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    351.9,
+    225.4
+   ],
+   "raw_text": "PRV-107089"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    93.3,
+    259.4
+   ],
+   "raw_text": "12/08/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    220.7,
+    259.4
+   ],
+   "raw_text": "18/08/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    347.9,
+    259.4
+   ],
+   "raw_text": "S52.501A"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    92.3,
+    312.9
+   ],
+   "raw_text": "13/08/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    169.4,
+    312.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    242.9,
+    312.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    524.9,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "35.57"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    92.3,
+    332.9
+   ],
+   "raw_text": "13/08/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    167.3,
+    332.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    305.0,
+    332.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    523.1,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "216.00"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    92.3,
+    352.9
+   ],
+   "raw_text": "14/08/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    167.9,
+    352.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    301.1,
+    352.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    525.6,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "169.46"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    94.2,
+    372.9
+   ],
+   "raw_text": "15/08/2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    168.3,
+    372.9
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    285.8,
+    372.9
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "508.64"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    380.4,
+    92.3,
+    392.9
+   ],
+   "raw_text": "17/08/2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    380.4,
+    166.4,
+    392.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    380.4,
+    331.0,
+    392.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    521.2,
+    380.4,
+    551.0,
+    392.9
+   ],
+   "raw_text": "282.27"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    422.9,
+    409.8,
+    435.4
+   ],
+   "raw_text": "1,211.94"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    422.9,
+    93.1,
+    435.4
+   ],
+   "raw_text": "29/08/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0025-02-claim_form.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0025-02-claim_form__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

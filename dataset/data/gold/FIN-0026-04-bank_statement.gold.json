@@ -1,0 +1,1127 @@
+{
+ "document_id": "FIN-0026-04-bank_statement",
+ "doc_type": "bank_statement",
+ "label": "bank_statement",
+ "workflow": "loan_application",
+ "case_id": "FIN-0026",
+ "slot": "bank_statement",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "bank_name": "First Specimen Bank",
+  "account_holder_name": "Nikhil James Lambert",
+  "account_holder_address": "80 Beacon Parade, Omaha, NE 98278, United States",
+  "account_number": "GB11SPEC69659258951513",
+  "currency": "USD",
+  "statement_period_start": "2026-03-01",
+  "statement_period_end": "2026-06-11",
+  "opening_balance": 1200.83,
+  "closing_balance": 8518.54,
+  "total_credits": 11720.63,
+  "total_debits": 4402.92,
+  "transactions": [
+   {
+    "date": "2026-03-03",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 108.99,
+    "credit": null,
+    "balance": 1091.84
+   },
+   {
+    "date": "2026-03-05",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 23.99,
+    "credit": null,
+    "balance": 1067.85
+   },
+   {
+    "date": "2026-03-13",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 66.06,
+    "credit": null,
+    "balance": 1001.79
+   },
+   {
+    "date": "2026-03-17",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 373.24,
+    "credit": null,
+    "balance": 628.55
+   },
+   {
+    "date": "2026-03-28",
+    "description": "SALARY NORTHWIND ANALYTICS LL",
+    "debit": null,
+    "credit": 3848.35,
+    "balance": 4476.9
+   },
+   {
+    "date": "2026-04-11",
+    "description": "CARD PAYMENT BOOKSHOP",
+    "debit": 254.44,
+    "credit": null,
+    "balance": 4222.46
+   },
+   {
+    "date": "2026-04-14",
+    "description": "ONLINE PAYMENT REF",
+    "debit": 254.05,
+    "credit": null,
+    "balance": 3968.41
+   },
+   {
+    "date": "2026-04-15",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 334.1,
+    "credit": null,
+    "balance": 3634.31
+   },
+   {
+    "date": "2026-04-28",
+    "description": "SALARY NORTHWIND ANALYTICS LL",
+    "debit": null,
+    "credit": 3643.46,
+    "balance": 7277.77
+   },
+   {
+    "date": "2026-05-02",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 187.94,
+    "credit": null,
+    "balance": 7089.83
+   },
+   {
+    "date": "2026-05-04",
+    "description": "REFUND ONLINE STORE",
+    "debit": null,
+    "credit": 110.19,
+    "balance": 7200.02
+   },
+   {
+    "date": "2026-05-05",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 280.43,
+    "credit": null,
+    "balance": 6919.59
+   },
+   {
+    "date": "2026-05-13",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 13.35,
+    "balance": 6932.94
+   },
+   {
+    "date": "2026-05-27",
+    "description": "STANDING ORDER RENT",
+    "debit": 979.38,
+    "credit": null,
+    "balance": 5953.56
+   },
+   {
+    "date": "2026-05-28",
+    "description": "SALARY NORTHWIND ANALYTICS LL",
+    "debit": null,
+    "credit": 4105.28,
+    "balance": 10058.84
+   },
+   {
+    "date": "2026-05-30",
+    "description": "MOBILE PHONE DD",
+    "debit": 91.79,
+    "credit": null,
+    "balance": 9967.05
+   },
+   {
+    "date": "2026-06-01",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 6.38,
+    "credit": null,
+    "balance": 9960.67
+   },
+   {
+    "date": "2026-06-01",
+    "description": "STANDING ORDER RENT",
+    "debit": 1094.99,
+    "credit": null,
+    "balance": 8865.68
+   },
+   {
+    "date": "2026-06-06",
+    "description": "CARD PAYMENT FUEL STN",
+    "debit": 70.79,
+    "credit": null,
+    "balance": 8794.89
+   },
+   {
+    "date": "2026-06-06",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 276.35,
+    "credit": null,
+    "balance": 8518.54
+   }
+  ]
+ },
+ "schema": "schemas/bank_statement.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bank_statement"
+  }
+ ],
+ "fields": {
+  "bank_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    38.0,
+    165.4,
+    53.6
+   ],
+   "raw_text": "First Specimen Bank"
+  },
+  "account_holder_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    82.4,
+    124.3,
+    92.3
+   ],
+   "raw_text": "Nikhil James Lambert"
+  },
+  "account_holder_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    95.2,
+    102.1,
+    137.0
+   ],
+   "raw_text": "80 Beacon Parade Omaha NE 98278 United States"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    476.1,
+    85.2,
+    572.0,
+    94.0
+   ],
+   "raw_text": "GB11SPEC69659258951513"
+  },
+  "statement_period_start": {
+   "page": 1,
+   "bbox": [
+    532.3,
+    98.2,
+    572.0,
+    107.0
+   ],
+   "raw_text": "2026-03-01"
+  },
+  "statement_period_end": {
+   "page": 1,
+   "bbox": [
+    532.3,
+    111.2,
+    572.0,
+    120.0
+   ],
+   "raw_text": "2026-06-11"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    557.4,
+    124.2,
+    572.0,
+    133.0
+   ],
+   "raw_text": "USD"
+  },
+  "opening_balance": {
+   "page": 1,
+   "bbox": [
+    48.0,
+    174.8,
+    97.9,
+    184.2
+   ],
+   "raw_text": "USD 1,200.83"
+  },
+  "total_credits": {
+   "page": 1,
+   "bbox": [
+    177.0,
+    174.8,
+    231.5,
+    184.2
+   ],
+   "raw_text": "USD 11,720.63"
+  },
+  "total_debits": {
+   "page": 1,
+   "bbox": [
+    306.0,
+    174.8,
+    355.9,
+    184.2
+   ],
+   "raw_text": "USD 4,402.92"
+  },
+  "closing_balance": {
+   "page": 1,
+   "bbox": [
+    435.0,
+    174.8,
+    484.9,
+    184.2
+   ],
+   "raw_text": "USD 8,518.54"
+  },
+  "transactions/0/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.1,
+    80.3,
+    227.4
+   ],
+   "raw_text": "2026-03-03"
+  },
+  "transactions/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    219.1,
+    188.2,
+    227.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/0/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    219.1,
+    397.0,
+    227.4
+   ],
+   "raw_text": "108.99"
+  },
+  "transactions/0/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    219.1,
+    552.0,
+    227.4
+   ],
+   "raw_text": "1,091.84"
+  },
+  "transactions/1/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    233.1,
+    80.3,
+    241.4
+   ],
+   "raw_text": "2026-03-05"
+  },
+  "transactions/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    233.1,
+    188.2,
+    241.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/1/debit": {
+   "page": 1,
+   "bbox": [
+    378.8,
+    233.1,
+    397.0,
+    241.4
+   ],
+   "raw_text": "23.99"
+  },
+  "transactions/1/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    233.1,
+    552.0,
+    241.4
+   ],
+   "raw_text": "1,067.85"
+  },
+  "transactions/2/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.1,
+    80.3,
+    255.4
+   ],
+   "raw_text": "2026-03-13"
+  },
+  "transactions/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    247.1,
+    188.2,
+    255.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/2/debit": {
+   "page": 1,
+   "bbox": [
+    378.8,
+    247.1,
+    397.0,
+    255.4
+   ],
+   "raw_text": "66.06"
+  },
+  "transactions/2/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    247.1,
+    552.0,
+    255.4
+   ],
+   "raw_text": "1,001.79"
+  },
+  "transactions/3/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    261.1,
+    80.3,
+    269.4
+   ],
+   "raw_text": "2026-03-17"
+  },
+  "transactions/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    261.1,
+    205.0,
+    269.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/3/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    261.1,
+    397.0,
+    269.4
+   ],
+   "raw_text": "373.24"
+  },
+  "transactions/3/balance": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    261.1,
+    552.0,
+    269.4
+   ],
+   "raw_text": "628.55"
+  },
+  "transactions/4/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.1,
+    80.3,
+    283.4
+   ],
+   "raw_text": "2026-03-28"
+  },
+  "transactions/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    275.1,
+    228.1,
+    283.4
+   ],
+   "raw_text": "SALARY NORTHWIND ANALYTICS LL"
+  },
+  "transactions/4/credit": {
+   "page": 1,
+   "bbox": [
+    443.7,
+    275.1,
+    472.0,
+    283.4
+   ],
+   "raw_text": "3,848.35"
+  },
+  "transactions/4/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    275.1,
+    552.0,
+    283.4
+   ],
+   "raw_text": "4,476.90"
+  },
+  "transactions/5/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.1,
+    80.3,
+    297.4
+   ],
+   "raw_text": "2026-04-11"
+  },
+  "transactions/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    289.1,
+    204.4,
+    297.4
+   ],
+   "raw_text": "CARD PAYMENT BOOKSHOP"
+  },
+  "transactions/5/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    289.1,
+    397.0,
+    297.4
+   ],
+   "raw_text": "254.44"
+  },
+  "transactions/5/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    289.1,
+    552.0,
+    297.4
+   ],
+   "raw_text": "4,222.46"
+  },
+  "transactions/6/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    303.1,
+    80.3,
+    311.4
+   ],
+   "raw_text": "2026-04-14"
+  },
+  "transactions/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    303.1,
+    185.9,
+    311.4
+   ],
+   "raw_text": "ONLINE PAYMENT REF"
+  },
+  "transactions/6/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    303.1,
+    397.0,
+    311.4
+   ],
+   "raw_text": "254.05"
+  },
+  "transactions/6/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    303.1,
+    552.0,
+    311.4
+   ],
+   "raw_text": "3,968.41"
+  },
+  "transactions/7/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    317.1,
+    80.3,
+    325.4
+   ],
+   "raw_text": "2026-04-15"
+  },
+  "transactions/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    317.1,
+    188.2,
+    325.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/7/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    317.1,
+    397.0,
+    325.4
+   ],
+   "raw_text": "334.10"
+  },
+  "transactions/7/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    317.1,
+    552.0,
+    325.4
+   ],
+   "raw_text": "3,634.31"
+  },
+  "transactions/8/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    331.1,
+    80.3,
+    339.4
+   ],
+   "raw_text": "2026-04-28"
+  },
+  "transactions/8/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    331.1,
+    228.1,
+    339.4
+   ],
+   "raw_text": "SALARY NORTHWIND ANALYTICS LL"
+  },
+  "transactions/8/credit": {
+   "page": 1,
+   "bbox": [
+    443.7,
+    331.1,
+    472.0,
+    339.4
+   ],
+   "raw_text": "3,643.46"
+  },
+  "transactions/8/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    331.1,
+    552.0,
+    339.4
+   ],
+   "raw_text": "7,277.77"
+  },
+  "transactions/9/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    345.1,
+    80.3,
+    353.4
+   ],
+   "raw_text": "2026-05-02"
+  },
+  "transactions/9/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    345.1,
+    205.0,
+    353.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/9/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    345.1,
+    397.0,
+    353.4
+   ],
+   "raw_text": "187.94"
+  },
+  "transactions/9/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    345.1,
+    552.0,
+    353.4
+   ],
+   "raw_text": "7,089.83"
+  },
+  "transactions/10/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    359.1,
+    80.3,
+    367.4
+   ],
+   "raw_text": "2026-05-04"
+  },
+  "transactions/10/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    359.1,
+    189.8,
+    367.4
+   ],
+   "raw_text": "REFUND ONLINE STORE"
+  },
+  "transactions/10/credit": {
+   "page": 1,
+   "bbox": [
+    449.7,
+    359.1,
+    472.0,
+    367.4
+   ],
+   "raw_text": "110.19"
+  },
+  "transactions/10/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    359.1,
+    552.0,
+    367.4
+   ],
+   "raw_text": "7,200.02"
+  },
+  "transactions/11/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    373.1,
+    80.3,
+    381.4
+   ],
+   "raw_text": "2026-05-05"
+  },
+  "transactions/11/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    373.1,
+    205.0,
+    381.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/11/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    373.1,
+    397.0,
+    381.4
+   ],
+   "raw_text": "280.43"
+  },
+  "transactions/11/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    373.1,
+    552.0,
+    381.4
+   ],
+   "raw_text": "6,919.59"
+  },
+  "transactions/12/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    387.1,
+    80.3,
+    395.4
+   ],
+   "raw_text": "2026-05-13"
+  },
+  "transactions/12/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    387.1,
+    196.2,
+    395.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/12/credit": {
+   "page": 1,
+   "bbox": [
+    453.8,
+    387.1,
+    472.0,
+    395.4
+   ],
+   "raw_text": "13.35"
+  },
+  "transactions/12/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    387.1,
+    552.0,
+    395.4
+   ],
+   "raw_text": "6,932.94"
+  },
+  "transactions/13/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    401.1,
+    80.3,
+    409.4
+   ],
+   "raw_text": "2026-05-27"
+  },
+  "transactions/13/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    401.1,
+    191.3,
+    409.4
+   ],
+   "raw_text": "STANDING ORDER RENT"
+  },
+  "transactions/13/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    401.1,
+    397.0,
+    409.4
+   ],
+   "raw_text": "979.38"
+  },
+  "transactions/13/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    401.1,
+    552.0,
+    409.4
+   ],
+   "raw_text": "5,953.56"
+  },
+  "transactions/14/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    415.1,
+    80.3,
+    423.4
+   ],
+   "raw_text": "2026-05-28"
+  },
+  "transactions/14/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    415.1,
+    228.1,
+    423.4
+   ],
+   "raw_text": "SALARY NORTHWIND ANALYTICS LL"
+  },
+  "transactions/14/credit": {
+   "page": 1,
+   "bbox": [
+    443.7,
+    415.1,
+    472.0,
+    423.4
+   ],
+   "raw_text": "4,105.28"
+  },
+  "transactions/14/balance": {
+   "page": 1,
+   "bbox": [
+    519.6,
+    415.1,
+    552.0,
+    423.4
+   ],
+   "raw_text": "10,058.84"
+  },
+  "transactions/15/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    429.1,
+    80.3,
+    437.4
+   ],
+   "raw_text": "2026-05-30"
+  },
+  "transactions/15/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    429.1,
+    175.7,
+    437.4
+   ],
+   "raw_text": "MOBILE PHONE DD"
+  },
+  "transactions/15/debit": {
+   "page": 1,
+   "bbox": [
+    378.8,
+    429.1,
+    397.0,
+    437.4
+   ],
+   "raw_text": "91.79"
+  },
+  "transactions/15/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    429.1,
+    552.0,
+    437.4
+   ],
+   "raw_text": "9,967.05"
+  },
+  "transactions/16/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    443.1,
+    80.3,
+    451.4
+   ],
+   "raw_text": "2026-06-01"
+  },
+  "transactions/16/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    443.1,
+    205.0,
+    451.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/16/debit": {
+   "page": 1,
+   "bbox": [
+    382.8,
+    443.1,
+    397.0,
+    451.4
+   ],
+   "raw_text": "6.38"
+  },
+  "transactions/16/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    443.1,
+    552.0,
+    451.4
+   ],
+   "raw_text": "9,960.67"
+  },
+  "transactions/17/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    457.1,
+    80.3,
+    465.4
+   ],
+   "raw_text": "2026-06-01"
+  },
+  "transactions/17/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    457.1,
+    191.3,
+    465.4
+   ],
+   "raw_text": "STANDING ORDER RENT"
+  },
+  "transactions/17/debit": {
+   "page": 1,
+   "bbox": [
+    368.7,
+    457.1,
+    397.0,
+    465.4
+   ],
+   "raw_text": "1,094.99"
+  },
+  "transactions/17/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    457.1,
+    552.0,
+    465.4
+   ],
+   "raw_text": "8,865.68"
+  },
+  "transactions/18/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    471.1,
+    80.3,
+    479.4
+   ],
+   "raw_text": "2026-06-06"
+  },
+  "transactions/18/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    471.1,
+    197.9,
+    479.4
+   ],
+   "raw_text": "CARD PAYMENT FUEL STN"
+  },
+  "transactions/18/debit": {
+   "page": 1,
+   "bbox": [
+    378.8,
+    471.1,
+    397.0,
+    479.4
+   ],
+   "raw_text": "70.79"
+  },
+  "transactions/18/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    471.1,
+    552.0,
+    479.4
+   ],
+   "raw_text": "8,794.89"
+  },
+  "transactions/19/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    485.1,
+    80.3,
+    493.4
+   ],
+   "raw_text": "2026-06-06"
+  },
+  "transactions/19/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    485.1,
+    194.4,
+    493.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/19/debit": {
+   "page": 1,
+   "bbox": [
+    374.7,
+    485.1,
+    397.0,
+    493.4
+   ],
+   "raw_text": "276.35"
+  },
+  "transactions/19/balance": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    485.1,
+    552.0,
+    493.4
+   ],
+   "raw_text": "8,518.54"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0026-04-bank_statement.pdf",
+  "skew": "data/documents/loan_application/FIN-0026-04-bank_statement__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1810,
+    "height": 2284,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.774184,
+      -0.141259,
+      112.038499
+     ],
+     [
+      0.141259,
+      2.774184,
+      0.19789
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

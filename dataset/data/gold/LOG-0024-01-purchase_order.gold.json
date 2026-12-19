@@ -1,0 +1,378 @@
+{
+ "document_id": "LOG-0024-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0024",
+ "slot": "purchase_order",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-4893",
+  "order_date": "2026-01-26",
+  "buyer_name": "Bluecrest Software Ltd",
+  "buyer_address": "109 Sycamore Grove, Bristol XY9 5FD, United Kingdom",
+  "supplier_name": "Starling Textiles Ltd",
+  "supplier_address": "140 Lantern Court, Flat 2, Norwich QX7 1TL, United Kingdom",
+  "supplier_tax_id": "GB203 5222 66",
+  "ship_to_address": "203 Copperfield Place, Cardiff QX3 6FA, United Kingdom",
+  "delivery_date": "2026-02-12",
+  "payment_terms": "Net 60",
+  "currency": "GBP",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-71193",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity": 50,
+    "unit": "box",
+    "unit_price": 24.8,
+    "amount": 1240.0
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-94833",
+    "description": "Printer toner, black",
+    "quantity": 25,
+    "unit": "each",
+    "unit_price": 57.27,
+    "amount": 1431.75
+   }
+  ],
+  "subtotal": 2671.75,
+  "tax_amount": 534.35,
+  "total": 3206.1
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    195.4,
+    82.9
+   ],
+   "raw_text": "Bluecrest Software Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    129.7,
+    118.0
+   ],
+   "raw_text": "109 Sycamore Grove Bristol XY9 5FD United Kingdom"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    528.1,
+    82.0
+   ],
+   "raw_text": "PO-2026-4893"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    516.6,
+    95.0
+   ],
+   "raw_text": "26 Jan 2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    519.3,
+    108.0
+   ],
+   "raw_text": "12 Feb 2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    148.8,
+    159.3
+   ],
+   "raw_text": "Starling Textiles Ltd"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    117.8,
+    204.0
+   ],
+   "raw_text": "140 Lantern Court Flat 2 Norwich QX7 1TL United Kingdom"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    72.8,
+    206.2,
+    139.2,
+    215.0
+   ],
+   "raw_text": "GB203 5222 66"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    150.2,
+    403.2,
+    181.0
+   ],
+   "raw_text": "203 Copperfield Place Cardiff QX3 6FA United Kingdom"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    254.2,
+    53.7,
+    263.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    254.2,
+    112.3,
+    263.0
+   ],
+   "raw_text": "SKU-71193"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    254.2,
+    305.0,
+    263.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    254.2,
+    361.0,
+    263.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    254.2,
+    382.6,
+    263.0
+   ],
+   "raw_text": "box"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    254.2,
+    469.0,
+    263.0
+   ],
+   "raw_text": "24.80"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    254.2,
+    552.0,
+    263.0
+   ],
+   "raw_text": "1,240.00"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    269.1,
+    53.7,
+    277.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    269.1,
+    112.3,
+    277.9
+   ],
+   "raw_text": "SKU-94833"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    269.1,
+    208.7,
+    277.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    269.1,
+    361.0,
+    277.9
+   ],
+   "raw_text": "25"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    269.1,
+    387.5,
+    277.9
+   ],
+   "raw_text": "each"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    269.1,
+    469.0,
+    277.9
+   ],
+   "raw_text": "57.27"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    269.1,
+    552.0,
+    277.9
+   ],
+   "raw_text": "1,431.75"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    491.8,
+    289.4,
+    553.3,
+    298.8
+   ],
+   "raw_text": "GBP 2,671.75"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    500.4,
+    303.4,
+    553.3,
+    312.8
+   ],
+   "raw_text": "GBP 534.35"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    481.1,
+    317.0,
+    553.3,
+    326.9
+   ],
+   "raw_text": "GBP 3,206.10"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    341.8,
+    138.4,
+    350.7
+   ],
+   "raw_text": "Net 60"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    357.8,
+    127.5,
+    366.7
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0024-01-purchase_order.pdf",
+  "photo": "data/documents/supplier_payment/LOG-0024-01-purchase_order__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.290734,
+      0.152593,
+      96.005182
+     ],
+     [
+      -0.059454,
+      2.203246,
+      134.523277
+     ],
+     [
+      6.5e-05,
+      -1.5e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

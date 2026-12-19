@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/bill_of_lading.json",
+  "title": "Ocean bill of lading",
+  "type": "object",
+  "properties": {
+    "bl_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "B/L number"
+    },
+    "shipper_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipper"
+    },
+    "shipper_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipper address"
+    },
+    "consignee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee"
+    },
+    "consignee_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee address"
+    },
+    "notify_party": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Notify party name"
+    },
+    "carrier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Carrier"
+    },
+    "vessel_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vessel"
+    },
+    "voyage_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Voyage"
+    },
+    "port_of_loading": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Port of loading"
+    },
+    "port_of_discharge": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Port of discharge"
+    },
+    "container_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Container numbers"
+    },
+    "seal_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Seal numbers"
+    },
+    "description_of_goods": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description of goods"
+    },
+    "total_packages": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of packages"
+    },
+    "gross_weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Gross kg"
+    },
+    "measurement_cbm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Measurement m3"
+    },
+    "freight_terms": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "PREPAID or COLLECT"
+    },
+    "shipped_on_board_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On board date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "date_of_issue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of issue (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "number_of_originals": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of original B/Ls"
+    }
+  },
+  "required": [
+    "bl_number",
+    "shipper_name",
+    "shipper_address",
+    "consignee_name",
+    "consignee_address",
+    "notify_party",
+    "carrier_name",
+    "vessel_name",
+    "voyage_number",
+    "port_of_loading",
+    "port_of_discharge",
+    "container_numbers",
+    "seal_numbers",
+    "description_of_goods",
+    "total_packages",
+    "gross_weight_kg",
+    "measurement_cbm",
+    "freight_terms",
+    "shipped_on_board_date",
+    "date_of_issue",
+    "number_of_originals"
+  ],
+  "additionalProperties": false
+}

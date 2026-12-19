@@ -26,12 +26,15 @@ pub(crate) fn parse(schema: &Value) -> StageResult<Vec<RuleSpec>> {
     match schema.get("x-rules") {
         None | Some(Value::Null) => Ok(vec![]),
         Some(v) => {
-            let rules: Vec<RuleSpec> =
-                serde_json::from_value(v.clone()).map_err(|e| StageError::InvalidInput(format!("x-rules: {e}")))?;
+            let rules: Vec<RuleSpec> = serde_json::from_value(v.clone())
+                .map_err(|e| StageError::InvalidInput(format!("x-rules: {e}")))?;
             let mut seen = std::collections::HashSet::new();
             for r in &rules {
                 if !seen.insert(&r.id) {
-                    return Err(StageError::InvalidInput(format!("duplicate rule id {}", r.id)));
+                    return Err(StageError::InvalidInput(format!(
+                        "duplicate rule id {}",
+                        r.id
+                    )));
                 }
             }
             Ok(rules)

@@ -20,14 +20,26 @@ pub struct GridConfig {
 
 impl Default for GridConfig {
     fn default() -> Self {
-        Self { column_support: 0.8, min_gap: 1.0 }
+        Self {
+            column_support: 0.8,
+            min_gap: 1.0,
+        }
     }
 }
 
 /// Rebuilds a table from the words in `region`. Returns `None` when the words
 /// do not form at least two rows and two columns.
-pub fn grid_table(words: &[Word], region: &BBox, page_height: f32, cfg: &GridConfig) -> Option<Table> {
-    let inside: Vec<Word> = words.iter().filter(|w| w.bbox.covered_by(region) >= 0.5).cloned().collect();
+pub fn grid_table(
+    words: &[Word],
+    region: &BBox,
+    page_height: f32,
+    cfg: &GridConfig,
+) -> Option<Table> {
+    let inside: Vec<Word> = words
+        .iter()
+        .filter(|w| w.bbox.covered_by(region) >= 0.5)
+        .cloned()
+        .collect();
     if inside.len() < 4 {
         return None;
     }
@@ -88,9 +100,17 @@ pub fn grid_table(words: &[Word], region: &BBox, page_height: f32, cfg: &GridCon
         }
         let filled = cells.iter().filter(|c| !c.is_empty()).count();
         // A lone, non-numeric fragment right under a fuller row is a wrapped cell.
-        let lone_text = cells.iter().find(|c| !c.is_empty()).map(|c| c.iter().map(|w| w.text.as_str()).collect::<String>()).unwrap_or_default();
-        let numeric = lone_text.chars().filter(|c| c.is_ascii_digit()).count() * 2 > lone_text.chars().count();
-        let prev_filled = rows.last().map(|r| r.iter().filter(|c| !c.is_empty()).count()).unwrap_or(0);
+        let lone_text = cells
+            .iter()
+            .find(|c| !c.is_empty())
+            .map(|c| c.iter().map(|w| w.text.as_str()).collect::<String>())
+            .unwrap_or_default();
+        let numeric = lone_text.chars().filter(|c| c.is_ascii_digit()).count() * 2
+            > lone_text.chars().count();
+        let prev_filled = rows
+            .last()
+            .map(|r| r.iter().filter(|c| !c.is_empty()).count())
+            .unwrap_or(0);
         let continues = rows.len() > 1 && filled == 1 && !numeric && prev_filled > 1 && {
             let gap = l.bbox.y0 - row_boxes.last().map(|b| b.y1).unwrap_or(0.0);
             gap < mh * 0.8
@@ -115,22 +135,52 @@ pub fn grid_table(words: &[Word], region: &BBox, page_height: f32, cfg: &GridCon
             if ws.is_empty() {
                 continue;
             }
-            let text = ws.iter().map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ");
+            let text = ws
+                .iter()
+                .map(|w| w.text.as_str())
+                .collect::<Vec<_>>()
+                .join(" ");
             let bbox = BBox::union_all(ws.iter().map(|w| &w.bbox)).unwrap_or_default();
-            cells.push(Cell { id: String::new(), row: r as u32, col: c as u32, rowspan: 1, colspan: 1, text, bbox, header: r == 0 && header_row });
+            cells.push(Cell {
+                id: String::new(),
+                row: r as u32,
+                col: c as u32,
+                rowspan: 1,
+                colspan: 1,
+                text,
+                bbox,
+                header: r == 0 && header_row,
+            });
         }
     }
     let bottom = row_boxes.last().map(|b| b.y1).unwrap_or(region.y1);
-    Some(Table { rows: rows.len() as u32, cols: cols as u32, cells, open_at_bottom: page_height > 0.0 && bottom > page_height * 0.9 })
+    Some(Table {
+        rows: rows.len() as u32,
+        cols: cols as u32,
+        cells,
+        open_at_bottom: page_height > 0.0 && bottom > page_height * 0.9,
+    })
 }
 
 /// A header row has text in most columns and few numbers.
 fn looks_like_header(row: &[Vec<&Word>]) -> bool {
-    let texts: Vec<String> = row.iter().filter(|c| !c.is_empty()).map(|c| c.iter().map(|w| w.text.as_str()).collect::<Vec<_>>().join(" ")).collect();
+    let texts: Vec<String> = row
+        .iter()
+        .filter(|c| !c.is_empty())
+        .map(|c| {
+            c.iter()
+                .map(|w| w.text.as_str())
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .collect();
     if texts.len() * 2 < row.len() {
         return false;
     }
-    let numeric = texts.iter().filter(|t| t.chars().filter(|c| c.is_ascii_digit()).count() * 2 > t.chars().count()).count();
+    let numeric = texts
+        .iter()
+        .filter(|t| t.chars().filter(|c| c.is_ascii_digit()).count() * 2 > t.chars().count())
+        .count();
     numeric * 3 < texts.len().max(1)
 }
 
@@ -157,17 +207,39 @@ mod tests {
             w("8", 250.0, 145.0),
             w("4.00", 350.0, 145.0),
         ];
-        let t = grid_table(&words, &BBox::new(40.0, 95.0, 420.0, 160.0), 800.0, &GridConfig::default()).unwrap();
+        let t = grid_table(
+            &words,
+            &BBox::new(40.0, 95.0, 420.0, 160.0),
+            800.0,
+            &GridConfig::default(),
+        )
+        .unwrap();
         assert_eq!((t.rows, t.cols), (3, 3));
         assert_eq!(t.text_at(1, 0), "Steel bolts M8");
         assert_eq!(t.text_at(2, 2), "4.00");
-        assert_eq!(t.header_texts(), vec!["Item".to_string(), "Qty".to_string(), "Amount".to_string()]);
+        assert_eq!(
+            t.header_texts(),
+            vec!["Item".to_string(), "Qty".to_string(), "Amount".to_string()]
+        );
         assert!(!t.open_at_bottom);
     }
 
     #[test]
     fn refuses_non_tables() {
-        let words = vec![w("Just", 50.0, 100.0), w("a", 80.0, 100.0), w("sentence", 95.0, 100.0), w("here", 150.0, 100.0)];
-        assert!(grid_table(&words, &BBox::new(0.0, 0.0, 600.0, 800.0), 800.0, &GridConfig::default()).is_none());
+        let words = vec![
+            w("Just", 50.0, 100.0),
+            w("a", 80.0, 100.0),
+            w("sentence", 95.0, 100.0),
+            w("here", 150.0, 100.0),
+        ];
+        assert!(
+            grid_table(
+                &words,
+                &BBox::new(0.0, 0.0, 600.0, 800.0),
+                800.0,
+                &GridConfig::default()
+            )
+            .is_none()
+        );
     }
 }

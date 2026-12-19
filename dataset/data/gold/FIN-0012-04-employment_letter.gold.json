@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0012-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0012",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Meridian Construction Ltd",
+  "employer_address": "120 Cedar Crescent, Flat 40, Leeds ZX5 6EH, United Kingdom",
+  "letter_date": "2026-01-11",
+  "employee_name": "Yusuf Paul Bergström",
+  "job_title": "Chef de Partie",
+  "employment_start_date": "2017-09-09",
+  "employment_type": "fixed-term",
+  "annual_salary": 78000,
+  "currency": "GBP",
+  "signatory_name": "Aditya James Lindqvist",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    215.0,
+    59.6
+   ],
+   "raw_text": "Meridian Construction Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    111.0,
+    107.2
+   ],
+   "raw_text": "120 Cedar Crescent Flat 40 Leeds ZX5 6EH United Kingdom"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    90.7,
+    148.5
+   ],
+   "raw_text": "11 Jan 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    237.7,
+    202.5
+   ],
+   "raw_text": "Yusuf Paul Bergström"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    465.8,
+    191.6,
+    525.8,
+    202.5
+   ],
+   "raw_text": "Chef de Partie"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    206.5,
+    89.9,
+    217.4
+   ],
+   "raw_text": "9 Sep 2017."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    176.2,
+    206.5,
+    220.5,
+    217.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    381.5,
+    206.5,
+    449.1,
+    217.4
+   ],
+   "raw_text": "GBP 78,000.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    146.8,
+    364.2
+   ],
+   "raw_text": "Aditya James Lindqvist"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    94.5,
+    378.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0012-04-employment_letter.pdf",
+  "photo": "data/documents/loan_application/FIN-0012-04-employment_letter__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.367131,
+      0.113589,
+      117.300765
+     ],
+     [
+      -0.151166,
+      2.182961,
+      227.154272
+     ],
+     [
+      3.5e-05,
+      3.2e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

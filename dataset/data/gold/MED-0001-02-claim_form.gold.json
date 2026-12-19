@@ -1,0 +1,570 @@
+{
+ "document_id": "MED-0001-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0001",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Olivia Kumar Hosseini",
+  "patient_date_of_birth": "1976-01-07",
+  "patient_address": "234 Cedar Crescent, Kochi 224847, India",
+  "member_id": "BHP21099028",
+  "group_number": "GRP-8749",
+  "insured_name": "Olivia Kumar Hosseini",
+  "relationship_to_insured": "self",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_id": "PRV-703663",
+  "admission_date": "2026-08-04",
+  "discharge_date": "2026-08-10",
+  "diagnosis_codes": [
+   "I10",
+   "E11.9",
+   "J45.909"
+  ],
+  "services": [
+   {
+    "service_date": "2026-08-04",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 432.89
+   },
+   {
+    "service_date": "2026-08-04",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 123.18
+   },
+   {
+    "service_date": "2026-08-04",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 236.07
+   },
+   {
+    "service_date": "2026-08-06",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "charge": 107.67
+   },
+   {
+    "service_date": "2026-08-07",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 5895.96
+   },
+   {
+    "service_date": "2026-08-08",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 788.15
+   },
+   {
+    "service_date": "2026-08-09",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 120.28
+   }
+  ],
+  "total_charges": 7704.2,
+  "currency": "INR",
+  "signature_date": "2026-09-04"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    148.5,
+    109.4
+   ],
+   "raw_text": "Olivia Kumar Hosseini"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    345.9,
+    109.4
+   ],
+   "raw_text": "07/01/1976"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    489.6,
+    109.4
+   ],
+   "raw_text": "BHP21099028"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    231.0,
+    143.4
+   ],
+   "raw_text": "234 Cedar Crescent, Kochi 224847, India"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    130.9,
+    473.3,
+    143.4
+   ],
+   "raw_text": "GRP-8749"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    148.5,
+    177.4
+   ],
+   "raw_text": "Olivia Kumar Hosseini"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    210.0,
+    225.4
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    355.2,
+    225.4
+   ],
+   "raw_text": "PRV-703663"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    93.6,
+    259.4
+   ],
+   "raw_text": "04/08/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    221.3,
+    259.4
+   ],
+   "raw_text": "10/08/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    313.5,
+    259.4
+   ],
+   "raw_text": "I10"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    327.5,
+    246.9,
+    348.4,
+    259.4
+   ],
+   "raw_text": "E11.9"
+  },
+  "diagnosis_codes/2": {
+   "page": 1,
+   "bbox": [
+    362.4,
+    246.9,
+    394.9,
+    259.4
+   ],
+   "raw_text": "J45.909"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    93.6,
+    312.9
+   ],
+   "raw_text": "04/08/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    166.4,
+    312.9
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    331.0,
+    312.9
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    524.6,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "432.89"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    93.6,
+    332.9
+   ],
+   "raw_text": "04/08/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    167.3,
+    332.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    305.0,
+    332.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    525.5,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "123.18"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    93.6,
+    352.9
+   ],
+   "raw_text": "04/08/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    167.9,
+    352.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    301.1,
+    352.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "236.07"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    94.0,
+    372.9
+   ],
+   "raw_text": "06/08/2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    169.7,
+    372.9
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    359.0,
+    372.9
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    524.4,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "107.67"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    380.4,
+    93.6,
+    392.9
+   ],
+   "raw_text": "07/08/2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    380.4,
+    166.2,
+    392.9
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    380.4,
+    364.0,
+    392.9
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    380.4,
+    551.0,
+    392.9
+   ],
+   "raw_text": "5,895.96"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    400.4,
+    93.2,
+    412.9
+   ],
+   "raw_text": "08/08/2026"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    400.4,
+    168.3,
+    412.9
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    400.4,
+    285.8,
+    412.9
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    523.9,
+    400.4,
+    551.0,
+    412.9
+   ],
+   "raw_text": "788.15"
+  },
+  "services/6/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    420.4,
+    92.3,
+    432.9
+   ],
+   "raw_text": "09/08/2026"
+  },
+  "services/6/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    420.4,
+    171.4,
+    432.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/6/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    420.4,
+    305.4,
+    432.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/6/charge": {
+   "page": 1,
+   "bbox": [
+    523.1,
+    420.4,
+    551.0,
+    432.9
+   ],
+   "raw_text": "120.28"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    462.9,
+    415.0,
+    475.4
+   ],
+   "raw_text": "7,704.20"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    462.9,
+    92.8,
+    475.4
+   ],
+   "raw_text": "04/09/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0001-02-claim_form.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0001-02-claim_form__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

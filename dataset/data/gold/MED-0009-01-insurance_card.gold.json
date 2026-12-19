@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0009-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0009",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "insurer_name": "Meridian Care Insurance",
+  "member_name": "Callum Jean Novak",
+  "member_id": "SPH83350237",
+  "group_number": "GRP-5226",
+  "plan_name": "Premier Health",
+  "date_of_birth": "1973-11-15",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    127.1,
+    21.0
+   ],
+   "raw_text": "Meridian Care Insurance"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    137.6,
+    45.7
+   ],
+   "raw_text": "Callum Jean Novak"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    118.6,
+    59.7
+   ],
+   "raw_text": "SPH83350237"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-5226"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    116.1,
+    87.7
+   ],
+   "raw_text": "Premier Health"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.8,
+    101.7
+   ],
+   "raw_text": "1973-11-15"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.8,
+    115.7
+   ],
+   "raw_text": "2026-01-01"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0009-01-insurance_card.pdf",
+  "noisy": "data/documents/medical_claim/MED-0009-01-insurance_card__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 677,
+    "height": 427,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777772,
+      0.005452,
+      0.583547
+     ],
+     [
+      -0.005452,
+      2.777772,
+      1.662867
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

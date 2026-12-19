@@ -12,7 +12,9 @@ pub use dx_ocr::FixedOcr;
 pub fn blank_png() -> Vec<u8> {
     let img = image::GrayImage::from_pixel(1240, 1754, image::Luma([255]));
     let mut out = Vec::new();
-    image::DynamicImage::ImageLuma8(img).write_to(&mut Cursor::new(&mut out), image::ImageFormat::Png).expect("png");
+    image::DynamicImage::ImageLuma8(img)
+        .write_to(&mut Cursor::new(&mut out), image::ImageFormat::Png)
+        .expect("png");
     out
 }
 

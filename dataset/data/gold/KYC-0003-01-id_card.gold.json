@@ -1,0 +1,185 @@
+{
+ "document_id": "KYC-0003-01-id_card",
+ "doc_type": "id_card",
+ "label": "id_card",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0003",
+ "slot": "identity",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "document_number": "UT59D204582",
+  "surname": "LAMBERT",
+  "given_names": "Elif Rose",
+  "date_of_birth": "1958-04-08",
+  "sex": "X",
+  "nationality": "Utopian",
+  "place_of_birth": "Lakeside",
+  "address": "152 Meadowbank Road, Kochi 529514, India",
+  "date_of_issue": "2019-11-12",
+  "date_of_expiry": "2029-11-09",
+  "issuing_authority": "Civil Registry of Utopia (specimen)"
+ },
+ "schema": "schemas/id_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "page": 1,
+   "bbox": [
+    66,
+    37.7,
+    97.8,
+    43.9
+   ],
+   "raw_text": "LAMBERT"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    66,
+    51.7,
+    91.8,
+    57.9
+   ],
+   "raw_text": "Elif Rose"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    66,
+    65.7,
+    100.6,
+    71.9
+   ],
+   "raw_text": "08/04/1958"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    162,
+    65.7,
+    166.1,
+    71.9
+   ],
+   "raw_text": "X"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    66,
+    79.7,
+    89.4,
+    85.9
+   ],
+   "raw_text": "Utopian"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    162,
+    79.7,
+    188.5,
+    85.9
+   ],
+   "raw_text": "Lakeside"
+  },
+  "document_number": {
+   "page": 1,
+   "bbox": [
+    66,
+    93.7,
+    113.3,
+    99.9
+   ],
+   "raw_text": "UT59D204582"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    162,
+    93.7,
+    196.6,
+    99.9
+   ],
+   "raw_text": "12/11/2019"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    66,
+    107.7,
+    100.6,
+    113.9
+   ],
+   "raw_text": "09/11/2029"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    8,
+    123.5,
+    119.5,
+    128.7
+   ],
+   "raw_text": "152 Meadowbank Road, Kochi 529514, India"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    8,
+    136.5,
+    94.8,
+    141.7
+   ],
+   "raw_text": "Civil Registry of Utopia (specimen)"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0003-01-id_card.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0003-01-id_card__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 675,
+    "height": 425,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

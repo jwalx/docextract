@@ -1,0 +1,337 @@
+{
+ "case_id": "FRT-0024",
+ "workflow": "export_shipment",
+ "case_date": "2026-03-20",
+ "split": "test",
+ "scenario": "consignee_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "consignee_mismatch",
+   "intent": "mismatch",
+   "concept": "consignee_name",
+   "slot": "transport_document"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FRT-0024-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0024-01-commercial_invoice.pdf",
+    "photo": "data/documents/export_shipment/FRT-0024-01-commercial_invoice__photo.jpg"
+   },
+   "gold": "data/gold/FRT-0024-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0024-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0024-02-packing_list.pdf",
+    "low_res": "data/documents/export_shipment/FRT-0024-02-packing_list__low_res.pdf"
+   },
+   "gold": "data/gold/FRT-0024-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0024-03-air_waybill",
+   "slot": "transport_document",
+   "expected_label": "air_waybill",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0024-03-air_waybill.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0024-03-air_waybill__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0024-03-air_waybill.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Saffron Trading AG"
+     },
+     {
+      "document": "FRT-0024-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Saffron Trading AG"
+     },
+     {
+      "document": "FRT-0024-03-air_waybill",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Saffron Trading AG"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "FRT-0024-03-air_waybill"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Copperleaf Apparel FZE"
+     },
+     {
+      "document": "FRT-0024-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Copperleaf Apparel FZE"
+     },
+     {
+      "document": "FRT-0024-03-air_waybill",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Silverline Foods LLC"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/2952"
+     },
+     {
+      "document": "FRT-0024-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/2952"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 20
+     },
+     {
+      "document": "FRT-0024-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 20
+     },
+     {
+      "document": "FRT-0024-03-air_waybill",
+      "slot": "transport_document",
+      "field": "total_pieces",
+      "value": 20
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 303.6
+     },
+     {
+      "document": "FRT-0024-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 303.6
+     },
+     {
+      "document": "FRT-0024-03-air_waybill",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 303.6
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 270.0
+     },
+     {
+      "document": "FRT-0024-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 270.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Dubai (DXB)"
+     },
+     {
+      "document": "FRT-0024-03-air_waybill",
+      "slot": "transport_document",
+      "field": "airport_of_departure",
+      "value": "Dubai (DXB)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0024-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Mumbai (BOM)"
+     },
+     {
+      "document": "FRT-0024-03-air_waybill",
+      "slot": "transport_document",
+      "field": "airport_of_destination",
+      "value": "Mumbai (BOM)"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "roasted coffee beans, 1 kg bag",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0024-01-commercial_invoice": 200,
+         "FRT-0024-02-packing_list": 200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0024-01-commercial_invoice": "090121",
+         "FRT-0024-02-packing_list": "090121"
+        }
+       }
+      }
+     },
+     {
+      "key": "smartphones, 128 gb",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0024-01-commercial_invoice": 200,
+         "FRT-0024-02-packing_list": 200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0024-01-commercial_invoice": "851713",
+         "FRT-0024-02-packing_list": "851713"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

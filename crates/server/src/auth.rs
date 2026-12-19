@@ -21,7 +21,9 @@ impl Auth {
     pub fn from_spec(spec: &str, per_minute: u32) -> Self {
         let mut keys = HashMap::new();
         for entry in spec.split(',').map(str::trim).filter(|e| !e.is_empty()) {
-            let Some((tenant, rest)) = entry.split_once(':') else { continue };
+            let Some((tenant, rest)) = entry.split_once(':') else {
+                continue;
+            };
             let hash = match rest.strip_prefix("sha256:") {
                 Some(h) => h.to_lowercase(),
                 None => hash_key(rest),
@@ -29,7 +31,10 @@ impl Auth {
             keys.insert(hash, tenant.to_string());
         }
         let quota = Quota::per_minute(NonZeroU32::new(per_minute.max(1)).expect("non-zero"));
-        Self { keys, limiter: RateLimiter::keyed(quota) }
+        Self {
+            keys,
+            limiter: RateLimiter::keyed(quota),
+        }
     }
 
     pub fn enabled(&self) -> bool {
@@ -45,11 +50,32 @@ impl Auth {
             .get("x-api-key")
             .and_then(|v| v.to_str().ok())
             .map(str::to_string)
-            .or_else(|| headers.get("authorization").and_then(|v| v.to_str().ok()).and_then(|v| v.strip_prefix("Bearer ")).map(str::to_string))
-            .ok_or_else(|| ApiError::new(StatusCode::UNAUTHORIZED, "unauthorized", "missing API key"))?;
-        let tenant = self.keys.get(&hash_key(&presented)).cloned().ok_or_else(|| ApiError::new(StatusCode::UNAUTHORIZED, "unauthorized", "invalid API key"))?;
+            .or_else(|| {
+                headers
+                    .get("authorization")
+                    .and_then(|v| v.to_str().ok())
+                    .and_then(|v| v.strip_prefix("Bearer "))
+                    .map(str::to_string)
+            })
+            .ok_or_else(|| {
+                ApiError::new(StatusCode::UNAUTHORIZED, "unauthorized", "missing API key")
+            })?;
+        let tenant = self
+            .keys
+            .get(&hash_key(&presented))
+            .cloned()
+            .ok_or_else(|| {
+                ApiError::new(StatusCode::UNAUTHORIZED, "unauthorized", "invalid API key")
+            })?;
         if self.limiter.check_key(&tenant).is_err() {
-            return Err(ApiError { retry_after: Some(5), ..ApiError::new(StatusCode::TOO_MANY_REQUESTS, "rate_limited", "too many requests for this key") });
+            return Err(ApiError {
+                retry_after: Some(5),
+                ..ApiError::new(
+                    StatusCode::TOO_MANY_REQUESTS,
+                    "rate_limited",
+                    "too many requests for this key",
+                )
+            });
         }
         Ok(tenant)
     }

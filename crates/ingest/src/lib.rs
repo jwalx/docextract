@@ -42,7 +42,21 @@ pub fn sniff(bytes: &[u8]) -> Option<FileKind> {
         [0x89, b'P', b'N', b'G', ..] => Some(FileKind::Png),
         [0xFF, 0xD8, 0xFF, ..] => Some(FileKind::Jpeg),
         [b'I', b'I', 42, 0, ..] | [b'M', b'M', 0, 42, ..] => Some(FileKind::Tiff),
-        [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => Some(FileKind::Webp),
+        [
+            b'R',
+            b'I',
+            b'F',
+            b'F',
+            _,
+            _,
+            _,
+            _,
+            b'W',
+            b'E',
+            b'B',
+            b'P',
+            ..,
+        ] => Some(FileKind::Webp),
         [b'B', b'M', ..] => Some(FileKind::Bmp),
         _ => None,
     }
@@ -56,7 +70,10 @@ pub struct Limits {
 
 impl Default for Limits {
     fn default() -> Self {
-        Self { max_bytes: 50 * 1024 * 1024, max_pages: 200 }
+        Self {
+            max_bytes: 50 * 1024 * 1024,
+            max_pages: 200,
+        }
     }
 }
 
@@ -77,13 +94,28 @@ pub fn ingest(bytes: &[u8], file_name: Option<&str>, limits: &Limits) -> StageRe
         return Err(StageError::InvalidInput("the file is empty".into()));
     }
     if bytes.len() > limits.max_bytes {
-        return Err(StageError::InvalidInput(format!("the file is {} bytes; the limit is {}", bytes.len(), limits.max_bytes)));
+        return Err(StageError::InvalidInput(format!(
+            "the file is {} bytes; the limit is {}",
+            bytes.len(),
+            limits.max_bytes
+        )));
     }
-    let kind = sniff(bytes).ok_or_else(|| StageError::Unsupported("unsupported file type; send a PDF or an image (PNG, JPEG, TIFF, WebP, BMP)".into()))?;
+    let kind = sniff(bytes).ok_or_else(|| {
+        StageError::Unsupported(
+            "unsupported file type; send a PDF or an image (PNG, JPEG, TIFF, WebP, BMP)".into(),
+        )
+    })?;
     if kind == FileKind::Pdf && bytes.windows(8).take(4096).any(|w| w == b"/Encrypt") {
-        tracing::debug!("PDF declares encryption; rendering will tell whether it opens without a password");
+        tracing::debug!(
+            "PDF declares encryption; rendering will tell whether it opens without a password"
+        );
     }
-    Ok(Ingested { kind, hash: content_hash(bytes), size: bytes.len(), file_name: file_name.map(sanitize_name) })
+    Ok(Ingested {
+        kind,
+        hash: content_hash(bytes),
+        size: bytes.len(),
+        file_name: file_name.map(sanitize_name),
+    })
 }
 
 /// Keeps a file name safe to log and display.
@@ -101,12 +133,23 @@ mod tests {
         assert_eq!(sniff(b"%PDF-1.7\n..."), Some(FileKind::Pdf));
         assert_eq!(sniff(&[0x89, b'P', b'N', b'G', 1, 2]), Some(FileKind::Png));
         assert_eq!(sniff(b"hello"), None);
-        let l = Limits { max_bytes: 10, max_pages: 1 };
+        let l = Limits {
+            max_bytes: 10,
+            max_pages: 1,
+        };
         assert!(ingest(b"", None, &l).is_err());
         assert!(ingest(b"%PDF-1.7 0123456789", None, &l).is_err());
-        let ok = ingest(b"%PDF-1.7", Some("../../etc/inv\u{7}.pdf"), &Limits::default()).unwrap();
+        let ok = ingest(
+            b"%PDF-1.7",
+            Some("../../etc/inv\u{7}.pdf"),
+            &Limits::default(),
+        )
+        .unwrap();
         assert_eq!(ok.file_name.as_deref(), Some("inv.pdf"));
         assert!(ok.hash.starts_with("b3:"));
-        assert!(matches!(ingest(b"plain text", None, &Limits::default()), Err(StageError::Unsupported(_))));
+        assert!(matches!(
+            ingest(b"plain text", None, &Limits::default()),
+            Err(StageError::Unsupported(_))
+        ));
     }
 }

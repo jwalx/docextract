@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0023-06-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0023",
+ "slot": "loan_application",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-04-13",
+  "applicant_name": "Wei Maria Santos",
+  "date_of_birth": "1972-04-13",
+  "address": "230 Kingfisher Drive, Unit 8C, Coimbatore 811681, India",
+  "phone": "+91 9874 098171",
+  "email": "wei.santos8@example.org",
+  "employer_name": "Zephyr Software Private Limited",
+  "job_title": "Chef de Partie",
+  "employment_start_date": "2019-04-24",
+  "monthly_gross_income": 193750.0,
+  "loan_amount": 700000,
+  "loan_term_months": 60,
+  "loan_purpose": "Home improvements",
+  "bank_account_number": "GB54SPEC50630428529627",
+  "currency": "INR"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    108.6,
+    111.7
+   ],
+   "raw_text": "Wei Maria Santos"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.3,
+    396.6,
+    111.7
+   ],
+   "raw_text": "13/04/1972"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    248.0,
+    141.7
+   ],
+   "raw_text": "230 Kingfisher Drive, Unit 8C, Coimbatore 811681, India"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    107.3,
+    171.7
+   ],
+   "raw_text": "+91 9874 098171"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    162.3,
+    347.3,
+    171.7
+   ],
+   "raw_text": "wei.santos8@example.org"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    161.5,
+    225.7
+   ],
+   "raw_text": "Zephyr Software Private Limited"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    216.3,
+    404.9,
+    225.7
+   ],
+   "raw_text": "Chef de Partie"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    87.4,
+    255.7
+   ],
+   "raw_text": "24/04/2019"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    246.3,
+    291.1,
+    255.7
+   ],
+   "raw_text": "193,750.00"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    85.0,
+    309.7
+   ],
+   "raw_text": "700,000.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    300.3,
+    233.5,
+    309.7
+   ],
+   "raw_text": "60"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    300.3,
+    430.6,
+    309.7
+   ],
+   "raw_text": "Home improvements"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB54SPEC50630428529627"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    330.3,
+    396.6,
+    339.7
+   ],
+   "raw_text": "13/04/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0023-06-loan_application.pdf",
+  "fax": "data/documents/loan_application/FIN-0023-06-loan_application__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1672,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777705,
+      0.020123,
+      0.549407
+     ],
+     [
+      -0.020123,
+      2.777705,
+      12.021785
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

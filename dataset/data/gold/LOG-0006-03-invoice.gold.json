@@ -1,0 +1,415 @@
+{
+ "document_id": "LOG-0006-03-invoice",
+ "doc_type": "invoice",
+ "label": "invoice",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0006",
+ "slot": "invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "INV-2026-76227",
+  "invoice_date": "2026-04-18",
+  "due_date": "2026-05-18",
+  "po_reference": "PO-2026-3673",
+  "supplier_name": "Saffron Hardware Limited",
+  "supplier_address": "201 Granary Row, Leeds XY5 6YT, United Kingdom",
+  "supplier_tax_id": "GB766 5659 25",
+  "buyer_name": "Tidewater Analytics PLC",
+  "buyer_address": "86 Copperfield Place, Flat 10, Glasgow QX1 8LG, United Kingdom",
+  "currency": "GBP",
+  "line_items": [
+   {
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 12,
+    "unit_price": 14.44,
+    "amount": 173.28
+   },
+   {
+    "description": "Hand sanitiser 5 L",
+    "quantity": 50,
+    "unit_price": 27.69,
+    "amount": 1384.5
+   },
+   {
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 4,
+    "unit_price": 6.57,
+    "amount": 26.28
+   },
+   {
+    "description": "Label rolls 100x150 mm",
+    "quantity": 4,
+    "unit_price": 18.11,
+    "amount": 72.44
+   }
+  ],
+  "subtotal": 1656.5,
+  "tax_amount": 331.3,
+  "total": 1987.8,
+  "bank_iban": "GB67SPEC34616353516398",
+  "payment_terms": "30 days from invoice"
+ },
+ "schema": "schemas/invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "invoice"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    428.8,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Saffron Hardware Limited"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    505.1,
+    35.4,
+    555.3,
+    60.7
+   ],
+   "raw_text": "201 Granary Row Leeds XY5 6YT United Kingdom"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    106.5,
+    107.3
+   ],
+   "raw_text": "INV-2026-76227"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    259.3,
+    107.3
+   ],
+   "raw_text": "2026-04-18"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    434.3,
+    107.3
+   ],
+   "raw_text": "2026-05-18"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    40,
+    123.4,
+    97.5,
+    133.3
+   ],
+   "raw_text": "PO-2026-3673"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    62.0,
+    147.2,
+    116.3,
+    156.0
+   ],
+   "raw_text": "GB766 5659 25"
+  },
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    176.4,
+    143.4,
+    186.3
+   ],
+   "raw_text": "Tidewater Analytics PLC"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    189.2,
+    111.8,
+    231.0
+   ],
+   "raw_text": "86 Copperfield Place Flat 10 Glasgow QX1 8LG United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    270.2,
+    128.0,
+    279.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    270.2,
+    372.0,
+    279.0
+   ],
+   "raw_text": "12"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    270.2,
+    457.0,
+    279.0
+   ],
+   "raw_text": "14.44"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    270.2,
+    552.0,
+    279.0
+   ],
+   "raw_text": "173.28"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.1,
+    105.6,
+    293.9
+   ],
+   "raw_text": "Hand sanitiser 5 L"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    363.5,
+    285.1,
+    372.0,
+    293.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    285.1,
+    457.0,
+    293.9
+   ],
+   "raw_text": "27.69"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    285.1,
+    552.0,
+    293.9
+   ],
+   "raw_text": "1,384.50"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    299.9,
+    154.9,
+    308.8
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    367.8,
+    299.9,
+    372.0,
+    308.8
+   ],
+   "raw_text": "4"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    442.1,
+    299.9,
+    457.0,
+    308.8
+   ],
+   "raw_text": "6.57"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    299.9,
+    552.0,
+    308.8
+   ],
+   "raw_text": "26.28"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    314.8,
+    126.8,
+    323.7
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    367.8,
+    314.8,
+    372.0,
+    323.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    437.9,
+    314.8,
+    457.0,
+    323.7
+   ],
+   "raw_text": "18.11"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    314.8,
+    552.0,
+    323.7
+   ],
+   "raw_text": "72.44"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    502.0,
+    335.2,
+    553.3,
+    344.5
+   ],
+   "raw_text": "GBP 1,656.50"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    508.8,
+    349.2,
+    553.3,
+    358.5
+   ],
+   "raw_text": "GBP 331.30"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    498.1,
+    362.8,
+    553.3,
+    372.7
+   ],
+   "raw_text": "GBP 1,987.80"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    80,
+    385.6,
+    152.0,
+    394.4
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "bank_iban": {
+   "page": 1,
+   "bbox": [
+    105,
+    398.6,
+    205.1,
+    407.4
+   ],
+   "raw_text": "GB67SPEC34616353516398"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    95,
+    411.6,
+    111.5,
+    420.4
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0006-03-invoice.pdf",
+  "photo": "data/documents/supplier_payment/LOG-0006-03-invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.510896,
+      -0.215208,
+      296.246716
+     ],
+     [
+      -0.164745,
+      1.388105,
+      272.151162
+     ],
+     [
+      -0.000177,
+      -0.00027,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

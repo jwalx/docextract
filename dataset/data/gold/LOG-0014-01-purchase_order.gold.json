@@ -1,0 +1,536 @@
+{
+ "document_id": "LOG-0014-01-purchase_order",
+ "doc_type": "purchase_order",
+ "label": "purchase_order",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0014",
+ "slot": "purchase_order",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "po_number": "PO-2026-9986",
+  "order_date": "2026-02-02",
+  "buyer_name": "Saffron Construction Pvt Ltd",
+  "buyer_address": "173 Maple Avenue, Indore 724597, India",
+  "supplier_name": "Umber Office Solutions Private Limited",
+  "supplier_address": "115 Old Mill Street, Flat 39, Indore 796246, India",
+  "supplier_tax_id": "19BFUGI3947B1Z4",
+  "ship_to_address": "9 Lantern Court, Indore 332417, India",
+  "delivery_date": "2026-02-10",
+  "payment_terms": "30 days from invoice",
+  "currency": "INR",
+  "line_items": [
+   {
+    "line_no": 1,
+    "item_code": "SKU-75243",
+    "description": "Extension lead, 4-way",
+    "quantity": 10,
+    "unit": "each",
+    "unit_price": 11.32,
+    "amount": 113.2
+   },
+   {
+    "line_no": 2,
+    "item_code": "SKU-77913",
+    "description": "Pallet wrap film 500 mm",
+    "quantity": 50,
+    "unit": "roll",
+    "unit_price": 16.71,
+    "amount": 835.5
+   },
+   {
+    "line_no": 3,
+    "item_code": "SKU-22849",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity": 10,
+    "unit": "bag",
+    "unit_price": 11.18,
+    "amount": 111.8
+   },
+   {
+    "line_no": 4,
+    "item_code": "SKU-64656",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity": 5,
+    "unit": "pack",
+    "unit_price": 3.29,
+    "amount": 16.45
+   }
+  ],
+  "subtotal": 1076.95,
+  "tax_amount": 193.85,
+  "total": 1270.8
+ },
+ "schema": "schemas/purchase_order.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "purchase_order"
+  }
+ ],
+ "fields": {
+  "buyer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    265.7,
+    59.4
+   ],
+   "raw_text": "Saffron Construction Pvt Ltd"
+  },
+  "buyer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    119.2,
+    96.0
+   ],
+   "raw_text": "173 Maple Avenue Indore 724597 India"
+  },
+  "po_number": {
+   "page": 1,
+   "bbox": [
+    494.1,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "PO-2026-9986"
+  },
+  "order_date": {
+   "page": 1,
+   "bbox": [
+    507.3,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "2 Feb 2026"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    501.9,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "10 Feb 2026"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    249.3,
+    149.3
+   ],
+   "raw_text": "Umber Office Solutions Private Limited"
+  },
+  "supplier_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    119.2,
+    194.0
+   ],
+   "raw_text": "115 Old Mill Street Flat 39 Indore 796246 India"
+  },
+  "supplier_tax_id": {
+   "page": 1,
+   "bbox": [
+    75.5,
+    196.2,
+    156.5,
+    205.0
+   ],
+   "raw_text": "19BFUGI3947B1Z4"
+  },
+  "ship_to_address": {
+   "page": 1,
+   "bbox": [
+    310,
+    140.2,
+    376.9,
+    171.0
+   ],
+   "raw_text": "9 Lantern Court Indore 332417 India"
+  },
+  "line_items/0/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    244.2,
+    53.7,
+    253.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    244.2,
+    112.3,
+    253.0
+   ],
+   "raw_text": "SKU-75243"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    244.2,
+    220.7,
+    253.0
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    244.2,
+    361.0,
+    253.0
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    244.2,
+    387.5,
+    253.0
+   ],
+   "raw_text": "each"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    244.2,
+    469.0,
+    253.0
+   ],
+   "raw_text": "11.32"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    244.2,
+    552.0,
+    253.0
+   ],
+   "raw_text": "113.20"
+  },
+  "line_items/1/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    259.1,
+    53.7,
+    267.9
+   ],
+   "raw_text": "2"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    259.1,
+    112.3,
+    267.9
+   ],
+   "raw_text": "SKU-77913"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    259.1,
+    231.3,
+    267.9
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    259.1,
+    361.0,
+    267.9
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    259.1,
+    380.4,
+    267.9
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    259.1,
+    469.0,
+    267.9
+   ],
+   "raw_text": "16.71"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    259.1,
+    552.0,
+    267.9
+   ],
+   "raw_text": "835.50"
+  },
+  "line_items/2/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    273.9,
+    53.7,
+    282.8
+   ],
+   "raw_text": "3"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    273.9,
+    112.3,
+    282.8
+   ],
+   "raw_text": "SKU-22849"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    273.9,
+    253.5,
+    282.8
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    350.2,
+    273.9,
+    361.0,
+    282.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    273.9,
+    383.0,
+    282.8
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    444.7,
+    273.9,
+    469.0,
+    282.8
+   ],
+   "raw_text": "11.18"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    273.9,
+    552.0,
+    282.8
+   ],
+   "raw_text": "111.80"
+  },
+  "line_items/3/line_no": {
+   "page": 1,
+   "bbox": [
+    48.3,
+    288.8,
+    53.7,
+    297.7
+   ],
+   "raw_text": "4"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    65,
+    288.8,
+    112.3,
+    297.7
+   ],
+   "raw_text": "SKU-64656"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    127,
+    288.8,
+    266.7,
+    297.7
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    355.6,
+    288.8,
+    361.0,
+    297.7
+   ],
+   "raw_text": "5"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    367,
+    288.8,
+    387.2,
+    297.7
+   ],
+   "raw_text": "pack"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    450.1,
+    288.8,
+    469.0,
+    297.7
+   ],
+   "raw_text": "3.29"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    288.8,
+    552.0,
+    297.7
+   ],
+   "raw_text": "16.45"
+  },
+  "subtotal": {
+   "page": 1,
+   "bbox": [
+    507.5,
+    309.2,
+    553.3,
+    318.5
+   ],
+   "raw_text": "₹1,076.95"
+  },
+  "tax_amount": {
+   "page": 1,
+   "bbox": [
+    516.1,
+    323.2,
+    553.3,
+    332.5
+   ],
+   "raw_text": "₹193.85"
+  },
+  "total": {
+   "page": 1,
+   "bbox": [
+    499.8,
+    336.8,
+    553.3,
+    346.7
+   ],
+   "raw_text": "₹1,270.80"
+  },
+  "payment_terms": {
+   "page": 1,
+   "bbox": [
+    110,
+    361.6,
+    199.2,
+    370.4
+   ],
+   "raw_text": "30 days from invoice"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    110,
+    377.6,
+    124.8,
+    386.4
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0014-01-purchase_order.pdf",
+  "skew": "data/documents/supplier_payment/LOG-0014-01-purchase_order__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1838,
+    "height": 2465,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.768759,
+      -0.223654,
+      188.847872
+     ],
+     [
+      0.223654,
+      2.768759,
+      0.210619
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

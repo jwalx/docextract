@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0002-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0002",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Redwood Construction LLC",
+  "employer_address": "38 Juniper Lane, Unit 9A, Sharjah PO Box 38519, United Arab Emirates",
+  "letter_date": "2026-04-30",
+  "employee_name": "Nikhil Devi Xu",
+  "job_title": "Store Manager",
+  "employment_start_date": "2025-01-14",
+  "employment_type": "fixed-term",
+  "annual_salary": 391000.0,
+  "currency": "AED",
+  "signatory_name": "Dalia Ali Jovanović",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    222.5,
+    59.6
+   ],
+   "raw_text": "Redwood Construction LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    123.3,
+    107.2
+   ],
+   "raw_text": "38 Juniper Lane Unit 9A Sharjah PO Box 38519 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    93.1,
+    148.5
+   ],
+   "raw_text": "30 Apr 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    209.1,
+    202.5
+   ],
+   "raw_text": "Nikhil Devi Xu"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    444.2,
+    191.6,
+    506.3,
+    202.5
+   ],
+   "raw_text": "Store Manager"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    191.6,
+    543.6,
+    217.4
+   ],
+   "raw_text": "14 Jan 2025."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    166.6,
+    206.5,
+    210.9,
+    217.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    371.8,
+    206.5,
+    445.9,
+    217.4
+   ],
+   "raw_text": "AED 391,000.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    127.5,
+    364.2
+   ],
+   "raw_text": "Dalia Ali Jovanović"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    94.5,
+    378.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0002-03-employment_letter.pdf",
+  "skew": "data/documents/loan_application/FIN-0002-03-employment_letter__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1810,
+    "height": 2447,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.771302,
+      -0.189571,
+      159.741085
+     ],
+     [
+      0.189571,
+      2.771302,
+      0.287672
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0002-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0002",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "MRDM321639074",
+  "shipper_name": "Harborview Exports LLC",
+  "shipper_address": "156 Old Mill Street, Flat 34, Dubai PO Box 51120, United Arab Emirates",
+  "consignee_name": "Bluecrest Imports Pte Ltd",
+  "consignee_address": "148 Willow Terrace, Flat 29, Singapore 185864, Singapore",
+  "notify_party": "Northwind Cargo Pte Ltd",
+  "carrier_name": "Utopia Ocean Lines",
+  "vessel_name": "MV UTOPIA BAY",
+  "voyage_number": "695W",
+  "port_of_loading": "Jebel Ali (AEJEA)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "container_numbers": [
+   "SPCU4681721"
+  ],
+  "seal_numbers": [
+   "SL1790363"
+  ],
+  "description_of_goods": "240 PCS COTTON T-SHIRTS, KNITTED HS 610910",
+  "total_packages": 12,
+  "gross_weight_kg": 59.04,
+  "measurement_cbm": 0.223,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-03-15",
+  "date_of_issue": "2026-03-15",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    465.3,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Utopia Ocean Lines"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    118.5,
+    98.0
+   ],
+   "raw_text": "Harborview Exports LLC"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    104.6,
+    138.4
+   ],
+   "raw_text": "156 Old Mill Street Flat 34 Dubai PO Box 51120 United Arab Emirates"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    383.4,
+    100.1
+   ],
+   "raw_text": "MRDM321639074"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.2,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    467.4,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    124.2,
+    164.0
+   ],
+   "raw_text": "Bluecrest Imports Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    98.0,
+    204.4
+   ],
+   "raw_text": "148 Willow Terrace Flat 29 Singapore 185864 Singapore"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    392.0,
+    163.7
+   ],
+   "raw_text": "Northwind Cargo Pte Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    87.0,
+    228.4
+   ],
+   "raw_text": "MV UTOPIA BAY"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    187.1,
+    228.4
+   ],
+   "raw_text": "695W"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    354.6,
+    228.4
+   ],
+   "raw_text": "Jebel Ali (AEJEA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    494.2,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    79.6,
+    271.9
+   ],
+   "raw_text": "SPCU4681721"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    89.2,
+    281.8
+   ],
+   "raw_text": "SL1790363"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    203.2,
+    272.0
+   ],
+   "raw_text": "12"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    429.7,
+    271.9
+   ],
+   "raw_text": "240 PCS COTTON T-SHIRTS, KNITTED HS 610910"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    470.9,
+    272.0
+   ],
+   "raw_text": "59.04"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    535.1,
+    272.0
+   ],
+   "raw_text": "0.223"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    76.0,
+    427.7
+   ],
+   "raw_text": "2026-03-15"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    254.4,
+    427.7
+   ],
+   "raw_text": "2026-03-15"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0002-03-bill_of_lading.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0002-03-bill_of_lading__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

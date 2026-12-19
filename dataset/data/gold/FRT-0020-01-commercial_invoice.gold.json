@@ -1,0 +1,447 @@
+{
+ "document_id": "FRT-0020-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0020",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/6501",
+  "invoice_date": "2026-01-04",
+  "exporter_name": "Silverline Exports FZE",
+  "exporter_address": "26 Beacon Parade, Flat 4, Abu Dhabi PO Box 34027, United Arab Emirates",
+  "exporter_tax_id": "TRN 523951394054505",
+  "consignee_name": "Windmill Foods LLC",
+  "consignee_address": "14 Copperfield Place, Unit 17C, Omaha, NE 39983, United States",
+  "country_of_origin": "United Arab Emirates",
+  "incoterm": "FOB",
+  "port_of_loading": "Mumbai (BOM)",
+  "port_of_discharge": "Frankfurt (FRA)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 50,
+    "unit": "PCS",
+    "unit_price": 0.4,
+    "amount": 20.0
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 3.28,
+    "amount": 393.6
+   },
+   {
+    "description": "Roasted coffee beans, 1 kg bag",
+    "hs_code": "090121",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 16.93,
+    "amount": 2031.6
+   }
+  ],
+  "total_amount": 2445.2,
+  "total_packages": 9,
+  "net_weight_kg": 150.0,
+  "gross_weight_kg": 167.4
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    146.3,
+    78.0
+   ],
+   "raw_text": "Silverline Exports FZE"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    148.2,
+    120.0
+   ],
+   "raw_text": "26 Beacon Parade Flat 4 Abu Dhabi PO Box 34027 United Arab Emirates"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    122.5,
+    163.4,
+    130.3
+   ],
+   "raw_text": "TRN 523951394054505"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/6501"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.8,
+    77.7
+   ],
+   "raw_text": "2026-01-04"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    320.1,
+    116.7
+   ],
+   "raw_text": "FOB"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.7,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    134.6,
+    156.0
+   ],
+   "raw_text": "Windmill Foods LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    128.8,
+    208.5
+   ],
+   "raw_text": "14 Copperfield Place Unit 17C Omaha NE 39983 United States"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    361.1,
+    154.4
+   ],
+   "raw_text": "Mumbai (BOM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    362.9,
+    177.7
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    387.2,
+    201.1
+   ],
+   "raw_text": "United Arab Emirates"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    149.7,
+    241.4
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "481920"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    320.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "0.40"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    533.1,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "20.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    125.2,
+    255.4
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    259.5,
+    255.4
+   ],
+   "raw_text": "690912"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    352.5,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    436.2,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "3.28"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.0,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "393.60"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    165.7,
+    269.4
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    259.5,
+    269.4
+   ],
+   "raw_text": "090121"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    352.5,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "16.93"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "2,031.60"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    478.8,
+    278.0,
+    555.3,
+    288.4
+   ],
+   "raw_text": "USD 2,445.20"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    301.2,
+    136.4,
+    310.0
+   ],
+   "raw_text": "9"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    314.2,
+    160.7,
+    323.0
+   ],
+   "raw_text": "150.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    327.2,
+    160.7,
+    336.0
+   ],
+   "raw_text": "167.40"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0020-01-commercial_invoice.pdf",
+  "skew": "data/documents/export_shipment/FRT-0020-01-commercial_invoice__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1800,
+    "height": 2441,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.772202,
+      -0.175906,
+      148.719702
+     ],
+     [
+      0.175906,
+      2.772202,
+      0.976665
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0024-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0024",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "999-33606182",
+  "shipper_name": "Saffron Trading AG",
+  "shipper_address": "4 Lighthouse Close, Unit 17B, Bremen 18077, Germany",
+  "consignee_name": "Silverline Foods LLC",
+  "consignee_address": "141 Cedar Crescent, Dubai PO Box 55088, United Arab Emirates",
+  "issuing_carrier": "Veridian Air Cargo",
+  "airport_of_departure": "Dubai (DXB)",
+  "airport_of_destination": "Mumbai (BOM)",
+  "flight_number": "VA375",
+  "flight_date": "2026-03-08",
+  "total_pieces": 20,
+  "gross_weight_kg": 303.6,
+  "chargeable_weight_kg": 421.7,
+  "nature_of_goods": "Roasted coffee beans, 1 kg bag, Smartphones, 128 GB",
+  "date_of_issue": "2026-03-07"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    112.3,
+    43.4
+   ],
+   "raw_text": "999-33606182"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    101.8,
+    84.0
+   ],
+   "raw_text": "Saffron Trading AG"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    95.7,
+    124.4
+   ],
+   "raw_text": "4 Lighthouse Close Unit 17B Bremen 18077 Germany"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    375.3,
+    84.9
+   ],
+   "raw_text": "Veridian Air Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    104.1,
+    150.0
+   ],
+   "raw_text": "Silverline Foods LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    104.6,
+    180.4
+   ],
+   "raw_text": "141 Cedar Crescent Dubai PO Box 55088 United Arab Emirates"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    73.1,
+    214.4
+   ],
+   "raw_text": "Dubai (DXB)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    218.3,
+    214.4
+   ],
+   "raw_text": "Mumbai (BOM)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    323.0,
+    214.4
+   ],
+   "raw_text": "VA375"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    472.8,
+    214.4
+   ],
+   "raw_text": "2026-03-08"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    43.6,
+    252.0
+   ],
+   "raw_text": "20"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    134.7,
+    252.0
+   ],
+   "raw_text": "303.6"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    225.7,
+    252.0
+   ],
+   "raw_text": "421.7"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    488.3,
+    252.0
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag, Smartphones, 128 GB"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    76.0,
+    357.7
+   ],
+   "raw_text": "2026-03-07"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0024-03-air_waybill.pdf",
+  "noisy": "data/documents/export_shipment/FRT-0024-03-air_waybill__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1672,
+    "height": 2353,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777697,
+      -0.021175,
+      17.939002
+     ],
+     [
+      0.021175,
+      2.777697,
+      0.729847
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

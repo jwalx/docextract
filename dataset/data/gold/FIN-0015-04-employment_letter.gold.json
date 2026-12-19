@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0015-04-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0015",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Saffron Retail Group Ltd",
+  "employer_address": "228 Meadowbank Road, Flat 14, Glasgow ZX5 1QN, United Kingdom",
+  "letter_date": "2026-06-19",
+  "employee_name": "Tamsin James Rossi",
+  "job_title": "Chef de Partie",
+  "employment_start_date": "2017-01-07",
+  "employment_type": "fixed-term",
+  "annual_salary": 39000,
+  "currency": "GBP",
+  "signatory_name": "Rosa Maria Deshpande",
+  "signatory_title": "HR Manager"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    203.8,
+    59.6
+   ],
+   "raw_text": "Saffron Retail Group Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    126.0,
+    107.2
+   ],
+   "raw_text": "228 Meadowbank Road Flat 14 Glasgow ZX5 1QN United Kingdom"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    91.3,
+    148.5
+   ],
+   "raw_text": "19 Jun 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    229.6,
+    202.5
+   ],
+   "raw_text": "Tamsin James Rossi"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    450.9,
+    191.6,
+    510.9,
+    202.5
+   ],
+   "raw_text": "Chef de Partie"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    191.6,
+    543.0,
+    217.4
+   ],
+   "raw_text": "7 Jan 2017."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    166.6,
+    206.5,
+    210.9,
+    217.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    371.8,
+    206.5,
+    421.7,
+    217.4
+   ],
+   "raw_text": "£39,000.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    145.0,
+    364.2
+   ],
+   "raw_text": "Rosa Maria Deshpande"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    94.5,
+    378.2
+   ],
+   "raw_text": "HR Manager"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0015-04-employment_letter.pdf",
+  "skew": "data/documents/loan_application/FIN-0015-04-employment_letter__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1742,
+    "height": 2401,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.775802,
+      0.10474,
+      0.490555
+     ],
+     [
+      -0.10474,
+      2.775802,
+      63.01481
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "document_id": "KYC-0005-01-id_card",
+ "doc_type": "id_card",
+ "label": "id_card",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0005",
+ "slot": "identity",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "document_number": "UT46E400063",
+  "surname": "ROSSI",
+  "given_names": "Chen Maria",
+  "date_of_birth": "1969-08-19",
+  "sex": "M",
+  "nationality": "Utopian",
+  "place_of_birth": "Port Meridian",
+  "address": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States",
+  "date_of_issue": "2021-05-05",
+  "date_of_expiry": "2031-05-03",
+  "issuing_authority": "Civil Registry of Utopia (specimen)"
+ },
+ "schema": "schemas/id_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "id_card"
+  }
+ ],
+ "fields": {
+  "surname": {
+   "page": 1,
+   "bbox": [
+    66,
+    37.7,
+    86.6,
+    43.9
+   ],
+   "raw_text": "ROSSI"
+  },
+  "given_names": {
+   "page": 1,
+   "bbox": [
+    66,
+    51.7,
+    100.1,
+    57.9
+   ],
+   "raw_text": "Chen Maria"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    66,
+    65.7,
+    100.9,
+    71.9
+   ],
+   "raw_text": "1969-08-19"
+  },
+  "sex": {
+   "page": 1,
+   "bbox": [
+    162,
+    65.7,
+    167.2,
+    71.9
+   ],
+   "raw_text": "M"
+  },
+  "nationality": {
+   "page": 1,
+   "bbox": [
+    66,
+    79.7,
+    89.4,
+    85.9
+   ],
+   "raw_text": "Utopian"
+  },
+  "place_of_birth": {
+   "page": 1,
+   "bbox": [
+    162,
+    79.7,
+    202.0,
+    85.9
+   ],
+   "raw_text": "Port Meridian"
+  },
+  "document_number": {
+   "page": 1,
+   "bbox": [
+    66,
+    93.7,
+    112.5,
+    99.9
+   ],
+   "raw_text": "UT46E400063"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    162,
+    93.7,
+    196.9,
+    99.9
+   ],
+   "raw_text": "2021-05-05"
+  },
+  "date_of_expiry": {
+   "page": 1,
+   "bbox": [
+    66,
+    107.7,
+    100.9,
+    113.9
+   ],
+   "raw_text": "2031-05-03"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    8,
+    123.5,
+    166.6,
+    128.7
+   ],
+   "raw_text": "18 Kingfisher Drive, Unit 12C, Omaha, NE 20428, United States"
+  },
+  "issuing_authority": {
+   "page": 1,
+   "bbox": [
+    8,
+    136.5,
+    94.8,
+    141.7
+   ],
+   "raw_text": "Civil Registry of Utopia (specimen)"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0005-01-id_card.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0005-01-id_card__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 715,
+    "height": 491,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.763945,
+      0.276869,
+      0.500187
+     ],
+     [
+      -0.276869,
+      2.763945,
+      67.697768
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

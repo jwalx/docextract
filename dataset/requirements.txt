@@ -1,0 +1,10 @@
+# generator and scorers
+reportlab>=4
+pillow>=10
+numpy>=1.26
+pyyaml>=6
+jsonschema>=4.20
+# system: poppler-utils (pdftoppm, pdfunite) for the generator only
+# optional, for public/ converters
+# pyarrow      (convert_cord.py)
+# datasets     (convert_rvl.py)

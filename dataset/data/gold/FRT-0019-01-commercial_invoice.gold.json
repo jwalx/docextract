@@ -1,0 +1,447 @@
+{
+ "document_id": "FRT-0019-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0019",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/3920",
+  "invoice_date": "2026-10-31",
+  "exporter_name": "Kestrel Foods Ltd",
+  "exporter_address": "99 Meadowbank Road, Norwich XY8 5GQ, United Kingdom",
+  "exporter_tax_id": "GB993 6315 91",
+  "consignee_name": "Pinecone Electronics FZE",
+  "consignee_address": "132 Maple Avenue, Sharjah PO Box 26557, United Arab Emirates",
+  "country_of_origin": "United Kingdom",
+  "incoterm": "CIP",
+  "port_of_loading": "Hong Kong (HKG)",
+  "port_of_discharge": "Frankfurt (FRA)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 240,
+    "unit": "PCS",
+    "unit_price": 30.95,
+    "amount": 7428.0
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 240,
+    "unit": "PCS",
+    "unit_price": 294.38,
+    "amount": 70651.2
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 120,
+    "unit": "PCS",
+    "unit_price": 131.98,
+    "amount": 15837.6
+   }
+  ],
+  "total_amount": 93916.8,
+  "total_packages": 24,
+  "net_weight_kg": 4344.0,
+  "gross_weight_kg": 4705.92
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    125.5,
+    78.0
+   ],
+   "raw_text": "Kestrel Foods Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    135.2,
+    109.5
+   ],
+   "raw_text": "99 Meadowbank Road Norwich XY8 5GQ United Kingdom"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    112.0,
+    132.7,
+    119.8
+   ],
+   "raw_text": "GB993 6315 91"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    370.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/3920"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    484.8,
+    77.7
+   ],
+   "raw_text": "2026-10-31"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    316.0,
+    116.7
+   ],
+   "raw_text": "CIP"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    451.7,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    161.0,
+    156.0
+   ],
+   "raw_text": "Pinecone Electronics FZE"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    136.5,
+    187.5
+   ],
+   "raw_text": "132 Maple Avenue Sharjah PO Box 26557 United Arab Emirates"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    371.8,
+    154.4
+   ],
+   "raw_text": "Hong Kong (HKG)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    362.9,
+    177.7
+   ],
+   "raw_text": "Frankfurt (FRA)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    365.9,
+    201.1
+   ],
+   "raw_text": "United Kingdom"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    147.5,
+    241.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    259.5,
+    241.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    352.5,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.1,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "30.95"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    520.4,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "7,428.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    127.0,
+    255.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    259.5,
+    255.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    352.5,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    426.0,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "294.38"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    515.3,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "70,651.20"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    121.9,
+    269.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    259.5,
+    269.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    315.7,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "120"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    352.5,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    426.0,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "131.98"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    515.3,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "15,837.60"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    492.0,
+    278.0,
+    555.3,
+    288.4
+   ],
+   "raw_text": "$93,916.80"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    301.2,
+    141.8,
+    310.0
+   ],
+   "raw_text": "24"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    314.2,
+    168.9,
+    323.0
+   ],
+   "raw_text": "4,344.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    327.2,
+    168.9,
+    336.0
+   ],
+   "raw_text": "4,705.92"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0019-01-commercial_invoice.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0019-01-commercial_invoice__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

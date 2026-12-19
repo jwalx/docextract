@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/payslip.json",
+  "title": "Payslip",
+  "type": "object",
+  "properties": {
+    "employer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer"
+    },
+    "employer_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employer address"
+    },
+    "employee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employee"
+    },
+    "employee_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Employee number"
+    },
+    "pay_period_start": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Period start (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "pay_period_end": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Period end (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "pay_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pay date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency code"
+    },
+    "earnings": {
+      "type": "array",
+      "description": "Earnings lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Amount"
+          }
+        },
+        "required": [
+          "description",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "deductions": {
+      "type": "array",
+      "description": "Deduction lines",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Amount"
+          }
+        },
+        "required": [
+          "description",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gross_pay": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Gross pay"
+    },
+    "total_deductions": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total deductions"
+    },
+    "net_pay": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Net pay"
+    },
+    "ytd_gross": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Year-to-date gross"
+    }
+  },
+  "required": [
+    "employer_name",
+    "employer_address",
+    "employee_name",
+    "employee_id",
+    "pay_period_start",
+    "pay_period_end",
+    "pay_date",
+    "currency",
+    "earnings",
+    "deductions",
+    "gross_pay",
+    "total_deductions",
+    "net_pay",
+    "ytd_gross"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt (SROIE key fields)",
+  "type": "object",
+  "properties": {
+    "company": {"type": ["string", "null"], "description": "Shop / company name"},
+    "address": {"type": ["string", "null"], "description": "Shop address as one line"},
+    "date": {"type": ["string", "null"], "format": "date", "description": "Receipt date, ISO 8601"},
+    "total": {"type": ["number", "null"], "description": "Total amount"}
+  },
+  "required": ["company", "address", "date", "total"],
+  "additionalProperties": false
+}

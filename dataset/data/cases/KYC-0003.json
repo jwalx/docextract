@@ -1,0 +1,128 @@
+{
+ "case_id": "KYC-0003",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-11-05",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "KYC-0003-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0003-01-id_card.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0003-01-id_card__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0003-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0003-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0003-02-utility_bill.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0003-02-utility_bill__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0003-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0003-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0003-03-bank_statement__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0003-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0003-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Elif Rose LAMBERT"
+     },
+     {
+      "document": "KYC-0003-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Elif Rose Lambert"
+     },
+     {
+      "document": "KYC-0003-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Elif Rose Lambert"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0003-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "152 Meadowbank Road, Kochi 529514, India"
+     },
+     {
+      "document": "KYC-0003-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "152 Meadowbank Road, Kochi 529514, India"
+     },
+     {
+      "document": "KYC-0003-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "152 Meadowbank Road, Kochi 529514, India"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

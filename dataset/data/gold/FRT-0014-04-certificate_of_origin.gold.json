@@ -1,0 +1,212 @@
+{
+ "document_id": "FRT-0014-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0014",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-897570",
+  "exporter_name": "Silverline Exports GmbH",
+  "exporter_address": "146 Granary Row, Unit 14C, Freiburg 50424, Germany",
+  "consignee_name": "Windmill Exports Ltd",
+  "consignee_address": "49 Station Approach, Flat 10, Cardiff XY9 3YZ, United Kingdom",
+  "country_of_origin": "Germany",
+  "transport_details": "By sea from Hamburg (DEHAM) to Felixstowe (GBFXT)",
+  "invoice_reference": "EXP/2026/7356",
+  "goods": [
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 200
+   }
+  ],
+  "issuing_body": "Harbour City Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-08-20"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    211.3,
+    50.8,
+    384.0,
+    60.2
+   ],
+   "raw_text": "Harbour City Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    133.6,
+    92.0
+   ],
+   "raw_text": "Silverline Exports GmbH"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    98.3,
+    132.4
+   ],
+   "raw_text": "146 Granary Row Unit 14C Freiburg 50424 Germany"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-897570"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    338.8,
+    127.9
+   ],
+   "raw_text": "Germany"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    121.8,
+    162.0
+   ],
+   "raw_text": "Windmill Exports Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    107.2,
+    202.4
+   ],
+   "raw_text": "49 Station Approach Flat 10 Cardiff XY9 3YZ United Kingdom"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    488.5,
+    160.4
+   ],
+   "raw_text": "By sea from Hamburg (DEHAM) to Felixstowe (GBFXT)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/7356"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    132.7,
+    249.0
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "481920"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    543.2,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "200"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    312.7,
+    151.5,
+    322.1
+   ],
+   "raw_text": "20.08.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0014-04-certificate_of_origin.pdf",
+  "skew": "data/documents/export_shipment/FRT-0014-04-certificate_of_origin__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1780,
+    "height": 2427,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.773704,
+      -0.150379,
+      127.525279
+     ],
+     [
+      0.150379,
+      2.773704,
+      0.944208
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

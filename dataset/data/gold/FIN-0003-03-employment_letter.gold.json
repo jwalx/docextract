@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0003-03-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0003",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Harborview Retail Group Pte Ltd",
+  "employer_address": "87 Copperfield Place, Unit 2C, Singapore 407729, Singapore",
+  "letter_date": "2026-05-11",
+  "employee_name": "Amara Paul Wojcik",
+  "job_title": "Data Analyst",
+  "employment_start_date": "2021-04-08",
+  "employment_type": "permanent full-time",
+  "annual_salary": 95200.0,
+  "currency": "SGD",
+  "signatory_name": "Beatriz Jean Brennan",
+  "signatory_title": "Head of People"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    257.5,
+    59.6
+   ],
+   "raw_text": "Harborview Retail Group Pte Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    116.0,
+    107.2
+   ],
+   "raw_text": "87 Copperfield Place Unit 2C Singapore 407729 Singapore"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    96.0,
+    148.5
+   ],
+   "raw_text": "11 May 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    227.2,
+    202.5
+   ],
+   "raw_text": "Amara Paul Wojcik"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    483.2,
+    191.6,
+    538.3,
+    202.5
+   ],
+   "raw_text": "Data Analyst"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    64.2,
+    206.5,
+    114.7,
+    217.4
+   ],
+   "raw_text": "8 Apr 2021."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    201.0,
+    206.5,
+    284.6,
+    217.4
+   ],
+   "raw_text": "permanent full-time"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    445.6,
+    206.5,
+    513.9,
+    217.4
+   ],
+   "raw_text": "SGD 95,200.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    138.0,
+    364.2
+   ],
+   "raw_text": "Beatriz Jean Brennan"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    104.7,
+    378.2
+   ],
+   "raw_text": "Head of People"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0003-03-employment_letter.pdf",
+  "noisy": "data/documents/loan_application/FIN-0003-03-employment_letter__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1664,
+    "height": 2347,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777758,
+      0.010581,
+      0.550996
+     ],
+     [
+      -0.010581,
+      2.777758,
+      7.158796
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

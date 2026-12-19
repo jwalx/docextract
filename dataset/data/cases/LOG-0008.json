@@ -1,0 +1,447 @@
+{
+ "case_id": "LOG-0008",
+ "workflow": "supplier_payment",
+ "case_date": "2026-09-05",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "LOG-0008-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0008-01-purchase_order.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0008-01-purchase_order__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0008-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0008-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0008-02-delivery_note.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0008-02-delivery_note__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0008-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0008-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0008-03-invoice.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0008-03-invoice__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0008-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0008-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Starling Lab Supplies Private Limited"
+     },
+     {
+      "document": "LOG-0008-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Starling Lab Supplies Private Limited"
+     },
+     {
+      "document": "LOG-0008-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Starling Lab Supplies Private Limited"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0008-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "11WIJUG4843X1Z3"
+     },
+     {
+      "document": "LOG-0008-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "11WIJUG4843X1Z3"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0008-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-5366"
+     },
+     {
+      "document": "LOG-0008-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-5366"
+     },
+     {
+      "document": "LOG-0008-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-5366"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0008-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "30 Orchard Way, Flat 8, Coimbatore 460530, India"
+     },
+     {
+      "document": "LOG-0008-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "30 Orchard Way, Flat 8, Coimbatore 460530, India"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0008-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 6974.66
+     },
+     {
+      "document": "LOG-0008-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 6974.66
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 40,
+         "LOG-0008-03-invoice": 40,
+         "LOG-0008-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 30.15,
+         "LOG-0008-03-invoice": 30.15
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 5,
+         "LOG-0008-03-invoice": 5,
+         "LOG-0008-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 22.34,
+         "LOG-0008-03-invoice": 22.34
+        }
+       }
+      }
+     },
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 20,
+         "LOG-0008-03-invoice": 20,
+         "LOG-0008-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 16.83,
+         "LOG-0008-03-invoice": 16.83
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 2,
+         "LOG-0008-03-invoice": 2,
+         "LOG-0008-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 6.89,
+         "LOG-0008-03-invoice": 6.89
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 5,
+         "LOG-0008-03-invoice": 5,
+         "LOG-0008-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 3.74,
+         "LOG-0008-03-invoice": 3.74
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 25,
+         "LOG-0008-03-invoice": 25,
+         "LOG-0008-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 17.48,
+         "LOG-0008-03-invoice": 17.48
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 100,
+         "LOG-0008-03-invoice": 100,
+         "LOG-0008-02-delivery_note": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 13.29,
+         "LOG-0008-03-invoice": 13.29
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 10,
+         "LOG-0008-03-invoice": 10,
+         "LOG-0008-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 10.31,
+         "LOG-0008-03-invoice": 10.31
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 25,
+         "LOG-0008-03-invoice": 25,
+         "LOG-0008-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 58.76,
+         "LOG-0008-03-invoice": 58.76
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 50,
+         "LOG-0008-03-invoice": 50,
+         "LOG-0008-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 15.98,
+         "LOG-0008-03-invoice": 15.98
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 5,
+         "LOG-0008-03-invoice": 5,
+         "LOG-0008-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0008-01-purchase_order": 17.37,
+         "LOG-0008-03-invoice": 17.37
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

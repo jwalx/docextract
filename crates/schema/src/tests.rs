@@ -28,25 +28,45 @@ fn compiles_leaves_and_rules() {
     let paths: Vec<&str> = c.leaves.iter().map(|l| l.path.as_str()).collect();
     assert_eq!(
         paths,
-        vec!["invoice_number", "invoice_date", "currency", "total", "vendor.name", "line_items[].description", "line_items[].amount", "tags"]
+        vec![
+            "invoice_number",
+            "invoice_date",
+            "currency",
+            "total",
+            "vendor.name",
+            "line_items[].description",
+            "line_items[].amount",
+            "tags"
+        ]
     );
     assert!(c.leaves[0].required);
     assert!(!c.leaves[1].required);
     assert_eq!(c.leaves[3].format.as_deref(), Some("amount"));
     assert_eq!(c.rules.len(), 1);
-    assert!(c.field_guide().contains("- currency (string): ".trim_end_matches(": ")));
+    assert!(
+        c.field_guide()
+            .contains("- currency (string): ".trim_end_matches(": "))
+    );
 }
 
 #[test]
 fn cited_schema_is_grammar_safe() {
     let c = CompiledSchema::compile(&invoice()).unwrap();
     let total = &c.cited["properties"]["total"];
-    assert_eq!(total["properties"]["value"]["type"], json!(["number", "null"]));
+    assert_eq!(
+        total["properties"]["value"]["type"],
+        json!(["number", "null"])
+    );
     assert!(total["properties"]["value"].get("minimum").is_none());
     assert_eq!(c.cited["additionalProperties"], json!(false));
     let cur = &c.cited["properties"]["currency"]["properties"]["value"];
     assert!(cur["enum"].as_array().unwrap().contains(&Value::Null));
-    assert!(serde_json::to_string(&c.cited).unwrap().find("$ref").is_none());
+    assert!(
+        serde_json::to_string(&c.cited)
+            .unwrap()
+            .find("$ref")
+            .is_none()
+    );
 }
 
 #[test]
@@ -61,7 +81,10 @@ fn uncite_flattens_and_keeps_citations() {
     assert_eq!(data["invoice_number"], "INV-7");
     assert_eq!(data["vendor"]["name"], Value::Null);
     assert_eq!(data["line_items"][0]["amount"], 120.0);
-    let li = drafts.iter().find(|d| d.path == "line_items[0].description").unwrap();
+    let li = drafts
+        .iter()
+        .find(|d| d.path == "line_items[0].description")
+        .unwrap();
     assert_eq!(li.src, vec!["B9.r1c0".to_string()]);
     assert!(c.validate(&data).is_empty(), "{:?}", c.validate(&data));
 }
@@ -81,12 +104,20 @@ fn skeleton_and_generic_paths() {
     assert_eq!(sk["line_items"], json!([]));
     assert_eq!(sk["vendor"]["name"], Value::Null);
     assert_eq!(generic_path("line_items[12].amount"), "line_items[].amount");
-    assert_eq!(c.leaf_for("line_items[3].amount").unwrap().kind, LeafKind::Number);
+    assert_eq!(
+        c.leaf_for("line_items[3].amount").unwrap().kind,
+        LeafKind::Number
+    );
 }
 
 #[test]
 fn rejects_bad_schemas() {
     assert!(CompiledSchema::compile(&json!({"type": "string"})).is_err());
-    assert!(CompiledSchema::compile(&json!({"type": "object", "properties": {"a": {"$ref": "http://x"}}})).is_err());
+    assert!(
+        CompiledSchema::compile(
+            &json!({"type": "object", "properties": {"a": {"$ref": "http://x"}}})
+        )
+        .is_err()
+    );
     assert!(CompiledSchema::compile(&json!({"type": "object", "properties": {}})).is_err());
 }

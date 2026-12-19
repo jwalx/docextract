@@ -1,0 +1,7 @@
+# Types that appear in the test set but are NOT in the catalog. Expected label: unknown.
+quotation: A supplier's price quotation (looks like an invoice).
+proforma_invoice: A pro forma invoice (looks like a commercial invoice).
+cover_letter: A short business cover letter.
+meeting_minutes: Minutes of an internal meeting.
+restaurant_menu: A one-page restaurant menu.
+internal_memo: An internal company memo.

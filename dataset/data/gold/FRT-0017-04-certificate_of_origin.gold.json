@@ -1,0 +1,212 @@
+{
+ "document_id": "FRT-0017-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0017",
+ "slot": "certificate_of_origin",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-848467",
+  "exporter_name": "Saffron Exports LLC",
+  "exporter_address": "187 Granary Row, Unit 13B, Abu Dhabi PO Box 6946, United Arab Emirates",
+  "consignee_name": "Quayside Trading PLC",
+  "consignee_address": "221 Willow Terrace, Cardiff ZX8 2GA, United Kingdom",
+  "country_of_origin": "United Arab Emirates",
+  "transport_details": "By sea from Jebel Ali (AEJEA) to Felixstowe (GBFXT)",
+  "invoice_reference": "EXP/2026/3417",
+  "goods": [
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 50
+   }
+  ],
+  "issuing_body": "Utopia Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-02-22"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    222.9,
+    50.8,
+    372.4,
+    60.2
+   ],
+   "raw_text": "Utopia Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    118.9,
+    92.0
+   ],
+   "raw_text": "Saffron Exports LLC"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    121.9,
+    132.4
+   ],
+   "raw_text": "187 Granary Row Unit 13B Abu Dhabi PO Box 6946 United Arab Emirates"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-848467"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    389.4,
+    127.9
+   ],
+   "raw_text": "United Arab Emirates"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    126.0,
+    162.0
+   ],
+   "raw_text": "Quayside Trading PLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    105.4,
+    192.4
+   ],
+   "raw_text": "221 Willow Terrace Cardiff ZX8 2GA United Kingdom"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    482.1,
+    160.4
+   ],
+   "raw_text": "By sea from Jebel Ali (AEJEA) to Felixstowe (GBFXT)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/3417"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    130.1,
+    249.0
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "847130"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    547.5,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "50"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    312.7,
+    152.0,
+    322.1
+   ],
+   "raw_text": "22/02/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0017-04-certificate_of_origin.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0017-04-certificate_of_origin__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

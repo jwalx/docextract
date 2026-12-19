@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/packing_list.json",
+  "title": "Packing list",
+  "type": "object",
+  "properties": {
+    "packing_list_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Packing list number"
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "invoice_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Commercial invoice number"
+    },
+    "exporter_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Exporter"
+    },
+    "consignee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee"
+    },
+    "line_items": {
+      "type": "array",
+      "description": "Goods",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description"
+          },
+          "hs_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "HS code"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity"
+          },
+          "packages": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Packages"
+          },
+          "net_weight_kg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Net kg"
+          },
+          "gross_weight_kg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Gross kg"
+          }
+        },
+        "required": [
+          "description",
+          "hs_code",
+          "quantity",
+          "packages",
+          "net_weight_kg",
+          "gross_weight_kg"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_packages": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Total packages"
+    },
+    "total_net_weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total net kg"
+    },
+    "total_gross_weight_kg": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total gross kg"
+    },
+    "total_volume_cbm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total volume m3"
+    },
+    "container_numbers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Container numbers"
+    }
+  },
+  "required": [
+    "packing_list_number",
+    "date",
+    "invoice_reference",
+    "exporter_name",
+    "consignee_name",
+    "line_items",
+    "total_packages",
+    "total_net_weight_kg",
+    "total_gross_weight_kg",
+    "total_volume_cbm",
+    "container_numbers"
+  ],
+  "additionalProperties": false
+}

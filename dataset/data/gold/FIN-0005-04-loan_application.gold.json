@@ -1,0 +1,220 @@
+{
+ "document_id": "FIN-0005-04-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0005",
+ "slot": "loan_application",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "application_date": "2026-04-24",
+  "applicant_name": "Pavel James Sandoval",
+  "date_of_birth": "1982-09-07",
+  "address": "146 Old Mill Street, Columbus, OH 70206, United States",
+  "phone": "+1 312-555-0138",
+  "email": "pavel.sandoval29@example.net",
+  "employer_name": "Ironbark Consulting Inc.",
+  "job_title": "Senior Consultant",
+  "employment_start_date": "2020-12-29",
+  "monthly_gross_income": 6175.0,
+  "loan_amount": 23400.0,
+  "loan_term_months": 36,
+  "loan_purpose": "Debt consolidation",
+  "bank_account_number": "GB21SPEC85511930803076",
+  "currency": "USD"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.3,
+    123.1,
+    111.7
+   ],
+   "raw_text": "Pavel James Sandoval"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    102.3,
+    406.6,
+    111.7
+   ],
+   "raw_text": "09/07/1982"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    132.3,
+    247.7,
+    141.7
+   ],
+   "raw_text": "146 Old Mill Street, Columbus, OH 70206, United States"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    162.3,
+    106.2,
+    171.7
+   ],
+   "raw_text": "+1 312-555-0138"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    256.8,
+    162.3,
+    374.0,
+    171.7
+   ],
+   "raw_text": "pavel.sandoval29@example.net"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    216.3,
+    130.9,
+    225.7
+   ],
+   "raw_text": "Ironbark Consulting Inc."
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    216.3,
+    428.2,
+    225.7
+   ],
+   "raw_text": "Senior Consultant"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.3,
+    87.4,
+    255.7
+   ],
+   "raw_text": "12/29/2020"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    256.8,
+    246.3,
+    288.7,
+    255.7
+   ],
+   "raw_text": "6,175.00"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.3,
+    80.4,
+    309.7
+   ],
+   "raw_text": "23,400.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    230.2,
+    300.3,
+    239.3,
+    309.7
+   ],
+   "raw_text": "36"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    300.3,
+    432.3,
+    309.7
+   ],
+   "raw_text": "Debt consolidation"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    330.3,
+    145.5,
+    339.7
+   ],
+   "raw_text": "GB21SPEC85511930803076"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    363.2,
+    330.3,
+    406.6,
+    339.7
+   ],
+   "raw_text": "04/24/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0005-04-loan_application.pdf",
+  "fax": "data/documents/loan_application/FIN-0005-04-loan_application__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1704,
+    "height": 2204,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777775,
+      0.003573,
+      0.585913
+     ],
+     [
+      -0.003573,
+      2.777775,
+      3.094157
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

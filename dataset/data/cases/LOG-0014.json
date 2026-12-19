@@ -1,0 +1,293 @@
+{
+ "case_id": "LOG-0014",
+ "workflow": "supplier_payment",
+ "case_date": "2026-03-04",
+ "split": "dev",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "LOG-0014-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0014-01-purchase_order.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0014-01-purchase_order__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0014-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0014-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0014-02-delivery_note.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0014-02-delivery_note__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0014-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0014-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0014-03-invoice.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0014-03-invoice__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0014-03-invoice.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0014-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Umber Office Solutions Private Limited"
+     },
+     {
+      "document": "LOG-0014-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Umber Office Solutions Private Limited"
+     },
+     {
+      "document": "LOG-0014-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Umber Office Solutions Private Limited"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0014-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "19BFUGI3947B1Z4"
+     },
+     {
+      "document": "LOG-0014-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "19BFUGI3947B1Z4"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0014-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-9986"
+     },
+     {
+      "document": "LOG-0014-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-9986"
+     },
+     {
+      "document": "LOG-0014-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-9986"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0014-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "9 Lantern Court, Indore 332417, India"
+     },
+     {
+      "document": "LOG-0014-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "9 Lantern Court, Indore 332417, India"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0014-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 1270.8
+     },
+     {
+      "document": "LOG-0014-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 1270.8
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 10,
+         "LOG-0014-03-invoice": 10,
+         "LOG-0014-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 11.32,
+         "LOG-0014-03-invoice": 11.32
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 50,
+         "LOG-0014-03-invoice": 50,
+         "LOG-0014-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 16.71,
+         "LOG-0014-03-invoice": 16.71
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 10,
+         "LOG-0014-03-invoice": 10,
+         "LOG-0014-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 11.18,
+         "LOG-0014-03-invoice": 11.18
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 5,
+         "LOG-0014-03-invoice": 5,
+         "LOG-0014-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0014-01-purchase_order": 3.29,
+         "LOG-0014-03-invoice": 3.29
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

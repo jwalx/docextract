@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0014-06-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0014",
+ "slot": "tax_summary",
+ "split": "test",
+ "layout": "B",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Kestrel Engineering Pte Ltd",
+  "employer_tax_id": "200647571R",
+  "employee_name": "Ines Anne Santos",
+  "employee_tax_reference": "TR-2467026",
+  "total_gross_pay": 94795.65,
+  "total_tax_withheld": 16115.26,
+  "total_social_contributions": 5687.74,
+  "currency": "SGD"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    523.3,
+    67.2,
+    545.3,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    310.7,
+    110.2
+   ],
+   "raw_text": "Kestrel Engineering Pte Ltd"
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    256.5,
+    126.2
+   ],
+   "raw_text": "200647571R"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    273.0,
+    142.2
+   ],
+   "raw_text": "Ines Anne Santos"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    256.0,
+    158.2
+   ],
+   "raw_text": "TR-2467026"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    491.2,
+    175.4,
+    539.3,
+    185.3
+   ],
+   "raw_text": "S$94,795.65"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    491.2,
+    195.4,
+    539.3,
+    205.3
+   ],
+   "raw_text": "S$16,115.26"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    496.0,
+    215.4,
+    539.3,
+    225.3
+   ],
+   "raw_text": "S$5,687.74"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    99.6,
+    249.6,
+    115.6,
+    257.9
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0014-06-tax_summary.pdf",
+  "low_res": "data/documents/loan_application/FIN-0014-06-tax_summary__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

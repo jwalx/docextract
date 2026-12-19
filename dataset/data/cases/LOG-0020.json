@@ -1,0 +1,523 @@
+{
+ "case_id": "LOG-0020",
+ "workflow": "supplier_payment",
+ "case_date": "2026-09-10",
+ "split": "test",
+ "scenario": "tax_id_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "tax_id_mismatch",
+   "intent": "mismatch",
+   "concept": "supplier_tax_id",
+   "slot": "invoice"
+  }
+ ],
+ "country": "IN",
+ "documents": [
+  {
+   "doc_id": "LOG-0020-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0020-01-purchase_order.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0020-01-purchase_order__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0020-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0020-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0020-02-delivery_note.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0020-02-delivery_note__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0020-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0020-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0020-03-invoice.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0020-03-invoice__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0020-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0020-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0020-04-goods_received_note.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0020-04-goods_received_note__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0020-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0020-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Tidewater Office Solutions Pvt Ltd"
+     },
+     {
+      "document": "LOG-0020-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Tidewater Office Solutions Pvt Ltd"
+     },
+     {
+      "document": "LOG-0020-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Tidewater Office Solutions Pvt Ltd"
+     },
+     {
+      "document": "LOG-0020-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Tidewater Office Solutions Pvt Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0020-01-purchase_order",
+     "LOG-0020-03-invoice"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0020-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "15OGPZT9807A1Z2"
+     },
+     {
+      "document": "LOG-0020-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "15OGPZT9807A1Z5"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0020-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-6482"
+     },
+     {
+      "document": "LOG-0020-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-6482"
+     },
+     {
+      "document": "LOG-0020-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-6482"
+     },
+     {
+      "document": "LOG-0020-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-6482"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0020-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN871424"
+     },
+     {
+      "document": "LOG-0020-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN871424"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0020-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "194 Foundry Street, Pune 343823, India"
+     },
+     {
+      "document": "LOG-0020-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "194 Foundry Street, Pune 343823, India"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0020-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 3821.75
+     },
+     {
+      "document": "LOG-0020-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 3821.75
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 25,
+         "LOG-0020-03-invoice": 25,
+         "LOG-0020-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 9.66,
+         "LOG-0020-03-invoice": 9.66
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 100,
+         "LOG-0020-03-invoice": 100,
+         "LOG-0020-02-delivery_note": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 10.59,
+         "LOG-0020-03-invoice": 10.59
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 10,
+         "LOG-0020-03-invoice": 10,
+         "LOG-0020-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 25.46,
+         "LOG-0020-03-invoice": 25.46
+        }
+       }
+      }
+     },
+     {
+      "key": "pallet wrap film 500 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 2,
+         "LOG-0020-03-invoice": 2,
+         "LOG-0020-02-delivery_note": 2
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 15.82,
+         "LOG-0020-03-invoice": 15.82
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 12,
+         "LOG-0020-03-invoice": 12,
+         "LOG-0020-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 22.49,
+         "LOG-0020-03-invoice": 22.49
+        }
+       }
+      }
+     },
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 40,
+         "LOG-0020-03-invoice": 40,
+         "LOG-0020-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 10.21,
+         "LOG-0020-03-invoice": 10.21
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 25,
+         "LOG-0020-03-invoice": 25,
+         "LOG-0020-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0020-01-purchase_order": 38.95,
+         "LOG-0020-03-invoice": 38.95
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-68307",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 25,
+         "LOG-0020-04-goods_received_note": 25
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-89804",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 100,
+         "LOG-0020-04-goods_received_note": 100
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-74306",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 10,
+         "LOG-0020-04-goods_received_note": 10
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-14434",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 2,
+         "LOG-0020-04-goods_received_note": 2
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-17198",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 12,
+         "LOG-0020-04-goods_received_note": 12
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-57093",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 40,
+         "LOG-0020-04-goods_received_note": 40
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-43410",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0020-02-delivery_note": 25,
+         "LOG-0020-04-goods_received_note": 25
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

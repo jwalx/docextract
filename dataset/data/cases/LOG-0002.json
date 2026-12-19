@@ -1,0 +1,566 @@
+{
+ "case_id": "LOG-0002",
+ "workflow": "supplier_payment",
+ "case_date": "2026-11-27",
+ "split": "dev",
+ "scenario": "unknown_doc",
+ "scenario_notes": [
+  {
+   "kind": "unknown_doc",
+   "intent": "unknown_document"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "LOG-0002-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0002-01-purchase_order.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0002-01-purchase_order__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0002-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0002-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0002-02-delivery_note.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0002-02-delivery_note__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0002-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0002-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0002-03-invoice.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0002-03-invoice__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0002-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0002-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0002-04-goods_received_note.pdf",
+    "skew": "data/documents/supplier_payment/LOG-0002-04-goods_received_note__skew.pdf"
+   },
+   "gold": "data/gold/LOG-0002-04-goods_received_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0002-05-unknown",
+   "slot": null,
+   "expected_label": "unknown",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0002-05-unknown.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0002-05-unknown__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0002-05-unknown.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [
+    "LOG-0002-05-unknown"
+   ],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0002-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Vantage Components Limited"
+     },
+     {
+      "document": "LOG-0002-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Vantage Components Limited"
+     },
+     {
+      "document": "LOG-0002-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Vantage Components Limited"
+     },
+     {
+      "document": "LOG-0002-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Vantage Components Limited"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0002-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "GB657 6597 73"
+     },
+     {
+      "document": "LOG-0002-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "GB657 6597 73"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0002-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-9572"
+     },
+     {
+      "document": "LOG-0002-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-9572"
+     },
+     {
+      "document": "LOG-0002-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-9572"
+     },
+     {
+      "document": "LOG-0002-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-9572"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0002-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN521490"
+     },
+     {
+      "document": "LOG-0002-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN521490"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0002-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "6 Thistle Gardens, Flat 33, Leeds XY2 8YH, United Kingdom"
+     },
+     {
+      "document": "LOG-0002-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "6 Thistle Gardens, Flat 33, Leeds XY2 8YH, United Kingdom"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0002-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 5589.78
+     },
+     {
+      "document": "LOG-0002-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 5589.78
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "hex bolts m10x50 (bag of 50)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 10,
+         "LOG-0002-03-invoice": 10,
+         "LOG-0002-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 7.22,
+         "LOG-0002-03-invoice": 7.22
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 20,
+         "LOG-0002-03-invoice": 20,
+         "LOG-0002-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 3.57,
+         "LOG-0002-03-invoice": 3.57
+        }
+       }
+      }
+     },
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 40,
+         "LOG-0002-03-invoice": 40,
+         "LOG-0002-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 23.42,
+         "LOG-0002-03-invoice": 23.42
+        }
+       }
+      }
+     },
+     {
+      "key": "led panel light 600x600",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 40,
+         "LOG-0002-03-invoice": 40,
+         "LOG-0002-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 32.46,
+         "LOG-0002-03-invoice": 32.46
+        }
+       }
+      }
+     },
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 40,
+         "LOG-0002-03-invoice": 40,
+         "LOG-0002-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 10.41,
+         "LOG-0002-03-invoice": 10.41
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 5,
+         "LOG-0002-03-invoice": 5,
+         "LOG-0002-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 12.31,
+         "LOG-0002-03-invoice": 12.31
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 5,
+         "LOG-0002-03-invoice": 5,
+         "LOG-0002-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 82.48,
+         "LOG-0002-03-invoice": 82.48
+        }
+       }
+      }
+     },
+     {
+      "key": "extension lead, 4-way",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 100,
+         "LOG-0002-03-invoice": 100,
+         "LOG-0002-02-delivery_note": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0002-01-purchase_order": 13.89,
+         "LOG-0002-03-invoice": 13.89
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-64585",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 10,
+         "LOG-0002-04-goods_received_note": 10
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-69366",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 20,
+         "LOG-0002-04-goods_received_note": 20
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-84353",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 40,
+         "LOG-0002-04-goods_received_note": 40
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-24133",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 40,
+         "LOG-0002-04-goods_received_note": 40
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-85463",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 40,
+         "LOG-0002-04-goods_received_note": 40
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-12695",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 5,
+         "LOG-0002-04-goods_received_note": 5
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-87726",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 5,
+         "LOG-0002-04-goods_received_note": 5
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-27560",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0002-02-delivery_note": 100,
+         "LOG-0002-04-goods_received_note": 100
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

@@ -1,0 +1,551 @@
+{
+ "document_id": "MED-0016-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0016",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB6777333",
+  "invoice_date": "2026-03-16",
+  "provider_name": "Harbourview Clinic",
+  "provider_address": "20 Sycamore Grove, Flat 7, Dubai PO Box 71703, United Arab Emirates",
+  "provider_id": "PRV-268784",
+  "patient_name": "Pavel James Agarwal",
+  "patient_date_of_birth": "1987-02-02",
+  "member_id": "UMH61439080",
+  "admission_date": "2026-03-11",
+  "discharge_date": "2026-03-12",
+  "line_items": [
+   {
+    "service_date": "2026-03-11",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "quantity": 1,
+    "amount": 28.05
+   },
+   {
+    "service_date": "2026-03-11",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 156.73
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "quantity": 1,
+    "amount": 194.36
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 41.8
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 1,
+    "amount": 1172.6
+   },
+   {
+    "service_date": "2026-03-12",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 301.56
+   }
+  ],
+  "total_charges": 1895.1,
+  "amount_due": 947.55,
+  "currency": "AED"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    159.4,
+    59.4
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    114.6,
+    107.0
+   ],
+   "raw_text": "20 Sycamore Grove Flat 7 Dubai PO Box 71703 United Arab Emirates"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    513.7,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "HB6777333"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    516.6,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "16/03/2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    510.4,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PRV-268784"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    218.2,
+    137.0
+   ],
+   "raw_text": "Pavel James Agarwal"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    443.7,
+    137.0
+   ],
+   "raw_text": "02/02/1987"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    198.8,
+    152.0
+   ],
+   "raw_text": "UMH61439080"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    443.7,
+    152.0
+   ],
+   "raw_text": "11/03/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    183.7,
+    167.0
+   ],
+   "raw_text": "12/03/2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    81.7,
+    217.0
+   ],
+   "raw_text": "11/03/2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    151.4,
+    217.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    211.9,
+    217.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "28.05"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    81.7,
+    231.9
+   ],
+   "raw_text": "11/03/2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    151.4,
+    231.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    257.3,
+    231.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "156.73"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    81.7,
+    246.8
+   ],
+   "raw_text": "12/03/2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    151.4,
+    246.8
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    251.1,
+    246.8
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "194.36"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    252.8,
+    81.7,
+    261.7
+   ],
+   "raw_text": "12/03/2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    252.8,
+    151.4,
+    261.7
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    252.8,
+    252.5,
+    261.7
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    252.8,
+    456.0,
+    261.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    252.8,
+    552.0,
+    261.7
+   ],
+   "raw_text": "41.80"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.7,
+    81.7,
+    276.5
+   ],
+   "raw_text": "12/03/2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    267.7,
+    151.4,
+    276.5
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    267.7,
+    292.7,
+    276.5
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    267.7,
+    456.0,
+    276.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    267.7,
+    552.0,
+    276.5
+   ],
+   "raw_text": "1,172.60"
+  },
+  "line_items/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.6,
+    81.7,
+    291.4
+   ],
+   "raw_text": "12/03/2026"
+  },
+  "line_items/5/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    282.6,
+    151.4,
+    291.4
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    282.6,
+    272.8,
+    291.4
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/5/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    282.6,
+    456.0,
+    291.4
+   ],
+   "raw_text": "1"
+  },
+  "line_items/5/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    282.6,
+    552.0,
+    291.4
+   ],
+   "raw_text": "301.56"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    501.0,
+    302.9,
+    553.3,
+    312.3
+   ],
+   "raw_text": "AED 1,895.10"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    504.7,
+    316.5,
+    553.3,
+    326.4
+   ],
+   "raw_text": "AED 947.55"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    303.3,
+    107.5,
+    312.2
+   ],
+   "raw_text": "AED"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0016-03-medical_invoice.pdf",
+  "low_res": "data/documents/medical_claim/MED-0016-03-medical_invoice__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

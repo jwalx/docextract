@@ -1,0 +1,558 @@
+{
+ "document_id": "MED-0026-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0026",
+ "slot": "claim_form",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Jana Kumar Halvorsen",
+  "patient_date_of_birth": "1959-12-26",
+  "patient_address": "151 Willow Terrace, Boise, ID 25061, United States",
+  "member_id": "BHP79637201",
+  "group_number": "GRP-3064",
+  "insured_name": "Jana Kumar Halvorsen",
+  "relationship_to_insured": "self",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_id": "PRV-246469",
+  "admission_date": "2026-01-02",
+  "discharge_date": "2026-01-08",
+  "diagnosis_codes": [
+   "A09",
+   "K35.80"
+  ],
+  "services": [
+   {
+    "service_date": "2026-01-02",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 34.61
+   },
+   {
+    "service_date": "2026-01-03",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 129.27
+   },
+   {
+    "service_date": "2026-01-04",
+    "service_code": "SVC-3002",
+    "description": "Intravenous fluids administration",
+    "charge": 98.22
+   },
+   {
+    "service_date": "2026-01-04",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 35.63
+   },
+   {
+    "service_date": "2026-01-06",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 97.27
+   },
+   {
+    "service_date": "2026-01-08",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "charge": 208.58
+   },
+   {
+    "service_date": "2026-01-08",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 574.56
+   }
+  ],
+  "total_charges": 1178.14,
+  "currency": "USD",
+  "signature_date": "2026-01-19"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    125.0,
+    105.7
+   ],
+   "raw_text": "Jana Kumar Halvorsen"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    96.3,
+    357.5,
+    105.7
+   ],
+   "raw_text": "Dec 26, 1959"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    96.3,
+    494.6,
+    105.7
+   ],
+   "raw_text": "BHP79637201"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    229.4,
+    135.7
+   ],
+   "raw_text": "151 Willow Terrace, Boise, ID 25061, United States"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    126.3,
+    479.2,
+    135.7
+   ],
+   "raw_text": "GRP-3064"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    125.0,
+    165.7
+   ],
+   "raw_text": "Jana Kumar Halvorsen"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    156.3,
+    322.8,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    172.9,
+    209.7
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    200.3,
+    354.8,
+    209.7
+   ],
+   "raw_text": "PRV-246469"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    85.0,
+    239.7
+   ],
+   "raw_text": "Jan 2, 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    177.0,
+    230.3,
+    218.0,
+    239.7
+   ],
+   "raw_text": "Jan 8, 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    230.3,
+    324.3,
+    239.7
+   ],
+   "raw_text": "A09"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    338.3,
+    230.3,
+    363.5,
+    239.7
+   ],
+   "raw_text": "K35.80"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    81.8,
+    287.0
+   ],
+   "raw_text": "Jan 2, 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    156.1,
+    287.0
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    226.3,
+    287.0
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "34.61"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    81.8,
+    301.9
+   ],
+   "raw_text": "Jan 3, 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    156.1,
+    301.9
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    269.9,
+    301.9
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "129.27"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    81.8,
+    316.8
+   ],
+   "raw_text": "Jan 4, 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    156.1,
+    316.8
+   ],
+   "raw_text": "SVC-3002"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    307.5,
+    316.8
+   ],
+   "raw_text": "Intravenous fluids administration"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "98.22"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    322.8,
+    81.8,
+    331.7
+   ],
+   "raw_text": "Jan 4, 2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    322.8,
+    156.1,
+    331.7
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    322.8,
+    270.1,
+    331.7
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    322.8,
+    552.0,
+    331.7
+   ],
+   "raw_text": "35.63"
+  },
+  "services/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    337.7,
+    81.8,
+    346.5
+   ],
+   "raw_text": "Jan 6, 2026"
+  },
+  "services/4/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    337.7,
+    156.1,
+    346.5
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/4/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    337.7,
+    304.8,
+    346.5
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/4/charge": {
+   "page": 1,
+   "bbox": [
+    532.6,
+    337.7,
+    552.0,
+    346.5
+   ],
+   "raw_text": "97.27"
+  },
+  "services/5/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    352.6,
+    81.8,
+    361.4
+   ],
+   "raw_text": "Jan 8, 2026"
+  },
+  "services/5/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    352.6,
+    156.1,
+    361.4
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "services/5/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    352.6,
+    267.6,
+    361.4
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "services/5/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    352.6,
+    552.0,
+    361.4
+   ],
+   "raw_text": "208.58"
+  },
+  "services/6/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    367.4,
+    81.8,
+    376.3
+   ],
+   "raw_text": "Jan 8, 2026"
+  },
+  "services/6/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    367.4,
+    156.1,
+    376.3
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/6/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    367.4,
+    290.4,
+    376.3
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/6/charge": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    367.4,
+    552.0,
+    376.3
+   ],
+   "raw_text": "574.56"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    396,
+    401.3,
+    427.9,
+    410.7
+   ],
+   "raw_text": "1,178.14"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    401.3,
+    89.6,
+    410.7
+   ],
+   "raw_text": "Jan 19, 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0026-02-claim_form.pdf",
+  "skew": "data/documents/medical_claim/MED-0026-02-claim_form__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1828,
+    "height": 2298,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.7729,
+      0.164545,
+      0.332693
+     ],
+     [
+      -0.164545,
+      2.7729,
+      101.282456
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

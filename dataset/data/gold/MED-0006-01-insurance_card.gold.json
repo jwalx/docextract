@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0006-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0006",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Meridian Care Insurance",
+  "member_name": "Kofi Kumar Valdivia",
+  "member_id": "BHP94632030",
+  "group_number": "GRP-1931",
+  "plan_name": "Premier Health",
+  "date_of_birth": "1989-11-17",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    127.1,
+    21.0
+   ],
+   "raw_text": "Meridian Care Insurance"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    142.3,
+    45.7
+   ],
+   "raw_text": "Kofi Kumar Valdivia"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    118.9,
+    59.7
+   ],
+   "raw_text": "BHP94632030"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-1931"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    116.1,
+    87.7
+   ],
+   "raw_text": "Premier Health"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.5,
+    101.7
+   ],
+   "raw_text": "17/11/1989"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.5,
+    115.7
+   ],
+   "raw_text": "01/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0006-01-insurance_card.pdf",
+  "photo": "data/documents/medical_claim/MED-0006-01-insurance_card__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 627,
+    "height": 439,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.951751,
+      -0.201172,
+      70.598385
+     ],
+     [
+      0.017551,
+      1.611334,
+      85.841955
+     ],
+     [
+      -2.1e-05,
+      -0.000698,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

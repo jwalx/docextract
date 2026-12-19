@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0021-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0021",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "UTOL558216570",
+  "shipper_name": "Copperleaf Apparel GmbH",
+  "shipper_address": "6 Old Mill Street, Mainz 92749, Germany",
+  "consignee_name": "Saffron Apparel PLC",
+  "consignee_address": "79 Thistle Gardens, Bristol QX1 9GG, United Kingdom",
+  "notify_party": "Harborview Global Forwarding PLC",
+  "carrier_name": "Specimen Container Line",
+  "vessel_name": "MV UTOPIA BAY",
+  "voyage_number": "652W",
+  "port_of_loading": "Hamburg (DEHAM)",
+  "port_of_discharge": "Felixstowe (GBFXT)",
+  "container_numbers": [
+   "UTOU2637140"
+  ],
+  "seal_numbers": [
+   "SL2589049"
+  ],
+  "description_of_goods": "1200 PCS FOLDING CARTONS, CORRUGATED HS 481920; 100 PCS BRAKE PAD SETS FOR VEHICLES HS 870899; 50 PCS POWER SUPPLY UNITS, 650 W HS 850440",
+  "total_packages": 132,
+  "gross_weight_kg": 515.52,
+  "measurement_cbm": 2.45,
+  "freight_terms": "PREPAID",
+  "shipped_on_board_date": "2026-07-08",
+  "date_of_issue": "2026-07-08",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    438.0,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Specimen Container Line"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    127.7,
+    98.0
+   ],
+   "raw_text": "Copperleaf Apparel GmbH"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    87.9,
+    128.4
+   ],
+   "raw_text": "6 Old Mill Street Mainz 92749 Germany"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    376.1,
+    100.1
+   ],
+   "raw_text": "UTOL558216570"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.2,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    467.1,
+    130.7
+   ],
+   "raw_text": "PREPAID"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    105.1,
+    164.0
+   ],
+   "raw_text": "Saffron Apparel PLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    95.5,
+    194.4
+   ],
+   "raw_text": "79 Thistle Gardens Bristol QX1 9GG United Kingdom"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    428.9,
+    163.7
+   ],
+   "raw_text": "Harborview Global Forwarding PLC"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    87.0,
+    228.4
+   ],
+   "raw_text": "MV UTOPIA BAY"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    187.1,
+    228.4
+   ],
+   "raw_text": "652W"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    363.7,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    497.8,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    81.8,
+    271.9
+   ],
+   "raw_text": "UTOU2637140"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    89.2,
+    281.8
+   ],
+   "raw_text": "SL2589049"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    207.5,
+    272.0
+   ],
+   "raw_text": "132"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    435.0,
+    301.9
+   ],
+   "raw_text": "1200 PCS FOLDING CARTONS, CORRUGATED HS 481920; 100 PCS BRAKE PAD SETS FOR VEHICLES HS 870899; 50 PCS POWER SUPPLY UNITS, 650 W HS 850440"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    475.2,
+    272.0
+   ],
+   "raw_text": "515.52"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    535.1,
+    272.0
+   ],
+   "raw_text": "2.450"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    75.0,
+    427.7
+   ],
+   "raw_text": "08.07.2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    253.5,
+    427.7
+   ],
+   "raw_text": "08.07.2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0021-03-bill_of_lading.pdf",
+  "clean_scan": "data/documents/export_shipment/FRT-0021-03-bill_of_lading__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+# RVL-CDIP class -> DocExtract test-set label. Only "invoice" exists in this catalog;
+# every other class is out-of-catalogue, so the expected answer is "unknown".
+letter: unknown
+form: unknown
+email: unknown
+handwritten: unknown
+advertisement: unknown
+scientific report: unknown
+scientific publication: unknown
+specification: unknown
+file folder: unknown
+news article: unknown
+budget: unknown
+invoice: invoice
+presentation: unknown
+questionnaire: unknown
+resume: unknown
+memo: unknown

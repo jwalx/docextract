@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0011-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0011",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "employer_name": "Pinecone Retail Group Inc.",
+  "employer_address": "148 Beacon Parade, Omaha, NE 40076, United States",
+  "employee_name": "Kavya Rose Eze",
+  "employee_id": "E29121",
+  "pay_period_start": "2026-07-01",
+  "pay_period_end": "2026-07-31",
+  "pay_date": "2026-07-28",
+  "currency": "USD",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 5091.67
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 908.59
+   },
+   {
+    "description": "Social insurance",
+    "amount": 351.5
+   },
+   {
+    "description": "Pension",
+    "amount": 254.58
+   }
+  ],
+  "gross_pay": 5091.67,
+  "total_deductions": 1514.67,
+  "net_pay": 3577.0,
+  "ytd_gross": 35641.69
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    444.3,
+    19.2,
+    572.0,
+    30.6
+   ],
+   "raw_text": "Pinecone Retail Group Inc."
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    518.0,
+    35.4,
+    572.0,
+    69.7
+   ],
+   "raw_text": "148 Beacon Parade Omaha NE 40076 United States"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    105.4,
+    107.3
+   ],
+   "raw_text": "Kavya Rose Eze"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    245.1,
+    107.3
+   ],
+   "raw_text": "E29121"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    434.3,
+    107.3
+   ],
+   "raw_text": "2026-07-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    125.2,
+    139.7,
+    134.0
+   ],
+   "raw_text": "2026-07-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    125.2,
+    191.3,
+    134.0
+   ],
+   "raw_text": "2026-07-31"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    166.2,
+    84.3,
+    175.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    257.2,
+    166.2,
+    287.0,
+    175.0
+   ],
+   "raw_text": "5,091.67"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    166.2,
+    346.0,
+    175.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    166.2,
+    552.0,
+    175.0
+   ],
+   "raw_text": "908.59"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    181.1,
+    363.9,
+    189.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    181.1,
+    552.0,
+    189.9
+   ],
+   "raw_text": "351.50"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    195.9,
+    334.9,
+    204.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    195.9,
+    552.0,
+    204.8
+   ],
+   "raw_text": "254.58"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    254.0,
+    214.3,
+    290.0,
+    223.7
+   ],
+   "raw_text": "$5,091.67"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    519.0,
+    214.3,
+    555.0,
+    223.7
+   ],
+   "raw_text": "$1,514.67"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    504.0,
+    238.7,
+    548.0,
+    250.1
+   ],
+   "raw_text": "$3,577.00"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    240.7,
+    178.2,
+    249.5
+   ],
+   "raw_text": "$35,641.69"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    256.7,
+    107.0,
+    265.5
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0011-01-payslip.pdf",
+  "skew": "data/documents/loan_application/FIN-0011-01-payslip__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1846,
+    "height": 2310,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.771463,
+      0.187196,
+      0.80262
+     ],
+     [
+      -0.187196,
+      2.771463,
+      114.782719
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

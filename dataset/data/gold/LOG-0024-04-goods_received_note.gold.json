@@ -1,0 +1,237 @@
+{
+ "document_id": "LOG-0024-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0024",
+ "slot": "grn",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "grn_number": "GRN-41314",
+  "received_date": "2026-02-06",
+  "po_reference": "PO-2026-4893",
+  "delivery_note_reference": "DN384097",
+  "supplier_name": "Starling Textiles Ltd",
+  "warehouse": "Bristol DC1",
+  "line_items": [
+   {
+    "item_code": "SKU-71193",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_received": 50,
+    "quantity_rejected": 5
+   },
+   {
+    "item_code": "SKU-94833",
+    "description": "Printer toner, black",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Beatriz Maria Hosseini"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    152.0,
+    84.0
+   ],
+   "raw_text": "GRN-41314"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    408.7,
+    84.0
+   ],
+   "raw_text": "06/02/2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    160.5,
+    100.0
+   ],
+   "raw_text": "PO-2026-4893"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    407.8,
+    100.0
+   ],
+   "raw_text": "DN384097"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    180.3,
+    116.0
+   ],
+   "raw_text": "Starling Textiles Ltd"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    411.3,
+    116.0
+   ],
+   "raw_text": "Bristol DC1"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    84.1,
+    169.0
+   ],
+   "raw_text": "SKU-71193"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    260.3,
+    169.0
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "50"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "5"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    84.1,
+    183.9
+   ],
+   "raw_text": "SKU-94833"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    183.4,
+    183.9
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "25"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    216.2,
+    227.0,
+    229.7
+   ],
+   "raw_text": "Beatriz Maria Hosseini"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0024-04-goods_received_note.pdf",
+  "noisy": "data/documents/supplier_payment/LOG-0024-04-goods_received_note__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1678,
+    "height": 2357,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777643,
+      0.027314,
+      0.540357
+     ],
+     [
+      -0.027314,
+      2.777643,
+      17.188381
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

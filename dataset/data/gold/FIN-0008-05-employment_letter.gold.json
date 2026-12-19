@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0008-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0008",
+ "slot": "employment_letter",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "employer_name": "Quayside Healthcare Services LLC",
+  "employer_address": "155 Kingfisher Drive, Unit 2B, Abu Dhabi PO Box 44162, United Arab Emirates",
+  "letter_date": "2026-05-03",
+  "employee_name": "Kavya Rose Mensah",
+  "job_title": "Project Coordinator",
+  "employment_start_date": "2021-10-11",
+  "employment_type": "fixed-term",
+  "annual_salary": 188600.0,
+  "currency": "AED",
+  "signatory_name": "Jana Kumar Castellano",
+  "signatory_title": "Payroll Officer"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    265.4,
+    59.6
+   ],
+   "raw_text": "Quayside Healthcare Services LLC"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    135.5,
+    107.2
+   ],
+   "raw_text": "155 Kingfisher Drive Unit 2B Abu Dhabi PO Box 44162 United Arab Emirates"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    137.6,
+    90.7,
+    148.5
+   ],
+   "raw_text": "3 May 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    191.6,
+    230.7,
+    202.5
+   ],
+   "raw_text": "Kavya Rose Mensah"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    191.6,
+    524.3,
+    217.4
+   ],
+   "raw_text": "Project Coordinator"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    117.6,
+    206.5,
+    172.1,
+    217.4
+   ],
+   "raw_text": "11 Oct 2021."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    258.4,
+    206.5,
+    302.7,
+    217.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    463.7,
+    206.5,
+    537.8,
+    217.4
+   ],
+   "raw_text": "AED 188,600.00."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    353.2,
+    146.8,
+    364.2
+   ],
+   "raw_text": "Jana Kumar Castellano"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    367.2,
+    103.3,
+    378.2
+   ],
+   "raw_text": "Payroll Officer"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0008-05-employment_letter.pdf",
+  "skew": "data/documents/loan_application/FIN-0008-05-employment_letter__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1880,
+    "height": 2493,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.764002,
+      -0.276299,
+      233.428549
+     ],
+     [
+      0.276299,
+      2.764002,
+      0.540115
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

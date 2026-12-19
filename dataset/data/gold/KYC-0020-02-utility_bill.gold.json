@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0020-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0020",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Kestrel Power & Gas Pte Ltd",
+  "account_number": "AC913432180",
+  "customer_name": "Wei Lee Quinlan",
+  "service_address": "164 Lighthouse Close, Flat 34, Singapore 603472, Singapore",
+  "bill_date": "2026-10-02",
+  "billing_period_start": "2026-07-02",
+  "billing_period_end": "2026-09-29",
+  "due_date": "2026-10-23",
+  "currency": "SGD",
+  "amount_due": 178.75,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 137.9
+   },
+   {
+    "description": "Standing charge",
+    "amount": 32.34
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 8.51
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    231.8,
+    82.9
+   ],
+   "raw_text": "Kestrel Power & Gas Pte Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    526.3,
+    82.0
+   ],
+   "raw_text": "AC913432180"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    512.1,
+    95.0
+   ],
+   "raw_text": "2 Oct 2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    518.0,
+    108.0
+   ],
+   "raw_text": "23 Oct 2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    127.0,
+    170.3
+   ],
+   "raw_text": "Wei Lee Quinlan"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    131.6,
+    215.0
+   ],
+   "raw_text": "164 Lighthouse Close Flat 34 Singapore 603472 Singapore"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    230.8,
+    159.8,
+    240.2
+   ],
+   "raw_text": "2 Jul 2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    177.8,
+    230.8,
+    234.9,
+    240.2
+   ],
+   "raw_text": "29 Sep 2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    151.8,
+    287.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    501.0,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "SGD 137.90"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    113.0,
+    301.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    506.4,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "SGD 32.34"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    87.3,
+    316.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    511.8,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "SGD 8.51"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    474.9,
+    337.7,
+    547.3,
+    349.1
+   ],
+   "raw_text": "SGD 178.75"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0020-02-utility_bill.pdf",
+  "clean_scan": "data/documents/kyc_onboarding/KYC-0020-02-utility_bill__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "document_id": "MED-0009-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0009",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "mdy",
+  "num": "en",
+  "money": "code",
+  "paper": "letter",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Callum Jean Novak",
+  "patient_date_of_birth": "1973-11-15",
+  "patient_address": "201 Lighthouse Close, Unit 19C, Omaha, NE 25136, United States",
+  "member_id": "SPH83350237",
+  "group_number": "GRP-5226",
+  "insured_name": "Callum Jean Novak",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-963674",
+  "admission_date": "2026-09-23",
+  "discharge_date": "2026-09-28",
+  "diagnosis_codes": [
+   "N39.0"
+  ],
+  "services": [
+   {
+    "service_date": "2026-09-23",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 5702.9
+   },
+   {
+    "service_date": "2026-09-24",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "charge": 125.84
+   },
+   {
+    "service_date": "2026-09-26",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "charge": 165.97
+   },
+   {
+    "service_date": "2026-09-27",
+    "service_code": "SVC-4120",
+    "description": "CT scan, abdomen",
+    "charge": 1380.74
+   }
+  ],
+  "total_charges": 7375.45,
+  "currency": "USD",
+  "signature_date": "2026-10-18"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    137.6,
+    109.4
+   ],
+   "raw_text": "Callum Jean Novak"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    96.9,
+    353.1,
+    109.4
+   ],
+   "raw_text": "11/15/1973"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    96.9,
+    506.2,
+    109.4
+   ],
+   "raw_text": "SPH83350237"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    349.9,
+    143.4
+   ],
+   "raw_text": "201 Lighthouse Close, Unit 19C, Omaha, NE 25136, United States"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    443.0,
+    130.9,
+    492.0,
+    143.4
+   ],
+   "raw_text": "GRP-5226"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    137.6,
+    177.4
+   ],
+   "raw_text": "Callum Jean Novak"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    164.9,
+    329.1,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    131.5,
+    225.4
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    212.9,
+    362.0,
+    225.4
+   ],
+   "raw_text": "PRV-963674"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    93.5,
+    259.4
+   ],
+   "raw_text": "09/23/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    177.0,
+    246.9,
+    226.1,
+    259.4
+   ],
+   "raw_text": "09/28/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    310.0,
+    246.9,
+    334.3,
+    259.4
+   ],
+   "raw_text": "N39.0"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    93.5,
+    312.9
+   ],
+   "raw_text": "09/23/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    166.2,
+    312.9
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    364.0,
+    312.9
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    514.7,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "5,702.90"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    93.5,
+    332.9
+   ],
+   "raw_text": "09/24/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    172.5,
+    332.9
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    354.7,
+    332.9
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    522.5,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "125.84"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    93.9,
+    352.9
+   ],
+   "raw_text": "09/26/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    171.4,
+    352.9
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    305.4,
+    352.9
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "165.97"
+  },
+  "services/3/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    360.4,
+    93.5,
+    372.9
+   ],
+   "raw_text": "09/27/2026"
+  },
+  "services/3/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    360.4,
+    168.3,
+    372.9
+   ],
+   "raw_text": "SVC-4120"
+  },
+  "services/3/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    360.4,
+    285.8,
+    372.9
+   ],
+   "raw_text": "CT scan, abdomen"
+  },
+  "services/3/charge": {
+   "page": 1,
+   "bbox": [
+    518.1,
+    360.4,
+    551.0,
+    372.9
+   ],
+   "raw_text": "1,380.74"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    396,
+    402.9,
+    434.0,
+    415.4
+   ],
+   "raw_text": "7,375.45"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    402.9,
+    91.1,
+    415.4
+   ],
+   "raw_text": "10/18/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0009-02-claim_form.pdf",
+  "noisy": "data/documents/medical_claim/MED-0009-02-claim_form__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1728,
+    "height": 2222,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777552,
+      -0.03542,
+      28.095312
+     ],
+     [
+      0.03542,
+      2.777552,
+      0.250995
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

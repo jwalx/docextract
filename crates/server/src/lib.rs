@@ -24,10 +24,15 @@ use std::sync::Arc;
 /// Loads every `*.yaml` workflow in a directory.
 pub fn load_workflows(dir: &std::path::Path) -> Result<BTreeMap<String, Workflow>, String> {
     let mut out = BTreeMap::new();
-    let Ok(rd) = std::fs::read_dir(dir) else { return Ok(out) };
+    let Ok(rd) = std::fs::read_dir(dir) else {
+        return Ok(out);
+    };
     for e in rd.flatten() {
         let p = e.path();
-        if p.extension().and_then(|x| x.to_str()).is_some_and(|x| x == "yaml" || x == "yml") {
+        if p.extension()
+            .and_then(|x| x.to_str())
+            .is_some_and(|x| x == "yaml" || x == "yml")
+        {
             let w = Workflow::load(&p).map_err(|e| e.to_string())?;
             out.insert(w.id.clone(), w);
         }
@@ -36,8 +41,15 @@ pub fn load_workflows(dir: &std::path::Path) -> Result<BTreeMap<String, Workflow
 }
 
 /// Builds the shared state and starts workers, the store poller and the janitor.
-pub async fn start(engine: Engine, report: BuildReport, cfg: ServerConfig, metrics: Option<metrics_exporter_prometheus::PrometheusHandle>) -> Result<Arc<AppState>, String> {
-    let store = Store::connect(&cfg.database_url, 8).await.map_err(|e| e.to_string())?;
+pub async fn start(
+    engine: Engine,
+    report: BuildReport,
+    cfg: ServerConfig,
+    metrics: Option<metrics_exporter_prometheus::PrometheusHandle>,
+) -> Result<Arc<AppState>, String> {
+    let store = Store::connect(&cfg.database_url, 8)
+        .await
+        .map_err(|e| e.to_string())?;
     let workflows = load_workflows(&engine.cfg.workflows_dir)?;
     let auth = auth::Auth::from_spec(&cfg.api_keys, cfg.requests_per_minute);
     if !auth.enabled() {
@@ -76,7 +88,9 @@ pub async fn serve(state: Arc<AppState>) -> std::io::Result<()> {
             let ctrl_c = tokio::signal::ctrl_c();
             #[cfg(unix)]
             let term = async {
-                if let Ok(mut s) = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()) {
+                if let Ok(mut s) =
+                    tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+                {
                     s.recv().await;
                 }
             };

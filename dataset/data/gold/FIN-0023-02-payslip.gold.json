@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0023-02-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0023",
+ "slot": "payslip",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Zephyr Software Private Limited",
+  "employer_address": "149 Kingfisher Drive, Unit 17B, Pune 816792, India",
+  "employee_name": "Wei Maria Santos",
+  "employee_id": "E52567",
+  "pay_period_start": "2026-02-01",
+  "pay_period_end": "2026-02-28",
+  "pay_date": "2026-02-28",
+  "currency": "INR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 193750.0
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 33826.2
+   },
+   {
+    "description": "Social insurance",
+    "amount": 16541.83
+   },
+   {
+    "description": "Pension",
+    "amount": 9687.5
+   }
+  ],
+  "gross_pay": 193750.0,
+  "total_deductions": 60055.53,
+  "net_pay": 133694.47,
+  "ytd_gross": 395866.25
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    227.6,
+    59.4
+   ],
+   "raw_text": "Zephyr Software Private Limited"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    109.3,
+    107.0
+   ],
+   "raw_text": "149 Kingfisher Drive Unit 17B Pune 816792 India"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    494.3,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "Wei Maria Santos"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    529.6,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "E52567"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "28/02/2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    126.2,
+    141.0,
+    135.0
+   ],
+   "raw_text": "01/02/2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    153.0,
+    126.2,
+    194.1,
+    135.0
+   ],
+   "raw_text": "28/02/2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.2,
+    82.7,
+    176.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    246.1,
+    167.2,
+    287.0,
+    176.0
+   ],
+   "raw_text": "1,93,750.00"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    167.2,
+    346.2,
+    176.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    517.6,
+    167.2,
+    552.0,
+    176.0
+   ],
+   "raw_text": "33,826.20"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    182.1,
+    363.4,
+    190.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    517.6,
+    182.1,
+    552.0,
+    190.9
+   ],
+   "raw_text": "16,541.83"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    196.9,
+    335.3,
+    205.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    196.9,
+    552.0,
+    205.8
+   ],
+   "raw_text": "9,687.50"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    231.7,
+    215.3,
+    290.0,
+    224.7
+   ],
+   "raw_text": "INR 1,93,750.00"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    503.6,
+    215.3,
+    555.0,
+    224.7
+   ],
+   "raw_text": "INR 60,055.53"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    475.9,
+    239.7,
+    548.0,
+    251.1
+   ],
+   "raw_text": "INR 1,33,694.47"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    241.7,
+    195.0,
+    250.5
+   ],
+   "raw_text": "INR 3,95,866.25"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    257.7,
+    102.2,
+    266.5
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0023-02-payslip.pdf",
+  "skew": "data/documents/loan_application/FIN-0023-02-payslip__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1802,
+    "height": 2441,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77205,
+      -0.178285,
+      150.766807
+     ],
+     [
+      0.178285,
+      2.77205,
+      0.332222
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

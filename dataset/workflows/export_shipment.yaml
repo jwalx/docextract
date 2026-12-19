@@ -1,0 +1,112 @@
+id: export_shipment
+name: Export shipment (freight forwarding)
+documents:
+- slot: commercial_invoice
+  types:
+  - commercial_invoice
+  required: true
+  count: '1'
+- slot: packing_list
+  types:
+  - packing_list
+  required: true
+  count: '1'
+- slot: transport_document
+  types:
+  - bill_of_lading
+  - air_waybill
+  required: true
+  count: '1'
+- slot: certificate_of_origin
+  types:
+  - certificate_of_origin
+  required: false
+  count: 0..1
+links:
+- concept: exporter_name
+  kind: organisation
+  fields:
+  - commercial_invoice.exporter_name
+  - packing_list.exporter_name
+  - transport_document.shipper_name
+  - certificate_of_origin.exporter_name
+- concept: consignee_name
+  kind: organisation
+  severity: high
+  fields:
+  - commercial_invoice.consignee_name
+  - packing_list.consignee_name
+  - transport_document.consignee_name
+  - certificate_of_origin.consignee_name
+- concept: invoice_number
+  kind: identifier
+  fields:
+  - commercial_invoice.invoice_number
+  - packing_list.invoice_reference
+  - certificate_of_origin.invoice_reference
+- concept: total_packages
+  kind: quantity
+  fields:
+  - commercial_invoice.total_packages
+  - packing_list.total_packages
+  - transport_document.total_packages
+  - transport_document.total_pieces
+- concept: gross_weight
+  kind: quantity
+  tolerance: 0.5%
+  fields:
+  - commercial_invoice.gross_weight_kg
+  - packing_list.total_gross_weight_kg
+  - transport_document.gross_weight_kg
+- concept: net_weight
+  kind: quantity
+  tolerance: 0.5%
+  fields:
+  - commercial_invoice.net_weight_kg
+  - packing_list.total_net_weight_kg
+- concept: port_of_loading
+  kind: text
+  fields:
+  - commercial_invoice.port_of_loading
+  - transport_document.port_of_loading
+  - transport_document.airport_of_departure
+- concept: port_of_discharge
+  kind: text
+  fields:
+  - commercial_invoice.port_of_discharge
+  - transport_document.port_of_discharge
+  - transport_document.airport_of_destination
+- concept: containers
+  kind: identifier_set
+  fields:
+  - packing_list.container_numbers
+  - transport_document.container_numbers
+- concept: country_of_origin
+  kind: text
+  fields:
+  - commercial_invoice.country_of_origin
+  - certificate_of_origin.country_of_origin
+- concept: items
+  kind: table
+  fields:
+  - commercial_invoice.line_items
+  - packing_list.line_items
+  - certificate_of_origin.goods
+  key:
+    commercial_invoice: description
+    packing_list: description
+    certificate_of_origin: description
+  compare:
+    quantity:
+      commercial_invoice: quantity
+      packing_list: quantity
+      certificate_of_origin: quantity
+    hs_code:
+      commercial_invoice: hs_code
+      packing_list: hs_code
+      certificate_of_origin: hs_code
+rules:
+- id: lines_sum_to_total
+  expr: abs(sum(l['amount'] for l in commercial_invoice.line_items) - commercial_invoice.total_amount) <= 0.01
+- id: net_not_above_gross
+  expr: commercial_invoice.net_weight_kg <= commercial_invoice.gross_weight_kg

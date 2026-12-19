@@ -28,7 +28,10 @@ impl LayoutEngine for NoLayout {
         "none"
     }
     fn detect(&self, _image: &[u8], _px_to_pt: f32) -> StageResult<LayoutResult> {
-        Ok(LayoutResult { regions: vec![], engine: "none".into() })
+        Ok(LayoutResult {
+            regions: vec![],
+            engine: "none".into(),
+        })
     }
 }
 
@@ -72,7 +75,10 @@ pub const HERON_LABELS: [&str; 17] = [
 ];
 
 /// Non-maximum suppression over (box, score, class) detections, per class.
-pub fn nms(mut dets: Vec<(dx_contracts::BBox, f32, usize)>, iou: f32) -> Vec<(dx_contracts::BBox, f32, usize)> {
+pub fn nms(
+    mut dets: Vec<(dx_contracts::BBox, f32, usize)>,
+    iou: f32,
+) -> Vec<(dx_contracts::BBox, f32, usize)> {
     dets.sort_by(|a, b| b.1.total_cmp(&a.1));
     let mut keep: Vec<(dx_contracts::BBox, f32, usize)> = Vec::new();
     for d in dets {

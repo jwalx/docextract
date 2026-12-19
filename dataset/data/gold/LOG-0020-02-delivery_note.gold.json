@@ -1,0 +1,565 @@
+{
+ "document_id": "LOG-0020-02-delivery_note",
+ "doc_type": "delivery_note",
+ "label": "delivery_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0020",
+ "slot": "delivery",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "iso",
+  "num": "in",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "delivery_note_number": "DN871424",
+  "delivery_date": "2026-08-27",
+  "po_reference": "PO-2026-6482",
+  "supplier_name": "Tidewater Office Solutions Pvt Ltd",
+  "recipient_name": "Umber Hospitality Pvt Ltd",
+  "delivery_address": "194 Foundry Street, Pune 343823, India",
+  "carrier": "Quayside Logistics Pvt Ltd",
+  "line_items": [
+   {
+    "item_code": "SKU-68307",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_ordered": 25,
+    "quantity_delivered": 25,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-89804",
+    "description": "Label rolls 100x150 mm",
+    "quantity_ordered": 100,
+    "quantity_delivered": 100,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-74306",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_ordered": 10,
+    "quantity_delivered": 10,
+    "unit": "box"
+   },
+   {
+    "item_code": "SKU-14434",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_ordered": 2,
+    "quantity_delivered": 2,
+    "unit": "roll"
+   },
+   {
+    "item_code": "SKU-17198",
+    "description": "LED panel light 600x600",
+    "quantity_ordered": 12,
+    "quantity_delivered": 12,
+    "unit": "each"
+   },
+   {
+    "item_code": "SKU-57093",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_ordered": 40,
+    "quantity_delivered": 40,
+    "unit": "bag"
+   },
+   {
+    "item_code": "SKU-43410",
+    "description": "Printer toner, black",
+    "quantity_ordered": 25,
+    "quantity_delivered": 25,
+    "unit": "each"
+   }
+  ],
+  "total_packages": 19,
+  "received_by": "Rosa Maria Jovanović"
+ },
+ "schema": "schemas/delivery_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "delivery_note"
+  }
+ ],
+ "fields": {
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    249.2,
+    59.4
+   ],
+   "raw_text": "Tidewater Office Solutions Pvt Ltd"
+  },
+  "delivery_note_number": {
+   "page": 1,
+   "bbox": [
+    517.5,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "DN871424"
+  },
+  "delivery_date": {
+   "page": 1,
+   "bbox": [
+    515.6,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "2026-08-27"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    504.8,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "PO-2026-6482"
+  },
+  "recipient_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    149.0,
+    149.3
+   ],
+   "raw_text": "Umber Hospitality Pvt Ltd"
+  },
+  "delivery_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    105.6,
+    183.0
+   ],
+   "raw_text": "194 Foundry Street Pune 343823 India"
+  },
+  "carrier": {
+   "page": 1,
+   "bbox": [
+    372,
+    161.2,
+    464.8,
+    170.0
+   ],
+   "raw_text": "Quayside Logistics Pvt Ltd"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    224.2,
+    84.1,
+    233.0
+   ],
+   "raw_text": "SKU-68307"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    224.2,
+    207.2,
+    233.0
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/0/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    224.2,
+    412.0,
+    233.0
+   ],
+   "raw_text": "25"
+  },
+  "line_items/0/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    224.2,
+    482.0,
+    233.0
+   ],
+   "raw_text": "25"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    224.2,
+    500.8,
+    233.0
+   ],
+   "raw_text": "box"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    239.1,
+    84.1,
+    247.9
+   ],
+   "raw_text": "SKU-89804"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    239.1,
+    196.8,
+    247.9
+   ],
+   "raw_text": "Label rolls 100x150 mm"
+  },
+  "line_items/1/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    399.2,
+    239.1,
+    412.0,
+    247.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    469.2,
+    239.1,
+    482.0,
+    247.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    239.1,
+    499.8,
+    247.9
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    253.9,
+    84.1,
+    262.8
+   ],
+   "raw_text": "SKU-74306"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    253.9,
+    255.3,
+    262.8
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/2/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    253.9,
+    412.0,
+    262.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    253.9,
+    482.0,
+    262.8
+   ],
+   "raw_text": "10"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    253.9,
+    500.8,
+    262.8
+   ],
+   "raw_text": "box"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    268.8,
+    84.1,
+    277.7
+   ],
+   "raw_text": "SKU-14434"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    268.8,
+    198.0,
+    277.7
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/3/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    407.8,
+    268.8,
+    412.0,
+    277.7
+   ],
+   "raw_text": "2"
+  },
+  "line_items/3/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    477.8,
+    268.8,
+    482.0,
+    277.7
+   ],
+   "raw_text": "2"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    268.8,
+    499.8,
+    277.7
+   ],
+   "raw_text": "roll"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    283.7,
+    84.1,
+    292.5
+   ],
+   "raw_text": "SKU-17198"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    283.7,
+    199.6,
+    292.5
+   ],
+   "raw_text": "LED panel light 600x600"
+  },
+  "line_items/4/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    283.7,
+    412.0,
+    292.5
+   ],
+   "raw_text": "12"
+  },
+  "line_items/4/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    283.7,
+    482.0,
+    292.5
+   ],
+   "raw_text": "12"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    283.7,
+    503.6,
+    292.5
+   ],
+   "raw_text": "each"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    298.6,
+    84.1,
+    307.4
+   ],
+   "raw_text": "SKU-57093"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    298.6,
+    216.6,
+    307.4
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/5/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    298.6,
+    412.0,
+    307.4
+   ],
+   "raw_text": "40"
+  },
+  "line_items/5/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    298.6,
+    482.0,
+    307.4
+   ],
+   "raw_text": "40"
+  },
+  "line_items/5/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    298.6,
+    500.3,
+    307.4
+   ],
+   "raw_text": "bag"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    313.4,
+    84.1,
+    322.3
+   ],
+   "raw_text": "SKU-43410"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    313.4,
+    178.4,
+    322.3
+   ],
+   "raw_text": "Printer toner, black"
+  },
+  "line_items/6/quantity_ordered": {
+   "page": 1,
+   "bbox": [
+    403.5,
+    313.4,
+    412.0,
+    322.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/quantity_delivered": {
+   "page": 1,
+   "bbox": [
+    473.5,
+    313.4,
+    482.0,
+    322.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/unit": {
+   "page": 1,
+   "bbox": [
+    488,
+    313.4,
+    503.6,
+    322.3
+   ],
+   "raw_text": "each"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    125,
+    335.8,
+    134.0,
+    345.2
+   ],
+   "raw_text": "19"
+  },
+  "received_by": {
+   "page": 1,
+   "bbox": [
+    196,
+    373.8,
+    276.5,
+    383.2
+   ],
+   "raw_text": "Rosa Maria Jovanović"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0020-02-delivery_note.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0020-02-delivery_note__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

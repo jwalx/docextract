@@ -45,13 +45,21 @@ pub struct Leaf {
 pub fn schema_type(s: &Value) -> Option<String> {
     match s.get("type") {
         Some(Value::String(t)) => Some(t.clone()),
-        Some(Value::Array(ts)) => ts.iter().filter_map(Value::as_str).find(|t| *t != "null").map(str::to_string),
+        Some(Value::Array(ts)) => ts
+            .iter()
+            .filter_map(Value::as_str)
+            .find(|t| *t != "null")
+            .map(str::to_string),
         _ => {
             if s.get("properties").is_some() {
                 Some("object".into())
             } else if s.get("items").is_some() {
                 Some("array".into())
-            } else if let Some(any) = s.get("anyOf").or_else(|| s.get("oneOf")).and_then(Value::as_array) {
+            } else if let Some(any) = s
+                .get("anyOf")
+                .or_else(|| s.get("oneOf"))
+                .and_then(Value::as_array)
+            {
                 any.iter().filter_map(schema_type).find(|t| t != "null")
             } else if s.get("enum").is_some() {
                 Some("string".into())
@@ -79,7 +87,11 @@ fn walk(s: &Value, path: &str, required: bool, repeated: bool, out: &mut Vec<Lea
                 .unwrap_or_default();
             if let Some(props) = s.get("properties").and_then(Value::as_object) {
                 for (k, v) in props {
-                    let p = if path.is_empty() { k.clone() } else { format!("{path}.{k}") };
+                    let p = if path.is_empty() {
+                        k.clone()
+                    } else {
+                        format!("{path}.{k}")
+                    };
                     walk(v, &p, required && req.contains(&k.as_str()), repeated, out);
                 }
             }
@@ -107,7 +119,11 @@ fn leaf(s: &Value, path: &str, kind: LeafKind, required: bool, repeated: bool) -
         description: str_of("description"),
         format: str_of("x-format").or_else(|| str_of("format")),
         required,
-        enum_values: s.get("enum").and_then(Value::as_array).cloned().unwrap_or_default(),
+        enum_values: s
+            .get("enum")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default(),
         repeated,
     }
 }

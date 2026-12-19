@@ -33,9 +33,15 @@ pub enum Role {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Part {
-    Text { text: String },
+    Text {
+        text: String,
+    },
     /// PNG or JPEG bytes. Sent to the server as a base64 data URL.
-    Image { mime: String, #[serde(with = "b64")] bytes: Vec<u8> },
+    Image {
+        mime: String,
+        #[serde(with = "b64")]
+        bytes: Vec<u8>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -46,15 +52,27 @@ pub struct Message {
 
 impl Message {
     pub fn system(t: impl Into<String>) -> Self {
-        Self { role: Role::System, parts: vec![Part::Text { text: t.into() }] }
+        Self {
+            role: Role::System,
+            parts: vec![Part::Text { text: t.into() }],
+        }
     }
     pub fn user(t: impl Into<String>) -> Self {
-        Self { role: Role::User, parts: vec![Part::Text { text: t.into() }] }
+        Self {
+            role: Role::User,
+            parts: vec![Part::Text { text: t.into() }],
+        }
     }
     pub fn user_with_image(t: impl Into<String>, mime: impl Into<String>, bytes: Vec<u8>) -> Self {
         Self {
             role: Role::User,
-            parts: vec![Part::Image { mime: mime.into(), bytes }, Part::Text { text: t.into() }],
+            parts: vec![
+                Part::Image {
+                    mime: mime.into(),
+                    bytes,
+                },
+                Part::Text { text: t.into() },
+            ],
         }
     }
     pub fn text(&self) -> String {
@@ -88,7 +106,14 @@ pub struct ChatRequest {
 
 impl ChatRequest {
     pub fn new(purpose: impl Into<String>, messages: Vec<Message>) -> Self {
-        Self { messages, json_schema: None, max_tokens: 2048, temperature: 0.0, logprobs: false, purpose: purpose.into() }
+        Self {
+            messages,
+            json_schema: None,
+            max_tokens: 2048,
+            temperature: 0.0,
+            logprobs: false,
+            purpose: purpose.into(),
+        }
     }
     pub fn with_schema(mut self, schema: serde_json::Value) -> Self {
         self.json_schema = Some(schema);
@@ -165,6 +190,8 @@ mod b64 {
     }
     pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<u8>, D::Error> {
         let s = String::deserialize(d)?;
-        base64::engine::general_purpose::STANDARD.decode(s).map_err(serde::de::Error::custom)
+        base64::engine::general_purpose::STANDARD
+            .decode(s)
+            .map_err(serde::de::Error::custom)
     }
 }

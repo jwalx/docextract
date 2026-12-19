@@ -1,0 +1,342 @@
+{
+ "case_id": "LOG-0010",
+ "workflow": "supplier_payment",
+ "case_date": "2026-09-10",
+ "split": "dev",
+ "scenario": "missing_field",
+ "scenario_notes": [
+  {
+   "kind": "missing_field",
+   "intent": "missing",
+   "concept": "po_number",
+   "slot": "invoice"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "LOG-0010-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0010-01-purchase_order.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0010-01-purchase_order__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0010-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0010-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0010-02-delivery_note.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0010-02-delivery_note__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0010-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0010-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0010-03-invoice.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0010-03-invoice__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0010-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0010-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0010-04-goods_received_note.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0010-04-goods_received_note__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0010-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0010-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Umber Hardware Pte Ltd"
+     },
+     {
+      "document": "LOG-0010-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Umber Hardware Pte Ltd"
+     },
+     {
+      "document": "LOG-0010-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Umber Hardware Pte Ltd"
+     },
+     {
+      "document": "LOG-0010-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Umber Hardware Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0010-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "200484595O"
+     },
+     {
+      "document": "LOG-0010-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "200484595O"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "missing",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [
+     "LOG-0010-03-invoice"
+    ],
+    "values": [
+     {
+      "document": "LOG-0010-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-8990"
+     },
+     {
+      "document": "LOG-0010-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": null
+     },
+     {
+      "document": "LOG-0010-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-8990"
+     },
+     {
+      "document": "LOG-0010-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-8990"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0010-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN329189"
+     },
+     {
+      "document": "LOG-0010-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN329189"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0010-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "164 Beacon Parade, Singapore 736246, Singapore"
+     },
+     {
+      "document": "LOG-0010-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "164 Beacon Parade, Singapore 736246, Singapore"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0010-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 4694.63
+     },
+     {
+      "document": "LOG-0010-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 4694.63
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0010-01-purchase_order": 50,
+         "LOG-0010-03-invoice": 50,
+         "LOG-0010-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0010-01-purchase_order": 14.2,
+         "LOG-0010-03-invoice": 14.2
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0010-01-purchase_order": 100,
+         "LOG-0010-03-invoice": 100,
+         "LOG-0010-02-delivery_note": 100
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0010-01-purchase_order": 35.97,
+         "LOG-0010-03-invoice": 35.97
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-95580",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0010-02-delivery_note": 50,
+         "LOG-0010-04-goods_received_note": 50
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-80804",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0010-02-delivery_note": 100,
+         "LOG-0010-04-goods_received_note": 100
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

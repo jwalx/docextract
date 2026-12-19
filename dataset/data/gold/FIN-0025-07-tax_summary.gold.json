@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0025-07-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0025",
+ "slot": "tax_summary",
+ "split": "test",
+ "layout": "C",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Ironbark Hospitality Private Limited",
+  "employer_tax_id": "18TISBK4577M1Z5",
+  "employee_name": "Vera Jean Xu",
+  "employee_tax_reference": "TR-6555903",
+  "total_gross_pay": 1908883.69,
+  "total_tax_withheld": 324510.23,
+  "total_social_contributions": 114533.02,
+  "currency": "INR"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    523.0,
+    67.2,
+    545.3,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    339.5,
+    110.2
+   ],
+   "raw_text": "Ironbark Hospitality Private Limited"
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    278.8,
+    126.2
+   ],
+   "raw_text": "18TISBK4577M1Z5"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    256.9,
+    142.2
+   ],
+   "raw_text": "Vera Jean Xu"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    254.0,
+    158.2
+   ],
+   "raw_text": "TR-6555903"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    472.2,
+    175.4,
+    539.3,
+    185.3
+   ],
+   "raw_text": "INR 19,08,883.69"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    477.0,
+    195.4,
+    539.3,
+    205.3
+   ],
+   "raw_text": "INR 3,24,510.23"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    477.0,
+    215.4,
+    539.3,
+    225.3
+   ],
+   "raw_text": "INR 1,14,533.02"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    98.4,
+    249.6,
+    109.9,
+    257.9
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0025-07-tax_summary.pdf",
+  "noisy": "data/documents/loan_application/FIN-0025-07-tax_summary__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1688,
+    "height": 2363,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777511,
+      -0.038488,
+      33.283654
+     ],
+     [
+      0.038488,
+      2.777511,
+      0.653585
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

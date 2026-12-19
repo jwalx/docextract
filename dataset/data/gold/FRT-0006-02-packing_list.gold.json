@@ -1,0 +1,529 @@
+{
+ "document_id": "FRT-0006-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0006",
+ "slot": "packing_list",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "long",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-31090",
+  "date": "2026-10-17",
+  "invoice_reference": "EXP/2026/3646",
+  "exporter_name": "Bluecrest Imports Pvt Ltd",
+  "consignee_name": "Redwood Apparel Pte Ltd",
+  "line_items": [
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 240,
+    "packages": 10,
+    "net_weight_kg": 336.0,
+    "gross_weight_kg": 368.88
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 240,
+    "packages": 24,
+    "net_weight_kg": 264.0,
+    "gross_weight_kg": 299.52
+   },
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 200,
+    "packages": 20,
+    "net_weight_kg": 420.0,
+    "gross_weight_kg": 465.6
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 1000,
+    "packages": 100,
+    "net_weight_kg": 32000.0,
+    "gross_weight_kg": 34620.0
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 1200,
+    "packages": 24,
+    "net_weight_kg": 2160.0,
+    "gross_weight_kg": 2347.2
+   }
+  ],
+  "total_packages": 178,
+  "total_net_weight_kg": 35180.0,
+  "total_gross_weight_kg": 38101.2,
+  "total_volume_cbm": 133.609,
+  "container_numbers": [
+   "SPCU5689049",
+   "MRDU2987530"
+  ]
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    440.2,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Bluecrest Imports Pvt Ltd"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    76.1,
+    107.3
+   ],
+   "raw_text": "PL-31090"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    261.9,
+    107.3
+   ],
+   "raw_text": "17 Oct 2026"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    451.6,
+    107.3
+   ],
+   "raw_text": "EXP/2026/3646"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    125.2,
+    188.0,
+    134.0
+   ],
+   "raw_text": "Redwood Apparel Pte Ltd"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    167.1,
+    107.4,
+    175.4
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    167.1,
+    257.3,
+    175.4
+   ],
+   "raw_text": "640399"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    167.1,
+    337.0,
+    175.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    167.1,
+    377.0,
+    175.4
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    167.1,
+    462.0,
+    175.4
+   ],
+   "raw_text": "336.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    167.1,
+    552.0,
+    175.4
+   ],
+   "raw_text": "368.88"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    181.1,
+    111.6,
+    189.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    181.1,
+    257.3,
+    189.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    181.1,
+    337.0,
+    189.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/1/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    181.1,
+    377.0,
+    189.4
+   ],
+   "raw_text": "24"
+  },
+  "line_items/1/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    181.1,
+    462.0,
+    189.4
+   ],
+   "raw_text": "264.00"
+  },
+  "line_items/1/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    181.1,
+    552.0,
+    189.4
+   ],
+   "raw_text": "299.52"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    195.1,
+    129.6,
+    203.4
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    195.1,
+    257.3,
+    203.4
+   ],
+   "raw_text": "847130"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    195.1,
+    337.0,
+    203.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/2/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    195.1,
+    377.0,
+    203.4
+   ],
+   "raw_text": "20"
+  },
+  "line_items/2/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    195.1,
+    462.0,
+    203.4
+   ],
+   "raw_text": "420.00"
+  },
+  "line_items/2/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    195.1,
+    552.0,
+    203.4
+   ],
+   "raw_text": "465.60"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    209.1,
+    110.9,
+    217.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    209.1,
+    257.3,
+    217.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    209.1,
+    337.0,
+    217.4
+   ],
+   "raw_text": "1,000"
+  },
+  "line_items/3/packages": {
+   "page": 1,
+   "bbox": [
+    364.8,
+    209.1,
+    377.0,
+    217.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/3/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    429.6,
+    209.1,
+    462.0,
+    217.4
+   ],
+   "raw_text": "32,000.00"
+  },
+  "line_items/3/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    519.6,
+    209.1,
+    552.0,
+    217.4
+   ],
+   "raw_text": "34,620.00"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    129.4,
+    231.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/4/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    223.1,
+    257.3,
+    231.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    223.1,
+    337.0,
+    231.4
+   ],
+   "raw_text": "1,200"
+  },
+  "line_items/4/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    223.1,
+    377.0,
+    231.4
+   ],
+   "raw_text": "24"
+  },
+  "line_items/4/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    433.7,
+    223.1,
+    462.0,
+    231.4
+   ],
+   "raw_text": "2,160.00"
+  },
+  "line_items/4/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    223.1,
+    552.0,
+    231.4
+   ],
+   "raw_text": "2,347.20"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    542.4,
+    243.2,
+    555.3,
+    252.0
+   ],
+   "raw_text": "178"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    520.9,
+    256.2,
+    555.3,
+    265.0
+   ],
+   "raw_text": "35,180.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    520.9,
+    269.2,
+    555.3,
+    278.0
+   ],
+   "raw_text": "38,101.20"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    527.3,
+    282.2,
+    555.3,
+    291.0
+   ],
+   "raw_text": "133.609"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    110,
+    303.2,
+    158.4,
+    312.0
+   ],
+   "raw_text": "SPCU5689049"
+  },
+  "container_numbers/1": {
+   "page": 1,
+   "bbox": [
+    170.4,
+    303.2,
+    223.2,
+    312.0
+   ],
+   "raw_text": "MRDU2987530"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0006-02-packing_list.pdf",
+  "photo": "data/documents/export_shipment/FRT-0006-02-packing_list__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.955448,
+      -0.121998,
+      224.738658
+     ],
+     [
+      -0.079067,
+      1.656628,
+      235.449297
+     ],
+     [
+      -4.9e-05,
+      -0.000158,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

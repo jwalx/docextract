@@ -1,0 +1,387 @@
+{
+ "case_id": "FRT-0018",
+ "workflow": "export_shipment",
+ "case_date": "2026-01-16",
+ "split": "test",
+ "scenario": "missing_slot",
+ "scenario_notes": [
+  {
+   "kind": "missing_slot",
+   "intent": "incomplete",
+   "slot": "packing_list"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "FRT-0018-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0018-01-commercial_invoice.pdf",
+    "photo": "data/documents/export_shipment/FRT-0018-01-commercial_invoice__photo.jpg"
+   },
+   "gold": "data/gold/FRT-0018-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0018-02-bill_of_lading",
+   "slot": "transport_document",
+   "expected_label": "bill_of_lading",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0018-02-bill_of_lading.pdf",
+    "photo": "data/documents/export_shipment/FRT-0018-02-bill_of_lading__photo.jpg"
+   },
+   "gold": "data/gold/FRT-0018-02-bill_of_lading.gold.json"
+  },
+  {
+   "doc_id": "FRT-0018-03-certificate_of_origin",
+   "slot": "certificate_of_origin",
+   "expected_label": "certificate_of_origin",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0018-03-certificate_of_origin.pdf",
+    "fax": "data/documents/export_shipment/FRT-0018-03-certificate_of_origin__fax.tif"
+   },
+   "gold": "data/gold/FRT-0018-03-certificate_of_origin.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "missing",
+   "transport_document": "filled",
+   "certificate_of_origin": "filled"
+  },
+  "completeness": {
+   "missing_required": [
+    "packing_list"
+   ],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Silverline Exports Pte Ltd"
+     },
+     {
+      "document": "FRT-0018-02-bill_of_lading",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Silverline Exports Pte Ltd"
+     },
+     {
+      "document": "FRT-0018-03-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "exporter_name",
+      "value": "Silverline Exports Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Meridian Imports LLC"
+     },
+     {
+      "document": "FRT-0018-02-bill_of_lading",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Meridian Imports LLC"
+     },
+     {
+      "document": "FRT-0018-03-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "consignee_name",
+      "value": "Meridian Imports LLC"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2025/8915"
+     },
+     {
+      "document": "FRT-0018-03-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "invoice_reference",
+      "value": "EXP/2025/8915"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 107
+     },
+     {
+      "document": "FRT-0018-02-bill_of_lading",
+      "slot": "transport_document",
+      "field": "total_packages",
+      "value": 107
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 2898.12
+     },
+     {
+      "document": "FRT-0018-02-bill_of_lading",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 2898.12
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Singapore (SGSIN)"
+     },
+     {
+      "document": "FRT-0018-02-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_loading",
+      "value": "Singapore (SGSIN)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Jebel Ali (AEJEA)"
+     },
+     {
+      "document": "FRT-0018-02-bill_of_lading",
+      "slot": "transport_document",
+      "field": "port_of_discharge",
+      "value": "Jebel Ali (AEJEA)"
+     }
+    ]
+   },
+   {
+    "concept": "country_of_origin",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0018-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "country_of_origin",
+      "value": "Singapore"
+     },
+     {
+      "document": "FRT-0018-03-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "country_of_origin",
+      "value": "Singapore"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "cotton t-shirts, knitted",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": 120,
+         "FRT-0018-03-certificate_of_origin": 120
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": "610910",
+         "FRT-0018-03-certificate_of_origin": "610910"
+        }
+       }
+      }
+     },
+     {
+      "key": "steel padlocks",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": 1000,
+         "FRT-0018-03-certificate_of_origin": 1000
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": "830140",
+         "FRT-0018-03-certificate_of_origin": "830140"
+        }
+       }
+      }
+     },
+     {
+      "key": "plastic storage crates",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": 200,
+         "FRT-0018-03-certificate_of_origin": 200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": "392690",
+         "FRT-0018-03-certificate_of_origin": "392690"
+        }
+       }
+      }
+     },
+     {
+      "key": "laptop computers, 14 inch",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": 1000,
+         "FRT-0018-03-certificate_of_origin": 1000
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": "847130",
+         "FRT-0018-03-certificate_of_origin": "847130"
+        }
+       }
+      }
+     },
+     {
+      "key": "ceramic lab crucibles",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": 200,
+         "FRT-0018-03-certificate_of_origin": 200
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0018-01-commercial_invoice": "690912",
+         "FRT-0018-03-certificate_of_origin": "690912"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "incomplete"
+ }
+}

@@ -1,0 +1,559 @@
+{
+ "document_id": "MED-0022-05-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0022",
+ "slot": "lab_report",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "lab_name": "Meridian Pathology Lab",
+  "patient_name": "Zain Kumar Sandoval",
+  "patient_date_of_birth": "1969-06-08",
+  "medical_record_number": "MRN8218322",
+  "collection_date": "2026-09-29",
+  "report_date": "2026-09-30",
+  "ordering_physician": "Dr Beatriz Raman",
+  "results": [
+   {
+    "test_name": "Sodium",
+    "value": 137.6,
+    "unit": "mmol/L",
+    "reference_range": "135 - 145",
+    "flag": null
+   },
+   {
+    "test_name": "Potassium",
+    "value": 4.1,
+    "unit": "mmol/L",
+    "reference_range": "3.5 - 5.1",
+    "flag": null
+   },
+   {
+    "test_name": "White cell count",
+    "value": 11.1,
+    "unit": "x10^9/L",
+    "reference_range": "4 - 11",
+    "flag": "H"
+   },
+   {
+    "test_name": "Creatinine",
+    "value": 109.3,
+    "unit": "umol/L",
+    "reference_range": "60 - 110",
+    "flag": null
+   },
+   {
+    "test_name": "Haemoglobin",
+    "value": 15.7,
+    "unit": "g/dL",
+    "reference_range": "13 - 17",
+    "flag": null
+   },
+   {
+    "test_name": "Platelets",
+    "value": 123.1,
+    "unit": "x10^9/L",
+    "reference_range": "150 - 400",
+    "flag": "L"
+   },
+   {
+    "test_name": "Glucose (fasting)",
+    "value": 7.6,
+    "unit": "mmol/L",
+    "reference_range": "3.9 - 5.6",
+    "flag": "H"
+   },
+   {
+    "test_name": "C-reactive protein",
+    "value": 49.0,
+    "unit": "mg/L",
+    "reference_range": "0 - 5",
+    "flag": "H"
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    213.7,
+    53.1
+   ],
+   "raw_text": "Meridian Pathology Lab"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    217.3,
+    80.0
+   ],
+   "raw_text": "Zain Kumar Sandoval"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    434.4,
+    80.0
+   ],
+   "raw_text": "Jun 8, 1969"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    183.5,
+    96.0
+   ],
+   "raw_text": "MRN8218322"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    461.4,
+    96.0
+   ],
+   "raw_text": "Dr Beatriz Raman"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    182.6,
+    112.0
+   ],
+   "raw_text": "Sep 29, 2026"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    442.6,
+    112.0
+   ],
+   "raw_text": "Sep 30, 2026"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    75.0,
+    167.0
+   ],
+   "raw_text": "Sodium"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "138"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    319.7,
+    167.0
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    408.9,
+    167.0
+   ],
+   "raw_text": "135 - 145"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    86.8,
+    181.9
+   ],
+   "raw_text": "Potassium"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    268.5,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "4.1"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    319.7,
+    181.9
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    403.5,
+    181.9
+   ],
+   "raw_text": "3.5 - 5.1"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    111.7,
+    196.8
+   ],
+   "raw_text": "White cell count"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    263.1,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "11.1"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    324.0,
+    196.8
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    392.7,
+    196.8
+   ],
+   "raw_text": "4 - 11"
+  },
+  "results/2/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    187.9,
+    528.2,
+    196.8
+   ],
+   "raw_text": "H"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    86.9,
+    211.7
+   ],
+   "raw_text": "Creatinine"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "109"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    316.8,
+    211.7
+   ],
+   "raw_text": "umol/L"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    403.5,
+    211.7
+   ],
+   "raw_text": "60 - 110"
+  },
+  "results/4/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.7,
+    99.4,
+    226.5
+   ],
+   "raw_text": "Haemoglobin"
+  },
+  "results/4/value": {
+   "page": 1,
+   "bbox": [
+    263.1,
+    217.7,
+    282.0,
+    226.5
+   ],
+   "raw_text": "15.7"
+  },
+  "results/4/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    217.7,
+    306.4,
+    226.5
+   ],
+   "raw_text": "g/dL"
+  },
+  "results/4/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    217.7,
+    398.1,
+    226.5
+   ],
+   "raw_text": "13 - 17"
+  },
+  "results/5/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    232.6,
+    79.6,
+    241.4
+   ],
+   "raw_text": "Platelets"
+  },
+  "results/5/value": {
+   "page": 1,
+   "bbox": [
+    265.8,
+    232.6,
+    282.0,
+    241.4
+   ],
+   "raw_text": "123"
+  },
+  "results/5/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    232.6,
+    324.0,
+    241.4
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/5/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    232.6,
+    408.9,
+    241.4
+   ],
+   "raw_text": "150 - 400"
+  },
+  "results/5/flag": {
+   "page": 1,
+   "bbox": [
+    522.6,
+    232.6,
+    527.4,
+    241.4
+   ],
+   "raw_text": "L"
+  },
+  "results/6/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.4,
+    115.3,
+    256.3
+   ],
+   "raw_text": "Glucose (fasting)"
+  },
+  "results/6/value": {
+   "page": 1,
+   "bbox": [
+    268.5,
+    247.4,
+    282.0,
+    256.3
+   ],
+   "raw_text": "7.6"
+  },
+  "results/6/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    247.4,
+    319.7,
+    256.3
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/6/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    247.4,
+    403.5,
+    256.3
+   ],
+   "raw_text": "3.9 - 5.6"
+  },
+  "results/6/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    247.4,
+    528.2,
+    256.3
+   ],
+   "raw_text": "H"
+  },
+  "results/7/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    262.3,
+    119.7,
+    271.2
+   ],
+   "raw_text": "C-reactive protein"
+  },
+  "results/7/value": {
+   "page": 1,
+   "bbox": [
+    263.1,
+    262.3,
+    282.0,
+    271.2
+   ],
+   "raw_text": "49.0"
+  },
+  "results/7/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    262.3,
+    309.3,
+    271.2
+   ],
+   "raw_text": "mg/L"
+  },
+  "results/7/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    262.3,
+    387.3,
+    271.2
+   ],
+   "raw_text": "0 - 5"
+  },
+  "results/7/flag": {
+   "page": 1,
+   "bbox": [
+    521.8,
+    262.3,
+    528.2,
+    271.2
+   ],
+   "raw_text": "H"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0022-05-lab_report.pdf",
+  "low_res": "data/documents/medical_claim/MED-0022-05-lab_report__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 816,
+    "height": 1056,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

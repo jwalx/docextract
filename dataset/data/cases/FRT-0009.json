@@ -1,0 +1,360 @@
+{
+ "case_id": "FRT-0009",
+ "workflow": "export_shipment",
+ "case_date": "2026-09-27",
+ "split": "dev",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FRT-0009-01-commercial_invoice",
+   "slot": "commercial_invoice",
+   "expected_label": "commercial_invoice",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0009-01-commercial_invoice.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0009-01-commercial_invoice__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0009-01-commercial_invoice.gold.json"
+  },
+  {
+   "doc_id": "FRT-0009-02-packing_list",
+   "slot": "packing_list",
+   "expected_label": "packing_list",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0009-02-packing_list.pdf",
+    "noisy": "data/documents/export_shipment/FRT-0009-02-packing_list__noisy.pdf"
+   },
+   "gold": "data/gold/FRT-0009-02-packing_list.gold.json"
+  },
+  {
+   "doc_id": "FRT-0009-03-air_waybill",
+   "slot": "transport_document",
+   "expected_label": "air_waybill",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0009-03-air_waybill.pdf",
+    "low_res": "data/documents/export_shipment/FRT-0009-03-air_waybill__low_res.pdf"
+   },
+   "gold": "data/gold/FRT-0009-03-air_waybill.gold.json"
+  },
+  {
+   "doc_id": "FRT-0009-04-certificate_of_origin",
+   "slot": "certificate_of_origin",
+   "expected_label": "certificate_of_origin",
+   "files": {
+    "clean_digital": "data/documents/export_shipment/FRT-0009-04-certificate_of_origin.pdf",
+    "fax": "data/documents/export_shipment/FRT-0009-04-certificate_of_origin__fax.tif"
+   },
+   "gold": "data/gold/FRT-0009-04-certificate_of_origin.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "commercial_invoice": "filled",
+   "packing_list": "filled",
+   "transport_document": "filled",
+   "certificate_of_origin": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "exporter_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "exporter_name",
+      "value": "Vantage Electronics AG"
+     },
+     {
+      "document": "FRT-0009-02-packing_list",
+      "slot": "packing_list",
+      "field": "exporter_name",
+      "value": "Vantage Electronics AG"
+     },
+     {
+      "document": "FRT-0009-03-air_waybill",
+      "slot": "transport_document",
+      "field": "shipper_name",
+      "value": "Vantage Electronics AG"
+     },
+     {
+      "document": "FRT-0009-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "exporter_name",
+      "value": "Vantage Electronics AG"
+     }
+    ]
+   },
+   {
+    "concept": "consignee_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "consignee_name",
+      "value": "Lumen Exports LLC"
+     },
+     {
+      "document": "FRT-0009-02-packing_list",
+      "slot": "packing_list",
+      "field": "consignee_name",
+      "value": "Lumen Exports LLC"
+     },
+     {
+      "document": "FRT-0009-03-air_waybill",
+      "slot": "transport_document",
+      "field": "consignee_name",
+      "value": "Lumen Exports LLC"
+     },
+     {
+      "document": "FRT-0009-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "consignee_name",
+      "value": "Lumen Exports LLC"
+     }
+    ]
+   },
+   {
+    "concept": "invoice_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "invoice_number",
+      "value": "EXP/2026/9366"
+     },
+     {
+      "document": "FRT-0009-02-packing_list",
+      "slot": "packing_list",
+      "field": "invoice_reference",
+      "value": "EXP/2026/9366"
+     },
+     {
+      "document": "FRT-0009-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "invoice_reference",
+      "value": "EXP/2026/9366"
+     }
+    ]
+   },
+   {
+    "concept": "total_packages",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "total_packages",
+      "value": 25
+     },
+     {
+      "document": "FRT-0009-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_packages",
+      "value": 25
+     },
+     {
+      "document": "FRT-0009-03-air_waybill",
+      "slot": "transport_document",
+      "field": "total_pieces",
+      "value": 25
+     }
+    ]
+   },
+   {
+    "concept": "gross_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "gross_weight_kg",
+      "value": 609.0
+     },
+     {
+      "document": "FRT-0009-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_gross_weight_kg",
+      "value": 609.0
+     },
+     {
+      "document": "FRT-0009-03-air_waybill",
+      "slot": "transport_document",
+      "field": "gross_weight_kg",
+      "value": 609.0
+     }
+    ]
+   },
+   {
+    "concept": "net_weight",
+    "kind": "quantity",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "net_weight_kg",
+      "value": 550.0
+     },
+     {
+      "document": "FRT-0009-02-packing_list",
+      "slot": "packing_list",
+      "field": "total_net_weight_kg",
+      "value": 550.0
+     }
+    ]
+   },
+   {
+    "concept": "port_of_loading",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_loading",
+      "value": "Frankfurt (FRA)"
+     },
+     {
+      "document": "FRT-0009-03-air_waybill",
+      "slot": "transport_document",
+      "field": "airport_of_departure",
+      "value": "Frankfurt (FRA)"
+     }
+    ]
+   },
+   {
+    "concept": "port_of_discharge",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "port_of_discharge",
+      "value": "Chicago O'Hare (ORD)"
+     },
+     {
+      "document": "FRT-0009-03-air_waybill",
+      "slot": "transport_document",
+      "field": "airport_of_destination",
+      "value": "Chicago O'Hare (ORD)"
+     }
+    ]
+   },
+   {
+    "concept": "country_of_origin",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FRT-0009-01-commercial_invoice",
+      "slot": "commercial_invoice",
+      "field": "country_of_origin",
+      "value": "Germany"
+     },
+     {
+      "document": "FRT-0009-04-certificate_of_origin",
+      "slot": "certificate_of_origin",
+      "field": "country_of_origin",
+      "value": "Germany"
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "plastic storage crates",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "FRT-0009-01-commercial_invoice": 500,
+         "FRT-0009-02-packing_list": 500,
+         "FRT-0009-04-certificate_of_origin": 500
+        }
+       },
+       "hs_code": {
+        "status": "match",
+        "values": {
+         "FRT-0009-01-commercial_invoice": "392690",
+         "FRT-0009-02-packing_list": "392690",
+         "FRT-0009-04-certificate_of_origin": "392690"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "lines_sum_to_total",
+    "passed": true
+   },
+   {
+    "rule": "net_not_above_gross",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

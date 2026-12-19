@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0017-02-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0017",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "sans",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Ironbark Consulting AG",
+  "employer_address": "86 Maple Avenue, Mainz 26751, Germany",
+  "employee_name": "Rosa Lee Deshpande",
+  "employee_id": "E20477",
+  "pay_period_start": "2026-02-01",
+  "pay_period_end": "2026-02-28",
+  "pay_date": "2026-02-28",
+  "currency": "USD",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 3450.0
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 437.92
+   },
+   {
+    "description": "Social insurance",
+    "amount": 171.7
+   },
+   {
+    "description": "Pension",
+    "amount": 172.5
+   }
+  ],
+  "gross_pay": 3450.0,
+  "total_deductions": 782.12,
+  "net_pay": 2667.88,
+  "ytd_gross": 7052.64
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    410.8,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Ironbark Consulting AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    494.5,
+    35.4,
+    555.3,
+    60.7
+   ],
+   "raw_text": "86 Maple Avenue Mainz 26751 Germany"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    151.4,
+    107.3
+   ],
+   "raw_text": "Rosa Lee Deshpande"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    254.5,
+    107.3
+   ],
+   "raw_text": "E20477"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    450.8,
+    107.3
+   ],
+   "raw_text": "2026-02-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    125.2,
+    149.4,
+    134.0
+   ],
+   "raw_text": "2026-02-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    161.4,
+    125.2,
+    210.8,
+    134.0
+   ],
+   "raw_text": "2026-02-28"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    166.2,
+    93.9,
+    175.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    249.1,
+    166.2,
+    287.0,
+    175.0
+   ],
+   "raw_text": "3,450.00"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    166.2,
+    355.6,
+    175.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    166.2,
+    552.0,
+    175.0
+   ],
+   "raw_text": "437.92"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    181.1,
+    377.5,
+    189.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    181.1,
+    552.0,
+    189.9
+   ],
+   "raw_text": "171.70"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    195.9,
+    341.1,
+    204.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    195.9,
+    552.0,
+    204.8
+   ],
+   "raw_text": "172.50"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    244.2,
+    214.3,
+    290.0,
+    223.7
+   ],
+   "raw_text": "$3,450.00"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    517.8,
+    214.3,
+    555.0,
+    223.7
+   ],
+   "raw_text": "$782.12"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    486.1,
+    238.7,
+    548.0,
+    250.1
+   ],
+   "raw_text": "$2,667.88"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    240.7,
+    183.3,
+    249.5
+   ],
+   "raw_text": "$7,052.64"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    256.7,
+    108.2,
+    265.5
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0017-02-payslip.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0017-02-payslip__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

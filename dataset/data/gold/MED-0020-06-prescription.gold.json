@@ -1,0 +1,190 @@
+{
+ "document_id": "MED-0020-06-prescription",
+ "doc_type": "prescription",
+ "label": "prescription",
+ "workflow": "medical_claim",
+ "case_id": "MED-0020",
+ "slot": "prescription",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "clinic_name": "St. Aurelia General Hospital",
+  "prescriber_name": "Dr Hana Okoye",
+  "prescriber_id": "PRV-166125",
+  "patient_name": "Dalia Maria Mensah",
+  "patient_date_of_birth": "1985-07-28",
+  "prescription_date": "2026-09-11",
+  "medications": [
+   {
+    "name": "Nitrofurantoin",
+    "strength": "100 mg capsule",
+    "instructions": "1 capsule twice daily for 5 days",
+    "quantity": 10
+   }
+  ],
+  "refills": 0
+ },
+ "schema": "schemas/prescription.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "prescription"
+  }
+ ],
+ "fields": {
+  "clinic_name": {
+   "page": 1,
+   "bbox": [
+    30,
+    30.4,
+    218.6,
+    42.9
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "prescriber_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    49.2,
+    144.7,
+    58.0
+   ],
+   "raw_text": "Dr Hana Okoye"
+  },
+  "prescriber_id": {
+   "page": 1,
+   "bbox": [
+    92,
+    62.2,
+    144.4,
+    71.0
+   ],
+   "raw_text": "PRV-166125"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    80,
+    96.8,
+    168.6,
+    106.2
+   ],
+   "raw_text": "Dalia Maria Mensah"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    80,
+    111.8,
+    131.9,
+    121.2
+   ],
+   "raw_text": "28/07/1985"
+  },
+  "prescription_date": {
+   "page": 1,
+   "bbox": [
+    80,
+    126.8,
+    131.9,
+    136.2
+   ],
+   "raw_text": "11/09/2026"
+  },
+  "medications/0/name": {
+   "page": 1,
+   "bbox": [
+    40,
+    181.8,
+    103.0,
+    191.2
+   ],
+   "raw_text": "Nitrofurantoin"
+  },
+  "medications/0/strength": {
+   "page": 1,
+   "bbox": [
+    111.0,
+    181.8,
+    183.0,
+    191.2
+   ],
+   "raw_text": "100 mg capsule"
+  },
+  "medications/0/instructions": {
+   "page": 1,
+   "bbox": [
+    76,
+    194.4,
+    218.3,
+    203.8
+   ],
+   "raw_text": "1 capsule twice daily for 5 days"
+  },
+  "medications/0/quantity": {
+   "page": 1,
+   "bbox": [
+    76,
+    206.1,
+    87.5,
+    215.5
+   ],
+   "raw_text": "10"
+  },
+  "refills": {
+   "page": 1,
+   "bbox": [
+    70,
+    230.1,
+    75.7,
+    239.5
+   ],
+   "raw_text": "0"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0020-06-prescription.pdf",
+  "skew": "data/documents/medical_claim/MED-0020-06-prescription__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1217,
+    "height": 1689,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.77649,
+      -0.084581,
+      50.436786
+     ],
+     [
+      0.084581,
+      2.77649,
+      0.616152
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

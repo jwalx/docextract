@@ -1,0 +1,92 @@
+{
+ "case_id": "KYC-0004",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-10-17",
+ "split": "dev",
+ "scenario": "missing_slot",
+ "scenario_notes": [
+  {
+   "kind": "missing_slot",
+   "intent": "incomplete",
+   "slot": "proof_of_address"
+  }
+ ],
+ "country": "AE",
+ "documents": [
+  {
+   "doc_id": "KYC-0004-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0004-01-passport.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0004-01-passport__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0004-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0004-02-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0004-02-bank_statement.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0004-02-bank_statement__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0004-02-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "missing",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [
+    "proof_of_address"
+   ],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0004-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "JANA ANNE CASTELLANO"
+     },
+     {
+      "document": "KYC-0004-02-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Jana Anne Castellano"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": null,
+    "error": "AttributeError"
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "incomplete"
+ }
+}

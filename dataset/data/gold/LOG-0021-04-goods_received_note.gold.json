@@ -1,0 +1,512 @@
+{
+ "document_id": "LOG-0021-04-goods_received_note",
+ "doc_type": "goods_received_note",
+ "label": "goods_received_note",
+ "workflow": "supplier_payment",
+ "case_id": "LOG-0021",
+ "slot": "grn",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "grn_number": "GRN-60344",
+  "received_date": "2026-01-04",
+  "po_reference": "PO-2025-7909",
+  "delivery_note_reference": "DN678211",
+  "supplier_name": "Starling Textiles Ltd",
+  "warehouse": "Bristol DC2",
+  "line_items": [
+   {
+    "item_code": "SKU-11505",
+    "description": "Pallet wrap film 500 mm",
+    "quantity_received": 100,
+    "quantity_rejected": 10
+   },
+   {
+    "item_code": "SKU-81603",
+    "description": "Hex bolts M10x50 (bag of 50)",
+    "quantity_received": 100,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-26498",
+    "description": "Hi-vis vest, size L",
+    "quantity_received": 50,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-16158",
+    "description": "A4 copier paper, 80 gsm (box of 5 reams)",
+    "quantity_received": 20,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-52928",
+    "description": "Safety helmet, white",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-30488",
+    "description": "Extension lead, 4-way",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-45005",
+    "description": "Nitrile gloves, size M (100)",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   },
+   {
+    "item_code": "SKU-65213",
+    "description": "Cable ties 300 mm (pack of 100)",
+    "quantity_received": 25,
+    "quantity_rejected": 0
+   }
+  ],
+  "inspected_by": "Kavya Anne Whitfield"
+ },
+ "schema": "schemas/goods_received_note.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "goods_received_note"
+  }
+ ],
+ "fields": {
+  "grn_number": {
+   "page": 1,
+   "bbox": [
+    110,
+    75.2,
+    152.0,
+    84.0
+   ],
+   "raw_text": "GRN-60344"
+  },
+  "received_date": {
+   "page": 1,
+   "bbox": [
+    370,
+    75.2,
+    406.8,
+    84.0
+   ],
+   "raw_text": "4 Jan 2026"
+  },
+  "po_reference": {
+   "page": 1,
+   "bbox": [
+    110,
+    91.2,
+    160.5,
+    100.0
+   ],
+   "raw_text": "PO-2025-7909"
+  },
+  "delivery_note_reference": {
+   "page": 1,
+   "bbox": [
+    370,
+    91.2,
+    407.8,
+    100.0
+   ],
+   "raw_text": "DN678211"
+  },
+  "supplier_name": {
+   "page": 1,
+   "bbox": [
+    110,
+    107.2,
+    180.3,
+    116.0
+   ],
+   "raw_text": "Starling Textiles Ltd"
+  },
+  "warehouse": {
+   "page": 1,
+   "bbox": [
+    370,
+    107.2,
+    411.3,
+    116.0
+   ],
+   "raw_text": "Bristol DC2"
+  },
+  "line_items/0/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    160.2,
+    84.1,
+    169.0
+   ],
+   "raw_text": "SKU-11505"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    160.2,
+    203.0,
+    169.0
+   ],
+   "raw_text": "Pallet wrap film 500 mm"
+  },
+  "line_items/0/quantity_received": {
+   "page": 1,
+   "bbox": [
+    454.2,
+    160.2,
+    467.0,
+    169.0
+   ],
+   "raw_text": "100"
+  },
+  "line_items/0/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    543.5,
+    160.2,
+    552.0,
+    169.0
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    175.1,
+    84.1,
+    183.9
+   ],
+   "raw_text": "SKU-81603"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    175.1,
+    221.6,
+    183.9
+   ],
+   "raw_text": "Hex bolts M10x50 (bag of 50)"
+  },
+  "line_items/1/quantity_received": {
+   "page": 1,
+   "bbox": [
+    454.2,
+    175.1,
+    467.0,
+    183.9
+   ],
+   "raw_text": "100"
+  },
+  "line_items/1/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    175.1,
+    552.0,
+    183.9
+   ],
+   "raw_text": "0"
+  },
+  "line_items/2/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.9,
+    84.1,
+    198.8
+   ],
+   "raw_text": "SKU-26498"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    189.9,
+    179.8,
+    198.8
+   ],
+   "raw_text": "Hi-vis vest, size L"
+  },
+  "line_items/2/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    189.9,
+    467.0,
+    198.8
+   ],
+   "raw_text": "50"
+  },
+  "line_items/2/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    189.9,
+    552.0,
+    198.8
+   ],
+   "raw_text": "0"
+  },
+  "line_items/3/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    204.8,
+    84.1,
+    213.7
+   ],
+   "raw_text": "SKU-16158"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    204.8,
+    260.3,
+    213.7
+   ],
+   "raw_text": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  "line_items/3/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    204.8,
+    467.0,
+    213.7
+   ],
+   "raw_text": "20"
+  },
+  "line_items/3/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    204.8,
+    552.0,
+    213.7
+   ],
+   "raw_text": "0"
+  },
+  "line_items/4/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.7,
+    84.1,
+    228.5
+   ],
+   "raw_text": "SKU-52928"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    219.7,
+    188.1,
+    228.5
+   ],
+   "raw_text": "Safety helmet, white"
+  },
+  "line_items/4/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    219.7,
+    467.0,
+    228.5
+   ],
+   "raw_text": "25"
+  },
+  "line_items/4/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    219.7,
+    552.0,
+    228.5
+   ],
+   "raw_text": "0"
+  },
+  "line_items/5/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    234.6,
+    84.1,
+    243.4
+   ],
+   "raw_text": "SKU-30488"
+  },
+  "line_items/5/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    234.6,
+    193.8,
+    243.4
+   ],
+   "raw_text": "Extension lead, 4-way"
+  },
+  "line_items/5/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    234.6,
+    467.0,
+    243.4
+   ],
+   "raw_text": "25"
+  },
+  "line_items/5/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    234.6,
+    552.0,
+    243.4
+   ],
+   "raw_text": "0"
+  },
+  "line_items/6/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    249.4,
+    84.1,
+    258.3
+   ],
+   "raw_text": "SKU-45005"
+  },
+  "line_items/6/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    249.4,
+    212.2,
+    258.3
+   ],
+   "raw_text": "Nitrile gloves, size M (100)"
+  },
+  "line_items/6/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    249.4,
+    467.0,
+    258.3
+   ],
+   "raw_text": "25"
+  },
+  "line_items/6/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    249.4,
+    552.0,
+    258.3
+   ],
+   "raw_text": "0"
+  },
+  "line_items/7/item_code": {
+   "page": 1,
+   "bbox": [
+    43,
+    264.3,
+    84.1,
+    273.2
+   ],
+   "raw_text": "SKU-65213"
+  },
+  "line_items/7/description": {
+   "page": 1,
+   "bbox": [
+    118,
+    264.3,
+    229.9,
+    273.2
+   ],
+   "raw_text": "Cable ties 300 mm (pack of 100)"
+  },
+  "line_items/7/quantity_received": {
+   "page": 1,
+   "bbox": [
+    458.5,
+    264.3,
+    467.0,
+    273.2
+   ],
+   "raw_text": "25"
+  },
+  "line_items/7/quantity_rejected": {
+   "page": 1,
+   "bbox": [
+    547.8,
+    264.3,
+    552.0,
+    273.2
+   ],
+   "raw_text": "0"
+  },
+  "inspected_by": {
+   "page": 1,
+   "bbox": [
+    110,
+    308.7,
+    192.0,
+    318.0
+   ],
+   "raw_text": "Kavya Anne Whitfield"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/supplier_payment/LOG-0021-04-goods_received_note.pdf",
+  "clean_scan": "data/documents/supplier_payment/LOG-0021-04-goods_received_note__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

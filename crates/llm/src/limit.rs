@@ -13,7 +13,10 @@ pub struct Limited<M> {
 
 impl<M: ChatModel> Limited<M> {
     pub fn new(inner: M, slots: usize) -> Self {
-        Self { inner, permits: Arc::new(Semaphore::new(slots.max(1))) }
+        Self {
+            inner,
+            permits: Arc::new(Semaphore::new(slots.max(1))),
+        }
     }
     pub fn available(&self) -> usize {
         self.permits.available_permits()

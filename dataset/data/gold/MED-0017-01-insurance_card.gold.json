@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0017-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0017",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Specimen Health Assurance",
+  "member_name": "Hugo Kumar Jovanović",
+  "member_id": "MCI98602497",
+  "group_number": "GRP-3011",
+  "plan_name": "Gold Family",
+  "date_of_birth": "1968-05-09",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    143.7,
+    21.0
+   ],
+   "raw_text": "Specimen Health Assurance"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    153.6,
+    45.7
+   ],
+   "raw_text": "Hugo Kumar Jovanović"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    117.2,
+    59.7
+   ],
+   "raw_text": "MCI98602497"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-3011"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    104.7,
+    87.7
+   ],
+   "raw_text": "Gold Family"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.5,
+    101.7
+   ],
+   "raw_text": "09/05/1968"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.5,
+    115.7
+   ],
+   "raw_text": "01/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0017-01-insurance_card.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0017-01-insurance_card__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 675,
+    "height": 425,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

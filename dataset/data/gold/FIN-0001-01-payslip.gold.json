@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0001-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0001",
+ "slot": "payslip",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "in",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Pinecone Healthcare Services Pvt Ltd",
+  "employer_address": "123 Quarry Hill, Unit 6C, Coimbatore 618877, India",
+  "employee_name": "Vera Anne Quimlan",
+  "employee_id": "E11201",
+  "pay_period_start": "2026-08-01",
+  "pay_period_end": "2026-08-31",
+  "pay_date": "2026-08-28",
+  "currency": "INR",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 147916.67
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 28473.62
+   },
+   {
+    "description": "Social insurance",
+    "amount": 9300.6
+   },
+   {
+    "description": "Pension",
+    "amount": 7395.83
+   }
+  ],
+  "gross_pay": 147916.67,
+  "total_deductions": 45170.05,
+  "net_pay": 102746.62,
+  "ytd_gross": 1183333.36
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    223.3,
+    82.9
+   ],
+   "raw_text": "Pinecone Healthcare Services Pvt Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    108.6,
+    129.0
+   ],
+   "raw_text": "123 Quarry Hill Unit 6C Coimbatore 618877 India"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    529.4,
+    82.0
+   ],
+   "raw_text": "Vera Anne Quimlan"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    486.0,
+    95.0
+   ],
+   "raw_text": "E11201"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    499.9,
+    108.0
+   ],
+   "raw_text": "2026-08-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    147.2,
+    139.7,
+    156.0
+   ],
+   "raw_text": "2026-08-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    147.2,
+    191.3,
+    156.0
+   ],
+   "raw_text": "2026-08-31"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    188.2,
+    82.7,
+    197.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    246.1,
+    188.2,
+    287.0,
+    197.0
+   ],
+   "raw_text": "1,47,916.67"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    188.2,
+    346.2,
+    197.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    517.6,
+    188.2,
+    552.0,
+    197.0
+   ],
+   "raw_text": "28,473.62"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    203.1,
+    363.4,
+    211.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    203.1,
+    552.0,
+    211.9
+   ],
+   "raw_text": "9,300.60"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    217.9,
+    335.3,
+    226.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    217.9,
+    552.0,
+    226.8
+   ],
+   "raw_text": "7,395.83"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    242.2,
+    236.3,
+    290.0,
+    245.7
+   ],
+   "raw_text": "₹1,47,916.67"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    514.0,
+    236.3,
+    555.0,
+    245.7
+   ],
+   "raw_text": "₹45,170.05"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    489.2,
+    260.7,
+    548.0,
+    272.1
+   ],
+   "raw_text": "₹1,02,746.62"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    262.7,
+    189.5,
+    271.5
+   ],
+   "raw_text": "₹11,83,333.36"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    278.7,
+    102.2,
+    287.5
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0001-01-payslip.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0001-01-payslip__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

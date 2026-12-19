@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0014-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0014",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Kestrel Engineering Pte Ltd",
+  "employer_address": "42 Orchard Way, Singapore 500124, Singapore",
+  "employee_name": "Ines Anne Santos",
+  "employee_id": "E54727",
+  "pay_period_start": "2026-02-01",
+  "pay_period_end": "2026-02-28",
+  "pay_date": "2026-02-28",
+  "currency": "SGD",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 8216.67
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 1152.25
+   },
+   {
+    "description": "Social insurance",
+    "amount": 427.79
+   },
+   {
+    "description": "Pension",
+    "amount": 410.83
+   }
+  ],
+  "gross_pay": 8216.67,
+  "total_deductions": 1990.87,
+  "net_pay": 6225.8,
+  "ytd_gross": 16433.34
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    227.1,
+    82.9
+   ],
+   "raw_text": "Kestrel Engineering Pte Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    118.2,
+    118.0
+   ],
+   "raw_text": "42 Orchard Way Singapore 500124 Singapore"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    543.6,
+    82.0
+   ],
+   "raw_text": "Ines Anne Santos"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    495.7,
+    95.0
+   ],
+   "raw_text": "E54727"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    513.8,
+    108.0
+   ],
+   "raw_text": "28/02/2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    136.2,
+    149.0,
+    145.0
+   ],
+   "raw_text": "01/02/2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    161.0,
+    136.2,
+    210.0,
+    145.0
+   ],
+   "raw_text": "28/02/2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    177.2,
+    93.9,
+    186.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    249.1,
+    177.2,
+    287.0,
+    186.0
+   ],
+   "raw_text": "8,216.67"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    177.2,
+    355.6,
+    186.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.1,
+    177.2,
+    552.0,
+    186.0
+   ],
+   "raw_text": "1,152.25"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    192.1,
+    377.5,
+    200.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    192.1,
+    552.0,
+    200.9
+   ],
+   "raw_text": "427.79"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    206.9,
+    341.1,
+    215.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    522.3,
+    206.9,
+    552.0,
+    215.8
+   ],
+   "raw_text": "410.83"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    227.4,
+    225.3,
+    290.0,
+    234.7
+   ],
+   "raw_text": "SGD 8,216.67"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    492.4,
+    225.3,
+    555.0,
+    234.7
+   ],
+   "raw_text": "SGD 1,990.87"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    463.8,
+    249.7,
+    548.0,
+    261.1
+   ],
+   "raw_text": "SGD 6,225.80"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    251.7,
+    204.5,
+    260.5
+   ],
+   "raw_text": "SGD 16,433.34"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    267.7,
+    108.5,
+    276.5
+   ],
+   "raw_text": "SGD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0014-01-payslip.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0014-01-payslip__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/passport.json",
+  "title": "Passport data page",
+  "type": "object",
+  "properties": {
+    "passport_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Passport number"
+    },
+    "surname": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Surname"
+    },
+    "given_names": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Given names"
+    },
+    "nationality": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Nationality"
+    },
+    "date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of birth (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "sex": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "F, M or X"
+    },
+    "place_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Place of birth"
+    },
+    "date_of_issue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of issue (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "date_of_expiry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of expiry (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "issuing_authority": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Authority"
+    },
+    "mrz_line1": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First MRZ line, 44 characters"
+    },
+    "mrz_line2": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Second MRZ line, 44 characters"
+    }
+  },
+  "required": [
+    "passport_number",
+    "surname",
+    "given_names",
+    "nationality",
+    "date_of_birth",
+    "sex",
+    "place_of_birth",
+    "date_of_issue",
+    "date_of_expiry",
+    "issuing_authority",
+    "mrz_line1",
+    "mrz_line2"
+  ],
+  "additionalProperties": false
+}

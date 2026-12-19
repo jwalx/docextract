@@ -1,0 +1,136 @@
+# Public datasets that complement the synthetic set. Nothing here is copied into
+# this folder: public/download.py fetches each one on your machine and records a
+# SHA-256 for every file in public/manifest.lock.json. Licences were read from each
+# project's own page on 2026-12-19; check them again before any commercial use.
+#
+# redistribute: may the files be copied into the DocExtract repo?
+# commercial:   may they be used to evaluate a commercial product?
+#   yes / no / unclear
+sources:
+  - id: cord_v2
+    name: CORD v2 (Consolidated Receipt Dataset)
+    use: Receipt extraction on real phone photos (line items, totals) - financial / retail
+    workflows: [loan_application, generic]
+    licence: CC BY 4.0
+    licence_url: https://github.com/clovaai/cord
+    redistribute: yes, with attribution
+    commercial: "yes"
+    method: hf
+    repo: naver-clova-ix/cord-v2
+    include: ["data/test-*.parquet", "data/validation-*.parquet"]
+    size: about 0.3 GB for test + validation
+    converter: public/convert_cord.py
+  - id: fatura
+    name: FATURA invoice image dataset (v2)
+    use: Invoice field extraction across 50 layouts, unseen-layout split - logistics / procurement
+    workflows: [supplier_payment, export_shipment]
+    licence: CC BY 4.0
+    licence_url: https://zenodo.org/records/10371464
+    redistribute: yes, with attribution
+    commercial: "yes"
+    method: url
+    url: https://zenodo.org/records/10371464/files/FATURA2.zip?download=1
+    filename: FATURA2.zip
+    md5: 4c9404462f22c5241eb1a290a02eb2a2
+    size: 690.7 MB
+    converter: none yet (annotations are boxes with 24 classes; see the dataset card)
+  - id: fintabnet_c
+    name: FinTabNet.c (cleaned FinTabNet)
+    use: Table structure and cell extraction from real annual-report pages - financial
+    workflows: [loan_application]
+    licence: CDLA-Permissive-2.0 (FinTabNet.c); original FinTabNet CDLA-Permissive-1.0
+    licence_url: https://huggingface.co/datasets/bsmock/FinTabNet.c
+    redistribute: "yes"
+    commercial: "yes"
+    method: hf
+    repo: bsmock/FinTabNet.c
+    include: ["*test*"]
+    size: several GB in full; the include pattern takes the test split only
+    converter: none yet (PASCAL-VOC style table annotations)
+  - id: doclaynet
+    name: DocLayNet
+    use: Layout and parsing accuracy on real pages, including a financial_reports category
+    workflows: [generic]
+    licence: CDLA-Permissive-1.0
+    licence_url: https://huggingface.co/datasets/ds4sd/DocLayNet
+    redistribute: "yes"
+    commercial: "yes"
+    method: hf
+    repo: docling-project/DocLayNet
+    include: ["*test*"]
+    size: test split about 1 GB
+    converter: none yet (COCO layout boxes; scored by the DocExtract layout harness, not by this set)
+  - id: funsd
+    name: FUNSD (Form Understanding in Noisy Scanned Documents)
+    use: Key-value extraction from noisy real scanned forms - generic extraction of unknown documents
+    workflows: [generic]
+    licence: non-commercial, research and educational use only
+    licence_url: https://guillaumejaume.github.io/FUNSD/
+    redistribute: "no"
+    commercial: "no"
+    needs_accept: true
+    method: url
+    url: https://guillaumejaume.github.io/FUNSD/dataset.zip
+    filename: funsd_dataset.zip
+    size: about 16 MB
+    converter: public/convert_funsd.py
+  - id: sroie
+    name: ICDAR 2019 SROIE (scanned receipts)
+    use: Key fields (company, date, address, total) on real scanned receipts
+    workflows: [generic]
+    licence: unclear - competition data; the GitHub mirror is MIT but does not grant rights to the images
+    licence_url: https://rrc.cvc.uab.es/?ch=13
+    redistribute: "no"
+    commercial: unclear
+    needs_accept: true
+    method: git
+    url: https://github.com/zzzDavid/ICDAR-2019-SROIE.git
+    size: about 200 MB
+    converter: public/convert_sroie.py
+  - id: xfund
+    name: XFUND (multilingual FUNSD)
+    use: Form key-value extraction in 7 languages
+    workflows: [generic]
+    licence: CC BY-NC-SA 4.0
+    licence_url: https://github.com/doc-analysis/XFUND
+    redistribute: no (share-alike, non-commercial)
+    commercial: "no"
+    needs_accept: true
+    method: manual
+    steps: Download the language zips and json files from the releases page of github.com/doc-analysis/XFUND
+    converter: public/convert_funsd.py (same format; pass --xfund)
+  - id: rvl_cdip
+    name: RVL-CDIP (16-class document images)
+    use: Classification on real low-quality scans; most classes are out-of-catalogue, which tests "unknown"
+    workflows: [classification]
+    licence: unclear - subset of IIT-CDIP from the Legacy Tobacco Document Library; Hugging Face lists "other"
+    licence_url: https://huggingface.co/datasets/aharley/rvl_cdip
+    redistribute: "no"
+    commercial: unclear
+    needs_accept: true
+    method: script
+    note: 38.8 GB in full; convert_rvl.py streams a balanced sample of the test split with the `datasets` library
+    converter: public/convert_rvl.py (mapping in public/rvl_label_map.yaml)
+  - id: midv2020
+    name: MIDV-2020 (mock identity documents)
+    use: KYC - photos, scans and video frames of mock ID cards and passports with field annotations
+    workflows: [kyc_onboarding]
+    licence: own licence accepted on request; citation required
+    licence_url: https://l3i-share.univ-lr.fr/MIDV2020/midv2020.html
+    redistribute: "no"
+    commercial: check the licence you are sent
+    method: manual
+    steps: Fill in the request form linked from the MIDV-2020 page, accept the licence, download over sFTP (124 GB), then run public/download.py midv2020 --path <folder> to checksum it.
+    converter: none yet
+  - id: sidtd
+    name: SIDTD (Synthetic dataset of ID and Travel Documents)
+    use: KYC - synthetic genuine and forged IDs built from MIDV-2020 templates; tests classification and robustness
+    workflows: [kyc_onboarding]
+    licence: CC BY-SA 2.5 (dataset); paper CC BY-SA 4.0
+    licence_url: https://arxiv.org/abs/2401.01858
+    redistribute: yes, share-alike (derived files must stay CC BY-SA)
+    commercial: yes, share-alike
+    method: git
+    url: https://github.com/Oriolrt/SIDTD_Dataset.git
+    note: The repository holds the loader; run its download script to fetch the images from the CVC repository.
+    converter: none yet

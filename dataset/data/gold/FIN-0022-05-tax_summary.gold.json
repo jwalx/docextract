@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0022-05-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0022",
+ "slot": "tax_summary",
+ "split": "test",
+ "layout": "B",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Northwind Hospitality GmbH",
+  "employer_tax_id": "DE328027803",
+  "employee_name": "Kavya Devi Rossi",
+  "employee_tax_reference": "TR-1617054",
+  "total_gross_pay": 44743.44,
+  "total_tax_withheld": 7606.38,
+  "total_social_contributions": 2684.61,
+  "currency": "EUR"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    523.0,
+    67.2,
+    545.3,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    315.9,
+    110.2
+   ],
+   "raw_text": "Northwind Hospitality GmbH"
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    261.0,
+    126.2
+   ],
+   "raw_text": "DE328027803"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    270.4,
+    142.2
+   ],
+   "raw_text": "Kavya Devi Rossi"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    254.0,
+    158.2
+   ],
+   "raw_text": "TR-1617054"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    482.3,
+    175.4,
+    539.3,
+    185.3
+   ],
+   "raw_text": "44.743,44 EUR"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    487.1,
+    195.4,
+    539.3,
+    205.3
+   ],
+   "raw_text": "7.606,38 EUR"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    487.1,
+    215.4,
+    539.3,
+    225.3
+   ],
+   "raw_text": "2.684,61 EUR"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    98.4,
+    249.6,
+    111.8,
+    257.9
+   ],
+   "raw_text": "EUR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0022-05-tax_summary.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0022-05-tax_summary__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

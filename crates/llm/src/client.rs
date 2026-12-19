@@ -146,7 +146,10 @@ impl ChatModel for LlamaServer {
     async fn chat(&self, req: ChatRequest, ctx: &StageCtx) -> StageResult<ChatResponse> {
         ctx.check()?;
         if !self.cfg.vision && req.messages.iter().any(|m| m.has_image()) {
-            return Err(StageError::Unsupported(format!("model {} has no vision projector", self.cfg.model)));
+            return Err(StageError::Unsupported(format!(
+                "model {} has no vision projector",
+                self.cfg.model
+            )));
         }
         let url = format!("{}/v1/chat/completions", self.cfg.url.trim_end_matches('/'));
         let mut rb = self.http.post(&url).json(&self.body(&req));
@@ -178,15 +181,20 @@ impl ChatModel for LlamaServer {
             let text = resp.text().await.unwrap_or_default();
             let snippet: String = text.chars().take(300).collect();
             return Err(if status.is_server_error() || status.as_u16() == 429 {
-                StageError::ModelUnavailable(format!("{} returned {status}: {snippet}", self.cfg.model))
+                StageError::ModelUnavailable(format!(
+                    "{} returned {status}: {snippet}",
+                    self.cfg.model
+                ))
             } else {
-                StageError::InvalidInput(format!("{} rejected the request ({status}): {snippet}", self.cfg.model))
+                StageError::InvalidInput(format!(
+                    "{} rejected the request ({status}): {snippet}",
+                    self.cfg.model
+                ))
             });
         }
-        let parsed: OaResponse = resp
-            .json()
-            .await
-            .map_err(|e| StageError::InvalidOutput(format!("bad response from {}: {e}", self.cfg.model)))?;
+        let parsed: OaResponse = resp.json().await.map_err(|e| {
+            StageError::InvalidOutput(format!("bad response from {}: {e}", self.cfg.model))
+        })?;
         let choice = parsed
             .choices
             .into_iter()
@@ -197,9 +205,20 @@ impl ChatModel for LlamaServer {
         }
         let logprobs = choice
             .logprobs
-            .map(|l| l.content.into_iter().map(|t| TokenLogprob { token: t.token, logprob: t.logprob }).collect())
+            .map(|l| {
+                l.content
+                    .into_iter()
+                    .map(|t| TokenLogprob {
+                        token: t.token,
+                        logprob: t.logprob,
+                    })
+                    .collect()
+            })
             .unwrap_or_default();
-        let usage = parsed.usage.unwrap_or(OaUsage { prompt_tokens: 0, completion_tokens: 0 });
+        let usage = parsed.usage.unwrap_or(OaUsage {
+            prompt_tokens: 0,
+            completion_tokens: 0,
+        });
         Ok(ChatResponse {
             content: choice.message.content.unwrap_or_default(),
             logprobs,
@@ -244,7 +263,9 @@ mod tests {
             timeout_secs: 5,
         })
         .unwrap();
-        let req = ChatRequest::new("t", vec![Message::user("hi")]).with_schema(json!({"type": "object"})).with_logprobs();
+        let req = ChatRequest::new("t", vec![Message::user("hi")])
+            .with_schema(json!({"type": "object"}))
+            .with_logprobs();
         let r = m.chat(req, &StageCtx::new("r1")).await.unwrap();
         assert_eq!(r.content, "{\"a\":1}");
         assert_eq!(r.logprobs.len(), 1);
@@ -261,7 +282,13 @@ mod tests {
             timeout_secs: 1,
         })
         .unwrap();
-        let req = ChatRequest::new("t", vec![Message::user_with_image("read", "image/png", vec![1, 2])]);
-        assert!(matches!(m.chat(req, &StageCtx::new("r")).await, Err(StageError::Unsupported(_))));
+        let req = ChatRequest::new(
+            "t",
+            vec![Message::user_with_image("read", "image/png", vec![1, 2])],
+        );
+        assert!(matches!(
+            m.chat(req, &StageCtx::new("r")).await,
+            Err(StageError::Unsupported(_))
+        ));
     }
 }

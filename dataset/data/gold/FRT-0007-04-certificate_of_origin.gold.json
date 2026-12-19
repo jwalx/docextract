@@ -1,0 +1,247 @@
+{
+ "document_id": "FRT-0007-04-certificate_of_origin",
+ "doc_type": "certificate_of_origin",
+ "label": "certificate_of_origin",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0007",
+ "slot": "certificate_of_origin",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "certificate_number": "COO-827919",
+  "exporter_name": "Riverstone Apparel FZE",
+  "exporter_address": "89 Old Mill Street, Unit 3A, Sharjah PO Box 87438, United Arab Emirates",
+  "consignee_name": "Tidewater Electronics Corp.",
+  "consignee_address": "13 Lighthouse Close, Unit 2A, Tucson, AZ 10081, United States",
+  "country_of_origin": "Singapore",
+  "transport_details": "By air from Dubai (DXB) to Mumbai (BOM)",
+  "invoice_reference": "EXP/2026/3433",
+  "goods": [
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 1200
+   },
+   {
+    "description": "Folding cartons, corrugated",
+    "hs_code": "481920",
+    "quantity": 1200
+   }
+  ],
+  "issuing_body": "Harbour City Chamber of Commerce (fictional)",
+  "date_of_issue": "2026-01-07"
+ },
+ "schema": "schemas/certificate_of_origin.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "certificate_of_origin"
+  }
+ ],
+ "fields": {
+  "issuing_body": {
+   "page": 1,
+   "bbox": [
+    211.3,
+    50.8,
+    384.0,
+    60.2
+   ],
+   "raw_text": "Harbour City Chamber of Commerce (fictional)"
+  },
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    83.2,
+    130.7,
+    92.0
+   ],
+   "raw_text": "Riverstone Apparel FZE"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    94.1,
+    115.0,
+    132.4
+   ],
+   "raw_text": "89 Old Mill Street Unit 3A Sharjah PO Box 87438 United Arab Emirates"
+  },
+  "certificate_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    82.7,
+    361.5,
+    94.1
+   ],
+   "raw_text": "COO-827919"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    117.5,
+    342.2,
+    127.9
+   ],
+   "raw_text": "Singapore"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    153.2,
+    144.2,
+    162.0
+   ],
+   "raw_text": "Tidewater Electronics Corp."
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    164.1,
+    107.2,
+    212.4
+   ],
+   "raw_text": "13 Lighthouse Close Unit 2A Tucson AZ 10081 United States"
+  },
+  "transport_details": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    152.1,
+    447.6,
+    160.4
+   ],
+   "raw_text": "By air from Dubai (DXB) to Mumbai (BOM)"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    187.3,
+    359.6,
+    196.7
+   ],
+   "raw_text": "EXP/2026/3433"
+  },
+  "goods/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    240.2,
+    130.1,
+    249.0
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "goods/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    240.2,
+    364.5,
+    249.0
+   ],
+   "raw_text": "847130"
+  },
+  "goods/0/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    240.2,
+    556.0,
+    249.0
+   ],
+   "raw_text": "1,200"
+  },
+  "goods/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    255.1,
+    132.7,
+    263.9
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "goods/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    339,
+    255.1,
+    364.5,
+    263.9
+   ],
+   "raw_text": "481920"
+  },
+  "goods/1/quantity": {
+   "page": 1,
+   "bbox": [
+    536.9,
+    255.1,
+    556.0,
+    263.9
+   ],
+   "raw_text": "1,200"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    111,
+    327.6,
+    152.0,
+    336.9
+   ],
+   "raw_text": "07/01/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0007-04-certificate_of_origin.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0007-04-certificate_of_origin__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

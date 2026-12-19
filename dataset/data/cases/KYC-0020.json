@@ -1,0 +1,131 @@
+{
+ "case_id": "KYC-0020",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-10-09",
+ "split": "test",
+ "scenario": "name_typo",
+ "scenario_notes": [
+  {
+   "kind": "name_typo",
+   "intent": "mismatch",
+   "concept": "holder_name",
+   "slot": "bank_statement"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "KYC-0020-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0020-01-passport.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0020-01-passport__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0020-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0020-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0020-02-utility_bill.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0020-02-utility_bill__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0020-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0020-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0020-03-bank_statement.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0020-03-bank_statement__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0020-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "KYC-0020-03-bank_statement"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0020-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "WEI LEE QUINLAN"
+     },
+     {
+      "document": "KYC-0020-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Wei Lee Quinlan"
+     },
+     {
+      "document": "KYC-0020-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Wei Lee Quinnan"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0020-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "164 Lighthouse Close, Flat 34, Singapore 603472, Singapore"
+     },
+     {
+      "document": "KYC-0020-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "164 Lighthouse Close, Flat 34, Singapore 603472, Singapore"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

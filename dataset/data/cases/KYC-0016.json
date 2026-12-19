@@ -1,0 +1,132 @@
+{
+ "case_id": "KYC-0016",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-05-30",
+ "split": "test",
+ "scenario": "address_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "address_mismatch",
+   "intent": "mismatch",
+   "concept": "address",
+   "slot": "proof_of_address"
+  }
+ ],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "KYC-0016-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0016-01-passport.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0016-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0016-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0016-02-utility_bill.pdf",
+    "noisy": "data/documents/kyc_onboarding/KYC-0016-02-utility_bill__noisy.pdf"
+   },
+   "gold": "data/gold/KYC-0016-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0016-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement.pdf",
+    "low_res": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement__low_res.pdf"
+   },
+   "gold": "data/gold/KYC-0016-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0016-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "INES GALLAGHER"
+     },
+     {
+      "document": "KYC-0016-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Ines Gallagher"
+     },
+     {
+      "document": "KYC-0016-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Ines Gallagher"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "mismatch",
+    "severity": "low",
+    "warnings": [],
+    "disagreeing_documents": [
+     "KYC-0016-02-utility_bill",
+     "KYC-0016-03-bank_statement"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0016-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "58 Foundry Street, Singapore 161193, Singapore"
+     },
+     {
+      "document": "KYC-0016-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "41 Foundry Street, Singapore 161193, Singapore"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

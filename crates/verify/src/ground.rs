@@ -34,12 +34,30 @@ fn sources(page: &PageModel) -> Vec<Source> {
     let mut out = Vec::new();
     for b in &page.blocks {
         for l in &b.lines {
-            out.push(Source { id: l.id.clone(), block: b.id.clone(), text: l.text.clone(), bbox: l.bbox, conf: l.mean_confidence(), layout: b.layout_score });
+            out.push(Source {
+                id: l.id.clone(),
+                block: b.id.clone(),
+                text: l.text.clone(),
+                bbox: l.bbox,
+                conf: l.mean_confidence(),
+                layout: b.layout_score,
+            });
         }
         if let Some(t) = &b.table {
-            let conf = if b.lines.is_empty() { 1.0 } else { b.lines.iter().map(|l| l.mean_confidence()).sum::<f32>() / b.lines.len() as f32 };
+            let conf = if b.lines.is_empty() {
+                1.0
+            } else {
+                b.lines.iter().map(|l| l.mean_confidence()).sum::<f32>() / b.lines.len() as f32
+            };
             for c in &t.cells {
-                out.push(Source { id: c.id.clone(), block: b.id.clone(), text: c.text.clone(), bbox: c.bbox, conf, layout: b.layout_score });
+                out.push(Source {
+                    id: c.id.clone(),
+                    block: b.id.clone(),
+                    text: c.text.clone(),
+                    bbox: c.bbox,
+                    conf,
+                    layout: b.layout_score,
+                });
             }
         }
     }
@@ -47,7 +65,10 @@ fn sources(page: &PageModel) -> Vec<Source> {
 }
 
 fn squash(s: &str) -> String {
-    s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+    s.chars()
+        .filter(|c| c.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect()
 }
 
 /// Similarity of a value to a piece of text, 0..1.
@@ -56,10 +77,24 @@ pub fn match_score(value: &Value, text: &str, order: DateOrder) -> f32 {
         Value::Null => 0.0,
         Value::Number(n) => {
             let x = n.as_f64().unwrap_or(f64::NAN);
-            let hit = number_tokens(text).into_iter().any(|t| parse_amount(&t).is_some_and(|(v, _)| (v - x).abs() < 0.005 || (v.abs() - x.abs()).abs() < 0.005));
-            if hit { 1.0 } else { string_score(&x.to_string(), text) * 0.6 }
+            let hit = number_tokens(text).into_iter().any(|t| {
+                parse_amount(&t).is_some_and(|(v, _)| {
+                    (v - x).abs() < 0.005 || (v.abs() - x.abs()).abs() < 0.005
+                })
+            });
+            if hit {
+                1.0
+            } else {
+                string_score(&x.to_string(), text) * 0.6
+            }
         }
-        Value::Bool(_) => if text.trim().is_empty() { 0.0 } else { 0.8 },
+        Value::Bool(_) => {
+            if text.trim().is_empty() {
+                0.0
+            } else {
+                0.8
+            }
+        }
         Value::String(s) => {
             if s.len() == 10 && s.as_bytes().get(4) == Some(&b'-') && date_in(s, text, order) {
                 return 1.0;
@@ -89,7 +124,9 @@ fn number_tokens(text: &str) -> Vec<String> {
     if !cur.is_empty() {
         out.push(cur);
     }
-    out.into_iter().filter(|t| t.chars().any(|c| c.is_ascii_digit())).collect()
+    out.into_iter()
+        .filter(|t| t.chars().any(|c| c.is_ascii_digit()))
+        .collect()
 }
 
 fn date_in(iso: &str, text: &str, order: DateOrder) -> bool {
@@ -98,7 +135,9 @@ fn date_in(iso: &str, text: &str, order: DateOrder) -> bool {
         for w in words.windows(n) {
             let cand = w.join(" ");
             for o in [order, DateOrder::DayFirst, DateOrder::MonthFirst] {
-                if parse_date(&cand, o).is_some_and(|(d, _)| d.format("%Y-%m-%d").to_string() == iso) {
+                if parse_date(&cand, o)
+                    .is_some_and(|(d, _)| d.format("%Y-%m-%d").to_string() == iso)
+                {
                     return true;
                 }
             }
@@ -143,7 +182,11 @@ pub fn ground(page: &PageModel, value: &Value, cited: &[String], order: DateOrde
     }
     let all = sources(page);
     let pick = |srcs: Vec<&Source>, cited_ok: bool| -> Grounding {
-        let text = srcs.iter().map(|s| s.text.as_str()).collect::<Vec<_>>().join(" ");
+        let text = srcs
+            .iter()
+            .map(|s| s.text.as_str())
+            .collect::<Vec<_>>()
+            .join(" ");
         let score = match_score(value, &text, order);
         Grounding {
             score,
@@ -157,7 +200,11 @@ pub fn ground(page: &PageModel, value: &Value, cited: &[String], order: DateOrde
         }
     };
     let cited_srcs: Vec<&Source> = all.iter().filter(|s| cited.contains(&s.id)).collect();
-    let from_cited = if cited_srcs.is_empty() { None } else { Some(pick(cited_srcs, true)) };
+    let from_cited = if cited_srcs.is_empty() {
+        None
+    } else {
+        Some(pick(cited_srcs, true))
+    };
     if let Some(g) = &from_cited {
         if g.score >= 0.9 {
             return g.clone();

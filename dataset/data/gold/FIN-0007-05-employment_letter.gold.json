@@ -1,0 +1,176 @@
+{
+ "document_id": "FIN-0007-05-employment_letter",
+ "doc_type": "employment_letter",
+ "label": "employment_letter",
+ "workflow": "loan_application",
+ "case_id": "FIN-0007",
+ "slot": "employment_letter",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "prose"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "employer_name": "Quayside Engineering AG",
+  "employer_address": "76 Harbour View Road, Freiburg 31493, Germany",
+  "letter_date": "2026-06-27",
+  "employee_name": "Emeka Jean Hosseini",
+  "job_title": "Chef de Partie",
+  "employment_start_date": "2019-02-28",
+  "employment_type": "fixed-term",
+  "annual_salary": 62100.0,
+  "currency": "EUR",
+  "signatory_name": "Ximena Ali Fernandes",
+  "signatory_title": "Payroll Officer"
+ },
+ "schema": "schemas/employment_letter.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "employment_letter"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.0,
+    208.4,
+    59.6
+   ],
+   "raw_text": "Quayside Engineering AG"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    64.8,
+    124.2,
+    96.2
+   ],
+   "raw_text": "76 Harbour View Road Freiburg 31493 Germany"
+  },
+  "letter_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    126.6,
+    91.3,
+    137.5
+   ],
+   "raw_text": "27 Jun 2026"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    143.8,
+    180.6,
+    233.6,
+    191.5
+   ],
+   "raw_text": "Emeka Jean Hosseini"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    460.5,
+    180.6,
+    520.5,
+    191.5
+   ],
+   "raw_text": "Chef de Partie"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    40,
+    195.5,
+    95.1,
+    206.4
+   ],
+   "raw_text": "28 Feb 2019."
+  },
+  "employment_type": {
+   "page": 1,
+   "bbox": [
+    181.4,
+    195.5,
+    225.8,
+    206.4
+   ],
+   "raw_text": "fixed-term"
+  },
+  "annual_salary": {
+   "page": 1,
+   "bbox": [
+    386.7,
+    195.5,
+    455.0,
+    206.4
+   ],
+   "raw_text": "62.100,00 EUR."
+  },
+  "signatory_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    342.2,
+    140.9,
+    353.2
+   ],
+   "raw_text": "Ximena Ali Fernandes"
+  },
+  "signatory_title": {
+   "page": 1,
+   "bbox": [
+    40,
+    356.2,
+    103.3,
+    367.2
+   ],
+   "raw_text": "Payroll Officer"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0007-05-employment_letter.pdf",
+  "clean_scan": "data/documents/loan_application/FIN-0007-05-employment_letter__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

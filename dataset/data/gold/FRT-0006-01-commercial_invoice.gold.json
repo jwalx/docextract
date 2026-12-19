@@ -1,0 +1,583 @@
+{
+ "document_id": "FRT-0006-01-commercial_invoice",
+ "doc_type": "commercial_invoice",
+ "label": "commercial_invoice",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0006",
+ "slot": "commercial_invoice",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "EXP/2026/3646",
+  "invoice_date": "2026-10-17",
+  "exporter_name": "Bluecrest Imports Pvt Ltd",
+  "exporter_address": "22 Juniper Lane, Unit 9A, Pune 583987, India",
+  "exporter_tax_id": "14ZEAVG7487P1Z1",
+  "consignee_name": "Redwood Apparel Pte Ltd",
+  "consignee_address": "130 Foundry Street, Flat 20, Singapore 188270, Singapore",
+  "country_of_origin": "India",
+  "incoterm": "EXW",
+  "port_of_loading": "Nhava Sheva (INNSA)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "currency": "USD",
+  "line_items": [
+   {
+    "description": "Leather ankle boots",
+    "hs_code": "640399",
+    "quantity": 240,
+    "unit": "PCS",
+    "unit_price": 51.74,
+    "amount": 12417.6
+   },
+   {
+    "description": "Plastic storage crates",
+    "hs_code": "392690",
+    "quantity": 240,
+    "unit": "PCS",
+    "unit_price": 9.07,
+    "amount": 2176.8
+   },
+   {
+    "description": "Laptop computers, 14 inch",
+    "hs_code": "847130",
+    "quantity": 200,
+    "unit": "PCS",
+    "unit_price": 784.41,
+    "amount": 156882.0
+   },
+   {
+    "description": "Wooden office desks",
+    "hs_code": "940360",
+    "quantity": 1000,
+    "unit": "PCS",
+    "unit_price": 193.84,
+    "amount": 193840.0
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 1200,
+    "unit": "PCS",
+    "unit_price": 24.82,
+    "amount": 29784.0
+   }
+  ],
+  "total_amount": 395100.4,
+  "total_packages": 178,
+  "net_weight_kg": 35180.0,
+  "gross_weight_kg": 38101.2
+ },
+ "schema": "schemas/commercial_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "commercial_invoice"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    69.2,
+    129.9,
+    78.0
+   ],
+   "raw_text": "Bluecrest Imports Pvt Ltd"
+  },
+  "exporter_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    79.7,
+    95.1,
+    120.0
+   ],
+   "raw_text": "22 Juniper Lane Unit 9A Pune 583987 India"
+  },
+  "exporter_tax_id": {
+   "page": 1,
+   "bbox": [
+    74,
+    122.5,
+    132.3,
+    130.3
+   ],
+   "raw_text": "14ZEAVG7487P1Z1"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    68.3,
+    358.8,
+    77.7
+   ],
+   "raw_text": "EXP/2026/3646"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    68.3,
+    475.9,
+    77.7
+   ],
+   "raw_text": "17/10/2026"
+  },
+  "incoterm": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    107.3,
+    318.7,
+    116.7
+   ],
+   "raw_text": "EXW"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    432.5,
+    107.3,
+    447.9,
+    116.7
+   ],
+   "raw_text": "USD"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    41,
+    147.2,
+    131.1,
+    156.0
+   ],
+   "raw_text": "Redwood Apparel Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    41,
+    157.7,
+    107.4,
+    198.0
+   ],
+   "raw_text": "130 Foundry Street Flat 20 Singapore 188270 Singapore"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    146.1,
+    370.7,
+    154.4
+   ],
+   "raw_text": "Nhava Sheva (INNSA)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    169.4,
+    360.4,
+    177.7
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "country_of_origin": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    192.8,
+    317.7,
+    201.1
+   ],
+   "raw_text": "India"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    233.1,
+    103.4,
+    241.4
+   ],
+   "raw_text": "Leather ankle boots"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    233.1,
+    253.3,
+    241.4
+   ],
+   "raw_text": "640399"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    233.1,
+    331.0,
+    241.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/0/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    233.1,
+    349.1,
+    241.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/0/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    233.1,
+    454.0,
+    241.4
+   ],
+   "raw_text": "51.74"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    523.6,
+    233.1,
+    556.0,
+    241.4
+   ],
+   "raw_text": "12,417.60"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    247.1,
+    107.6,
+    255.4
+   ],
+   "raw_text": "Plastic storage crates"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    247.1,
+    253.3,
+    255.4
+   ],
+   "raw_text": "392690"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    247.1,
+    331.0,
+    255.4
+   ],
+   "raw_text": "240"
+  },
+  "line_items/1/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    247.1,
+    349.1,
+    255.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/1/unit_price": {
+   "page": 1,
+   "bbox": [
+    439.8,
+    247.1,
+    454.0,
+    255.4
+   ],
+   "raw_text": "9.07"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    527.7,
+    247.1,
+    556.0,
+    255.4
+   ],
+   "raw_text": "2,176.80"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    261.1,
+    125.6,
+    269.4
+   ],
+   "raw_text": "Laptop computers, 14 inch"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    261.1,
+    253.3,
+    269.4
+   ],
+   "raw_text": "847130"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    318.8,
+    261.1,
+    331.0,
+    269.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/2/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    261.1,
+    349.1,
+    269.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/2/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.7,
+    261.1,
+    454.0,
+    269.4
+   ],
+   "raw_text": "784.41"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    519.5,
+    261.1,
+    556.0,
+    269.4
+   ],
+   "raw_text": "156,882.00"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    275.1,
+    106.9,
+    283.4
+   ],
+   "raw_text": "Wooden office desks"
+  },
+  "line_items/3/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    275.1,
+    253.3,
+    283.4
+   ],
+   "raw_text": "940360"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    275.1,
+    331.0,
+    283.4
+   ],
+   "raw_text": "1,000"
+  },
+  "line_items/3/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    275.1,
+    349.1,
+    283.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/3/unit_price": {
+   "page": 1,
+   "bbox": [
+    431.7,
+    275.1,
+    454.0,
+    283.4
+   ],
+   "raw_text": "193.84"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    519.5,
+    275.1,
+    556.0,
+    283.4
+   ],
+   "raw_text": "193,840.00"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    39,
+    289.1,
+    125.4,
+    297.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/4/hs_code": {
+   "page": 1,
+   "bbox": [
+    229,
+    289.1,
+    253.3,
+    297.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    312.8,
+    289.1,
+    331.0,
+    297.4
+   ],
+   "raw_text": "1,200"
+  },
+  "line_items/4/unit": {
+   "page": 1,
+   "bbox": [
+    337,
+    289.1,
+    349.1,
+    297.4
+   ],
+   "raw_text": "PCS"
+  },
+  "line_items/4/unit_price": {
+   "page": 1,
+   "bbox": [
+    435.8,
+    289.1,
+    454.0,
+    297.4
+   ],
+   "raw_text": "24.82"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    523.6,
+    289.1,
+    556.0,
+    297.4
+   ],
+   "raw_text": "29,784.00"
+  },
+  "total_amount": {
+   "page": 1,
+   "bbox": [
+    489.7,
+    306.0,
+    555.3,
+    316.4
+   ],
+   "raw_text": "USD 395,100.40"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    131,
+    329.2,
+    143.9,
+    338.0
+   ],
+   "raw_text": "178"
+  },
+  "net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    342.2,
+    165.4,
+    351.0
+   ],
+   "raw_text": "35,180.00"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    131,
+    355.2,
+    165.4,
+    364.0
+   ],
+   "raw_text": "38,101.20"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0006-01-commercial_invoice.pdf",
+  "photo": "data/documents/export_shipment/FRT-0006-01-commercial_invoice__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.464315,
+      0.093549,
+      167.093408
+     ],
+     [
+      0.222479,
+      2.53953,
+      113.588413
+     ],
+     [
+      0.000235,
+      0.000157,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

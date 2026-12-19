@@ -1,0 +1,417 @@
+{
+ "case_id": "LOG-0009",
+ "workflow": "supplier_payment",
+ "case_date": "2026-06-25",
+ "split": "test",
+ "scenario": "qty_short",
+ "scenario_notes": [
+  {
+   "kind": "qty_short",
+   "intent": "mismatch",
+   "concept": "items",
+   "slot": "delivery",
+   "row": "Printer toner, black"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "LOG-0009-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0009-01-purchase_order.pdf",
+    "noisy": "data/documents/supplier_payment/LOG-0009-01-purchase_order__noisy.pdf"
+   },
+   "gold": "data/gold/LOG-0009-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0009-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0009-02-delivery_note.pdf",
+    "noisy": "data/documents/supplier_payment/LOG-0009-02-delivery_note__noisy.pdf"
+   },
+   "gold": "data/gold/LOG-0009-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0009-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0009-03-invoice.pdf",
+    "noisy": "data/documents/supplier_payment/LOG-0009-03-invoice__noisy.pdf"
+   },
+   "gold": "data/gold/LOG-0009-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0009-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0009-04-goods_received_note.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0009-04-goods_received_note__fax.tif"
+   },
+   "gold": "data/gold/LOG-0009-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0009-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Harborview Textiles PLC"
+     },
+     {
+      "document": "LOG-0009-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Harborview Textiles PLC"
+     },
+     {
+      "document": "LOG-0009-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Harborview Textiles PLC"
+     },
+     {
+      "document": "LOG-0009-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Harborview Textiles PLC"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0009-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "GB665 2340 98"
+     },
+     {
+      "document": "LOG-0009-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "GB665 2340 98"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0009-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-2284"
+     },
+     {
+      "document": "LOG-0009-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-2284"
+     },
+     {
+      "document": "LOG-0009-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-2284"
+     },
+     {
+      "document": "LOG-0009-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-2284"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0009-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN478962"
+     },
+     {
+      "document": "LOG-0009-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN478962"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0009-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "202 Old Mill Street, Norwich ZX4 6GT, United Kingdom"
+     },
+     {
+      "document": "LOG-0009-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "202 Old Mill Street, Norwich ZX4 6GT, United Kingdom"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0009-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 978.46
+     },
+     {
+      "document": "LOG-0009-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 978.46
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0009-01-purchase_order",
+     "LOG-0009-02-delivery_note",
+     "LOG-0009-03-invoice"
+    ],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "safety helmet, white",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 12,
+         "LOG-0009-03-invoice": 12,
+         "LOG-0009-02-delivery_note": 12
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 19.8,
+         "LOG-0009-03-invoice": 19.8
+        }
+       }
+      }
+     },
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 10,
+         "LOG-0009-03-invoice": 10,
+         "LOG-0009-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 7.33,
+         "LOG-0009-03-invoice": 7.33
+        }
+       }
+      }
+     },
+     {
+      "key": "nitrile gloves, size m (100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 5,
+         "LOG-0009-03-invoice": 5,
+         "LOG-0009-02-delivery_note": 5
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 8.52,
+         "LOG-0009-03-invoice": 8.52
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "mismatch",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "mismatch",
+        "values": {
+         "LOG-0009-01-purchase_order": 12,
+         "LOG-0009-03-invoice": 12,
+         "LOG-0009-02-delivery_note": 8
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0009-01-purchase_order": 38.49,
+         "LOG-0009-03-invoice": 38.49
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-55082",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-02-delivery_note": 12,
+         "LOG-0009-04-goods_received_note": 12
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-47906",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-02-delivery_note": 10,
+         "LOG-0009-04-goods_received_note": 10
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-29206",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-02-delivery_note": 5,
+         "LOG-0009-04-goods_received_note": 5
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-69517",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0009-02-delivery_note": 8,
+         "LOG-0009-04-goods_received_note": 8
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

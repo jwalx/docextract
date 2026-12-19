@@ -65,16 +65,22 @@ impl Catalog {
             Wrapped { types: Vec<DocType> },
             List(Vec<DocType>),
         }
-        let types = match serde_yaml::from_str::<Form>(text).map_err(|e| StageError::InvalidInput(format!("catalog: {e}")))? {
+        let types = match serde_yaml::from_str::<Form>(text)
+            .map_err(|e| StageError::InvalidInput(format!("catalog: {e}")))?
+        {
             Form::Wrapped { types } | Form::List(types) => types,
         };
-        let mut c = Catalog { types, base_dir: PathBuf::new() };
+        let mut c = Catalog {
+            types,
+            base_dir: PathBuf::new(),
+        };
         c.check()?;
         Ok(c)
     }
 
     pub fn load(path: &Path) -> StageResult<Self> {
-        let text = std::fs::read_to_string(path).map_err(|e| StageError::InvalidInput(format!("{}: {e}", path.display())))?;
+        let text = std::fs::read_to_string(path)
+            .map_err(|e| StageError::InvalidInput(format!("{}: {e}", path.display())))?;
         let mut c = Self::from_yaml(&text)?;
         c.base_dir = path.parent().map(Path::to_path_buf).unwrap_or_default();
         Ok(c)
@@ -90,12 +96,17 @@ impl Catalog {
                 return Err(StageError::InvalidInput("`unknown` is reserved".into()));
             }
             if !ids.insert(t.id.as_str()) {
-                return Err(StageError::InvalidInput(format!("duplicate type id {}", t.id)));
+                return Err(StageError::InvalidInput(format!(
+                    "duplicate type id {}",
+                    t.id
+                )));
             }
         }
-        let known: std::collections::HashSet<String> = ids.into_iter().map(str::to_string).collect();
+        let known: std::collections::HashSet<String> =
+            ids.into_iter().map(str::to_string).collect();
         for t in self.types.iter_mut() {
-            let (keep, drop): (Vec<String>, Vec<String>) = t.confusable_with.drain(..).partition(|c| known.contains(c));
+            let (keep, drop): (Vec<String>, Vec<String>) =
+                t.confusable_with.drain(..).partition(|c| known.contains(c));
             if !drop.is_empty() {
                 tracing::debug!(type_id = %t.id, "look-alikes not in the catalog ignored: {}", drop.join(", "));
             }
@@ -110,13 +121,21 @@ impl Catalog {
 
     /// Absolute path of a type's schema file.
     pub fn schema_path(&self, id: &str) -> Option<PathBuf> {
-        self.get(id)?.schema.as_ref().map(|p| if p.is_absolute() { p.clone() } else { self.base_dir.join(p) })
+        self.get(id)?.schema.as_ref().map(|p| {
+            if p.is_absolute() {
+                p.clone()
+            } else {
+                self.base_dir.join(p)
+            }
+        })
     }
 
     /// Records a corrected example so the next similar document is retrieved
     /// with the right type. Keeps at most `max` examples per type.
     pub fn add_example(&mut self, id: &str, snippet: &str, max: usize) -> bool {
-        let Some(t) = self.types.iter_mut().find(|t| t.id == id) else { return false };
+        let Some(t) = self.types.iter_mut().find(|t| t.id == id) else {
+            return false;
+        };
         let s: String = snippet.chars().take(600).collect();
         if !t.examples.contains(&s) {
             t.examples.push(s);

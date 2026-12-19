@@ -60,7 +60,10 @@ impl HashingEmbedder {
             let sign = if b[8] & 1 == 0 { 1.0 } else { -1.0 };
             v[idx] += sign * w;
         };
-        for word in lower.split(|c: char| !c.is_alphanumeric()).filter(|w| w.len() > 1) {
+        for word in lower
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| w.len() > 1)
+        {
             add(&format!("w:{word}"), 1.0);
             let chars: Vec<char> = format!(" {word} ").chars().collect();
             for t in chars.windows(3) {
@@ -144,17 +147,29 @@ impl TextEmbedder for HttpEmbedder {
     }
     async fn embed(&self, texts: &[String], ctx: &StageCtx) -> StageResult<Vec<Vec<f32>>> {
         ctx.check()?;
-        let input: Vec<String> = texts.iter().map(|t| format!("{}{}", self.cfg.query_prefix, t)).collect();
+        let input: Vec<String> = texts
+            .iter()
+            .map(|t| format!("{}{}", self.cfg.query_prefix, t))
+            .collect();
         let url = format!("{}/v1/embeddings", self.cfg.url.trim_end_matches('/'));
-        let mut rb = self.http.post(url).json(&serde_json::json!({"model": self.cfg.model, "input": input}));
+        let mut rb = self
+            .http
+            .post(url)
+            .json(&serde_json::json!({"model": self.cfg.model, "input": input}));
         if let Some(k) = &self.cfg.api_key {
             rb = rb.bearer_auth(k);
         }
         let resp = tokio_select(rb.send(), ctx).await?;
         if !resp.status().is_success() {
-            return Err(StageError::ModelUnavailable(format!("embeddings returned {}", resp.status())));
+            return Err(StageError::ModelUnavailable(format!(
+                "embeddings returned {}",
+                resp.status()
+            )));
         }
-        let mut body: EmbResp = resp.json().await.map_err(|e| StageError::InvalidOutput(e.to_string()))?;
+        let mut body: EmbResp = resp
+            .json()
+            .await
+            .map_err(|e| StageError::InvalidOutput(e.to_string()))?;
         body.data.sort_by_key(|d| d.index);
         Ok(body
             .data
@@ -188,8 +203,11 @@ impl ImageEmbedder for ThumbEmbedder {
         "thumb-grid"
     }
     fn embed_image(&self, bytes: &[u8]) -> StageResult<Vec<f32>> {
-        let img = image::load_from_memory(bytes).map_err(|e| StageError::InvalidInput(format!("image: {e}")))?;
-        let g = img.grayscale().resize_exact(64, 64, image::imageops::FilterType::Triangle);
+        let img = image::load_from_memory(bytes)
+            .map_err(|e| StageError::InvalidInput(format!("image: {e}")))?;
+        let g = img
+            .grayscale()
+            .resize_exact(64, 64, image::imageops::FilterType::Triangle);
         let mut grid = vec![0f32; 16 * 16];
         let mut rows = vec![0f32; 64];
         let mut cols = vec![0f32; 64];
@@ -228,7 +246,11 @@ mod tests {
         let e = HashingEmbedder::default();
         let v = e
             .embed(
-                &["Invoice number total amount due".into(), "Tax invoice: amount due and total".into(), "Bill of lading shipper consignee vessel".into()],
+                &[
+                    "Invoice number total amount due".into(),
+                    "Tax invoice: amount due and total".into(),
+                    "Bill of lading shipper consignee vessel".into(),
+                ],
                 &StageCtx::new("t"),
             )
             .await
@@ -248,7 +270,9 @@ mod tests {
                 }
             }
             let mut out = Vec::new();
-            image::DynamicImage::ImageLuma8(img).write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png).unwrap();
+            image::DynamicImage::ImageLuma8(img)
+                .write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png)
+                .unwrap();
             ThumbEmbedder.embed_image(&out).unwrap()
         };
         let (a, b, c) = (mk(true), mk(true), mk(false));

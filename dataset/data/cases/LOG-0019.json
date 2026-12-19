@@ -1,0 +1,369 @@
+{
+ "case_id": "LOG-0019",
+ "workflow": "supplier_payment",
+ "case_date": "2026-08-07",
+ "split": "test",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "SG",
+ "documents": [
+  {
+   "doc_id": "LOG-0019-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0019-01-purchase_order.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0019-01-purchase_order__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0019-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0019-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0019-02-delivery_note.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0019-02-delivery_note__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0019-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0019-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0019-03-invoice.pdf",
+    "clean_scan": "data/documents/supplier_payment/LOG-0019-03-invoice__clean_scan.pdf"
+   },
+   "gold": "data/gold/LOG-0019-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0019-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0019-04-goods_received_note.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0019-04-goods_received_note__fax.tif"
+   },
+   "gold": "data/gold/LOG-0019-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0019-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Copperleaf Electrical Wholesale Pte Ltd"
+     },
+     {
+      "document": "LOG-0019-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Copperleaf Electrical Wholesale Pte Ltd"
+     },
+     {
+      "document": "LOG-0019-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Copperleaf Electrical Wholesale Pte Ltd"
+     },
+     {
+      "document": "LOG-0019-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Copperleaf Electrical Wholesale Pte Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0019-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "199731270U"
+     },
+     {
+      "document": "LOG-0019-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "199731270U"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0019-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-8681"
+     },
+     {
+      "document": "LOG-0019-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-8681"
+     },
+     {
+      "document": "LOG-0019-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-8681"
+     },
+     {
+      "document": "LOG-0019-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-8681"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0019-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN248499"
+     },
+     {
+      "document": "LOG-0019-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN248499"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0019-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "17 Meadowbank Road, Singapore 306083, Singapore"
+     },
+     {
+      "document": "LOG-0019-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "17 Meadowbank Road, Singapore 306083, Singapore"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0019-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 3287.44
+     },
+     {
+      "document": "LOG-0019-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 3287.44
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0019-01-purchase_order": 40,
+         "LOG-0019-03-invoice": 40,
+         "LOG-0019-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0019-01-purchase_order": 52.84,
+         "LOG-0019-03-invoice": 52.84
+        }
+       }
+      }
+     },
+     {
+      "key": "hand sanitiser 5 l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0019-01-purchase_order": 40,
+         "LOG-0019-03-invoice": 40,
+         "LOG-0019-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0019-01-purchase_order": 21.28,
+         "LOG-0019-03-invoice": 21.28
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0019-01-purchase_order": 10,
+         "LOG-0019-03-invoice": 10,
+         "LOG-0019-02-delivery_note": 10
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0019-01-purchase_order": 5.12,
+         "LOG-0019-03-invoice": 5.12
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-45177",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0019-02-delivery_note": 40,
+         "LOG-0019-04-goods_received_note": 40
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-83128",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0019-02-delivery_note": 40,
+         "LOG-0019-04-goods_received_note": 40
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-85825",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0019-02-delivery_note": 10,
+         "LOG-0019-04-goods_received_note": 10
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

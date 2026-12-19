@@ -1,0 +1,341 @@
+{
+ "document_id": "MED-0001-05-lab_report",
+ "doc_type": "lab_report",
+ "label": "lab_report",
+ "workflow": "medical_claim",
+ "case_id": "MED-0001",
+ "slot": "lab_report",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "lab_name": "Meridian Pathology Lab",
+  "patient_name": "Olivia Kumar Hosseini",
+  "patient_date_of_birth": "1976-01-07",
+  "medical_record_number": "MRN8163442",
+  "collection_date": "2026-08-04",
+  "report_date": "2026-08-05",
+  "ordering_physician": "Dr Beatriz Okoye",
+  "results": [
+   {
+    "test_name": "White cell count",
+    "value": 9.5,
+    "unit": "x10^9/L",
+    "reference_range": "4 - 11",
+    "flag": null
+   },
+   {
+    "test_name": "Platelets",
+    "value": 227.7,
+    "unit": "x10^9/L",
+    "reference_range": "150 - 400",
+    "flag": null
+   },
+   {
+    "test_name": "Haemoglobin",
+    "value": 17.4,
+    "unit": "g/dL",
+    "reference_range": "13 - 17",
+    "flag": "H"
+   },
+   {
+    "test_name": "Sodium",
+    "value": 136.7,
+    "unit": "mmol/L",
+    "reference_range": "135 - 145",
+    "flag": null
+   }
+  ]
+ },
+ "schema": "schemas/lab_report.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "lab_report"
+  }
+ ],
+ "fields": {
+  "lab_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    39.6,
+    168.4,
+    53.1
+   ],
+   "raw_text": "Meridian Pathology Lab"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    126,
+    71.2,
+    201.0,
+    80.0
+   ],
+   "raw_text": "Olivia Kumar Hosseini"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    386,
+    71.2,
+    427.0,
+    80.0
+   ],
+   "raw_text": "07/01/1976"
+  },
+  "medical_record_number": {
+   "page": 1,
+   "bbox": [
+    126,
+    87.2,
+    173.5,
+    96.0
+   ],
+   "raw_text": "MRN8163442"
+  },
+  "ordering_physician": {
+   "page": 1,
+   "bbox": [
+    386,
+    87.2,
+    444.1,
+    96.0
+   ],
+   "raw_text": "Dr Beatriz Okoye"
+  },
+  "collection_date": {
+   "page": 1,
+   "bbox": [
+    126,
+    103.2,
+    167.0,
+    112.0
+   ],
+   "raw_text": "04/08/2026"
+  },
+  "report_date": {
+   "page": 1,
+   "bbox": [
+    386,
+    103.2,
+    427.0,
+    112.0
+   ],
+   "raw_text": "05/08/2026"
+  },
+  "results/0/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    158.2,
+    99.5,
+    167.0
+   ],
+   "raw_text": "White cell count"
+  },
+  "results/0/value": {
+   "page": 1,
+   "bbox": [
+    271.2,
+    158.2,
+    282.0,
+    167.0
+   ],
+   "raw_text": "9.5"
+  },
+  "results/0/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    158.2,
+    315.7,
+    167.0
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/0/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    158.2,
+    387.4,
+    167.0
+   ],
+   "raw_text": "4 - 11"
+  },
+  "results/1/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    173.1,
+    72.8,
+    181.9
+   ],
+   "raw_text": "Platelets"
+  },
+  "results/1/value": {
+   "page": 1,
+   "bbox": [
+    269.1,
+    173.1,
+    282.0,
+    181.9
+   ],
+   "raw_text": "228"
+  },
+  "results/1/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    173.1,
+    315.7,
+    181.9
+   ],
+   "raw_text": "x10^9/L"
+  },
+  "results/1/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    173.1,
+    400.3,
+    181.9
+   ],
+   "raw_text": "150 - 400"
+  },
+  "results/2/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    187.9,
+    89.2,
+    196.8
+   ],
+   "raw_text": "Haemoglobin"
+  },
+  "results/2/value": {
+   "page": 1,
+   "bbox": [
+    266.9,
+    187.9,
+    282.0,
+    196.8
+   ],
+   "raw_text": "17.4"
+  },
+  "results/2/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    187.9,
+    303.3,
+    196.8
+   ],
+   "raw_text": "g/dL"
+  },
+  "results/2/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    187.9,
+    391.7,
+    196.8
+   ],
+   "raw_text": "13 - 17"
+  },
+  "results/2/flag": {
+   "page": 1,
+   "bbox": [
+    522.4,
+    187.9,
+    527.6,
+    196.8
+   ],
+   "raw_text": "H"
+  },
+  "results/3/test_name": {
+   "page": 1,
+   "bbox": [
+    43,
+    202.8,
+    69.1,
+    211.7
+   ],
+   "raw_text": "Sodium"
+  },
+  "results/3/value": {
+   "page": 1,
+   "bbox": [
+    269.1,
+    202.8,
+    282.0,
+    211.7
+   ],
+   "raw_text": "137"
+  },
+  "results/3/unit": {
+   "page": 1,
+   "bbox": [
+    288,
+    202.8,
+    314.9,
+    211.7
+   ],
+   "raw_text": "mmol/L"
+  },
+  "results/3/reference_range": {
+   "page": 1,
+   "bbox": [
+    368,
+    202.8,
+    400.3,
+    211.7
+   ],
+   "raw_text": "135 - 145"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0001-05-lab_report.pdf",
+  "clean_scan": "data/documents/medical_claim/MED-0001-05-lab_report__clean_scan.pdf"
+ },
+ "image_transforms": {
+  "clean_scan": [
+   {
+    "width": 1654,
+    "height": 2339,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.777778,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

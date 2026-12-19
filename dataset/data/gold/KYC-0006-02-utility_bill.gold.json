@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0006-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0006",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Ironbark Power & Gas Limited",
+  "account_number": "AC931777591",
+  "customer_name": "Quentin Lee Mensah",
+  "service_address": "37 Sycamore Grove, Leeds ZX2 1BU, United Kingdom",
+  "bill_date": "2026-02-13",
+  "billing_period_start": "2025-11-20",
+  "billing_period_end": "2026-02-10",
+  "due_date": "2026-03-06",
+  "currency": "GBP",
+  "amount_due": 294.29,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 241.24
+   },
+   {
+    "description": "Standing charge",
+    "amount": 39.04
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 14.01
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    189.9,
+    82.9
+   ],
+   "raw_text": "Ironbark Power & Gas Limited"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    508.7,
+    82.0
+   ],
+   "raw_text": "AC931777591"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    502.7,
+    95.0
+   ],
+   "raw_text": "13 Feb 2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    500.3,
+    108.0
+   ],
+   "raw_text": "6 Mar 2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    160.4,
+    121.9,
+    170.3
+   ],
+   "raw_text": "Quentin Lee Mensah"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    173.2,
+    107.2,
+    204.0
+   ],
+   "raw_text": "37 Sycamore Grove Leeds ZX2 1BU United Kingdom"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    94.0,
+    219.8,
+    140.0,
+    229.2
+   ],
+   "raw_text": "20 Nov 2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    158.0,
+    219.8,
+    202.8,
+    229.2
+   ],
+   "raw_text": "10 Feb 2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.2,
+    129.7,
+    276.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    512.0,
+    267.2,
+    552.0,
+    276.0
+   ],
+   "raw_text": "GBP 241.24"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    282.1,
+    98.4,
+    290.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    516.3,
+    282.1,
+    552.0,
+    290.9
+   ],
+   "raw_text": "GBP 39.04"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    296.9,
+    78.0,
+    305.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    516.3,
+    296.9,
+    552.0,
+    305.8
+   ],
+   "raw_text": "GBP 14.01"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    494.9,
+    326.7,
+    547.3,
+    338.1
+   ],
+   "raw_text": "GBP 294.29"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0006-02-utility_bill.pdf",
+  "fax": "data/documents/kyc_onboarding/KYC-0006-02-utility_bill__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1656,
+    "height": 2341,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777778,
+      -9.5e-05,
+      1.039985
+     ],
+     [
+      9.5e-05,
+      2.777778,
+      0.971726
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

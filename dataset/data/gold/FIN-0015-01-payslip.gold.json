@@ -1,0 +1,296 @@
+{
+ "document_id": "FIN-0015-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0015",
+ "slot": "payslip",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "employer_name": "Saffron Retail Group Ltd",
+  "employer_address": "228 Meadowbank Road, Flat 14, Glasgow ZX5 1QN, United Kingdom",
+  "employee_name": "Tamsin James Rossi",
+  "employee_id": "E93613",
+  "pay_period_start": "2026-04-01",
+  "pay_period_end": "2026-04-30",
+  "pay_date": "2026-04-28",
+  "currency": "GBP",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 3250.0
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 529.88
+   },
+   {
+    "description": "Social insurance",
+    "amount": 281.66
+   },
+   {
+    "description": "Pension",
+    "amount": 162.5
+   }
+  ],
+  "gross_pay": 3250.0,
+  "total_deductions": 974.04,
+  "net_pay": 2275.96,
+  "ytd_gross": 13000.0
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    160.2,
+    82.9
+   ],
+   "raw_text": "Saffron Retail Group Ltd"
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    121.9,
+    129.0
+   ],
+   "raw_text": "228 Meadowbank Road Flat 14 Glasgow ZX5 1QN United Kingdom"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    529.3,
+    82.0
+   ],
+   "raw_text": "Tamsin James Rossi"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    486.0,
+    95.0
+   ],
+   "raw_text": "E93613"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    502.7,
+    108.0
+   ],
+   "raw_text": "28 Apr 2026"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    147.2,
+    137.7,
+    156.0
+   ],
+   "raw_text": "1 Apr 2026"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    149.7,
+    147.2,
+    191.8,
+    156.0
+   ],
+   "raw_text": "30 Apr 2026"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    188.2,
+    82.7,
+    197.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    256.9,
+    188.2,
+    287.0,
+    197.0
+   ],
+   "raw_text": "3,250.00"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    188.2,
+    346.2,
+    197.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    188.2,
+    552.0,
+    197.0
+   ],
+   "raw_text": "529.88"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    203.1,
+    363.4,
+    211.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    203.1,
+    552.0,
+    211.9
+   ],
+   "raw_text": "281.66"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    217.9,
+    335.3,
+    226.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    217.9,
+    552.0,
+    226.8
+   ],
+   "raw_text": "162.50"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    253.6,
+    236.3,
+    290.0,
+    245.7
+   ],
+   "raw_text": "£3,250.00"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    525.4,
+    236.3,
+    555.0,
+    245.7
+   ],
+   "raw_text": "£974.04"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    503.2,
+    260.7,
+    548.0,
+    272.1
+   ],
+   "raw_text": "£2,275.96"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    262.7,
+    178.7,
+    271.5
+   ],
+   "raw_text": "£13,000.00"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    278.7,
+    104.4,
+    287.5
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0015-01-payslip.pdf",
+  "noisy": "data/documents/loan_application/FIN-0015-01-payslip__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1678,
+    "height": 2357,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777641,
+      -0.027585,
+      23.654559
+     ],
+     [
+      0.027585,
+      2.777641,
+      0.845101
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

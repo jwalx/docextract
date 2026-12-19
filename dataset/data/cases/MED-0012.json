@@ -1,0 +1,361 @@
+{
+ "case_id": "MED-0012",
+ "workflow": "medical_claim",
+ "case_date": "2026-08-16",
+ "split": "dev",
+ "scenario": "clean",
+ "scenario_notes": [],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "MED-0012-01-insurance_card",
+   "slot": "insurance_card",
+   "expected_label": "insurance_card",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0012-01-insurance_card.pdf",
+    "clean_scan": "data/documents/medical_claim/MED-0012-01-insurance_card__clean_scan.pdf"
+   },
+   "gold": "data/gold/MED-0012-01-insurance_card.gold.json"
+  },
+  {
+   "doc_id": "MED-0012-02-claim_form",
+   "slot": "claim_form",
+   "expected_label": "claim_form",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0012-02-claim_form.pdf",
+    "photo": "data/documents/medical_claim/MED-0012-02-claim_form__photo.jpg"
+   },
+   "gold": "data/gold/MED-0012-02-claim_form.gold.json"
+  },
+  {
+   "doc_id": "MED-0012-03-medical_invoice",
+   "slot": "medical_invoice",
+   "expected_label": "medical_invoice",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0012-03-medical_invoice.pdf",
+    "photo": "data/documents/medical_claim/MED-0012-03-medical_invoice__photo.jpg"
+   },
+   "gold": "data/gold/MED-0012-03-medical_invoice.gold.json"
+  },
+  {
+   "doc_id": "MED-0012-04-discharge_summary",
+   "slot": "discharge_summary",
+   "expected_label": "discharge_summary",
+   "files": {
+    "clean_digital": "data/documents/medical_claim/MED-0012-04-discharge_summary.pdf",
+    "fax": "data/documents/medical_claim/MED-0012-04-discharge_summary__fax.tif"
+   },
+   "gold": "data/gold/MED-0012-04-discharge_summary.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "claim_form": "filled",
+   "insurance_card": "filled",
+   "medical_invoice": "filled",
+   "discharge_summary": "filled",
+   "lab_report": "not_provided",
+   "prescription": "not_provided"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "patient_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "patient_name",
+      "value": "Grace Mensah"
+     },
+     {
+      "document": "MED-0012-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "member_name",
+      "value": "Grace Mensah"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "patient_name",
+      "value": "Grace Mensah"
+     },
+     {
+      "document": "MED-0012-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "patient_name",
+      "value": "Grace Mensah"
+     }
+    ]
+   },
+   {
+    "concept": "patient_dob",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "patient_date_of_birth",
+      "value": "1989-05-12"
+     },
+     {
+      "document": "MED-0012-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "date_of_birth",
+      "value": "1989-05-12"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "patient_date_of_birth",
+      "value": "1989-05-12"
+     },
+     {
+      "document": "MED-0012-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "patient_date_of_birth",
+      "value": "1989-05-12"
+     }
+    ]
+   },
+   {
+    "concept": "member_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "member_id",
+      "value": "SPH31361903"
+     },
+     {
+      "document": "MED-0012-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "member_id",
+      "value": "SPH31361903"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "member_id",
+      "value": "SPH31361903"
+     }
+    ]
+   },
+   {
+    "concept": "group_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "group_number",
+      "value": "GRP-1837"
+     },
+     {
+      "document": "MED-0012-01-insurance_card",
+      "slot": "insurance_card",
+      "field": "group_number",
+      "value": "GRP-1837"
+     }
+    ]
+   },
+   {
+    "concept": "provider_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "provider_name",
+      "value": "Northgate Community Hospital"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "provider_name",
+      "value": "Northgate Community Hospital"
+     },
+     {
+      "document": "MED-0012-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "hospital_name",
+      "value": "Northgate Community Hospital"
+     }
+    ]
+   },
+   {
+    "concept": "provider_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "provider_id",
+      "value": "PRV-276262"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "provider_id",
+      "value": "PRV-276262"
+     }
+    ]
+   },
+   {
+    "concept": "admission_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "admission_date",
+      "value": "2026-07-09"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "admission_date",
+      "value": "2026-07-09"
+     },
+     {
+      "document": "MED-0012-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "admission_date",
+      "value": "2026-07-09"
+     }
+    ]
+   },
+   {
+    "concept": "discharge_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "discharge_date",
+      "value": "2026-07-12"
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "discharge_date",
+      "value": "2026-07-12"
+     },
+     {
+      "document": "MED-0012-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "discharge_date",
+      "value": "2026-07-12"
+     }
+    ]
+   },
+   {
+    "concept": "primary_diagnosis",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "diagnosis_codes/0",
+      "value": "K35.80"
+     },
+     {
+      "document": "MED-0012-04-discharge_summary",
+      "slot": "discharge_summary",
+      "field": "primary_diagnosis_code",
+      "value": "K35.80"
+     }
+    ]
+   },
+   {
+    "concept": "total_charges",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "MED-0012-02-claim_form",
+      "slot": "claim_form",
+      "field": "total_charges",
+      "value": 2885.02
+     },
+     {
+      "document": "MED-0012-03-medical_invoice",
+      "slot": "medical_invoice",
+      "field": "total_charges",
+      "value": 2885.02
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "discharge_after_admission",
+    "passed": true
+   },
+   {
+    "rule": "coverage_effective",
+    "passed": true
+   },
+   {
+    "rule": "services_sum_to_total",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

@@ -97,8 +97,15 @@ fn walk(s: &Value, r: &Value, path: &str, drafts: &mut Vec<DraftField>) -> Value
             let mut m = Map::new();
             if let Some(props) = s.get("properties").and_then(Value::as_object) {
                 for (k, v) in props {
-                    let p = if path.is_empty() { k.clone() } else { format!("{path}.{k}") };
-                    m.insert(k.clone(), walk(v, r.get(k).unwrap_or(&Value::Null), &p, drafts));
+                    let p = if path.is_empty() {
+                        k.clone()
+                    } else {
+                        format!("{path}.{k}")
+                    };
+                    m.insert(
+                        k.clone(),
+                        walk(v, r.get(k).unwrap_or(&Value::Null), &p, drafts),
+                    );
                 }
             }
             Value::Object(m)
@@ -128,11 +135,21 @@ fn take_leaf(r: &Value, path: &str, drafts: &mut Vec<DraftField>) -> Value {
             o.get("value").cloned().unwrap_or(Value::Null),
             o.get("src")
                 .and_then(Value::as_array)
-                .map(|a| a.iter().filter_map(Value::as_str).map(str::to_string).collect())
+                .map(|a| {
+                    a.iter()
+                        .filter_map(Value::as_str)
+                        .map(str::to_string)
+                        .collect()
+                })
                 .unwrap_or_default(),
         ),
         other => (other.clone(), Vec::new()),
     };
-    drafts.push(DraftField { path: path.to_string(), value: value.clone(), src, token_prob: None });
+    drafts.push(DraftField {
+        path: path.to_string(),
+        value: value.clone(),
+        src,
+        token_prob: None,
+    });
     value
 }

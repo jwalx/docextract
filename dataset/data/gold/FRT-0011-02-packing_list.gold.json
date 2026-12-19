@@ -1,0 +1,370 @@
+{
+ "document_id": "FRT-0011-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0011",
+ "slot": "packing_list",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-30073",
+  "date": "2026-04-30",
+  "invoice_reference": "EXP/2026/9758",
+  "exporter_name": "Redwood Trading Pvt Ltd",
+  "consignee_name": "Saffron Trading LLC",
+  "line_items": [
+   {
+    "description": "Roasted coffee beans, 1 kg bag",
+    "hs_code": "090121",
+    "quantity": 500,
+    "packages": 20,
+    "net_weight_kg": 525.0,
+    "gross_weight_kg": 579.0
+   },
+   {
+    "description": "Brake pad sets for vehicles",
+    "hs_code": "870899",
+    "quantity": 500,
+    "packages": 50,
+    "net_weight_kg": 900.0,
+    "gross_weight_kg": 1002.0
+   },
+   {
+    "description": "Ceramic lab crucibles",
+    "hs_code": "690912",
+    "quantity": 100,
+    "packages": 2,
+    "net_weight_kg": 15.0,
+    "gross_weight_kg": 17.4
+   }
+  ],
+  "total_packages": 72,
+  "total_net_weight_kg": 1440.0,
+  "total_gross_weight_kg": 1598.4,
+  "total_volume_cbm": 6.77,
+  "container_numbers": []
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    165.2,
+    82.9
+   ],
+   "raw_text": "Redwood Trading Pvt Ltd"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    492.5,
+    82.0
+   ],
+   "raw_text": "PL-30073"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    502.0,
+    95.0
+   ],
+   "raw_text": "30/04/2026"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    515.4,
+    108.0
+   ],
+   "raw_text": "EXP/2026/9758"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    147.2,
+    166.7,
+    156.0
+   ],
+   "raw_text": "Saffron Trading LLC"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.1,
+    143.5,
+    197.4
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    189.1,
+    257.3,
+    197.4
+   ],
+   "raw_text": "090121"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    189.1,
+    337.0,
+    197.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    189.1,
+    377.0,
+    197.4
+   ],
+   "raw_text": "20"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    189.1,
+    462.0,
+    197.4
+   ],
+   "raw_text": "525.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    189.1,
+    552.0,
+    197.4
+   ],
+   "raw_text": "579.00"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    203.1,
+    129.4,
+    211.4
+   ],
+   "raw_text": "Brake pad sets for vehicles"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    203.1,
+    257.3,
+    211.4
+   ],
+   "raw_text": "870899"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    203.1,
+    337.0,
+    211.4
+   ],
+   "raw_text": "500"
+  },
+  "line_items/1/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    203.1,
+    377.0,
+    211.4
+   ],
+   "raw_text": "50"
+  },
+  "line_items/1/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    203.1,
+    462.0,
+    211.4
+   ],
+   "raw_text": "900.00"
+  },
+  "line_items/1/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    523.7,
+    203.1,
+    552.0,
+    211.4
+   ],
+   "raw_text": "1,002.00"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    217.1,
+    111.7,
+    225.4
+   ],
+   "raw_text": "Ceramic lab crucibles"
+  },
+  "line_items/2/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    217.1,
+    257.3,
+    225.4
+   ],
+   "raw_text": "690912"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    217.1,
+    337.0,
+    225.4
+   ],
+   "raw_text": "100"
+  },
+  "line_items/2/packages": {
+   "page": 1,
+   "bbox": [
+    372.9,
+    217.1,
+    377.0,
+    225.4
+   ],
+   "raw_text": "2"
+  },
+  "line_items/2/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    443.8,
+    217.1,
+    462.0,
+    225.4
+   ],
+   "raw_text": "15.00"
+  },
+  "line_items/2/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    533.8,
+    217.1,
+    552.0,
+    225.4
+   ],
+   "raw_text": "17.40"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    546.7,
+    237.2,
+    555.3,
+    246.0
+   ],
+   "raw_text": "72"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    525.2,
+    250.2,
+    555.3,
+    259.0
+   ],
+   "raw_text": "1,440.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    525.2,
+    263.2,
+    555.3,
+    272.0
+   ],
+   "raw_text": "1,598.40"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    535.9,
+    276.2,
+    555.3,
+    285.0
+   ],
+   "raw_text": "6.770"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0011-02-packing_list.pdf",
+  "fax": "data/documents/export_shipment/FRT-0011-02-packing_list__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1662,
+    "height": 2345,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777766,
+      -0.008086,
+      7.407748
+     ],
+     [
+      0.008086,
+      2.777766,
+      0.597678
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

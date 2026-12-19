@@ -1,0 +1,364 @@
+{
+ "document_id": "MED-0023-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0023",
+ "slot": "claim_form",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting",
+  "table"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "patient_name": "Pavel Ali Tanaka",
+  "patient_date_of_birth": "1995-01-05",
+  "patient_address": "127 Harbour View Road, Coimbatore 654216, India",
+  "member_id": "SPH79490120",
+  "group_number": "GRP-1230",
+  "insured_name": "Pavel Ali Tanaka",
+  "relationship_to_insured": "self",
+  "provider_name": "Northgate Community Hospital",
+  "provider_id": "PRV-885114",
+  "admission_date": "2026-05-23",
+  "discharge_date": "2026-05-25",
+  "diagnosis_codes": [
+   "K35.80"
+  ],
+  "services": [
+   {
+    "service_date": "2026-05-23",
+    "service_code": "SVC-2201",
+    "description": "Urinalysis",
+    "charge": 33.35
+   },
+   {
+    "service_date": "2026-05-23",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "charge": 1503.82
+   },
+   {
+    "service_date": "2026-05-24",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 42.24
+   }
+  ],
+  "total_charges": 1579.41,
+  "currency": "INR",
+  "signature_date": "2026-06-22"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.9,
+    123.8,
+    109.4
+   ],
+   "raw_text": "Pavel Ali Tanaka"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.9,
+    350.7,
+    109.4
+   ],
+   "raw_text": "5 Jan 1995"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.9,
+    488.6,
+    109.4
+   ],
+   "raw_text": "SPH79490120"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    130.9,
+    281.0,
+    143.4
+   ],
+   "raw_text": "127 Harbour View Road, Coimbatore 654216, India"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    130.9,
+    475.3,
+    143.4
+   ],
+   "raw_text": "GRP-1230"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    164.9,
+    123.8,
+    177.4
+   ],
+   "raw_text": "Pavel Ali Tanaka"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    164.9,
+    320.7,
+    177.4
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    212.9,
+    196.7,
+    225.4
+   ],
+   "raw_text": "Northgate Community Hospital"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    212.9,
+    353.1,
+    225.4
+   ],
+   "raw_text": "PRV-885114"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    246.9,
+    103.7,
+    259.4
+   ],
+   "raw_text": "23 May 2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    246.9,
+    234.5,
+    259.4
+   ],
+   "raw_text": "25 May 2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    246.9,
+    331.4,
+    259.4
+   ],
+   "raw_text": "K35.80"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    300.4,
+    103.7,
+    312.9
+   ],
+   "raw_text": "23 May 2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    300.4,
+    169.4,
+    312.9
+   ],
+   "raw_text": "SVC-2201"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    300.4,
+    242.9,
+    312.9
+   ],
+   "raw_text": "Urinalysis"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    526.8,
+    300.4,
+    551.0,
+    312.9
+   ],
+   "raw_text": "33.35"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.4,
+    103.7,
+    332.9
+   ],
+   "raw_text": "23 May 2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    320.4,
+    166.2,
+    332.9
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    320.4,
+    364.0,
+    332.9
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    515.2,
+    320.4,
+    551.0,
+    332.9
+   ],
+   "raw_text": "1,503.82"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    340.4,
+    103.7,
+    352.9
+   ],
+   "raw_text": "24 May 2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    124,
+    340.4,
+    168.6,
+    352.9
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    194,
+    340.4,
+    301.4,
+    352.9
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    526.7,
+    340.4,
+    551.0,
+    352.9
+   ],
+   "raw_text": "42.24"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    382.9,
+    411.8,
+    395.4
+   ],
+   "raw_text": "1,579.41"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    382.9,
+    102.9,
+    395.4
+   ],
+   "raw_text": "22 Jun 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0023-02-claim_form.pdf",
+  "fax": "data/documents/medical_claim/MED-0023-02-claim_form__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1682,
+    "height": 2359,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777598,
+      0.031626,
+      0.738361
+     ],
+     [
+      -0.031626,
+      2.777598,
+      19.49154
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "document_id": "KYC-0002-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0002",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Ironbark Broadband Ltd",
+  "account_number": "AC419222533",
+  "customer_name": "Zain Anne Thorne",
+  "service_address": "118 Foundry Street, Bristol XY9 7WD, United Kingdom",
+  "bill_date": "2026-09-02",
+  "billing_period_start": "2026-06-07",
+  "billing_period_end": "2026-08-30",
+  "due_date": "2026-09-23",
+  "currency": "GBP",
+  "amount_due": 102.83,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 69.41
+   },
+   {
+    "description": "Standing charge",
+    "amount": 35.08
+   },
+   {
+    "description": "Discount - paperless billing",
+    "amount": -6.56
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 4.9
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    170.0,
+    82.9
+   ],
+   "raw_text": "Ironbark Broadband Ltd"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    510.8,
+    82.0
+   ],
+   "raw_text": "AC419222533"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.0,
+    95.0
+   ],
+   "raw_text": "2 Sep 2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    503.3,
+    108.0
+   ],
+   "raw_text": "23 Sep 2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    149.4,
+    115.5,
+    159.3
+   ],
+   "raw_text": "Zain Anne Thorne"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    162.2,
+    105.6,
+    193.0
+   ],
+   "raw_text": "118 Foundry Street Bristol XY9 7WD United Kingdom"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    98.0,
+    208.8,
+    137.5,
+    218.2
+   ],
+   "raw_text": "7 Jun 2026"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    155.5,
+    208.8,
+    202.5,
+    218.2
+   ],
+   "raw_text": "30 Aug 2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    256.2,
+    130.8,
+    265.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    256.2,
+    552.0,
+    265.0
+   ],
+   "raw_text": "GBP 69.41"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    271.1,
+    98.0,
+    279.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    514.2,
+    271.1,
+    552.0,
+    279.9
+   ],
+   "raw_text": "GBP 35.08"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    285.9,
+    136.7,
+    294.8
+   ],
+   "raw_text": "Discount - paperless billing"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    515.6,
+    285.9,
+    552.0,
+    294.8
+   ],
+   "raw_text": "GBP -6.56"
+  },
+  "charges/3/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    300.8,
+    82.2,
+    309.7
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/3/amount": {
+   "page": 1,
+   "bbox": [
+    518.5,
+    300.8,
+    552.0,
+    309.7
+   ],
+   "raw_text": "GBP 4.90"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    491.7,
+    330.6,
+    547.3,
+    342.0
+   ],
+   "raw_text": "GBP 102.83"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0002-02-utility_bill.pdf",
+  "skew": "data/documents/kyc_onboarding/KYC-0002-02-utility_bill__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1776,
+    "height": 2423,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.773948,
+      -0.145816,
+      123.531823
+     ],
+     [
+      0.145816,
+      2.773948,
+      0.200014
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

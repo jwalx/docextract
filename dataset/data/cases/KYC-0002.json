@@ -1,0 +1,137 @@
+{
+ "case_id": "KYC-0002",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-10-25",
+ "split": "test",
+ "scenario": "address_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "address_mismatch",
+   "intent": "mismatch",
+   "concept": "address",
+   "slot": "proof_of_address"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "KYC-0002-01-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0002-01-id_card.pdf",
+    "photo": "data/documents/kyc_onboarding/KYC-0002-01-id_card__photo.jpg"
+   },
+   "gold": "data/gold/KYC-0002-01-id_card.gold.json"
+  },
+  {
+   "doc_id": "KYC-0002-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0002-02-utility_bill.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0002-02-utility_bill__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0002-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0002-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0002-03-bank_statement.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0002-03-bank_statement__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0002-03-bank_statement.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0002-01-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Zain Anne THORNE"
+     },
+     {
+      "document": "KYC-0002-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Zain Anne Thorne"
+     },
+     {
+      "document": "KYC-0002-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Zain Anne Thorne"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "mismatch",
+    "severity": "low",
+    "warnings": [],
+    "disagreeing_documents": [
+     "KYC-0002-02-utility_bill"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0002-01-id_card",
+      "slot": "identity",
+      "field": "address",
+      "value": "91 Foundry Street, Bristol XY9 7WD, United Kingdom"
+     },
+     {
+      "document": "KYC-0002-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "118 Foundry Street, Bristol XY9 7WD, United Kingdom"
+     },
+     {
+      "document": "KYC-0002-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "91 Foundry Street, Bristol XY9 7WD, United Kingdom"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

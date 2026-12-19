@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0025-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0025",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "SPCL670365262",
+  "shipper_name": "Kestrel Manufacturing Ltd",
+  "shipper_address": "113 Station Approach, Cardiff QX1 6AQ, United Kingdom",
+  "consignee_name": "Starling Electronics GmbH",
+  "consignee_address": "229 Juniper Lane, Leipzig 65438, Germany",
+  "notify_party": "Kestrel Global Forwarding AG",
+  "carrier_name": "Meridian Maritime",
+  "vessel_name": "MV UTOPIA BAY",
+  "voyage_number": "136W",
+  "port_of_loading": "Felixstowe (GBFXT)",
+  "port_of_discharge": "Hamburg (DEHAM)",
+  "container_numbers": [
+   "UTOU2069159"
+  ],
+  "seal_numbers": [
+   "SL9579378"
+  ],
+  "description_of_goods": "50 PCS WOODEN OFFICE DESKS HS 940360; 500 PCS FOLDING CARTONS, CORRUGATED HS 481920; 120 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140; 50 PCS PLASTIC STORAGE CRATES HS 392690",
+  "total_packages": 42,
+  "gross_weight_kg": 2163.06,
+  "measurement_cbm": 11.435,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-11-13",
+  "date_of_issue": "2026-11-13",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    437.1,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Meridian Maritime"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    161.0,
+    98.0
+   ],
+   "raw_text": "Kestrel Manufacturing Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    122.0,
+    128.4
+   ],
+   "raw_text": "113 Station Approach Cardiff QX1 6AQ United Kingdom"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    392.1,
+    100.1
+   ],
+   "raw_text": "SPCL670365262"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    476.3,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    160.7,
+    164.0
+   ],
+   "raw_text": "Starling Electronics GmbH"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    102.7,
+    194.4
+   ],
+   "raw_text": "229 Juniper Lane Leipzig 65438 Germany"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    434.0,
+    163.7
+   ],
+   "raw_text": "Kestrel Global Forwarding AG"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    97.0,
+    228.4
+   ],
+   "raw_text": "MV UTOPIA BAY"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    191.0,
+    228.4
+   ],
+   "raw_text": "136W"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    379.4,
+    228.4
+   ],
+   "raw_text": "Felixstowe (GBFXT)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    511.1,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    92.5,
+    271.9
+   ],
+   "raw_text": "UTOU2069159"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL9579378"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    205.4,
+    272.0
+   ],
+   "raw_text": "42"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    426.5,
+    331.9
+   ],
+   "raw_text": "50 PCS WOODEN OFFICE DESKS HS 940360; 500 PCS FOLDING CARTONS, CORRUGATED HS 481920; 120 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140; 50 PCS PLASTIC STORAGE CRATES HS 392690"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    489.4,
+    272.0
+   ],
+   "raw_text": "2,163.06"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    545.5,
+    272.0
+   ],
+   "raw_text": "11.435"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    85.9,
+    427.7
+   ],
+   "raw_text": "13/11/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    264.3,
+    427.7
+   ],
+   "raw_text": "13/11/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0025-03-bill_of_lading.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0025-03-bill_of_lading__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -68,7 +68,10 @@ mod tests {
         let toks = ["{\"", "total", "\":\"", "120", ".00", "\"}"]
             .iter()
             .zip([-0.1f32, -0.1, -0.1, -0.5, -0.1, -0.1])
-            .map(|(t, l)| TokenLogprob { token: t.to_string(), logprob: l })
+            .map(|(t, l)| TokenLogprob {
+                token: t.to_string(),
+                logprob: l,
+            })
             .collect::<Vec<_>>();
         let p = span_probability(content, &toks, "120.00").unwrap();
         let expect = ((-0.5f32).exp() + (-0.1f32).exp()) / 2.0;

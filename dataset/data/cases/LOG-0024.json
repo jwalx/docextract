@@ -1,0 +1,358 @@
+{
+ "case_id": "LOG-0024",
+ "workflow": "supplier_payment",
+ "case_date": "2026-02-26",
+ "split": "test",
+ "scenario": "price_change",
+ "scenario_notes": [
+  {
+   "kind": "price_change",
+   "intent": "mismatch",
+   "concept": "items",
+   "slot": "invoice",
+   "row": "A4 copier paper, 80 gsm (box of 5 reams)"
+  },
+  {
+   "kind": "price_change",
+   "intent": "mismatch",
+   "concept": "order_total",
+   "slot": "invoice"
+  },
+  {
+   "kind": "price_change",
+   "intent": "rule_fail",
+   "rule": "invoice_within_po_total"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "LOG-0024-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0024-01-purchase_order.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0024-01-purchase_order__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0024-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0024-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0024-02-delivery_note.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0024-02-delivery_note__fax.tif"
+   },
+   "gold": "data/gold/LOG-0024-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0024-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0024-03-invoice.pdf",
+    "photo": "data/documents/supplier_payment/LOG-0024-03-invoice__photo.jpg"
+   },
+   "gold": "data/gold/LOG-0024-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0024-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0024-04-goods_received_note.pdf",
+    "noisy": "data/documents/supplier_payment/LOG-0024-04-goods_received_note__noisy.pdf"
+   },
+   "gold": "data/gold/LOG-0024-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0024-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Starling Textiles Ltd"
+     },
+     {
+      "document": "LOG-0024-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "Starling Textiles Ltd"
+     },
+     {
+      "document": "LOG-0024-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Starling Textiles Ltd"
+     },
+     {
+      "document": "LOG-0024-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Starling Textiles Ltd"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0024-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "GB203 5222 66"
+     },
+     {
+      "document": "LOG-0024-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "GB203 5222 66"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0024-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-4893"
+     },
+     {
+      "document": "LOG-0024-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-4893"
+     },
+     {
+      "document": "LOG-0024-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-4893"
+     },
+     {
+      "document": "LOG-0024-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-4893"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0024-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN384097"
+     },
+     {
+      "document": "LOG-0024-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN384097"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0024-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "203 Copperfield Place, Cardiff QX3 6FA, United Kingdom"
+     },
+     {
+      "document": "LOG-0024-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "203 Copperfield Place, Cardiff QX3 6FA, United Kingdom"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0024-01-purchase_order",
+     "LOG-0024-03-invoice"
+    ],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0024-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 3206.1
+     },
+     {
+      "document": "LOG-0024-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 3354.9
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "mismatch",
+    "severity": "high",
+    "warnings": [],
+    "disagreeing_documents": [
+     "LOG-0024-01-purchase_order",
+     "LOG-0024-03-invoice"
+    ],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "a4 copier paper, 80 gsm (box of 5 reams)",
+      "status": "mismatch",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0024-01-purchase_order": 50,
+         "LOG-0024-03-invoice": 50,
+         "LOG-0024-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "mismatch",
+        "values": {
+         "LOG-0024-01-purchase_order": 24.8,
+         "LOG-0024-03-invoice": 27.28
+        }
+       }
+      }
+     },
+     {
+      "key": "printer toner, black",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0024-01-purchase_order": 25,
+         "LOG-0024-03-invoice": 25,
+         "LOG-0024-02-delivery_note": 25
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0024-01-purchase_order": 57.27,
+         "LOG-0024-03-invoice": 57.27
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-71193",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0024-02-delivery_note": 50,
+         "LOG-0024-04-goods_received_note": 50
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-94833",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0024-02-delivery_note": 25,
+         "LOG-0024-04-goods_received_note": 25
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": false
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

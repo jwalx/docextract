@@ -1,0 +1,374 @@
+{
+ "document_id": "MED-0006-02-claim_form",
+ "doc_type": "claim_form",
+ "label": "claim_form",
+ "workflow": "medical_claim",
+ "case_id": "MED-0006",
+ "slot": "claim_form",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form",
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": false
+ },
+ "data": {
+  "patient_name": "Kofi Kumar Valdivia",
+  "patient_date_of_birth": "1989-11-17",
+  "patient_address": "78 Quarry Hill, Flat 11, Indore 192731, India",
+  "member_id": "BHP94632030",
+  "group_number": "GRP-1931",
+  "insured_name": "Kofi Kumar Valdivia",
+  "relationship_to_insured": "self",
+  "provider_name": "Harbourview Clinic",
+  "provider_id": "PRV-998564",
+  "admission_date": "2026-01-25",
+  "discharge_date": "2026-01-26",
+  "diagnosis_codes": [
+   "A09",
+   "K35.80"
+  ],
+  "services": [
+   {
+    "service_date": "2026-01-25",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "charge": 507.65
+   },
+   {
+    "service_date": "2026-01-25",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "charge": 49.95
+   },
+   {
+    "service_date": "2026-01-26",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "charge": 298.58
+   }
+  ],
+  "total_charges": 856.18,
+  "currency": "INR",
+  "signature_date": "2026-02-07"
+ },
+ "schema": "schemas/claim_form.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "claim_form"
+  }
+ ],
+ "fields": {
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    96.3,
+    121.0,
+    105.7
+   ],
+   "raw_text": "Kofi Kumar Valdivia"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    96.3,
+    342.6,
+    105.7
+   ],
+   "raw_text": "17/11/1989"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    96.3,
+    484.0,
+    105.7
+   ],
+   "raw_text": "BHP94632030"
+  },
+  "patient_address": {
+   "page": 1,
+   "bbox": [
+    44,
+    126.3,
+    207.0,
+    135.7
+   ],
+   "raw_text": "78 Quarry Hill, Flat 11, Indore 192731, India"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    430.5,
+    126.3,
+    469.0,
+    135.7
+   ],
+   "raw_text": "GRP-1931"
+  },
+  "insured_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    156.3,
+    121.0,
+    165.7
+   ],
+   "raw_text": "Kofi Kumar Valdivia"
+  },
+  "relationship_to_insured": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    156.3,
+    314.6,
+    165.7
+   ],
+   "raw_text": "self"
+  },
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    200.3,
+    115.7,
+    209.7
+   ],
+   "raw_text": "Harbourview Clinic"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    200.3,
+    349.1,
+    209.7
+   ],
+   "raw_text": "PRV-998564"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    230.3,
+    85.0,
+    239.7
+   ],
+   "raw_text": "25/01/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    230.3,
+    213.8,
+    239.7
+   ],
+   "raw_text": "26/01/2026"
+  },
+  "diagnosis_codes/0": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    230.3,
+    317.1,
+    239.7
+   ],
+   "raw_text": "A09"
+  },
+  "diagnosis_codes/1": {
+   "page": 1,
+   "bbox": [
+    331.1,
+    230.3,
+    357.9,
+    239.7
+   ],
+   "raw_text": "K35.80"
+  },
+  "services/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    278.2,
+    81.7,
+    287.0
+   ],
+   "raw_text": "25/01/2026"
+  },
+  "services/0/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    278.2,
+    159.4,
+    287.0
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "services/0/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    278.2,
+    288.8,
+    287.0
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "services/0/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    278.2,
+    552.0,
+    287.0
+   ],
+   "raw_text": "507.65"
+  },
+  "services/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    293.1,
+    81.7,
+    301.9
+   ],
+   "raw_text": "25/01/2026"
+  },
+  "services/1/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    293.1,
+    159.4,
+    301.9
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "services/1/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    293.1,
+    268.5,
+    301.9
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "services/1/charge": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    293.1,
+    552.0,
+    301.9
+   ],
+   "raw_text": "49.95"
+  },
+  "services/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    307.9,
+    81.7,
+    316.8
+   ],
+   "raw_text": "26/01/2026"
+  },
+  "services/2/service_code": {
+   "page": 1,
+   "bbox": [
+    123,
+    307.9,
+    159.4,
+    316.8
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "services/2/description": {
+   "page": 1,
+   "bbox": [
+    193,
+    307.9,
+    269.7,
+    316.8
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "services/2/charge": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    307.9,
+    552.0,
+    316.8
+   ],
+   "raw_text": "298.58"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    379.3,
+    341.8,
+    404.0,
+    351.2
+   ],
+   "raw_text": "856.18"
+  },
+  "signature_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    341.8,
+    85.0,
+    351.2
+   ],
+   "raw_text": "07/02/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0006-02-claim_form.pdf",
+  "photo": "data/documents/medical_claim/MED-0006-02-claim_form__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.312471,
+      -0.117952,
+      218.443967
+     ],
+     [
+      0.315662,
+      1.998531,
+      94.537394
+     ],
+     [
+      0.00022,
+      -0.000141,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

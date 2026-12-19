@@ -1,0 +1,141 @@
+{
+ "document_id": "MED-0001-01-insurance_card",
+ "doc_type": "insurance_card",
+ "label": "insurance_card",
+ "workflow": "medical_claim",
+ "case_id": "MED-0001",
+ "slot": "insurance_card",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "card"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "insurer_name": "Meridian Care Insurance",
+  "member_name": "Olivia Kumar Hosseini",
+  "member_id": "BHP21099028",
+  "group_number": "GRP-8749",
+  "plan_name": "Gold Family",
+  "date_of_birth": "1976-01-07",
+  "effective_date": "2026-01-01"
+ },
+ "schema": "schemas/insurance_card.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "insurance_card"
+  }
+ ],
+ "fields": {
+  "insurer_name": {
+   "page": 1,
+   "bbox": [
+    10,
+    12.2,
+    127.1,
+    21.0
+   ],
+   "raw_text": "Meridian Care Insurance"
+  },
+  "member_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    38.2,
+    151.2,
+    45.7
+   ],
+   "raw_text": "Olivia Kumar Hosseini"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    62,
+    52.2,
+    118.9,
+    59.7
+   ],
+   "raw_text": "BHP21099028"
+  },
+  "group_number": {
+   "page": 1,
+   "bbox": [
+    62,
+    66.2,
+    97.8,
+    73.7
+   ],
+   "raw_text": "GRP-8749"
+  },
+  "plan_name": {
+   "page": 1,
+   "bbox": [
+    62,
+    80.2,
+    104.7,
+    87.7
+   ],
+   "raw_text": "Gold Family"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    62,
+    94.2,
+    103.8,
+    101.7
+   ],
+   "raw_text": "1976-01-07"
+  },
+  "effective_date": {
+   "page": 1,
+   "bbox": [
+    62,
+    108.2,
+    103.8,
+    115.7
+   ],
+   "raw_text": "2026-01-01"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0001-01-insurance_card.pdf",
+  "photo": "data/documents/medical_claim/MED-0001-01-insurance_card__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 627,
+    "height": 439,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.419138,
+      0.068543,
+      61.465682
+     ],
+     [
+      0.13698,
+      2.154658,
+      47.959256
+     ],
+     [
+      0.000624,
+      3e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

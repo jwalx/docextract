@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0015-06-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0015",
+ "slot": "tax_summary",
+ "split": "test",
+ "layout": "A",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "tax_year": "2024-25",
+  "employer_name": "Saffron Retail Group Ltd",
+  "employer_tax_id": "GB579 9101 52",
+  "employee_name": "Tamsin James Rossi",
+  "employee_tax_reference": "TR-7928587",
+  "total_gross_pay": 36082.04,
+  "total_tax_withheld": 6133.95,
+  "total_social_contributions": 2164.92,
+  "currency": "GBP"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    508.6,
+    67.2,
+    545.3,
+    78.6
+   ],
+   "raw_text": "2024-25"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    300.7,
+    110.2
+   ],
+   "raw_text": "Saffron Retail Group Ltd"
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    267.5,
+    126.2
+   ],
+   "raw_text": "GB579 9101 52"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    283.5,
+    142.2
+   ],
+   "raw_text": "Tamsin James Rossi"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    256.0,
+    158.2
+   ],
+   "raw_text": "TR-7928587"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    479.4,
+    175.4,
+    539.3,
+    185.3
+   ],
+   "raw_text": "GBP 36,082.04"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    484.1,
+    195.4,
+    539.3,
+    205.3
+   ],
+   "raw_text": "GBP 6,133.95"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    484.1,
+    215.4,
+    539.3,
+    225.3
+   ],
+   "raw_text": "GBP 2,164.92"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    99.6,
+    249.6,
+    115.1,
+    257.9
+   ],
+   "raw_text": "GBP"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0015-06-tax_summary.pdf",
+  "fax": "data/documents/loan_application/FIN-0015-06-tax_summary__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1678,
+    "height": 2357,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777639,
+      0.027786,
+      0.343113
+     ],
+     [
+      -0.027786,
+      2.777639,
+      17.330815
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "case_id": "KYC-0012",
+ "workflow": "kyc_onboarding",
+ "case_date": "2026-05-14",
+ "split": "test",
+ "scenario": "unknown_doc",
+ "scenario_notes": [
+  {
+   "kind": "unknown_doc",
+   "intent": "unknown_document"
+  }
+ ],
+ "country": "GB",
+ "documents": [
+  {
+   "doc_id": "KYC-0012-01-passport",
+   "slot": "identity",
+   "expected_label": "passport",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0012-01-passport.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0012-01-passport.gold.json"
+  },
+  {
+   "doc_id": "KYC-0012-02-utility_bill",
+   "slot": "proof_of_address",
+   "expected_label": "utility_bill",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0012-02-utility_bill.pdf",
+    "fax": "data/documents/kyc_onboarding/KYC-0012-02-utility_bill__fax.tif"
+   },
+   "gold": "data/gold/KYC-0012-02-utility_bill.gold.json"
+  },
+  {
+   "doc_id": "KYC-0012-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0012-03-bank_statement.pdf",
+    "skew": "data/documents/kyc_onboarding/KYC-0012-03-bank_statement__skew.pdf"
+   },
+   "gold": "data/gold/KYC-0012-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "KYC-0012-04-unknown",
+   "slot": null,
+   "expected_label": "unknown",
+   "files": {
+    "clean_digital": "data/documents/kyc_onboarding/KYC-0012-04-unknown.pdf",
+    "clean_scan": "data/documents/kyc_onboarding/KYC-0012-04-unknown__clean_scan.pdf"
+   },
+   "gold": "data/gold/KYC-0012-04-unknown.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "identity": "filled",
+   "proof_of_address": "filled",
+   "bank_statement": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [
+    "KYC-0012-04-unknown"
+   ],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "holder_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0012-01-passport",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "OLIVIA DEVI ROSSI"
+     },
+     {
+      "document": "KYC-0012-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "customer_name",
+      "value": "Olivia Devi Rossi"
+     },
+     {
+      "document": "KYC-0012-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Olivia Devi Rossi"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "KYC-0012-02-utility_bill",
+      "slot": "proof_of_address",
+      "field": "service_address",
+      "value": "70 Station Approach, Cardiff QX2 6NN, United Kingdom"
+     },
+     {
+      "document": "KYC-0012-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "70 Station Approach, Cardiff QX2 6NN, United Kingdom"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "identity_not_expired",
+    "passed": true
+   },
+   {
+    "rule": "proof_of_address_recent",
+    "passed": true
+   },
+   {
+    "rule": "bank_statement_recent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

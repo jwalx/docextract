@@ -43,7 +43,16 @@ const PAGE: &str = "# Page 1\n[B1.1] TAX INVOICE\n[B2.1] Invoice Number: INV-001
 #[tokio::test]
 async fn retrieval_ranks_the_right_family_first() {
     let c = classifier(ScriptedModel::new("llm")).await;
-    let cands = c.candidates(&ClassifyInput { text: PAGE.into(), ..Default::default() }, &StageCtx::new("t")).await.unwrap();
+    let cands = c
+        .candidates(
+            &ClassifyInput {
+                text: PAGE.into(),
+                ..Default::default()
+            },
+            &StageCtx::new("t"),
+        )
+        .await
+        .unwrap();
     assert_eq!(cands[0].type_id, "invoice");
     assert_eq!(cands.last().unwrap().type_id, "bill_of_lading");
 }
@@ -53,7 +62,16 @@ async fn llm_decides_among_candidates_with_lookalikes() {
     let llm = ScriptedModel::new("llm");
     llm.push(r#"{"label":"invoice","evidence":["B1.1","B9.9"],"runner_up":"credit_note","why_not_runner_up":"No reference to an earlier invoice","certainty":"high"}"#);
     let c = classifier(llm.clone()).await;
-    let r = c.classify(&ClassifyInput { text: PAGE.into(), ..Default::default() }, &StageCtx::new("t")).await.unwrap();
+    let r = c
+        .classify(
+            &ClassifyInput {
+                text: PAGE.into(),
+                ..Default::default()
+            },
+            &StageCtx::new("t"),
+        )
+        .await
+        .unwrap();
     assert_eq!(r.label, "invoice");
     assert_eq!(r.method, ClassMethod::Llm);
     // Evidence ids that are not on the page are dropped.
@@ -70,7 +88,17 @@ async fn rejects_labels_outside_the_shortlist() {
     let llm = ScriptedModel::new("llm");
     llm.push(r#"{"label":"passport","evidence":[],"runner_up":null,"why_not_runner_up":"","certainty":"high"}"#);
     let c = classifier(llm).await;
-    assert!(c.classify(&ClassifyInput { text: PAGE.into(), ..Default::default() }, &StageCtx::new("t")).await.is_err());
+    assert!(
+        c.classify(
+            &ClassifyInput {
+                text: PAGE.into(),
+                ..Default::default()
+            },
+            &StageCtx::new("t")
+        )
+        .await
+        .is_err()
+    );
 }
 
 #[test]

@@ -1,0 +1,221 @@
+{
+ "document_id": "FIN-0024-04-loan_application",
+ "doc_type": "loan_application",
+ "label": "loan_application",
+ "workflow": "loan_application",
+ "case_id": "FIN-0024",
+ "slot": "loan_application",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "form",
+  "handwriting"
+ ],
+ "handwriting": true,
+ "style": {
+  "layout": "B",
+  "family": "sans",
+  "date": "long",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4",
+  "handwriting": true
+ },
+ "data": {
+  "application_date": "2026-07-15",
+  "applicant_name": "Daniela Maria Agarwal",
+  "date_of_birth": "1973-04-15",
+  "address": "229 Beacon Parade, Flat 26, Abu Dhabi PO Box 61548, United Arab Emirates",
+  "phone": "+971 4 484 9187",
+  "email": "daniela.agarwal41@example.com",
+  "employer_name": "Copperleaf Healthcare Services FZE",
+  "job_title": "Site Engineer",
+  "employment_start_date": "2025-01-22",
+  "monthly_gross_income": 17633.33,
+  "loan_amount": 78200.0,
+  "loan_term_months": 60,
+  "loan_purpose": "Home improvements",
+  "bank_account_number": "GB16SPEC26996354541435",
+  "currency": "AED"
+ },
+ "schema": "schemas/loan_application.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "loan_application"
+  }
+ ],
+ "fields": {
+  "applicant_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    102.9,
+    152.7,
+    115.4
+   ],
+   "raw_text": "Daniela Maria Agarwal"
+  },
+  "date_of_birth": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    102.9,
+    404.8,
+    115.4
+   ],
+   "raw_text": "15 Apr 1973"
+  },
+  "address": {
+   "page": 1,
+   "bbox": [
+    44,
+    136.9,
+    415.2,
+    149.4
+   ],
+   "raw_text": "229 Beacon Parade, Flat 26, Abu Dhabi PO Box 61548, United Arab Emirates"
+  },
+  "phone": {
+   "page": 1,
+   "bbox": [
+    44,
+    170.9,
+    108.0,
+    183.4
+   ],
+   "raw_text": "+971 4 484 9187"
+  },
+  "email": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    170.9,
+    408.5,
+    183.4
+   ],
+   "raw_text": "daniela.agarwal41@example.com"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    44,
+    228.9,
+    221.2,
+    241.4
+   ],
+   "raw_text": "Copperleaf Healthcare Services FZE"
+  },
+  "job_title": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    228.9,
+    416.6,
+    241.4
+   ],
+   "raw_text": "Site Engineer"
+  },
+  "employment_start_date": {
+   "page": 1,
+   "bbox": [
+    44,
+    262.9,
+    104.2,
+    275.4
+   ],
+   "raw_text": "22 Jan 2025"
+  },
+  "monthly_gross_income": {
+   "page": 1,
+   "bbox": [
+    250.1,
+    262.9,
+    288.5,
+    275.4
+   ],
+   "raw_text": "17,633.33"
+  },
+  "loan_amount": {
+   "page": 1,
+   "bbox": [
+    44,
+    320.9,
+    84.7,
+    333.4
+   ],
+   "raw_text": "78,200.00"
+  },
+  "loan_term_months": {
+   "page": 1,
+   "bbox": [
+    224.3,
+    320.9,
+    234.8,
+    333.4
+   ],
+   "raw_text": "60"
+  },
+  "loan_purpose": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    320.9,
+    452.8,
+    333.4
+   ],
+   "raw_text": "Home improvements"
+  },
+  "bank_account_number": {
+   "page": 1,
+   "bbox": [
+    44,
+    354.9,
+    169.4,
+    367.4
+   ],
+   "raw_text": "GB16SPEC26996354541435"
+  },
+  "application_date": {
+   "page": 1,
+   "bbox": [
+    353.2,
+    354.9,
+    406.9,
+    367.4
+   ],
+   "raw_text": "15 Jul 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0024-04-loan_application.pdf",
+  "photo": "data/documents/loan_application/FIN-0024-04-loan_application__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.668018,
+      -0.02721,
+      204.905518
+     ],
+     [
+      -0.333121,
+      1.750394,
+      298.860794
+     ],
+     [
+      -0.000213,
+      -6.3e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

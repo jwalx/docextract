@@ -15,13 +15,20 @@ pub struct StageCtx {
 
 impl Default for StageCtx {
     fn default() -> Self {
-        StageCtx { request_id: "local".into(), cancel: CancellationToken::new(), deadline: None }
+        StageCtx {
+            request_id: "local".into(),
+            cancel: CancellationToken::new(),
+            deadline: None,
+        }
     }
 }
 
 impl StageCtx {
     pub fn new(request_id: impl Into<String>) -> Self {
-        StageCtx { request_id: request_id.into(), ..Default::default() }
+        StageCtx {
+            request_id: request_id.into(),
+            ..Default::default()
+        }
     }
 
     /// Fails fast when the request was cancelled or its deadline passed.
@@ -52,8 +59,13 @@ pub trait Stage: Send + Sync {
 }
 
 /// Runs a stage on JSON input and returns JSON output. Used by `docextract stage <name>`.
-pub async fn run_json<S: Stage>(stage: &S, input: serde_json::Value, ctx: &StageCtx) -> Result<serde_json::Value, StageError> {
-    let typed: S::Input = serde_json::from_value(input).map_err(|e| StageError::InvalidInput(e.to_string()))?;
+pub async fn run_json<S: Stage>(
+    stage: &S,
+    input: serde_json::Value,
+    ctx: &StageCtx,
+) -> Result<serde_json::Value, StageError> {
+    let typed: S::Input =
+        serde_json::from_value(input).map_err(|e| StageError::InvalidInput(e.to_string()))?;
     let out = stage.run(typed, ctx).await?;
     Ok(serde_json::to_value(out)?)
 }

@@ -1,0 +1,376 @@
+{
+ "case_id": "LOG-0017",
+ "workflow": "supplier_payment",
+ "case_date": "2026-11-17",
+ "split": "test",
+ "scenario": "supplier_suffix",
+ "scenario_notes": [
+  {
+   "kind": "supplier_suffix",
+   "intent": "match",
+   "concept": "supplier_name",
+   "slot": "invoice"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "LOG-0017-01-purchase_order",
+   "slot": "purchase_order",
+   "expected_label": "purchase_order",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0017-01-purchase_order.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0017-01-purchase_order__fax.tif"
+   },
+   "gold": "data/gold/LOG-0017-01-purchase_order.gold.json"
+  },
+  {
+   "doc_id": "LOG-0017-02-delivery_note",
+   "slot": "delivery",
+   "expected_label": "delivery_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0017-02-delivery_note.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0017-02-delivery_note__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0017-02-delivery_note.gold.json"
+  },
+  {
+   "doc_id": "LOG-0017-03-invoice",
+   "slot": "invoice",
+   "expected_label": "invoice",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0017-03-invoice.pdf",
+    "fax": "data/documents/supplier_payment/LOG-0017-03-invoice__fax.tif"
+   },
+   "gold": "data/gold/LOG-0017-03-invoice.gold.json"
+  },
+  {
+   "doc_id": "LOG-0017-04-goods_received_note",
+   "slot": "grn",
+   "expected_label": "goods_received_note",
+   "files": {
+    "clean_digital": "data/documents/supplier_payment/LOG-0017-04-goods_received_note.pdf",
+    "low_res": "data/documents/supplier_payment/LOG-0017-04-goods_received_note__low_res.pdf"
+   },
+   "gold": "data/gold/LOG-0017-04-goods_received_note.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "purchase_order": "filled",
+   "invoice": "filled",
+   "delivery": "filled",
+   "grn": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "supplier_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0017-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_name",
+      "value": "Saffron Packaging GmbH"
+     },
+     {
+      "document": "LOG-0017-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_name",
+      "value": "SAFFRON PACKAGING GMBH"
+     },
+     {
+      "document": "LOG-0017-02-delivery_note",
+      "slot": "delivery",
+      "field": "supplier_name",
+      "value": "Saffron Packaging GmbH"
+     },
+     {
+      "document": "LOG-0017-04-goods_received_note",
+      "slot": "grn",
+      "field": "supplier_name",
+      "value": "Saffron Packaging GmbH"
+     }
+    ]
+   },
+   {
+    "concept": "supplier_tax_id",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0017-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "supplier_tax_id",
+      "value": "DE545145736"
+     },
+     {
+      "document": "LOG-0017-03-invoice",
+      "slot": "invoice",
+      "field": "supplier_tax_id",
+      "value": "DE545145736"
+     }
+    ]
+   },
+   {
+    "concept": "po_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0017-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "po_number",
+      "value": "PO-2026-3657"
+     },
+     {
+      "document": "LOG-0017-03-invoice",
+      "slot": "invoice",
+      "field": "po_reference",
+      "value": "PO-2026-3657"
+     },
+     {
+      "document": "LOG-0017-02-delivery_note",
+      "slot": "delivery",
+      "field": "po_reference",
+      "value": "PO-2026-3657"
+     },
+     {
+      "document": "LOG-0017-04-goods_received_note",
+      "slot": "grn",
+      "field": "po_reference",
+      "value": "PO-2026-3657"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_note_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0017-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_note_number",
+      "value": "DN342141"
+     },
+     {
+      "document": "LOG-0017-04-goods_received_note",
+      "slot": "grn",
+      "field": "delivery_note_reference",
+      "value": "DN342141"
+     }
+    ]
+   },
+   {
+    "concept": "delivery_address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0017-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "ship_to_address",
+      "value": "169 Orchard Way, Leipzig 95724, Germany"
+     },
+     {
+      "document": "LOG-0017-02-delivery_note",
+      "slot": "delivery",
+      "field": "delivery_address",
+      "value": "169 Orchard Way, Leipzig 95724, Germany"
+     }
+    ]
+   },
+   {
+    "concept": "order_total",
+    "kind": "amount",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "LOG-0017-01-purchase_order",
+      "slot": "purchase_order",
+      "field": "total",
+      "value": 1297.1
+     },
+     {
+      "document": "LOG-0017-03-invoice",
+      "slot": "invoice",
+      "field": "total",
+      "value": 1297.1
+     }
+    ]
+   },
+   {
+    "concept": "items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "cable ties 300 mm (pack of 100)",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0017-01-purchase_order": 20,
+         "LOG-0017-03-invoice": 20,
+         "LOG-0017-02-delivery_note": 20
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0017-01-purchase_order": 4.97,
+         "LOG-0017-03-invoice": 4.97
+        }
+       }
+      }
+     },
+     {
+      "key": "label rolls 100x150 mm",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0017-01-purchase_order": 50,
+         "LOG-0017-03-invoice": 50,
+         "LOG-0017-02-delivery_note": 50
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0017-01-purchase_order": 14.54,
+         "LOG-0017-03-invoice": 14.54
+        }
+       }
+      }
+     },
+     {
+      "key": "hi-vis vest, size l",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0017-01-purchase_order": 40,
+         "LOG-0017-03-invoice": 40,
+         "LOG-0017-02-delivery_note": 40
+        }
+       },
+       "unit_price": {
+        "status": "match",
+        "values": {
+         "LOG-0017-01-purchase_order": 6.59,
+         "LOG-0017-03-invoice": 6.59
+        }
+       }
+      }
+     }
+    ]
+   },
+   {
+    "concept": "received_items",
+    "kind": "table",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "rows": [
+     {
+      "key": "sku-54947",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0017-02-delivery_note": 20,
+         "LOG-0017-04-goods_received_note": 20
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-73021",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0017-02-delivery_note": 50,
+         "LOG-0017-04-goods_received_note": 50
+        }
+       }
+      }
+     },
+     {
+      "key": "sku-49257",
+      "status": "match",
+      "missing_in": [],
+      "columns": {
+       "quantity": {
+        "status": "match",
+        "values": {
+         "LOG-0017-02-delivery_note": 40,
+         "LOG-0017-04-goods_received_note": 40
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "invoice_within_po_total",
+    "passed": true
+   },
+   {
+    "rule": "invoice_after_order",
+    "passed": true
+   }
+  ],
+  "status": "complete"
+ }
+}

@@ -33,10 +33,20 @@ fn one() -> f32 {
 
 impl Word {
     pub fn new(text: impl Into<String>, bbox: BBox) -> Self {
-        Word { text: text.into(), bbox, confidence: 1.0, source: TextSource::Native }
+        Word {
+            text: text.into(),
+            bbox,
+            confidence: 1.0,
+            source: TextSource::Native,
+        }
     }
     pub fn ocr(text: impl Into<String>, bbox: BBox, confidence: f32) -> Self {
-        Word { text: text.into(), bbox, confidence, source: TextSource::Ocr }
+        Word {
+            text: text.into(),
+            bbox,
+            confidence,
+            source: TextSource::Ocr,
+        }
     }
 }
 
@@ -98,14 +108,18 @@ impl Table {
     pub fn text_at(&self, row: u32, col: u32) -> &str {
         self.cells
             .iter()
-            .find(|c| row >= c.row && row < c.row + c.rowspan && col >= c.col && col < c.col + c.colspan)
+            .find(|c| {
+                row >= c.row && row < c.row + c.rowspan && col >= c.col && col < c.col + c.colspan
+            })
             .map(|c| c.text.as_str())
             .unwrap_or("")
     }
 
     /// Header row texts (row 0 when marked as header).
     pub fn header_texts(&self) -> Vec<String> {
-        (0..self.cols).map(|c| self.text_at(0, c).to_string()).collect()
+        (0..self.cols)
+            .map(|c| self.text_at(0, c).to_string())
+            .collect()
     }
 }
 
@@ -157,7 +171,11 @@ pub struct Block {
 
 impl Block {
     pub fn text(&self) -> String {
-        self.lines.iter().map(|l| l.text.as_str()).collect::<Vec<_>>().join("\n")
+        self.lines
+            .iter()
+            .map(|l| l.text.as_str())
+            .collect::<Vec<_>>()
+            .join("\n")
     }
 }
 

@@ -1,0 +1,494 @@
+{
+ "document_id": "MED-0002-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0002",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "invoice_number": "HB5358726",
+  "invoice_date": "2026-01-22",
+  "provider_name": "St. Aurelia General Hospital",
+  "provider_address": "14 Old Mill Street, Boise, ID 13135, United States",
+  "provider_id": "PRV-573486",
+  "patient_name": "Yusuf James Yamada",
+  "patient_date_of_birth": "2000-03-30",
+  "member_id": "UMH67904278",
+  "admission_date": "2026-01-13",
+  "discharge_date": "2026-01-19",
+  "line_items": [
+   {
+    "service_date": "2026-01-14",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "quantity": 1,
+    "amount": 169.08
+   },
+   {
+    "service_date": "2026-01-15",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 6,
+    "amount": 2780.16
+   },
+   {
+    "service_date": "2026-01-16",
+    "service_code": "SVC-1001",
+    "description": "Emergency department visit",
+    "quantity": 1,
+    "amount": 614.98
+   },
+   {
+    "service_date": "2026-01-18",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 129.71
+   },
+   {
+    "service_date": "2026-01-19",
+    "service_code": "SVC-3310",
+    "description": "Physician consultation",
+    "quantity": 1,
+    "amount": 189.98
+   }
+  ],
+  "total_charges": 3883.91,
+  "amount_due": 1941.95,
+  "currency": "USD"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    200.5,
+    59.4
+   ],
+   "raw_text": "St. Aurelia General Hospital"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    65.2,
+    100.6,
+    107.0
+   ],
+   "raw_text": "14 Old Mill Street Boise ID 13135 United States"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    531.9,
+    71.2,
+    572.0,
+    80.0
+   ],
+   "raw_text": "HB5358726"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    532.3,
+    84.2,
+    572.0,
+    93.0
+   ],
+   "raw_text": "2026-01-22"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    97.2,
+    572.0,
+    106.0
+   ],
+   "raw_text": "PRV-573486"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    128.2,
+    216.6,
+    137.0
+   ],
+   "raw_text": "Yusuf James Yamada"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    128.2,
+    444.7,
+    137.0
+   ],
+   "raw_text": "2000-03-30"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    143.2,
+    197.5,
+    152.0
+   ],
+   "raw_text": "UMH67904278"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    143.2,
+    444.7,
+    152.0
+   ],
+   "raw_text": "2026-01-13"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    158.2,
+    184.7,
+    167.0
+   ],
+   "raw_text": "2026-01-19"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    208.2,
+    82.7,
+    217.0
+   ],
+   "raw_text": "2026-01-14"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    208.2,
+    148.1,
+    217.0
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    208.2,
+    251.6,
+    217.0
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    208.2,
+    456.0,
+    217.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    208.2,
+    552.0,
+    217.0
+   ],
+   "raw_text": "169.08"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    223.1,
+    82.7,
+    231.9
+   ],
+   "raw_text": "2026-01-15"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    223.1,
+    148.1,
+    231.9
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    223.1,
+    296.4,
+    231.9
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    223.1,
+    456.0,
+    231.9
+   ],
+   "raw_text": "6"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    521.9,
+    223.1,
+    552.0,
+    231.9
+   ],
+   "raw_text": "2,780.16"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    237.9,
+    82.7,
+    246.8
+   ],
+   "raw_text": "2026-01-16"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    237.9,
+    148.1,
+    246.8
+   ],
+   "raw_text": "SVC-1001"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    237.9,
+    274.4,
+    246.8
+   ],
+   "raw_text": "Emergency department visit"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    237.9,
+    456.0,
+    246.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    237.9,
+    552.0,
+    246.8
+   ],
+   "raw_text": "614.98"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    252.8,
+    82.7,
+    261.7
+   ],
+   "raw_text": "2026-01-18"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    252.8,
+    148.1,
+    261.7
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    252.8,
+    288.8,
+    261.7
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    252.8,
+    456.0,
+    261.7
+   ],
+   "raw_text": "1"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    252.8,
+    552.0,
+    261.7
+   ],
+   "raw_text": "129.71"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    267.7,
+    82.7,
+    276.5
+   ],
+   "raw_text": "2026-01-19"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    267.7,
+    148.1,
+    276.5
+   ],
+   "raw_text": "SVC-3310"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    267.7,
+    253.9,
+    276.5
+   ],
+   "raw_text": "Physician consultation"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    451.7,
+    267.7,
+    456.0,
+    276.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    528.3,
+    267.7,
+    552.0,
+    276.5
+   ],
+   "raw_text": "189.98"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    533.6,
+    288.1,
+    570.0,
+    297.4
+   ],
+   "raw_text": "$3,883.91"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    531.3,
+    301.6,
+    570.0,
+    311.5
+   ],
+   "raw_text": "$1,941.95"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    288.4,
+    104.6,
+    297.3
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0002-03-medical_invoice.pdf",
+  "skew": "data/documents/medical_claim/MED-0002-03-medical_invoice__skew.pdf"
+ },
+ "image_transforms": {
+  "skew": [
+   {
+    "width": 1916,
+    "height": 2364,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.763227,
+      0.283951,
+      0.008012
+     ],
+     [
+      -0.283951,
+      2.763227,
+      174.651326
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

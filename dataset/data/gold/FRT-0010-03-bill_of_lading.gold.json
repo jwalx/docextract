@@ -1,0 +1,321 @@
+{
+ "document_id": "FRT-0010-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0010",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "long",
+  "num": "eu",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "UTOL838682135",
+  "shipper_name": "Starling Apparel GmbH",
+  "shipper_address": "137 Meadowbank Road, Flat 17, Leipzig 47129, Germany",
+  "consignee_name": "Silverline Imports Pte Ltd",
+  "consignee_address": "19 Lighthouse Close, Singapore 612502, Singapore",
+  "notify_party": "Ashgrove Global Forwarding Pte Ltd",
+  "carrier_name": "Meridian Maritime",
+  "vessel_name": "MV SPECIMEN STAR",
+  "voyage_number": "585N",
+  "port_of_loading": "Hamburg (DEHAM)",
+  "port_of_discharge": "Singapore (SGSIN)",
+  "container_numbers": [
+   "MRDU0649868",
+   "UTOU9850029"
+  ],
+  "seal_numbers": [
+   "SL8338763",
+   "SL4529462"
+  ],
+  "description_of_goods": "100 PCS COTTON T-SHIRTS, KNITTED HS 610910; 1200 PCS WOODEN OFFICE DESKS HS 940360; 500 PCS POWER SUPPLY UNITS, 650 W HS 850440; 50 PCS SMARTPHONES, 128 GB HS 851713",
+  "total_packages": 146,
+  "gross_weight_kg": 42461.4,
+  "measurement_cbm": 180.587,
+  "freight_terms": "COLLECT",
+  "shipped_on_board_date": "2026-11-15",
+  "date_of_issue": "2026-11-15",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    461.6,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Meridian Maritime"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    123.3,
+    98.0
+   ],
+   "raw_text": "Starling Apparel GmbH"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    111.4,
+    138.4
+   ],
+   "raw_text": "137 Meadowbank Road Flat 17 Leipzig 47129 Germany"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    380.5,
+    100.1
+   ],
+   "raw_text": "UTOL838682135"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    306.1,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    476.0,
+    130.7
+   ],
+   "raw_text": "COLLECT"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    130.1,
+    164.0
+   ],
+   "raw_text": "Silverline Imports Pte Ltd"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    101.2,
+    194.4
+   ],
+   "raw_text": "19 Lighthouse Close Singapore 612502 Singapore"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    436.1,
+    163.7
+   ],
+   "raw_text": "Ashgrove Global Forwarding Pte Ltd"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    110.9,
+    228.4
+   ],
+   "raw_text": "MV SPECIMEN STAR"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    185.6,
+    228.4
+   ],
+   "raw_text": "585N"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    368.5,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    498.3,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    86.0,
+    271.9
+   ],
+   "raw_text": "MRDU0649868"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    91.0,
+    281.8
+   ],
+   "raw_text": "SL8338763"
+  },
+  "container_numbers/1": {
+   "page": 1,
+   "bbox": [
+    34,
+    287.6,
+    84.2,
+    295.9
+   ],
+   "raw_text": "UTOU9850029"
+  },
+  "seal_numbers/1": {
+   "page": 1,
+   "bbox": [
+    56,
+    298.0,
+    91.0,
+    305.8
+   ],
+   "raw_text": "SL4529462"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    207.3,
+    272.0
+   ],
+   "raw_text": "146"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    439.8,
+    311.9
+   ],
+   "raw_text": "100 PCS COTTON T-SHIRTS, KNITTED HS 610910; 1200 PCS WOODEN OFFICE DESKS HS 940360; 500 PCS POWER SUPPLY UNITS, 650 W HS 850440; 50 PCS SMARTPHONES, 128 GB HS 851713"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    485.5,
+    272.0
+   ],
+   "raw_text": "42.461,40"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    543.4,
+    272.0
+   ],
+   "raw_text": "180,587"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    81.0,
+    427.7
+   ],
+   "raw_text": "15 Nov 2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    259.4,
+    427.7
+   ],
+   "raw_text": "15 Nov 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0010-03-bill_of_lading.pdf",
+  "photo": "data/documents/export_shipment/FRT-0010-03-bill_of_lading__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      1.932575,
+      0.216877,
+      142.496599
+     ],
+     [
+      -0.263719,
+      2.381917,
+      249.391307
+     ],
+     [
+      -0.00027,
+      0.000243,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

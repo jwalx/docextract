@@ -1,0 +1,334 @@
+{
+ "case_id": "FIN-0017",
+ "workflow": "loan_application",
+ "case_date": "2026-03-19",
+ "split": "test",
+ "scenario": "currency_mismatch",
+ "scenario_notes": [
+  {
+   "kind": "currency_mismatch",
+   "intent": "not_comparable",
+   "concept": "monthly_income",
+   "slot": "payslip"
+  }
+ ],
+ "country": "DE",
+ "documents": [
+  {
+   "doc_id": "FIN-0017-01-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0017-01-payslip.pdf",
+    "photo": "data/documents/loan_application/FIN-0017-01-payslip__photo.jpg"
+   },
+   "gold": "data/gold/FIN-0017-01-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0017-02-payslip",
+   "slot": "payslip",
+   "expected_label": "payslip",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0017-02-payslip.pdf",
+    "clean_scan": "data/documents/loan_application/FIN-0017-02-payslip__clean_scan.pdf"
+   },
+   "gold": "data/gold/FIN-0017-02-payslip.gold.json"
+  },
+  {
+   "doc_id": "FIN-0017-03-bank_statement",
+   "slot": "bank_statement",
+   "expected_label": "bank_statement",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0017-03-bank_statement.pdf",
+    "fax": "data/documents/loan_application/FIN-0017-03-bank_statement__fax.tif"
+   },
+   "gold": "data/gold/FIN-0017-03-bank_statement.gold.json"
+  },
+  {
+   "doc_id": "FIN-0017-04-employment_letter",
+   "slot": "employment_letter",
+   "expected_label": "employment_letter",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0017-04-employment_letter.pdf",
+    "low_res": "data/documents/loan_application/FIN-0017-04-employment_letter__low_res.pdf"
+   },
+   "gold": "data/gold/FIN-0017-04-employment_letter.gold.json"
+  },
+  {
+   "doc_id": "FIN-0017-05-loan_application",
+   "slot": "loan_application",
+   "expected_label": "loan_application",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0017-05-loan_application.pdf",
+    "fax": "data/documents/loan_application/FIN-0017-05-loan_application__fax.tif"
+   },
+   "gold": "data/gold/FIN-0017-05-loan_application.gold.json"
+  },
+  {
+   "doc_id": "FIN-0017-06-id_card",
+   "slot": "identity",
+   "expected_label": "id_card",
+   "files": {
+    "clean_digital": "data/documents/loan_application/FIN-0017-06-id_card.pdf",
+    "noisy": "data/documents/loan_application/FIN-0017-06-id_card__noisy.pdf"
+   },
+   "gold": "data/gold/FIN-0017-06-id_card.gold.json"
+  }
+ ],
+ "expected": {
+  "slots": {
+   "loan_application": "filled",
+   "payslip": "filled",
+   "bank_statement": "filled",
+   "employment_letter": "filled",
+   "tax_summary": "not_provided",
+   "identity": "filled"
+  },
+  "completeness": {
+   "missing_required": [],
+   "unknown_documents": [],
+   "extra_documents": []
+  },
+  "flags": [
+   {
+    "concept": "applicant_name",
+    "kind": "person",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "applicant_name",
+      "value": "Rosa Lee Deshpande"
+     },
+     {
+      "document": "FIN-0017-01-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Rosa Lee Deshpande"
+     },
+     {
+      "document": "FIN-0017-02-payslip",
+      "slot": "payslip",
+      "field": "employee_name",
+      "value": "Rosa Lee Deshpande"
+     },
+     {
+      "document": "FIN-0017-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_name",
+      "value": "Rosa Lee Deshpande"
+     },
+     {
+      "document": "FIN-0017-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employee_name",
+      "value": "Rosa Lee Deshpande"
+     },
+     {
+      "document": "FIN-0017-06-id_card",
+      "slot": "identity",
+      "field": "given_names+surname",
+      "value": "Rosa Lee DESHPANDE"
+     }
+    ]
+   },
+   {
+    "concept": "date_of_birth",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "date_of_birth",
+      "value": "2001-04-16"
+     },
+     {
+      "document": "FIN-0017-06-id_card",
+      "slot": "identity",
+      "field": "date_of_birth",
+      "value": "2001-04-16"
+     }
+    ]
+   },
+   {
+    "concept": "employer_name",
+    "kind": "organisation",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "employer_name",
+      "value": "Ironbark Consulting AG"
+     },
+     {
+      "document": "FIN-0017-01-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ironbark Consulting AG"
+     },
+     {
+      "document": "FIN-0017-02-payslip",
+      "slot": "payslip",
+      "field": "employer_name",
+      "value": "Ironbark Consulting AG"
+     },
+     {
+      "document": "FIN-0017-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employer_name",
+      "value": "Ironbark Consulting AG"
+     }
+    ]
+   },
+   {
+    "concept": "job_title",
+    "kind": "text",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "job_title",
+      "value": "Data Analyst"
+     },
+     {
+      "document": "FIN-0017-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "job_title",
+      "value": "Data Analyst"
+     }
+    ]
+   },
+   {
+    "concept": "employment_start_date",
+    "kind": "date",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "employment_start_date",
+      "value": "2017-01-18"
+     },
+     {
+      "document": "FIN-0017-04-employment_letter",
+      "slot": "employment_letter",
+      "field": "employment_start_date",
+      "value": "2017-01-18"
+     }
+    ]
+   },
+   {
+    "concept": "address",
+    "kind": "address",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "address",
+      "value": "25 Maple Avenue, Flat 30, Mainz 34898, Germany"
+     },
+     {
+      "document": "FIN-0017-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_holder_address",
+      "value": "25 Maple Avenue, Flat 30, Mainz 34898, Germany"
+     }
+    ]
+   },
+   {
+    "concept": "account_number",
+    "kind": "identifier",
+    "status": "match",
+    "severity": null,
+    "warnings": [],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "bank_account_number",
+      "value": "GB22SPEC16764558904174"
+     },
+     {
+      "document": "FIN-0017-03-bank_statement",
+      "slot": "bank_statement",
+      "field": "account_number",
+      "value": "GB22SPEC16764558904174"
+     }
+    ]
+   },
+   {
+    "concept": "monthly_income",
+    "kind": "amount",
+    "status": "not_comparable",
+    "severity": null,
+    "warnings": [
+     "currency_differs"
+    ],
+    "disagreeing_documents": [],
+    "missing_in": [],
+    "values": [
+     {
+      "document": "FIN-0017-05-loan_application",
+      "slot": "loan_application",
+      "field": "monthly_gross_income",
+      "value": 3450.0
+     },
+     {
+      "document": "FIN-0017-01-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 3450.0
+     },
+     {
+      "document": "FIN-0017-02-payslip",
+      "slot": "payslip",
+      "field": "earnings/0/amount",
+      "value": 3450.0
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "rule": "net_pay_credited",
+    "passed": true
+   },
+   {
+    "rule": "salary_consistent",
+    "passed": true
+   }
+  ],
+  "status": "needs_review"
+ }
+}

@@ -1,0 +1,1550 @@
+{
+ "document_id": "KYC-0011-03-bank_statement",
+ "doc_type": "bank_statement",
+ "label": "bank_statement",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0011",
+ "slot": "bank_statement",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "dmy_dot",
+  "num": "eu",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "bank_name": "Harbourline Bank",
+  "account_holder_name": "Priya Lee Okafor",
+  "account_holder_address": "206 Old Mill Street, Flat 6, Leipzig 10717, Germany",
+  "account_number": "GB95SPEC49831413214244",
+  "currency": "EUR",
+  "statement_period_start": "2026-05-06",
+  "statement_period_end": "2026-08-04",
+  "opening_balance": 5555.58,
+  "closing_balance": -39.74,
+  "total_credits": 538.43,
+  "total_debits": 6133.75,
+  "transactions": [
+   {
+    "date": "2026-05-15",
+    "description": "DIRECT DEBIT ENERGY",
+    "debit": 137.43,
+    "credit": null,
+    "balance": 5418.15
+   },
+   {
+    "date": "2026-05-17",
+    "description": "CARD PAYMENT BOOKSHOP",
+    "debit": 287.12,
+    "credit": null,
+    "balance": 5131.03
+   },
+   {
+    "date": "2026-05-18",
+    "description": "MOBILE PHONE DD",
+    "debit": 61.61,
+    "credit": null,
+    "balance": 5069.42
+   },
+   {
+    "date": "2026-05-18",
+    "description": "ONLINE PAYMENT REF",
+    "debit": 409.17,
+    "credit": null,
+    "balance": 4660.25
+   },
+   {
+    "date": "2026-05-19",
+    "description": "REFUND ONLINE STORE",
+    "debit": null,
+    "credit": 65.36,
+    "balance": 4725.61
+   },
+   {
+    "date": "2026-05-19",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 372.12,
+    "credit": null,
+    "balance": 4353.49
+   },
+   {
+    "date": "2026-05-28",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 63.3,
+    "balance": 4416.79
+   },
+   {
+    "date": "2026-05-29",
+    "description": "INTEREST PAID",
+    "debit": null,
+    "credit": 63.46,
+    "balance": 4480.25
+   },
+   {
+    "date": "2026-05-30",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 160.63,
+    "credit": null,
+    "balance": 4319.62
+   },
+   {
+    "date": "2026-06-02",
+    "description": "CARD PAYMENT BOOKSHOP",
+    "debit": 328.1,
+    "credit": null,
+    "balance": 3991.52
+   },
+   {
+    "date": "2026-06-05",
+    "description": "CARD PAYMENT BOOKSHOP",
+    "debit": 293.75,
+    "credit": null,
+    "balance": 3697.77
+   },
+   {
+    "date": "2026-06-08",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 45.39,
+    "credit": null,
+    "balance": 3652.38
+   },
+   {
+    "date": "2026-06-10",
+    "description": "ATM WITHDRAWAL",
+    "debit": 317.08,
+    "credit": null,
+    "balance": 3335.3
+   },
+   {
+    "date": "2026-06-12",
+    "description": "INTEREST PAID",
+    "debit": null,
+    "credit": 57.28,
+    "balance": 3392.58
+   },
+   {
+    "date": "2026-06-12",
+    "description": "DIRECT DEBIT ENERGY",
+    "debit": 40.39,
+    "credit": null,
+    "balance": 3352.19
+   },
+   {
+    "date": "2026-06-13",
+    "description": "CARD PAYMENT FUEL STN",
+    "debit": 187.19,
+    "credit": null,
+    "balance": 3165.0
+   },
+   {
+    "date": "2026-06-16",
+    "description": "ONLINE PAYMENT REF",
+    "debit": 207.76,
+    "credit": null,
+    "balance": 2957.24
+   },
+   {
+    "date": "2026-06-21",
+    "description": "ATM WITHDRAWAL",
+    "debit": 280.33,
+    "credit": null,
+    "balance": 2676.91
+   },
+   {
+    "date": "2026-06-22",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 150.64,
+    "balance": 2827.55
+   },
+   {
+    "date": "2026-07-02",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 96.45,
+    "balance": 2924.0
+   },
+   {
+    "date": "2026-07-09",
+    "description": "CARD PAYMENT PHARMACY",
+    "debit": 116.97,
+    "credit": null,
+    "balance": 2807.03
+   },
+   {
+    "date": "2026-07-10",
+    "description": "MOBILE PHONE DD",
+    "debit": 373.22,
+    "credit": null,
+    "balance": 2433.81
+   },
+   {
+    "date": "2026-07-11",
+    "description": "STANDING ORDER RENT",
+    "debit": 1262.08,
+    "credit": null,
+    "balance": 1171.73
+   },
+   {
+    "date": "2026-07-17",
+    "description": "TRANSFER TO SAVINGS",
+    "debit": 136.39,
+    "credit": null,
+    "balance": 1035.34
+   },
+   {
+    "date": "2026-07-20",
+    "description": "MOBILE PHONE DD",
+    "debit": 144.55,
+    "credit": null,
+    "balance": 890.79
+   },
+   {
+    "date": "2026-07-29",
+    "description": "ATM WITHDRAWAL",
+    "debit": 326.12,
+    "credit": null,
+    "balance": 564.67
+   },
+   {
+    "date": "2026-07-29",
+    "description": "MOBILE PHONE DD",
+    "debit": 353.57,
+    "credit": null,
+    "balance": 211.1
+   },
+   {
+    "date": "2026-07-29",
+    "description": "TRANSFER FROM J SMITH",
+    "debit": null,
+    "credit": 41.94,
+    "balance": 253.04
+   },
+   {
+    "date": "2026-08-02",
+    "description": "CARD PAYMENT GROCER",
+    "debit": 292.78,
+    "credit": null,
+    "balance": -39.74
+   }
+  ]
+ },
+ "schema": "schemas/bank_statement.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bank_statement"
+  }
+ ],
+ "fields": {
+  "bank_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    38.0,
+    157.9,
+    53.6
+   ],
+   "raw_text": "Harbourline Bank"
+  },
+  "account_holder_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    82.4,
+    111.2,
+    92.3
+   ],
+   "raw_text": "Priya Lee Okafor"
+  },
+  "account_holder_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    95.2,
+    106.3,
+    137.0
+   ],
+   "raw_text": "206 Old Mill Street Flat 6 Leipzig 10717 Germany"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    455.2,
+    85.2,
+    555.3,
+    94.0
+   ],
+   "raw_text": "GB95SPEC49831413214244"
+  },
+  "statement_period_start": {
+   "page": 1,
+   "bbox": [
+    517.0,
+    98.2,
+    555.3,
+    107.0
+   ],
+   "raw_text": "06.05.2026"
+  },
+  "statement_period_end": {
+   "page": 1,
+   "bbox": [
+    517.0,
+    111.2,
+    555.3,
+    120.0
+   ],
+   "raw_text": "04.08.2026"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    538.3,
+    124.2,
+    555.3,
+    133.0
+   ],
+   "raw_text": "EUR"
+  },
+  "opening_balance": {
+   "page": 1,
+   "bbox": [
+    48.0,
+    174.8,
+    84.0,
+    184.2
+   ],
+   "raw_text": "€5.555,58"
+  },
+  "total_credits": {
+   "page": 1,
+   "bbox": [
+    172.8,
+    174.8,
+    202.1,
+    184.2
+   ],
+   "raw_text": "€538,43"
+  },
+  "total_debits": {
+   "page": 1,
+   "bbox": [
+    297.6,
+    174.8,
+    333.6,
+    184.2
+   ],
+   "raw_text": "€6.133,75"
+  },
+  "closing_balance": {
+   "page": 1,
+   "bbox": [
+    422.5,
+    174.8,
+    450.2,
+    184.2
+   ],
+   "raw_text": "€-39,74"
+  },
+  "transactions/0/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    219.1,
+    79.0,
+    227.4
+   ],
+   "raw_text": "15.05.2026"
+  },
+  "transactions/0/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    219.1,
+    201.9,
+    227.4
+   ],
+   "raw_text": "DIRECT DEBIT ENERGY"
+  },
+  "transactions/0/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    219.1,
+    397.0,
+    227.4
+   ],
+   "raw_text": "137,43"
+  },
+  "transactions/0/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    219.1,
+    552.0,
+    227.4
+   ],
+   "raw_text": "5.418,15"
+  },
+  "transactions/1/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    233.1,
+    79.0,
+    241.4
+   ],
+   "raw_text": "17.05.2026"
+  },
+  "transactions/1/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    233.1,
+    221.0,
+    241.4
+   ],
+   "raw_text": "CARD PAYMENT BOOKSHOP"
+  },
+  "transactions/1/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    233.1,
+    397.0,
+    241.4
+   ],
+   "raw_text": "287,12"
+  },
+  "transactions/1/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    233.1,
+    552.0,
+    241.4
+   ],
+   "raw_text": "5.131,03"
+  },
+  "transactions/2/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    247.1,
+    79.0,
+    255.4
+   ],
+   "raw_text": "18.05.2026"
+  },
+  "transactions/2/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    247.1,
+    185.9,
+    255.4
+   ],
+   "raw_text": "MOBILE PHONE DD"
+  },
+  "transactions/2/debit": {
+   "page": 1,
+   "bbox": [
+    379.0,
+    247.1,
+    397.0,
+    255.4
+   ],
+   "raw_text": "61,61"
+  },
+  "transactions/2/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    247.1,
+    552.0,
+    255.4
+   ],
+   "raw_text": "5.069,42"
+  },
+  "transactions/3/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    261.1,
+    79.0,
+    269.4
+   ],
+   "raw_text": "18.05.2026"
+  },
+  "transactions/3/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    261.1,
+    200.1,
+    269.4
+   ],
+   "raw_text": "ONLINE PAYMENT REF"
+  },
+  "transactions/3/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    261.1,
+    397.0,
+    269.4
+   ],
+   "raw_text": "409,17"
+  },
+  "transactions/3/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    261.1,
+    552.0,
+    269.4
+   ],
+   "raw_text": "4.660,25"
+  },
+  "transactions/4/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.1,
+    79.0,
+    283.4
+   ],
+   "raw_text": "19.05.2026"
+  },
+  "transactions/4/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    275.1,
+    204.1,
+    283.4
+   ],
+   "raw_text": "REFUND ONLINE STORE"
+  },
+  "transactions/4/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    275.1,
+    472.0,
+    283.4
+   ],
+   "raw_text": "65,36"
+  },
+  "transactions/4/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    275.1,
+    552.0,
+    283.4
+   ],
+   "raw_text": "4.725,61"
+  },
+  "transactions/5/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    289.1,
+    79.0,
+    297.4
+   ],
+   "raw_text": "19.05.2026"
+  },
+  "transactions/5/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    289.1,
+    203.2,
+    297.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/5/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    289.1,
+    397.0,
+    297.4
+   ],
+   "raw_text": "372,12"
+  },
+  "transactions/5/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    289.1,
+    552.0,
+    297.4
+   ],
+   "raw_text": "4.353,49"
+  },
+  "transactions/6/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    303.1,
+    79.0,
+    311.4
+   ],
+   "raw_text": "28.05.2026"
+  },
+  "transactions/6/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    303.1,
+    210.6,
+    311.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/6/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    303.1,
+    472.0,
+    311.4
+   ],
+   "raw_text": "63,30"
+  },
+  "transactions/6/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    303.1,
+    552.0,
+    311.4
+   ],
+   "raw_text": "4.416,79"
+  },
+  "transactions/7/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    317.1,
+    79.0,
+    325.4
+   ],
+   "raw_text": "29.05.2026"
+  },
+  "transactions/7/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    317.1,
+    171.4,
+    325.4
+   ],
+   "raw_text": "INTEREST PAID"
+  },
+  "transactions/7/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    317.1,
+    472.0,
+    325.4
+   ],
+   "raw_text": "63,46"
+  },
+  "transactions/7/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    317.1,
+    552.0,
+    325.4
+   ],
+   "raw_text": "4.480,25"
+  },
+  "transactions/8/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    331.1,
+    79.0,
+    339.4
+   ],
+   "raw_text": "30.05.2026"
+  },
+  "transactions/8/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    331.1,
+    210.3,
+    339.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/8/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    331.1,
+    397.0,
+    339.4
+   ],
+   "raw_text": "160,63"
+  },
+  "transactions/8/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    331.1,
+    552.0,
+    339.4
+   ],
+   "raw_text": "4.319,62"
+  },
+  "transactions/9/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    345.1,
+    79.0,
+    353.4
+   ],
+   "raw_text": "02.06.2026"
+  },
+  "transactions/9/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    345.1,
+    221.0,
+    353.4
+   ],
+   "raw_text": "CARD PAYMENT BOOKSHOP"
+  },
+  "transactions/9/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    345.1,
+    397.0,
+    353.4
+   ],
+   "raw_text": "328,10"
+  },
+  "transactions/9/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    345.1,
+    552.0,
+    353.4
+   ],
+   "raw_text": "3.991,52"
+  },
+  "transactions/10/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    359.1,
+    79.0,
+    367.4
+   ],
+   "raw_text": "05.06.2026"
+  },
+  "transactions/10/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    359.1,
+    221.0,
+    367.4
+   ],
+   "raw_text": "CARD PAYMENT BOOKSHOP"
+  },
+  "transactions/10/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    359.1,
+    397.0,
+    367.4
+   ],
+   "raw_text": "293,75"
+  },
+  "transactions/10/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    359.1,
+    552.0,
+    367.4
+   ],
+   "raw_text": "3.697,77"
+  },
+  "transactions/11/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    373.1,
+    79.0,
+    381.4
+   ],
+   "raw_text": "08.06.2026"
+  },
+  "transactions/11/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    373.1,
+    223.2,
+    381.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/11/debit": {
+   "page": 1,
+   "bbox": [
+    379.0,
+    373.1,
+    397.0,
+    381.4
+   ],
+   "raw_text": "45,39"
+  },
+  "transactions/11/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    373.1,
+    552.0,
+    381.4
+   ],
+   "raw_text": "3.652,38"
+  },
+  "transactions/12/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    387.1,
+    79.0,
+    395.4
+   ],
+   "raw_text": "10.06.2026"
+  },
+  "transactions/12/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    387.1,
+    188.8,
+    395.4
+   ],
+   "raw_text": "ATM WITHDRAWAL"
+  },
+  "transactions/12/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    387.1,
+    397.0,
+    395.4
+   ],
+   "raw_text": "317,08"
+  },
+  "transactions/12/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    387.1,
+    552.0,
+    395.4
+   ],
+   "raw_text": "3.335,30"
+  },
+  "transactions/13/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    401.1,
+    79.0,
+    409.4
+   ],
+   "raw_text": "12.06.2026"
+  },
+  "transactions/13/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    401.1,
+    171.4,
+    409.4
+   ],
+   "raw_text": "INTEREST PAID"
+  },
+  "transactions/13/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    401.1,
+    472.0,
+    409.4
+   ],
+   "raw_text": "57,28"
+  },
+  "transactions/13/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    401.1,
+    552.0,
+    409.4
+   ],
+   "raw_text": "3.392,58"
+  },
+  "transactions/14/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    415.1,
+    79.0,
+    423.4
+   ],
+   "raw_text": "12.06.2026"
+  },
+  "transactions/14/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    415.1,
+    201.9,
+    423.4
+   ],
+   "raw_text": "DIRECT DEBIT ENERGY"
+  },
+  "transactions/14/debit": {
+   "page": 1,
+   "bbox": [
+    379.0,
+    415.1,
+    397.0,
+    423.4
+   ],
+   "raw_text": "40,39"
+  },
+  "transactions/14/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    415.1,
+    552.0,
+    423.4
+   ],
+   "raw_text": "3.352,19"
+  },
+  "transactions/15/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    429.1,
+    79.0,
+    437.4
+   ],
+   "raw_text": "13.06.2026"
+  },
+  "transactions/15/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    429.1,
+    215.0,
+    437.4
+   ],
+   "raw_text": "CARD PAYMENT FUEL STN"
+  },
+  "transactions/15/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    429.1,
+    397.0,
+    437.4
+   ],
+   "raw_text": "187,19"
+  },
+  "transactions/15/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    429.1,
+    552.0,
+    437.4
+   ],
+   "raw_text": "3.165,00"
+  },
+  "transactions/16/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    443.1,
+    79.0,
+    451.4
+   ],
+   "raw_text": "16.06.2026"
+  },
+  "transactions/16/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    443.1,
+    200.1,
+    451.4
+   ],
+   "raw_text": "ONLINE PAYMENT REF"
+  },
+  "transactions/16/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    443.1,
+    397.0,
+    451.4
+   ],
+   "raw_text": "207,76"
+  },
+  "transactions/16/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    443.1,
+    552.0,
+    451.4
+   ],
+   "raw_text": "2.957,24"
+  },
+  "transactions/17/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    457.1,
+    79.0,
+    465.4
+   ],
+   "raw_text": "21.06.2026"
+  },
+  "transactions/17/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    457.1,
+    188.8,
+    465.4
+   ],
+   "raw_text": "ATM WITHDRAWAL"
+  },
+  "transactions/17/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    457.1,
+    397.0,
+    465.4
+   ],
+   "raw_text": "280,33"
+  },
+  "transactions/17/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    457.1,
+    552.0,
+    465.4
+   ],
+   "raw_text": "2.676,91"
+  },
+  "transactions/18/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    471.1,
+    79.0,
+    479.4
+   ],
+   "raw_text": "22.06.2026"
+  },
+  "transactions/18/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    471.1,
+    210.6,
+    479.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/18/credit": {
+   "page": 1,
+   "bbox": [
+    450.0,
+    471.1,
+    472.0,
+    479.4
+   ],
+   "raw_text": "150,64"
+  },
+  "transactions/18/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    471.1,
+    552.0,
+    479.4
+   ],
+   "raw_text": "2.827,55"
+  },
+  "transactions/19/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    485.1,
+    79.0,
+    493.4
+   ],
+   "raw_text": "02.07.2026"
+  },
+  "transactions/19/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    485.1,
+    210.6,
+    493.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/19/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    485.1,
+    472.0,
+    493.4
+   ],
+   "raw_text": "96,45"
+  },
+  "transactions/19/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    485.1,
+    552.0,
+    493.4
+   ],
+   "raw_text": "2.924,00"
+  },
+  "transactions/20/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    499.1,
+    79.0,
+    507.4
+   ],
+   "raw_text": "09.07.2026"
+  },
+  "transactions/20/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    499.1,
+    223.2,
+    507.4
+   ],
+   "raw_text": "CARD PAYMENT PHARMACY"
+  },
+  "transactions/20/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    499.1,
+    397.0,
+    507.4
+   ],
+   "raw_text": "116,97"
+  },
+  "transactions/20/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    499.1,
+    552.0,
+    507.4
+   ],
+   "raw_text": "2.807,03"
+  },
+  "transactions/21/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    513.1,
+    79.0,
+    521.4
+   ],
+   "raw_text": "10.07.2026"
+  },
+  "transactions/21/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    513.1,
+    185.9,
+    521.4
+   ],
+   "raw_text": "MOBILE PHONE DD"
+  },
+  "transactions/21/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    513.1,
+    397.0,
+    521.4
+   ],
+   "raw_text": "373,22"
+  },
+  "transactions/21/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    513.1,
+    552.0,
+    521.4
+   ],
+   "raw_text": "2.433,81"
+  },
+  "transactions/22/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    527.1,
+    79.0,
+    535.4
+   ],
+   "raw_text": "11.07.2026"
+  },
+  "transactions/22/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    527.1,
+    205.9,
+    535.4
+   ],
+   "raw_text": "STANDING ORDER RENT"
+  },
+  "transactions/22/debit": {
+   "page": 1,
+   "bbox": [
+    369.0,
+    527.1,
+    397.0,
+    535.4
+   ],
+   "raw_text": "1.262,08"
+  },
+  "transactions/22/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    527.1,
+    552.0,
+    535.4
+   ],
+   "raw_text": "1.171,73"
+  },
+  "transactions/23/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    541.1,
+    79.0,
+    549.4
+   ],
+   "raw_text": "17.07.2026"
+  },
+  "transactions/23/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    541.1,
+    203.2,
+    549.4
+   ],
+   "raw_text": "TRANSFER TO SAVINGS"
+  },
+  "transactions/23/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    541.1,
+    397.0,
+    549.4
+   ],
+   "raw_text": "136,39"
+  },
+  "transactions/23/balance": {
+   "page": 1,
+   "bbox": [
+    524.0,
+    541.1,
+    552.0,
+    549.4
+   ],
+   "raw_text": "1.035,34"
+  },
+  "transactions/24/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    555.1,
+    79.0,
+    563.4
+   ],
+   "raw_text": "20.07.2026"
+  },
+  "transactions/24/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    555.1,
+    185.9,
+    563.4
+   ],
+   "raw_text": "MOBILE PHONE DD"
+  },
+  "transactions/24/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    555.1,
+    397.0,
+    563.4
+   ],
+   "raw_text": "144,55"
+  },
+  "transactions/24/balance": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    555.1,
+    552.0,
+    563.4
+   ],
+   "raw_text": "890,79"
+  },
+  "transactions/25/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    569.1,
+    79.0,
+    577.4
+   ],
+   "raw_text": "29.07.2026"
+  },
+  "transactions/25/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    569.1,
+    188.8,
+    577.4
+   ],
+   "raw_text": "ATM WITHDRAWAL"
+  },
+  "transactions/25/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    569.1,
+    397.0,
+    577.4
+   ],
+   "raw_text": "326,12"
+  },
+  "transactions/25/balance": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    569.1,
+    552.0,
+    577.4
+   ],
+   "raw_text": "564,67"
+  },
+  "transactions/26/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    583.1,
+    79.0,
+    591.4
+   ],
+   "raw_text": "29.07.2026"
+  },
+  "transactions/26/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    583.1,
+    185.9,
+    591.4
+   ],
+   "raw_text": "MOBILE PHONE DD"
+  },
+  "transactions/26/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    583.1,
+    397.0,
+    591.4
+   ],
+   "raw_text": "353,57"
+  },
+  "transactions/26/balance": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    583.1,
+    552.0,
+    591.4
+   ],
+   "raw_text": "211,10"
+  },
+  "transactions/27/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    597.1,
+    79.0,
+    605.4
+   ],
+   "raw_text": "29.07.2026"
+  },
+  "transactions/27/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    597.1,
+    210.6,
+    605.4
+   ],
+   "raw_text": "TRANSFER FROM J SMITH"
+  },
+  "transactions/27/credit": {
+   "page": 1,
+   "bbox": [
+    454.0,
+    597.1,
+    472.0,
+    605.4
+   ],
+   "raw_text": "41,94"
+  },
+  "transactions/27/balance": {
+   "page": 1,
+   "bbox": [
+    530.0,
+    597.1,
+    552.0,
+    605.4
+   ],
+   "raw_text": "253,04"
+  },
+  "transactions/28/date": {
+   "page": 1,
+   "bbox": [
+    43,
+    611.1,
+    79.0,
+    619.4
+   ],
+   "raw_text": "02.08.2026"
+  },
+  "transactions/28/description": {
+   "page": 1,
+   "bbox": [
+    113,
+    611.1,
+    210.3,
+    619.4
+   ],
+   "raw_text": "CARD PAYMENT GROCER"
+  },
+  "transactions/28/debit": {
+   "page": 1,
+   "bbox": [
+    375.0,
+    611.1,
+    397.0,
+    619.4
+   ],
+   "raw_text": "292,78"
+  },
+  "transactions/28/balance": {
+   "page": 1,
+   "bbox": [
+    531.3,
+    611.1,
+    552.0,
+    619.4
+   ],
+   "raw_text": "-39,74"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement.pdf",
+  "fax": "data/documents/kyc_onboarding/KYC-0011-03-bank_statement__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1670,
+    "height": 2351,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777716,
+      -0.01849,
+      15.802792
+     ],
+     [
+      0.01849,
+      2.777716,
+      0.521198
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "document_id": "FRT-0024-02-packing_list",
+ "doc_type": "packing_list",
+ "label": "packing_list",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0024",
+ "slot": "packing_list",
+ "split": "test",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "narrow",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "packing_list_number": "PL-16227",
+  "date": "2026-02-27",
+  "invoice_reference": "EXP/2026/2952",
+  "exporter_name": "Saffron Trading AG",
+  "consignee_name": "Copperleaf Apparel FZE",
+  "line_items": [
+   {
+    "description": "Roasted coffee beans, 1 kg bag",
+    "hs_code": "090121",
+    "quantity": 200,
+    "packages": 10,
+    "net_weight_kg": 210.0,
+    "gross_weight_kg": 232.8
+   },
+   {
+    "description": "Smartphones, 128 GB",
+    "hs_code": "851713",
+    "quantity": 200,
+    "packages": 10,
+    "net_weight_kg": 60.0,
+    "gross_weight_kg": 70.8
+   }
+  ],
+  "total_packages": 20,
+  "total_net_weight_kg": 270.0,
+  "total_gross_weight_kg": 303.6,
+  "total_volume_cbm": 1.684,
+  "container_numbers": []
+ },
+ "schema": "schemas/packing_list.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "packing_list"
+  }
+ ],
+ "fields": {
+  "exporter_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    134.3,
+    82.9
+   ],
+   "raw_text": "Saffron Trading AG"
+  },
+  "packing_list_number": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    73.2,
+    492.5,
+    82.0
+   ],
+   "raw_text": "PL-16227"
+  },
+  "date": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    86.2,
+    499.9,
+    95.0
+   ],
+   "raw_text": "2026-02-27"
+  },
+  "invoice_reference": {
+   "page": 1,
+   "bbox": [
+    460.3,
+    99.2,
+    515.4,
+    108.0
+   ],
+   "raw_text": "EXP/2026/2952"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    100,
+    147.2,
+    180.9,
+    156.0
+   ],
+   "raw_text": "Copperleaf Apparel FZE"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    189.1,
+    143.5,
+    197.4
+   ],
+   "raw_text": "Roasted coffee beans, 1 kg bag"
+  },
+  "line_items/0/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    189.1,
+    257.3,
+    197.4
+   ],
+   "raw_text": "090121"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    189.1,
+    337.0,
+    197.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/0/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    189.1,
+    377.0,
+    197.4
+   ],
+   "raw_text": "10"
+  },
+  "line_items/0/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    439.7,
+    189.1,
+    462.0,
+    197.4
+   ],
+   "raw_text": "210.00"
+  },
+  "line_items/0/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    529.7,
+    189.1,
+    552.0,
+    197.4
+   ],
+   "raw_text": "232.80"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    203.1,
+    113.5,
+    211.4
+   ],
+   "raw_text": "Smartphones, 128 GB"
+  },
+  "line_items/1/hs_code": {
+   "page": 1,
+   "bbox": [
+    233,
+    203.1,
+    257.3,
+    211.4
+   ],
+   "raw_text": "851713"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    324.8,
+    203.1,
+    337.0,
+    211.4
+   ],
+   "raw_text": "200"
+  },
+  "line_items/1/packages": {
+   "page": 1,
+   "bbox": [
+    368.9,
+    203.1,
+    377.0,
+    211.4
+   ],
+   "raw_text": "10"
+  },
+  "line_items/1/net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    443.8,
+    203.1,
+    462.0,
+    211.4
+   ],
+   "raw_text": "60.00"
+  },
+  "line_items/1/gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    533.8,
+    203.1,
+    552.0,
+    211.4
+   ],
+   "raw_text": "70.80"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    546.7,
+    223.2,
+    555.3,
+    232.0
+   ],
+   "raw_text": "20"
+  },
+  "total_net_weight_kg": {
+   "page": 1,
+   "bbox": [
+    531.6,
+    236.2,
+    555.3,
+    245.0
+   ],
+   "raw_text": "270.00"
+  },
+  "total_gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    531.6,
+    249.2,
+    555.3,
+    258.0
+   ],
+   "raw_text": "303.60"
+  },
+  "total_volume_cbm": {
+   "page": 1,
+   "bbox": [
+    535.9,
+    262.2,
+    555.3,
+    271.0
+   ],
+   "raw_text": "1.684"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0024-02-packing_list.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0024-02-packing_list__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

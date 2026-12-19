@@ -1,0 +1,161 @@
+{
+ "document_id": "FIN-0019-04-tax_summary",
+ "doc_type": "tax_summary",
+ "label": "tax_summary",
+ "workflow": "loan_application",
+ "case_id": "FIN-0019",
+ "slot": "tax_summary",
+ "split": "dev",
+ "layout": "B",
+ "tags": [],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "mdy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "letter"
+ },
+ "data": {
+  "tax_year": "2025",
+  "employer_name": "Tidewater Hospitality Inc.",
+  "employer_tax_id": "50-9899906",
+  "employee_name": "Goran Paul Jaramillo",
+  "employee_tax_reference": "TR-8627807",
+  "total_gross_pay": 78202.11,
+  "total_tax_withheld": 13294.36,
+  "total_social_contributions": 4692.13,
+  "currency": "USD"
+ },
+ "schema": "schemas/tax_summary.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "tax_summary"
+  }
+ ],
+ "fields": {
+  "tax_year": {
+   "page": 1,
+   "bbox": [
+    540.0,
+    67.2,
+    562.0,
+    78.6
+   ],
+   "raw_text": "2025"
+  },
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    100.8,
+    304.7,
+    110.2
+   ],
+   "raw_text": "Tidewater Hospitality Inc."
+  },
+  "employer_tax_id": {
+   "page": 1,
+   "bbox": [
+    210,
+    116.8,
+    253.5,
+    126.2
+   ],
+   "raw_text": "50-9899906"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    210,
+    132.8,
+    286.5,
+    142.2
+   ],
+   "raw_text": "Goran Paul Jaramillo"
+  },
+  "employee_tax_reference": {
+   "page": 1,
+   "bbox": [
+    210,
+    148.8,
+    256.0,
+    158.2
+   ],
+   "raw_text": "TR-8627807"
+  },
+  "total_gross_pay": {
+   "page": 1,
+   "bbox": [
+    513.2,
+    175.4,
+    556.0,
+    185.3
+   ],
+   "raw_text": "$78,202.11"
+  },
+  "total_tax_withheld": {
+   "page": 1,
+   "bbox": [
+    513.2,
+    195.4,
+    556.0,
+    205.3
+   ],
+   "raw_text": "$13,294.36"
+  },
+  "total_social_contributions": {
+   "page": 1,
+   "bbox": [
+    518.0,
+    215.4,
+    556.0,
+    225.3
+   ],
+   "raw_text": "$4,692.13"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    99.6,
+    249.6,
+    115.6,
+    257.9
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0019-04-tax_summary.pdf",
+  "photo": "data/documents/loan_application/FIN-0019-04-tax_summary__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.125911,
+      0.09981,
+      172.960783
+     ],
+     [
+      0.001748,
+      2.542658,
+      106.634256
+     ],
+     [
+      -0.000119,
+      0.000254,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

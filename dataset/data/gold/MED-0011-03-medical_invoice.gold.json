@@ -1,0 +1,494 @@
+{
+ "document_id": "MED-0011-03-medical_invoice",
+ "doc_type": "medical_invoice",
+ "label": "medical_invoice",
+ "workflow": "medical_claim",
+ "case_id": "MED-0011",
+ "slot": "medical_invoice",
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "serif",
+  "date": "dmy",
+  "num": "in",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "invoice_number": "HB3216785",
+  "invoice_date": "2026-01-15",
+  "provider_name": "Riverside Specimen Medical Centre",
+  "provider_address": "83 Lighthouse Close, Coimbatore 134865, India",
+  "provider_id": "PRV-760548",
+  "patient_name": "Ugo James Xu",
+  "patient_date_of_birth": "1959-07-22",
+  "member_id": "UMH42137365",
+  "admission_date": "2026-01-11",
+  "discharge_date": "2026-01-14",
+  "line_items": [
+   {
+    "service_date": "2026-01-11",
+    "service_code": "SVC-2010",
+    "description": "Complete blood count",
+    "quantity": 1,
+    "amount": 46.55
+   },
+   {
+    "service_date": "2026-01-12",
+    "service_code": "SVC-6001",
+    "description": "Wrist cast application",
+    "quantity": 1,
+    "amount": 111.07
+   },
+   {
+    "service_date": "2026-01-12",
+    "service_code": "SVC-5005",
+    "description": "Pharmacy dispensed medication",
+    "quantity": 1,
+    "amount": 123.65
+   },
+   {
+    "service_date": "2026-01-13",
+    "service_code": "SVC-1104",
+    "description": "Inpatient room and board, per day",
+    "quantity": 3,
+    "amount": 1922.37
+   },
+   {
+    "service_date": "2026-01-14",
+    "service_code": "SVC-2045",
+    "description": "Chest X-ray, two views",
+    "quantity": 1,
+    "amount": 178.45
+   }
+  ],
+  "total_charges": 2382.09,
+  "amount_due": 476.42,
+  "currency": "INR"
+ },
+ "schema": "schemas/medical_invoice.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "medical_invoice"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    387.0,
+    19.2,
+    555.3,
+    30.6
+   ],
+   "raw_text": "Riverside Specimen Medical Centre"
+  },
+  "provider_address": {
+   "page": 1,
+   "bbox": [
+    497.3,
+    35.4,
+    555.3,
+    60.7
+   ],
+   "raw_text": "83 Lighthouse Close Coimbatore 134865 India"
+  },
+  "invoice_number": {
+   "page": 1,
+   "bbox": [
+    40,
+    97.4,
+    87.0,
+    107.3
+   ],
+   "raw_text": "HB3216785"
+  },
+  "invoice_date": {
+   "page": 1,
+   "bbox": [
+    215,
+    97.4,
+    258.3,
+    107.3
+   ],
+   "raw_text": "15/01/2026"
+  },
+  "provider_id": {
+   "page": 1,
+   "bbox": [
+    390,
+    97.4,
+    441.2,
+    107.3
+   ],
+   "raw_text": "PRV-760548"
+  },
+  "patient_name": {
+   "page": 1,
+   "bbox": [
+    145,
+    127.2,
+    195.0,
+    136.0
+   ],
+   "raw_text": "Ugo James Xu"
+  },
+  "patient_date_of_birth": {
+   "page": 1,
+   "bbox": [
+    405,
+    127.2,
+    443.7,
+    136.0
+   ],
+   "raw_text": "22/07/1959"
+  },
+  "member_id": {
+   "page": 1,
+   "bbox": [
+    145,
+    142.2,
+    198.8,
+    151.0
+   ],
+   "raw_text": "UMH42137365"
+  },
+  "admission_date": {
+   "page": 1,
+   "bbox": [
+    405,
+    142.2,
+    443.7,
+    151.0
+   ],
+   "raw_text": "11/01/2026"
+  },
+  "discharge_date": {
+   "page": 1,
+   "bbox": [
+    145,
+    157.2,
+    183.7,
+    166.0
+   ],
+   "raw_text": "14/01/2026"
+  },
+  "line_items/0/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    207.2,
+    81.7,
+    216.0
+   ],
+   "raw_text": "11/01/2026"
+  },
+  "line_items/0/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    207.2,
+    151.4,
+    216.0
+   ],
+   "raw_text": "SVC-2010"
+  },
+  "line_items/0/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    207.2,
+    252.5,
+    216.0
+   ],
+   "raw_text": "Complete blood count"
+  },
+  "line_items/0/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    207.2,
+    456.0,
+    216.0
+   ],
+   "raw_text": "1"
+  },
+  "line_items/0/amount": {
+   "page": 1,
+   "bbox": [
+    532.9,
+    207.2,
+    552.0,
+    216.0
+   ],
+   "raw_text": "46.55"
+  },
+  "line_items/1/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    222.1,
+    81.7,
+    230.9
+   ],
+   "raw_text": "12/01/2026"
+  },
+  "line_items/1/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    222.1,
+    151.4,
+    230.9
+   ],
+   "raw_text": "SVC-6001"
+  },
+  "line_items/1/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    222.1,
+    251.1,
+    230.9
+   ],
+   "raw_text": "Wrist cast application"
+  },
+  "line_items/1/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    222.1,
+    456.0,
+    230.9
+   ],
+   "raw_text": "1"
+  },
+  "line_items/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    222.1,
+    552.0,
+    230.9
+   ],
+   "raw_text": "111.07"
+  },
+  "line_items/2/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    236.9,
+    81.7,
+    245.8
+   ],
+   "raw_text": "12/01/2026"
+  },
+  "line_items/2/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    236.9,
+    151.4,
+    245.8
+   ],
+   "raw_text": "SVC-5005"
+  },
+  "line_items/2/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    236.9,
+    286.5,
+    245.8
+   ],
+   "raw_text": "Pharmacy dispensed medication"
+  },
+  "line_items/2/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    236.9,
+    456.0,
+    245.8
+   ],
+   "raw_text": "1"
+  },
+  "line_items/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    236.9,
+    552.0,
+    245.8
+   ],
+   "raw_text": "123.65"
+  },
+  "line_items/3/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    251.8,
+    81.7,
+    260.7
+   ],
+   "raw_text": "13/01/2026"
+  },
+  "line_items/3/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    251.8,
+    151.4,
+    260.7
+   ],
+   "raw_text": "SVC-1104"
+  },
+  "line_items/3/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    251.8,
+    292.7,
+    260.7
+   ],
+   "raw_text": "Inpatient room and board, per day"
+  },
+  "line_items/3/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    251.8,
+    456.0,
+    260.7
+   ],
+   "raw_text": "3"
+  },
+  "line_items/3/amount": {
+   "page": 1,
+   "bbox": [
+    522.2,
+    251.8,
+    552.0,
+    260.7
+   ],
+   "raw_text": "1,922.37"
+  },
+  "line_items/4/service_date": {
+   "page": 1,
+   "bbox": [
+    43,
+    266.7,
+    81.7,
+    275.5
+   ],
+   "raw_text": "14/01/2026"
+  },
+  "line_items/4/service_code": {
+   "page": 1,
+   "bbox": [
+    115,
+    266.7,
+    151.4,
+    275.5
+   ],
+   "raw_text": "SVC-2045"
+  },
+  "line_items/4/description": {
+   "page": 1,
+   "bbox": [
+    177,
+    266.7,
+    257.3,
+    275.5
+   ],
+   "raw_text": "Chest X-ray, two views"
+  },
+  "line_items/4/quantity": {
+   "page": 1,
+   "bbox": [
+    451.8,
+    266.7,
+    456.0,
+    275.5
+   ],
+   "raw_text": "1"
+  },
+  "line_items/4/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    266.7,
+    552.0,
+    275.5
+   ],
+   "raw_text": "178.45"
+  },
+  "total_charges": {
+   "page": 1,
+   "bbox": [
+    504.0,
+    287.1,
+    553.3,
+    296.4
+   ],
+   "raw_text": "INR 2,382.09"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    507.4,
+    300.6,
+    553.3,
+    310.5
+   ],
+   "raw_text": "INR 476.42"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    287.4,
+    104.6,
+    296.3
+   ],
+   "raw_text": "INR"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/medical_claim/MED-0011-03-medical_invoice.pdf",
+  "fax": "data/documents/medical_claim/MED-0011-03-medical_invoice__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1692,
+    "height": 2367,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777411,
+      0.045131,
+      0.108153
+     ],
+     [
+      -0.045131,
+      2.777411,
+      27.590733
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -27,7 +27,12 @@ impl From<BBox> for [f32; 4] {
 impl BBox {
     /// Creates a box, normalising the corner order.
     pub fn new(x0: f32, y0: f32, x1: f32, y1: f32) -> Self {
-        BBox { x0: x0.min(x1), y0: y0.min(y1), x1: x0.max(x1), y1: y0.max(y1) }
+        BBox {
+            x0: x0.min(x1),
+            y0: y0.min(y1),
+            x1: x0.max(x1),
+            y1: y0.max(y1),
+        }
     }
 
     pub fn width(&self) -> f32 {
@@ -55,15 +60,22 @@ impl BBox {
     }
 
     pub fn union(&self, o: &BBox) -> BBox {
-        BBox { x0: self.x0.min(o.x0), y0: self.y0.min(o.y0), x1: self.x1.max(o.x1), y1: self.y1.max(o.y1) }
+        BBox {
+            x0: self.x0.min(o.x0),
+            y0: self.y0.min(o.y0),
+            x1: self.x1.max(o.x1),
+            y1: self.y1.max(o.y1),
+        }
     }
 
     /// Union of many boxes; `None` for an empty iterator.
     pub fn union_all<'a>(boxes: impl IntoIterator<Item = &'a BBox>) -> Option<BBox> {
-        boxes.into_iter().fold(None, |acc: Option<BBox>, b| Some(match acc {
-            None => *b,
-            Some(a) => a.union(b),
-        }))
+        boxes.into_iter().fold(None, |acc: Option<BBox>, b| {
+            Some(match acc {
+                None => *b,
+                Some(a) => a.union(b),
+            })
+        })
     }
 
     /// Intersection over union.
@@ -78,9 +90,15 @@ impl BBox {
         let a = self.area();
         if a <= 0.0 {
             let (cx, cy) = self.center();
-            return if other.contains_point(cx, cy) { 1.0 } else { 0.0 };
+            return if other.contains_point(cx, cy) {
+                1.0
+            } else {
+                0.0
+            };
         }
-        self.intersection(other).map(|b| b.area() / a).unwrap_or(0.0)
+        self.intersection(other)
+            .map(|b| b.area() / a)
+            .unwrap_or(0.0)
     }
 
     pub fn contains_point(&self, x: f32, y: f32) -> bool {
@@ -89,12 +107,22 @@ impl BBox {
 
     /// Grows the box by `m` points on every side, clamped to `[0, w] x [0, h]`.
     pub fn expand(&self, m: f32, w: f32, h: f32) -> BBox {
-        BBox { x0: (self.x0 - m).max(0.0), y0: (self.y0 - m).max(0.0), x1: (self.x1 + m).min(w), y1: (self.y1 + m).min(h) }
+        BBox {
+            x0: (self.x0 - m).max(0.0),
+            y0: (self.y0 - m).max(0.0),
+            x1: (self.x1 + m).min(w),
+            y1: (self.y1 + m).min(h),
+        }
     }
 
     /// Scales from one coordinate space to another (for example pixels to points).
     pub fn scale(&self, sx: f32, sy: f32) -> BBox {
-        BBox { x0: self.x0 * sx, y0: self.y0 * sy, x1: self.x1 * sx, y1: self.y1 * sy }
+        BBox {
+            x0: self.x0 * sx,
+            y0: self.y0 * sy,
+            x1: self.x1 * sx,
+            y1: self.y1 * sy,
+        }
     }
 
     /// Vertical overlap ratio relative to the smaller height.
@@ -102,7 +130,11 @@ impl BBox {
         let top = self.y0.max(o.y0);
         let bot = self.y1.min(o.y1);
         let h = self.height().min(o.height());
-        if h <= 0.0 { 0.0 } else { ((bot - top).max(0.0) / h).min(1.0) }
+        if h <= 0.0 {
+            0.0
+        } else {
+            ((bot - top).max(0.0) / h).min(1.0)
+        }
     }
 }
 

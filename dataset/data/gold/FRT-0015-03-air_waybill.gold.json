@@ -1,0 +1,229 @@
+{
+ "document_id": "FRT-0015-03-air_waybill",
+ "doc_type": "air_waybill",
+ "label": "air_waybill",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0015",
+ "slot": "transport_document",
+ "split": "dev",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "serif",
+  "date": "long",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "awb_number": "998-78968956",
+  "shipper_name": "Harborview Apparel Limited",
+  "shipper_address": "35 Orchard Way, Flat 14, Bristol QX9 9LY, United Kingdom",
+  "consignee_name": "Meridian Imports LLC",
+  "consignee_address": "17 Harbour View Road, Columbus, OH 78451, United States",
+  "issuing_carrier": "Specimen Airways Cargo",
+  "airport_of_departure": "London Heathrow (LHR)",
+  "airport_of_destination": "Chicago O'Hare (ORD)",
+  "flight_number": "VA815",
+  "flight_date": "2026-10-05",
+  "total_pieces": 2,
+  "gross_weight_kg": 16.8,
+  "chargeable_weight_kg": 18.8,
+  "nature_of_goods": "Folding cartons, corrugated",
+  "date_of_issue": "2026-10-04"
+ },
+ "schema": "schemas/air_waybill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "air_waybill"
+  }
+ ],
+ "fields": {
+  "awb_number": {
+   "page": 1,
+   "bbox": [
+    30,
+    28.8,
+    111.7,
+    43.4
+   ],
+   "raw_text": "998-78968956"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    75.2,
+    141.7,
+    84.0
+   ],
+   "raw_text": "Harborview Apparel Limited"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    86.1,
+    91.0,
+    124.4
+   ],
+   "raw_text": "35 Orchard Way Flat 14 Bristol QX9 9LY United Kingdom"
+  },
+  "issuing_carrier": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    74.5,
+    404.4,
+    84.9
+   ],
+   "raw_text": "Specimen Airways Cargo"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    141.2,
+    120.0,
+    150.0
+   ],
+   "raw_text": "Meridian Imports LLC"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    152.1,
+    109.9,
+    190.4
+   ],
+   "raw_text": "17 Harbour View Road Columbus OH 78451 United States"
+  },
+  "airport_of_departure": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    206.1,
+    115.8,
+    214.4
+   ],
+   "raw_text": "London Heathrow (LHR)"
+  },
+  "airport_of_destination": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    206.1,
+    243.5,
+    214.4
+   ],
+   "raw_text": "Chicago O'Hare (ORD)"
+  },
+  "flight_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    206.1,
+    325.2,
+    214.4
+   ],
+   "raw_text": "VA815"
+  },
+  "flight_date": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    206.1,
+    471.0,
+    214.4
+   ],
+   "raw_text": "5 Oct 2026"
+  },
+  "total_pieces": {
+   "page": 1,
+   "bbox": [
+    35,
+    243.2,
+    39.2,
+    252.0
+   ],
+   "raw_text": "2"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    115.3,
+    243.2,
+    130.2,
+    252.0
+   ],
+   "raw_text": "16.8"
+  },
+  "chargeable_weight_kg": {
+   "page": 1,
+   "bbox": [
+    206.3,
+    243.2,
+    221.2,
+    252.0
+   ],
+   "raw_text": "18.8"
+  },
+  "nature_of_goods": {
+   "page": 1,
+   "bbox": [
+    302.6,
+    243.2,
+    396.4,
+    252.0
+   ],
+   "raw_text": "Folding cartons, corrugated"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    34,
+    348.3,
+    74.0,
+    357.7
+   ],
+   "raw_text": "4 Oct 2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0015-03-air_waybill.pdf",
+  "photo": "data/documents/export_shipment/FRT-0015-03-air_waybill__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1661,
+    "height": 2174,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.701729,
+      0.26016,
+      118.931882
+     ],
+     [
+      0.398575,
+      2.466544,
+      102.611062
+     ],
+     [
+      0.00027,
+      0.000129,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

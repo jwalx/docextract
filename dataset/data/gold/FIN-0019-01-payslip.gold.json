@@ -1,0 +1,320 @@
+{
+ "document_id": "FIN-0019-01-payslip",
+ "doc_type": "payslip",
+ "label": "payslip",
+ "workflow": "loan_application",
+ "case_id": "FIN-0019",
+ "slot": "payslip",
+ "split": "dev",
+ "layout": "B",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "B",
+  "family": "serif",
+  "date": "iso",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": {
+  "employer_name": "Tidewater Hospitality Inc.",
+  "employer_address": "52 Maple Avenue, Flat 28, Columbus, OH 11404, United States",
+  "employee_name": "Goran Paul Jaramillo",
+  "employee_id": "E46190",
+  "pay_period_start": "2026-09-01",
+  "pay_period_end": "2026-09-30",
+  "pay_date": "2026-09-28",
+  "currency": "USD",
+  "earnings": [
+   {
+    "description": "Basic salary",
+    "amount": 6933.33
+   },
+   {
+    "description": "Overtime",
+    "amount": 336.14
+   }
+  ],
+  "deductions": [
+   {
+    "description": "Income tax",
+    "amount": 970.18
+   },
+   {
+    "description": "Social insurance",
+    "amount": 411.08
+   },
+   {
+    "description": "Pension",
+    "amount": 363.47
+   }
+  ],
+  "gross_pay": 7269.47,
+  "total_deductions": 1744.73,
+  "net_pay": 5524.74,
+  "ytd_gross": 65425.23
+ },
+ "schema": "schemas/payslip.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "payslip"
+  }
+ ],
+ "fields": {
+  "employer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    70.4,
+    175.0,
+    82.9
+   ],
+   "raw_text": "Tidewater Hospitality Inc."
+  },
+  "employer_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    87.2,
+    100.9,
+    140.0
+   ],
+   "raw_text": "52 Maple Avenue Flat 28 Columbus OH 11404 United States"
+  },
+  "employee_name": {
+   "page": 1,
+   "bbox": [
+    477,
+    73.2,
+    556.3,
+    82.0
+   ],
+   "raw_text": "Goran Paul Jaramillo"
+  },
+  "employee_id": {
+   "page": 1,
+   "bbox": [
+    477,
+    86.2,
+    503.9,
+    95.0
+   ],
+   "raw_text": "E46190"
+  },
+  "pay_date": {
+   "page": 1,
+   "bbox": [
+    477,
+    99.2,
+    516.7,
+    108.0
+   ],
+   "raw_text": "2026-09-28"
+  },
+  "pay_period_start": {
+   "page": 1,
+   "bbox": [
+    100,
+    158.2,
+    139.7,
+    167.0
+   ],
+   "raw_text": "2026-09-01"
+  },
+  "pay_period_end": {
+   "page": 1,
+   "bbox": [
+    151.7,
+    158.2,
+    191.3,
+    167.0
+   ],
+   "raw_text": "2026-09-30"
+  },
+  "earnings/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    199.2,
+    84.3,
+    208.0
+   ],
+   "raw_text": "Basic salary"
+  },
+  "earnings/0/amount": {
+   "page": 1,
+   "bbox": [
+    257.2,
+    199.2,
+    287.0,
+    208.0
+   ],
+   "raw_text": "6,933.33"
+  },
+  "earnings/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    214.1,
+    75.1,
+    222.9
+   ],
+   "raw_text": "Overtime"
+  },
+  "earnings/1/amount": {
+   "page": 1,
+   "bbox": [
+    263.6,
+    214.1,
+    287.0,
+    222.9
+   ],
+   "raw_text": "336.14"
+  },
+  "deductions/0/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    199.2,
+    346.0,
+    208.0
+   ],
+   "raw_text": "Income tax"
+  },
+  "deductions/0/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    199.2,
+    552.0,
+    208.0
+   ],
+   "raw_text": "970.18"
+  },
+  "deductions/1/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    214.1,
+    363.9,
+    222.9
+   ],
+   "raw_text": "Social insurance"
+  },
+  "deductions/1/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    214.1,
+    552.0,
+    222.9
+   ],
+   "raw_text": "411.08"
+  },
+  "deductions/2/description": {
+   "page": 1,
+   "bbox": [
+    308,
+    228.9,
+    334.9,
+    237.8
+   ],
+   "raw_text": "Pension"
+  },
+  "deductions/2/amount": {
+   "page": 1,
+   "bbox": [
+    528.6,
+    228.9,
+    552.0,
+    237.8
+   ],
+   "raw_text": "363.47"
+  },
+  "gross_pay": {
+   "page": 1,
+   "bbox": [
+    238.2,
+    247.3,
+    290.0,
+    256.7
+   ],
+   "raw_text": "USD 7,269.47"
+  },
+  "total_deductions": {
+   "page": 1,
+   "bbox": [
+    503.2,
+    247.3,
+    555.0,
+    256.7
+   ],
+   "raw_text": "USD 1,744.73"
+  },
+  "net_pay": {
+   "page": 1,
+   "bbox": [
+    484.7,
+    271.7,
+    548.0,
+    283.1
+   ],
+   "raw_text": "USD 5,524.74"
+  },
+  "ytd_gross": {
+   "page": 1,
+   "bbox": [
+    140,
+    273.7,
+    193.1,
+    282.5
+   ],
+   "raw_text": "USD 65,425.23"
+  },
+  "currency": {
+   "page": 1,
+   "bbox": [
+    90,
+    289.7,
+    107.0,
+    298.5
+   ],
+   "raw_text": "USD"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/loan_application/FIN-0019-01-payslip.pdf",
+  "fax": "data/documents/loan_application/FIN-0019-01-payslip__fax.tif"
+ },
+ "image_transforms": {
+  "fax": [
+   {
+    "width": 1740,
+    "height": 2232,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777316,
+      0.050668,
+      0.076876
+     ],
+     [
+      -0.050668,
+      2.777316,
+      31.687426
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

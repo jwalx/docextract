@@ -1,0 +1,238 @@
+{
+ "document_id": "KYC-0022-02-utility_bill",
+ "doc_type": "utility_bill",
+ "label": "utility_bill",
+ "workflow": "kyc_onboarding",
+ "case_id": "KYC-0022",
+ "slot": "proof_of_address",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "table"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "symbol",
+  "paper": "a4"
+ },
+ "data": {
+  "provider_name": "Vantage Power & Gas LLC",
+  "account_number": "AC345329425",
+  "customer_name": "Zain Lee Okafor",
+  "service_address": "2 Willow Terrace, Abu Dhabi PO Box 34670, United Arab Emirates",
+  "bill_date": "2026-03-07",
+  "billing_period_start": "2025-12-08",
+  "billing_period_end": "2026-03-04",
+  "due_date": "2026-03-28",
+  "currency": "AED",
+  "amount_due": 363.7,
+  "charges": [
+   {
+    "description": "Energy used (kWh x rate)",
+    "amount": 320.25
+   },
+   {
+    "description": "Standing charge",
+    "amount": 26.13
+   },
+   {
+    "description": "VAT at 5%",
+    "amount": 17.32
+   }
+  ]
+ },
+ "schema": "schemas/utility_bill.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "utility_bill"
+  }
+ ],
+ "fields": {
+  "provider_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    44.8,
+    244.2,
+    59.4
+   ],
+   "raw_text": "Vantage Power & Gas LLC"
+  },
+  "account_number": {
+   "page": 1,
+   "bbox": [
+    494.9,
+    71.2,
+    555.3,
+    80.0
+   ],
+   "raw_text": "AC345329425"
+  },
+  "bill_date": {
+   "page": 1,
+   "bbox": [
+    506.3,
+    84.2,
+    555.3,
+    93.0
+   ],
+   "raw_text": "07/03/2026"
+  },
+  "due_date": {
+   "page": 1,
+   "bbox": [
+    506.3,
+    97.2,
+    555.3,
+    106.0
+   ],
+   "raw_text": "28/03/2026"
+  },
+  "customer_name": {
+   "page": 1,
+   "bbox": [
+    40,
+    139.4,
+    125.0,
+    149.3
+   ],
+   "raw_text": "Zain Lee Okafor"
+  },
+  "service_address": {
+   "page": 1,
+   "bbox": [
+    40,
+    152.2,
+    147.2,
+    183.0
+   ],
+   "raw_text": "2 Willow Terrace Abu Dhabi PO Box 34670 United Arab Emirates"
+  },
+  "billing_period_start": {
+   "page": 1,
+   "bbox": [
+    114.6,
+    198.8,
+    166.5,
+    208.2
+   ],
+   "raw_text": "08/12/2025"
+  },
+  "billing_period_end": {
+   "page": 1,
+   "bbox": [
+    184.5,
+    198.8,
+    236.4,
+    208.2
+   ],
+   "raw_text": "04/03/2026"
+  },
+  "charges/0/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    246.2,
+    151.8,
+    255.0
+   ],
+   "raw_text": "Energy used (kWh x rate)"
+  },
+  "charges/0/amount": {
+   "page": 1,
+   "bbox": [
+    501.8,
+    246.2,
+    552.0,
+    255.0
+   ],
+   "raw_text": "AED 320.25"
+  },
+  "charges/1/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    261.1,
+    113.0,
+    269.9
+   ],
+   "raw_text": "Standing charge"
+  },
+  "charges/1/amount": {
+   "page": 1,
+   "bbox": [
+    507.2,
+    261.1,
+    552.0,
+    269.9
+   ],
+   "raw_text": "AED 26.13"
+  },
+  "charges/2/description": {
+   "page": 1,
+   "bbox": [
+    43,
+    275.9,
+    87.3,
+    284.8
+   ],
+   "raw_text": "VAT at 5%"
+  },
+  "charges/2/amount": {
+   "page": 1,
+   "bbox": [
+    507.2,
+    275.9,
+    552.0,
+    284.8
+   ],
+   "raw_text": "AED 17.32"
+  },
+  "amount_due": {
+   "page": 1,
+   "bbox": [
+    475.8,
+    305.7,
+    547.3,
+    317.1
+   ],
+   "raw_text": "AED 363.70"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/kyc_onboarding/KYC-0022-02-utility_bill.pdf",
+  "noisy": "data/documents/kyc_onboarding/KYC-0022-02-utility_bill__noisy.pdf"
+ },
+ "image_transforms": {
+  "noisy": [
+   {
+    "width": 1660,
+    "height": 2343,
+    "dpi": 200,
+    "pdf_points_to_pixels": [
+     [
+      2.777773,
+      0.005061,
+      0.870547
+     ],
+     [
+      -0.005061,
+      2.777773,
+      3.508733
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

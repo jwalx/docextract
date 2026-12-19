@@ -1,0 +1,299 @@
+{
+ "document_id": "FRT-0016-03-bill_of_lading",
+ "doc_type": "bill_of_lading",
+ "label": "bill_of_lading",
+ "workflow": "export_shipment",
+ "case_id": "FRT-0016",
+ "slot": "transport_document",
+ "split": "test",
+ "layout": "A",
+ "tags": [
+  "form"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "A",
+  "family": "sans",
+  "date": "dmy",
+  "num": "en",
+  "money": "code",
+  "paper": "a4"
+ },
+ "data": {
+  "bl_number": "MRDM102548425",
+  "shipper_name": "Pinecone Manufacturing Pte Ltd",
+  "shipper_address": "223 Sycamore Grove, Unit 14B, Singapore 595612, Singapore",
+  "consignee_name": "Quayside Apparel GmbH",
+  "consignee_address": "238 Kingfisher Drive, Flat 2, Kassel 40202, Germany",
+  "notify_party": "Harborview Freight Services AG",
+  "carrier_name": "Meridian Maritime",
+  "vessel_name": "MV SPECIMEN STAR",
+  "voyage_number": "282S",
+  "port_of_loading": "Singapore (SGSIN)",
+  "port_of_discharge": "Hamburg (DEHAM)",
+  "container_numbers": [
+   "DXTU2184282"
+  ],
+  "seal_numbers": [
+   "SL3463070"
+  ],
+  "description_of_goods": "100 PCS FOLDING CARTONS, CORRUGATED HS 481920",
+  "total_packages": 5,
+  "gross_weight_kg": 15.96,
+  "measurement_cbm": 0.067,
+  "freight_terms": "PREPAID",
+  "shipped_on_board_date": "2026-09-09",
+  "date_of_issue": "2026-09-09",
+  "number_of_originals": 3
+ },
+ "schema": "schemas/bill_of_lading.json",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "bill_of_lading"
+  }
+ ],
+ "fields": {
+  "carrier_name": {
+   "page": 1,
+   "bbox": [
+    437.1,
+    30.4,
+    561.3,
+    42.9
+   ],
+   "raw_text": "Meridian Maritime"
+  },
+  "shipper_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    89.2,
+    189.3,
+    98.0
+   ],
+   "raw_text": "Pinecone Manufacturing Pte Ltd"
+  },
+  "shipper_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    100.1,
+    119.4,
+    138.4
+   ],
+   "raw_text": "223 Sycamore Grove Unit 14B Singapore 595612 Singapore"
+  },
+  "bl_number": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    88.7,
+    399.7,
+    100.1
+   ],
+   "raw_text": "MRDM102548425"
+  },
+  "number_of_originals": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    121.3,
+    307.4,
+    130.7
+   ],
+   "raw_text": "3"
+  },
+  "freight_terms": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    121.3,
+    474.0,
+    130.7
+   ],
+   "raw_text": "PREPAID"
+  },
+  "consignee_name": {
+   "page": 1,
+   "bbox": [
+    35,
+    155.2,
+    151.7,
+    164.0
+   ],
+   "raw_text": "Quayside Apparel GmbH"
+  },
+  "consignee_address": {
+   "page": 1,
+   "bbox": [
+    35,
+    166.1,
+    116.8,
+    204.4
+   ],
+   "raw_text": "238 Kingfisher Drive Flat 2 Kassel 40202 Germany"
+  },
+  "notify_party": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    154.3,
+    444.8,
+    163.7
+   ],
+   "raw_text": "Harborview Freight Services AG"
+  },
+  "vessel_name": {
+   "page": 1,
+   "bbox": [
+    34.0,
+    220.1,
+    113.3,
+    228.4
+   ],
+   "raw_text": "MV SPECIMEN STAR"
+  },
+  "voyage_number": {
+   "page": 1,
+   "bbox": [
+    167.8,
+    220.1,
+    188.2,
+    228.4
+   ],
+   "raw_text": "282S"
+  },
+  "port_of_loading": {
+   "page": 1,
+   "bbox": [
+    301.6,
+    220.1,
+    375.7,
+    228.4
+   ],
+   "raw_text": "Singapore (SGSIN)"
+  },
+  "port_of_discharge": {
+   "page": 1,
+   "bbox": [
+    435.5,
+    220.1,
+    511.1,
+    228.4
+   ],
+   "raw_text": "Hamburg (DEHAM)"
+  },
+  "container_numbers/0": {
+   "page": 1,
+   "bbox": [
+    34,
+    263.6,
+    92.0,
+    271.9
+   ],
+   "raw_text": "DXTU2184282"
+  },
+  "seal_numbers/0": {
+   "page": 1,
+   "bbox": [
+    56,
+    274.0,
+    98.3,
+    281.8
+   ],
+   "raw_text": "SL3463070"
+  },
+  "total_packages": {
+   "page": 1,
+   "bbox": [
+    194.6,
+    263.2,
+    200.0,
+    272.0
+   ],
+   "raw_text": "5"
+  },
+  "description_of_goods": {
+   "page": 1,
+   "bbox": [
+    274.9,
+    263.6,
+    390.7,
+    281.9
+   ],
+   "raw_text": "100 PCS FOLDING CARTONS, CORRUGATED HS 481920"
+  },
+  "gross_weight_kg": {
+   "page": 1,
+   "bbox": [
+    451.5,
+    263.2,
+    475.9,
+    272.0
+   ],
+   "raw_text": "15.96"
+  },
+  "measurement_cbm": {
+   "page": 1,
+   "bbox": [
+    515.8,
+    263.2,
+    540.1,
+    272.0
+   ],
+   "raw_text": "0.067"
+  },
+  "shipped_on_board_date": {
+   "page": 1,
+   "bbox": [
+    34,
+    418.3,
+    85.9,
+    427.7
+   ],
+   "raw_text": "09/09/2026"
+  },
+  "date_of_issue": {
+   "page": 1,
+   "bbox": [
+    212.4,
+    418.3,
+    264.3,
+    427.7
+   ],
+   "raw_text": "09/09/2026"
+  }
+ },
+ "files": {
+  "clean_digital": "data/documents/export_shipment/FRT-0016-03-bill_of_lading.pdf",
+  "low_res": "data/documents/export_shipment/FRT-0016-03-bill_of_lading__low_res.pdf"
+ },
+ "image_transforms": {
+  "low_res": [
+   {
+    "width": 794,
+    "height": 1123,
+    "dpi": 96,
+    "pdf_points_to_pixels": [
+     [
+      1.333333,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.333333,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

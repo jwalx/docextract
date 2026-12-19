@@ -1,0 +1,63 @@
+{
+ "document_id": "UNK-0034-meeting_minutes",
+ "doc_type": "meeting_minutes",
+ "label": "unknown",
+ "workflow": "unknown",
+ "case_id": null,
+ "slot": null,
+ "split": "test",
+ "layout": "C",
+ "tags": [
+  "out_of_catalogue"
+ ],
+ "handwriting": false,
+ "style": {
+  "layout": "C",
+  "family": "narrow",
+  "date": "long_us",
+  "num": "en",
+  "money": "code",
+  "paper": "letter"
+ },
+ "data": null,
+ "schema": null,
+ "true_type": "meeting_minutes",
+ "pages": 1,
+ "page_labels": [
+  {
+   "page": 1,
+   "label": "unknown"
+  }
+ ],
+ "fields": {},
+ "files": {
+  "clean_digital": "data/documents/unknown/UNK-0034-meeting_minutes.pdf",
+  "photo": "data/documents/unknown/UNK-0034-meeting_minutes__photo.jpg"
+ },
+ "image_transforms": {
+  "photo": [
+   {
+    "width": 1671,
+    "height": 2046,
+    "dpi": 150,
+    "pdf_points_to_pixels": [
+     [
+      2.56456,
+      0.04365,
+      168.486083
+     ],
+     [
+      0.274395,
+      2.348527,
+      118.357306
+     ],
+     [
+      0.000296,
+      5.6e-05,
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+}

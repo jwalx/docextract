@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receipt (CORD fields)",
+  "type": "object",
+  "properties": {
+    "line_items": {"type": "array", "description": "Purchased items", "items": {"type": "object",
+      "properties": {"name": {"type": ["string", "null"], "description": "Item name"},
+                     "quantity": {"type": ["number", "null"], "description": "Count"},
+                     "price": {"type": ["number", "null"], "description": "Line price, digits only"}},
+      "required": ["name", "quantity", "price"], "additionalProperties": false}},
+    "subtotal": {"type": ["number", "null"], "description": "Subtotal"},
+    "tax": {"type": ["number", "null"], "description": "Tax"},
+    "service_charge": {"type": ["number", "null"], "description": "Service charge"},
+    "discount": {"type": ["number", "null"], "description": "Discount"},
+    "total": {"type": ["number", "null"], "description": "Total"},
+    "cash": {"type": ["number", "null"], "description": "Cash tendered"},
+    "change": {"type": ["number", "null"], "description": "Change given"}
+  },
+  "required": ["line_items", "subtotal", "tax", "service_charge", "discount", "total", "cash", "change"],
+  "additionalProperties": false
+}
