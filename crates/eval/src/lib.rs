@@ -94,6 +94,9 @@ pub struct RunSummary {
     pub errors: usize,
     pub pages: u64,
     pub seconds: f64,
+    /// Time spent inside the stand-in reader (oracle runs only), summed over
+    /// all documents.
+    pub reader_seconds: f64,
 }
 
 /// Runs the engine over the selected files and writes predictions.
@@ -171,6 +174,7 @@ pub async fn predict(
         errors: results.iter().filter(|x| !x.0).count(),
         pages: results.iter().map(|x| x.1 as u64).sum(),
         seconds: started.elapsed().as_secs_f64(),
+        reader_seconds: 0.0,
     })
 }
 
@@ -204,81 +208,91 @@ where
     let mut rows = load_index(root, sel)?;
     rows.retain(|r| r.label != "unknown" && r.label != "bundle" && r.gold.is_some());
     let make = Arc::new(make_engine);
+    let reader_total = Arc::new(std::sync::atomic::AtomicU64::new(0));
     let started = Instant::now();
-    let results: Vec<(bool, u32, Latencies)> =
-        futures::stream::iter(rows)
-            .map(|r| {
-                let make = make.clone();
-                let root = root.to_path_buf();
-                let out = out.to_path_buf();
-                async move {
-                    let gold: Value = match std::fs::read_to_string(
-                        root.join(r.gold.as_deref().unwrap_or_default()),
-                    )
-                    .ok()
-                    .and_then(|t| serde_json::from_str(&t).ok())
+    let results: Vec<(bool, u32, Latencies)> = futures::stream::iter(rows)
+        .map(|r| {
+            let make = make.clone();
+            let root = root.to_path_buf();
+            let out = out.to_path_buf();
+            let reader_total = reader_total.clone();
+            async move {
+                let gold: Value =
+                    match std::fs::read_to_string(root.join(r.gold.as_deref().unwrap_or_default()))
+                        .ok()
+                        .and_then(|t| serde_json::from_str(&t).ok())
                     {
                         Some(g) => g,
                         None => return (false, r.pages, vec![]),
                     };
-                    let engine = make(oracle::oracle_model(gold["fields"].clone()));
-                    let bytes = match std::fs::read(root.join(&r.file)) {
-                        Ok(b) => b,
-                        Err(e) => {
-                            let (ok, p) = write_err(&out, &r, &e.to_string());
-                            return (ok, p, vec![]);
-                        }
-                    };
-                    let schema: Option<Value> =
-                        std::fs::read_to_string(root.join(format!("schemas/{}.json", r.doc_type)))
-                            .ok()
-                            .and_then(|t| serde_json::from_str(&t).ok());
-                    let req = ExtractRequest {
-                        schema,
-                        mode: Some(Mode::Quick),
-                        ..Default::default()
-                    };
-                    let t = Instant::now();
-                    match engine
-                        .extract(
-                            bytes,
-                            r.file.rsplit('/').next(),
-                            &req,
-                            &StageCtx::new(r.doc_id.clone()),
-                        )
-                        .await
-                    {
-                        Ok(res) => {
-                            let ms = t.elapsed().as_millis() as u64;
-                            let per_page = ms / res.pages.len().max(1) as u64;
-                            let lat = res
-                                .pages
-                                .iter()
-                                .map(|_| (r.variant.clone(), 1u32, per_page))
-                                .collect();
-                            let mut v = serde_json::to_value(&res).unwrap_or_default();
-                            v["_client_latency_ms"] = serde_json::json!(ms);
-                            let _ = std::fs::write(
-                                out.join(format!("{}.json", stem(&r.file))),
-                                serde_json::to_vec(&v).unwrap_or_default(),
-                            );
-                            (true, r.pages, lat)
-                        }
-                        Err(e) => {
-                            let (ok, p) = write_err(&out, &r, &e.to_string());
-                            (ok, p, vec![])
-                        }
+                let spent = Arc::new(std::sync::atomic::AtomicU64::new(0));
+                let engine = make(Arc::new(oracle::Timed {
+                    inner: oracle::oracle_model(gold["fields"].clone()),
+                    spent_us: spent.clone(),
+                }));
+                let bytes = match std::fs::read(root.join(&r.file)) {
+                    Ok(b) => b,
+                    Err(e) => {
+                        let (ok, p) = write_err(&out, &r, &e.to_string());
+                        return (ok, p, vec![]);
+                    }
+                };
+                let schema: Option<Value> =
+                    std::fs::read_to_string(root.join(format!("schemas/{}.json", r.doc_type)))
+                        .ok()
+                        .and_then(|t| serde_json::from_str(&t).ok());
+                let req = ExtractRequest {
+                    schema,
+                    mode: Some(Mode::Quick),
+                    ..Default::default()
+                };
+                let t = Instant::now();
+                match engine
+                    .extract(
+                        bytes,
+                        r.file.rsplit('/').next(),
+                        &req,
+                        &StageCtx::new(r.doc_id.clone()),
+                    )
+                    .await
+                {
+                    Ok(res) => {
+                        let total = t.elapsed().as_millis() as u64;
+                        // The stand-in reader's own time is not pipeline time.
+                        let spent_us = spent.load(std::sync::atomic::Ordering::Relaxed);
+                        reader_total.fetch_add(spent_us, std::sync::atomic::Ordering::Relaxed);
+                        let oracle_ms = spent_us / 1000;
+                        let ms = total.saturating_sub(oracle_ms);
+                        let per_page = ms / res.pages.len().max(1) as u64;
+                        let lat = res
+                            .pages
+                            .iter()
+                            .map(|_| (r.variant.clone(), 1u32, per_page))
+                            .collect();
+                        let mut v = serde_json::to_value(&res).unwrap_or_default();
+                        v["_client_latency_ms"] = serde_json::json!(ms);
+                        let _ = std::fs::write(
+                            out.join(format!("{}.json", stem(&r.file))),
+                            serde_json::to_vec(&v).unwrap_or_default(),
+                        );
+                        (true, r.pages, lat)
+                    }
+                    Err(e) => {
+                        let (ok, p) = write_err(&out, &r, &e.to_string());
+                        (ok, p, vec![])
                     }
                 }
-            })
-            .buffer_unordered(concurrency.max(1))
-            .collect()
-            .await;
+            }
+        })
+        .buffer_unordered(concurrency.max(1))
+        .collect()
+        .await;
     let summary = RunSummary {
         ok: results.iter().filter(|x| x.0).count(),
         errors: results.iter().filter(|x| !x.0).count(),
         pages: results.iter().map(|x| x.1 as u64).sum(),
         seconds: started.elapsed().as_secs_f64(),
+        reader_seconds: reader_total.load(std::sync::atomic::Ordering::Relaxed) as f64 / 1e6,
     };
     Ok((summary, results.into_iter().flat_map(|x| x.2).collect()))
 }
@@ -508,4 +522,365 @@ mod tests {
         );
         assert_eq!(stem("data/x/FRT-1__noisy.pdf"), "FRT-1__noisy");
     }
+}
+
+/// One page as the pipeline reads it, for classifier training and scoring.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PageTextRow {
+    pub file: String,
+    pub split: String,
+    pub variant: String,
+    /// The file's label (`bundle` and `unknown` included).
+    pub label: String,
+    pub page: u32,
+    pub pages: u32,
+    /// Page text with line ids, as the classifier and extractor receive it.
+    pub text: String,
+    /// Time to render (and OCR if needed) and build the page model, ms.
+    pub ms: u64,
+}
+
+/// Renders (and OCRs) every page of the selected files and returns their
+/// text, in index order.
+pub async fn page_texts(
+    engine: Arc<Engine>,
+    root: &Path,
+    sel: &Selection,
+    concurrency: usize,
+) -> Result<Vec<PageTextRow>, String> {
+    let rows = load_index(root, sel)?;
+    let out: Vec<Vec<PageTextRow>> = futures::stream::iter(rows)
+        .map(|r| {
+            let engine = engine.clone();
+            let root = root.to_path_buf();
+            async move {
+                let Ok(bytes) = std::fs::read(root.join(&r.file)) else {
+                    return vec![];
+                };
+                let Ok((info, src)) = engine.open(bytes, Some(&r.file)) else {
+                    return vec![];
+                };
+                let n = src.page_count();
+                let mut v = Vec::new();
+                let mut carry = None;
+                for page in 1..=n {
+                    let t0 = Instant::now();
+                    let ctx = dx_contracts::StageCtx::new(&r.doc_id);
+                    match engine
+                        .prepare_page(src.clone(), &info.hash, page, carry.take(), &ctx)
+                        .await
+                    {
+                        Ok(p) => {
+                            v.push(PageTextRow {
+                                file: r.file.clone(),
+                                split: r.split.clone(),
+                                variant: r.variant.clone(),
+                                label: r.label.clone(),
+                                page,
+                                pages: n,
+                                text: p.text.text.clone(),
+                                ms: t0.elapsed().as_millis() as u64,
+                            });
+                            carry = Some(p.carry_out);
+                        }
+                        Err(_) => break,
+                    }
+                }
+                v
+            }
+        })
+        .buffered(concurrency.max(1))
+        .collect()
+        .await;
+    Ok(out.into_iter().flatten().collect())
+}
+
+/// Classification report for one method.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ClassifyRun {
+    pub method: String,
+    pub threshold: Option<f32>,
+    /// Pages that a deployment would hand to the LLM (low similarity, close
+    /// runner-up, or a "not this type" word on the page).
+    pub unsure_pages: Option<usize>,
+    /// Of the pages it was sure about, how many it labelled right.
+    pub sure_pages_right: Option<usize>,
+    pub pages: usize,
+    /// Mean time to classify one page, microseconds (page text given).
+    pub mean_us_per_page: f64,
+}
+
+struct LabelledPage<'a> {
+    row: &'a PageTextRow,
+    label: String,
+    first: bool,
+    group: String,
+}
+
+fn labelled<'a>(root: &Path, rows: &'a [PageTextRow]) -> Result<Vec<LabelledPage<'a>>, String> {
+    let read = |p: &str| -> Result<String, String> {
+        std::fs::read_to_string(root.join(p)).map_err(|e| format!("{p}: {e}"))
+    };
+    let mut page_label: std::collections::HashMap<(String, u32), String> = Default::default();
+    for l in read("data/index/page_labels.jsonl")?.lines() {
+        if let Ok(v) = serde_json::from_str::<Value>(l) {
+            page_label.insert(
+                (
+                    v["file"].as_str().unwrap_or("").into(),
+                    v["page"].as_u64().unwrap_or(0) as u32,
+                ),
+                v["label"].as_str().unwrap_or("").into(),
+            );
+        }
+    }
+    let index = load_index(
+        root,
+        &Selection {
+            include_bundles: true,
+            ..Default::default()
+        },
+    )?;
+    let by_file: std::collections::HashMap<&str, &IndexRow> =
+        index.iter().map(|r| (r.file.as_str(), r)).collect();
+    let mut firsts: std::collections::HashMap<String, Vec<u32>> = Default::default();
+    for r in index.iter().filter(|r| r.label == "bundle") {
+        if let Some(g) = &r.gold
+            && let Ok(v) = serde_json::from_str::<Value>(&read(g)?)
+        {
+            let f: Vec<u32> = v["segments"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|s| s["pages"][0].as_u64().map(|p| p as u32))
+                .collect();
+            firsts.insert(r.file.clone(), f);
+        }
+    }
+    Ok(rows
+        .iter()
+        .map(|row| {
+            let label = page_label
+                .get(&(row.file.clone(), row.page))
+                .cloned()
+                .unwrap_or_else(|| row.label.clone());
+            let first = match firsts.get(&row.file) {
+                Some(f) => f.contains(&row.page),
+                None => row.page == 1,
+            };
+            let group = by_file
+                .get(row.file.as_str())
+                .map(|r| r.doc_id.clone())
+                .unwrap_or_else(|| row.file.clone());
+            LabelledPage {
+                row,
+                label,
+                first,
+                group,
+            }
+        })
+        .collect())
+}
+
+/// Trains the fast classifier on `train_split` pages (plus the catalog's
+/// type profiles), picks the unknown threshold on the training split by
+/// leave-one-document-out, and writes per-file predictions for `test_split`
+/// in the dataset scorer's format. Also writes the retrieval-only baseline
+/// (hashing embeddings + BM25 over the catalog, no LLM) to `baseline_out`.
+#[allow(clippy::too_many_arguments)]
+pub async fn classify_fast(
+    root: &Path,
+    rows: &[PageTextRow],
+    catalog: &dx_classify::Catalog,
+    train_split: &str,
+    test_split: &str,
+    out: &Path,
+    baseline_out: &Path,
+    model_out: Option<&Path>,
+) -> Result<(ClassifyRun, ClassifyRun), String> {
+    use dx_classify::fast::{Example, FastClassifier, segments};
+    let pages = labelled(root, rows)?;
+    let mut examples: Vec<Example> = catalog
+        .types
+        .iter()
+        .map(|t| Example {
+            label: t.id.clone(),
+            first: true,
+            text: format!("{} {}", t.profile(), t.examples.join(" ")),
+            group: "catalog".into(),
+        })
+        .collect();
+    examples.extend(
+        pages
+            .iter()
+            .filter(|p| p.row.split == train_split && p.label != "unknown" && p.label != "bundle")
+            .map(|p| Example {
+                label: p.label.clone(),
+                first: p.first,
+                text: strip_ids(&p.row.text),
+                group: p.group.clone(),
+            }),
+    );
+    let model = FastClassifier::train(&examples);
+    if let Some(m) = model_out {
+        std::fs::write(m, model.to_json().map_err(|e| e.to_string())?)
+            .map_err(|e| e.to_string())?;
+    }
+    // Threshold: best page accuracy on the training split, leave one document out.
+    let dev: Vec<(&LabelledPage, f32, String)> = pages
+        .iter()
+        .filter(|p| p.row.split == train_split)
+        .map(|p| {
+            let pr = model.predict(&strip_ids(&p.row.text), Some(&p.group));
+            let (l, s) = pr
+                .best()
+                .map(|(l, s)| (l.to_string(), s))
+                .unwrap_or_default();
+            (p, s, l)
+        })
+        .collect();
+    let mut best_t = (0.0f32, 0usize);
+    for i in 0..60 {
+        let t = i as f32 * 0.01;
+        let ok = dev
+            .iter()
+            .filter(|(p, s, l)| {
+                let pred = if *s < t { "unknown" } else { l.as_str() };
+                pred == p.label
+            })
+            .count();
+        if ok > best_t.1 {
+            best_t = (t, ok);
+        }
+    }
+    let threshold = best_t.0;
+    std::fs::create_dir_all(out).map_err(|e| e.to_string())?;
+    std::fs::create_dir_all(baseline_out).map_err(|e| e.to_string())?;
+    let test: Vec<&LabelledPage> = pages.iter().filter(|p| p.row.split == test_split).collect();
+    let mut by_file: std::collections::BTreeMap<&str, Vec<&LabelledPage>> = Default::default();
+    for p in &test {
+        by_file.entry(p.row.file.as_str()).or_default().push(p);
+    }
+    // Fast classifier.
+    let t0 = Instant::now();
+    let mut n = 0usize;
+    let mut unsure = 0usize;
+    let mut sure_right = 0usize;
+    for (file, ps) in &by_file {
+        let per_page: Vec<(String, bool)> = ps
+            .iter()
+            .map(|p| {
+                n += 1;
+                let text = strip_ids(&p.row.text);
+                let pr = model.predict(&text, None);
+                // The catalog's "not this type" words (pro forma, quotation...),
+                // looked for in the page's heading area, where a title says
+                // what the document is.
+                let lower: String = text.chars().take(250).collect::<String>().to_lowercase();
+                let vetoed = |l: &str| {
+                    catalog.get(l).is_some_and(|t| {
+                        t.negative_keywords
+                            .iter()
+                            .any(|k| lower.contains(&k.to_lowercase()))
+                    })
+                };
+                let label = match pr.best() {
+                    Some((l, s)) if s >= threshold && !vetoed(l) => l.to_string(),
+                    _ => "unknown".to_string(),
+                };
+                // Pages a deployment would send to the LLM: unsure or vetoed.
+                if pr
+                    .best()
+                    .is_none_or(|(l, s)| s < 0.35 || pr.margin() < 0.08 || vetoed(l))
+                {
+                    unsure += 1;
+                } else if label == p.label {
+                    sure_right += 1;
+                }
+                (label, pr.first_page)
+            })
+            .collect();
+        let segs: Vec<Value> = if ps[0].row.label == "bundle" {
+            segments(&per_page)
+                .into_iter()
+                .map(|(pages, label)| serde_json::json!({"pages": pages, "label": label}))
+                .collect()
+        } else {
+            // One document: the first page decides.
+            let pages: Vec<u32> = (1..=ps.len() as u32).collect();
+            vec![serde_json::json!({"pages": pages, "label": per_page[0].0})]
+        };
+        std::fs::write(
+            out.join(format!("{}.json", stem(file))),
+            serde_json::to_vec(&serde_json::json!({"segments": segs})).unwrap_or_default(),
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    let fast = ClassifyRun {
+        method: "fast nearest-example classifier (no LLM, no download)".into(),
+        threshold: Some(threshold),
+        unsure_pages: Some(unsure),
+        sure_pages_right: Some(sure_right),
+        pages: n,
+        mean_us_per_page: t0.elapsed().as_micros() as f64 / n.max(1) as f64,
+    };
+    // Retrieval-only baseline: the catalog's own signals, no LLM.
+    let dummy: Arc<dyn dx_llm::ChatModel> = Arc::new(dx_llm::ScriptedModel::new("none"));
+    let clf = dx_classify::Classifier::new(
+        catalog.clone(),
+        Arc::new(dx_embed::HashingEmbedder::default()),
+        None,
+        dummy,
+        Default::default(),
+    )
+    .await
+    .map_err(|e| e.to_string())?;
+    let ctx = StageCtx::new("baseline");
+    let t0 = Instant::now();
+    let mut n = 0usize;
+    for (file, ps) in &by_file {
+        let mut per_page = Vec::new();
+        for p in ps {
+            n += 1;
+            let input = dx_classify::ClassifyInput {
+                text: p.row.text.clone(),
+                thumbnail: None,
+                mode: Mode::Quick,
+            };
+            let c = clf
+                .candidates(&input, &ctx)
+                .await
+                .map_err(|e| e.to_string())?;
+            per_page.push((
+                c.first().map(|c| c.type_id.clone()).unwrap_or_default(),
+                false,
+            ));
+        }
+        let pages: Vec<u32> = (1..=ps.len() as u32).collect();
+        let segs = if ps[0].row.label == "bundle" {
+            segments(&per_page)
+                .into_iter()
+                .map(|(pages, label)| serde_json::json!({"pages": pages, "label": label}))
+                .collect::<Vec<_>>()
+        } else {
+            vec![serde_json::json!({"pages": pages, "label": per_page[0].0})]
+        };
+        std::fs::write(
+            baseline_out.join(format!("{}.json", stem(file))),
+            serde_json::to_vec(&serde_json::json!({"segments": segs})).unwrap_or_default(),
+        )
+        .map_err(|e| e.to_string())?;
+    }
+    let base = ClassifyRun {
+        method: "retrieval only: hashing embeddings + BM25 over the catalog (no LLM)".into(),
+        threshold: None,
+        unsure_pages: None,
+        sure_pages_right: None,
+        pages: n,
+        mean_us_per_page: t0.elapsed().as_micros() as f64 / n.max(1) as f64,
+    };
+    Ok((fast, base))
+}
+
+fn strip_ids(text: &str) -> String {
+    dx_classify::strip_ids(text)
 }

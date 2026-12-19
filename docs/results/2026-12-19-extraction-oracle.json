@@ -2,19 +2,19 @@
  "files_scored": 828,
  "predictions_missing": 0,
  "overall": {
-  "precision": 0.9701,
-  "recall": 0.9576,
-  "f1": 0.9638,
-  "tp": 30964,
-  "fp": 956,
-  "fn": 1370,
-  "exact_match_rate": 0.8791,
+  "precision": 0.9708,
+  "recall": 0.9585,
+  "f1": 0.9646,
+  "tp": 30991,
+  "fp": 932,
+  "fn": 1343,
+  "exact_match_rate": 0.8797,
   "null_correct": 10624
  },
- "document_exact_rate": 0.2911,
+ "document_exact_rate": 0.2959,
  "schema_validity_rate": 0.971,
  "grounding_iou50_rate": 0.4687,
- "grounding_pairs": 30423,
+ "grounding_pairs": 30425,
  "by": {
   "doc_type": {
    "air_waybill": {
@@ -34,16 +34,16 @@
     "tp": 11968,
     "fp": 237,
     "fn": 252,
-    "exact_match_rate": 0.9782,
+    "exact_match_rate": 0.9778,
     "null_correct": 10530
    },
    "bill_of_lading": {
-    "precision": 0.9538,
-    "recall": 0.9362,
-    "f1": 0.945,
-    "tp": 558,
-    "fp": 27,
-    "fn": 38,
+    "precision": 0.9556,
+    "recall": 0.9379,
+    "f1": 0.9467,
+    "tp": 559,
+    "fp": 26,
+    "fn": 37,
     "exact_match_rate": 0.8523,
     "null_correct": 0
    },
@@ -64,7 +64,7 @@
     "tp": 1359,
     "fp": 17,
     "fn": 61,
-    "exact_match_rate": 0.9514,
+    "exact_match_rate": 0.95,
     "null_correct": 4
    },
    "commercial_invoice": {
@@ -84,27 +84,27 @@
     "tp": 1607,
     "fp": 89,
     "fn": 107,
-    "exact_match_rate": 0.5986,
+    "exact_match_rate": 0.5992,
     "null_correct": 0
    },
    "discharge_summary": {
-    "precision": 0.9623,
-    "recall": 0.9578,
+    "precision": 0.9609,
+    "recall": 0.9594,
     "f1": 0.9601,
-    "tp": 613,
-    "fp": 24,
-    "fn": 27,
-    "exact_match_rate": 0.9547,
+    "tp": 614,
+    "fp": 25,
+    "fn": 26,
+    "exact_match_rate": 0.9563,
     "null_correct": 0
    },
    "employment_letter": {
     "precision": 0.9733,
-    "recall": 0.8732,
-    "f1": 0.9206,
-    "tp": 365,
+    "recall": 0.8708,
+    "f1": 0.9192,
+    "tp": 364,
     "fp": 10,
-    "fn": 53,
-    "exact_match_rate": 0.7895,
+    "fn": 54,
+    "exact_match_rate": 0.7871,
     "null_correct": 0
    },
    "goods_received_note": {
@@ -138,23 +138,23 @@
     "null_correct": 0
    },
    "invoice": {
-    "precision": 0.9679,
-    "recall": 0.9586,
-    "f1": 0.9632,
-    "tp": 1808,
-    "fp": 60,
-    "fn": 78,
-    "exact_match_rate": 0.7641,
+    "precision": 0.9673,
+    "recall": 0.9581,
+    "f1": 0.9627,
+    "tp": 1807,
+    "fp": 61,
+    "fn": 79,
+    "exact_match_rate": 0.763,
     "null_correct": 2
    },
    "lab_report": {
-    "precision": 0.9222,
-    "recall": 0.8932,
-    "f1": 0.9075,
-    "tp": 1020,
-    "fp": 86,
-    "fn": 122,
-    "exact_match_rate": 0.8564,
+    "precision": 0.9213,
+    "recall": 0.8923,
+    "f1": 0.9066,
+    "tp": 1019,
+    "fp": 87,
+    "fn": 123,
+    "exact_match_rate": 0.8555,
     "null_correct": 82
    },
    "loan_application": {
@@ -164,7 +164,7 @@
     "tp": 545,
     "fp": 8,
     "fn": 51,
-    "exact_match_rate": 0.8909,
+    "exact_match_rate": 0.8876,
     "null_correct": 4
    },
    "medical_invoice": {
@@ -174,7 +174,7 @@
     "tp": 1437,
     "fp": 41,
     "fn": 63,
-    "exact_match_rate": 0.818,
+    "exact_match_rate": 0.8173,
     "null_correct": 0
    },
    "packing_list": {
@@ -184,27 +184,27 @@
     "tp": 1000,
     "fp": 5,
     "fn": 10,
-    "exact_match_rate": 0.8792,
+    "exact_match_rate": 0.8802,
     "null_correct": 2
    },
    "passport": {
-    "precision": 0.8481,
-    "recall": 0.8333,
-    "f1": 0.8406,
-    "tp": 240,
-    "fp": 43,
-    "fn": 48,
-    "exact_match_rate": 0.8299,
+    "precision": 0.9223,
+    "recall": 0.9062,
+    "f1": 0.9142,
+    "tp": 261,
+    "fp": 22,
+    "fn": 27,
+    "exact_match_rate": 0.9028,
     "null_correct": 0
    },
    "payslip": {
-    "precision": 0.9689,
-    "recall": 0.9547,
-    "f1": 0.9617,
-    "tp": 1558,
-    "fp": 50,
-    "fn": 74,
-    "exact_match_rate": 0.9277,
+    "precision": 0.9714,
+    "recall": 0.9589,
+    "f1": 0.9652,
+    "tp": 1565,
+    "fp": 46,
+    "fn": 67,
+    "exact_match_rate": 0.9326,
     "null_correct": 0
    },
    "prescription": {
@@ -238,11 +238,11 @@
     "null_correct": 0
    },
    "utility_bill": {
-    "precision": 0.9648,
+    "precision": 0.9664,
     "recall": 0.8984,
-    "f1": 0.9304,
+    "f1": 0.9312,
     "tp": 575,
-    "fp": 21,
+    "fp": 20,
     "fn": 65,
     "exact_match_rate": 0.8547,
     "null_correct": 0
@@ -260,201 +260,201 @@
     "null_correct": 5312
    },
    "clean_scan": {
-    "precision": 0.9697,
-    "recall": 0.961,
-    "f1": 0.9653,
-    "tp": 2144,
-    "fp": 67,
-    "fn": 87,
-    "exact_match_rate": 0.866,
+    "precision": 0.9724,
+    "recall": 0.9641,
+    "f1": 0.9683,
+    "tp": 2151,
+    "fp": 61,
+    "fn": 80,
+    "exact_match_rate": 0.8687,
     "null_correct": 526
    },
    "fax": {
-    "precision": 0.9358,
-    "recall": 0.9188,
-    "f1": 0.9272,
-    "tp": 2389,
-    "fp": 164,
-    "fn": 211,
-    "exact_match_rate": 0.8331,
+    "precision": 0.9354,
+    "recall": 0.9192,
+    "f1": 0.9273,
+    "tp": 2390,
+    "fp": 165,
+    "fn": 210,
+    "exact_match_rate": 0.8342,
     "null_correct": 565
    },
    "low_res": {
-    "precision": 0.9665,
-    "recall": 0.9576,
-    "f1": 0.962,
-    "tp": 2394,
-    "fp": 83,
-    "fn": 106,
-    "exact_match_rate": 0.8652,
+    "precision": 0.9681,
+    "recall": 0.9592,
+    "f1": 0.9636,
+    "tp": 2398,
+    "fp": 79,
+    "fn": 102,
+    "exact_match_rate": 0.8668,
     "null_correct": 585
    },
    "noisy": {
-    "precision": 0.9461,
-    "recall": 0.9305,
-    "f1": 0.9382,
-    "tp": 2772,
-    "fp": 158,
-    "fn": 207,
-    "exact_match_rate": 0.8449,
+    "precision": 0.9481,
+    "recall": 0.9322,
+    "f1": 0.9401,
+    "tp": 2777,
+    "fp": 152,
+    "fn": 202,
+    "exact_match_rate": 0.8436,
     "null_correct": 1288
    },
    "photo": {
-    "precision": 0.9405,
-    "recall": 0.9061,
-    "f1": 0.923,
-    "tp": 1390,
-    "fp": 88,
-    "fn": 144,
-    "exact_match_rate": 0.8123,
+    "precision": 0.9411,
+    "recall": 0.9068,
+    "f1": 0.9236,
+    "tp": 1391,
+    "fp": 87,
+    "fn": 143,
+    "exact_match_rate": 0.8136,
     "null_correct": 27
    },
    "skew": {
-    "precision": 0.9728,
-    "recall": 0.9586,
-    "f1": 0.9656,
-    "tp": 4144,
-    "fp": 116,
-    "fn": 179,
-    "exact_match_rate": 0.9126,
+    "precision": 0.9747,
+    "recall": 0.9607,
+    "f1": 0.9676,
+    "tp": 4153,
+    "fp": 108,
+    "fn": 170,
+    "exact_match_rate": 0.9144,
     "null_correct": 2321
    }
   },
   "workflow": {
    "export_shipment": {
-    "precision": 0.977,
-    "recall": 0.9645,
-    "f1": 0.9707,
-    "tp": 3532,
-    "fp": 83,
-    "fn": 130,
-    "exact_match_rate": 0.8367,
+    "precision": 0.9773,
+    "recall": 0.9648,
+    "f1": 0.971,
+    "tp": 3533,
+    "fp": 82,
+    "fn": 129,
+    "exact_match_rate": 0.837,
     "null_correct": 2
    },
    "kyc_onboarding": {
-    "precision": 0.9773,
-    "recall": 0.9694,
-    "f1": 0.9734,
-    "tp": 7032,
-    "fp": 163,
-    "fn": 222,
-    "exact_match_rate": 0.9628,
+    "precision": 0.9798,
+    "recall": 0.9717,
+    "f1": 0.9758,
+    "tp": 7049,
+    "fp": 145,
+    "fn": 205,
+    "exact_match_rate": 0.9646,
     "null_correct": 5254
    },
    "loan_application": {
-    "precision": 0.9748,
-    "recall": 0.9619,
-    "f1": 0.9683,
-    "tp": 8653,
-    "fp": 224,
-    "fn": 343,
-    "exact_match_rate": 0.9508,
+    "precision": 0.9757,
+    "recall": 0.963,
+    "f1": 0.9693,
+    "tp": 8663,
+    "fp": 216,
+    "fn": 333,
+    "exact_match_rate": 0.9518,
     "null_correct": 5280
    },
    "medical_claim": {
-    "precision": 0.9646,
+    "precision": 0.9642,
     "recall": 0.9445,
-    "f1": 0.9544,
+    "f1": 0.9543,
     "tp": 4881,
-    "fp": 179,
+    "fp": 181,
     "fn": 287,
-    "exact_match_rate": 0.8913,
+    "exact_match_rate": 0.8907,
     "null_correct": 86
    },
    "supplier_payment": {
-    "precision": 0.9572,
-    "recall": 0.9465,
-    "f1": 0.9518,
-    "tp": 6866,
-    "fp": 307,
-    "fn": 388,
-    "exact_match_rate": 0.7195,
+    "precision": 0.9571,
+    "recall": 0.9464,
+    "f1": 0.9517,
+    "tp": 6865,
+    "fp": 308,
+    "fn": 389,
+    "exact_match_rate": 0.7193,
     "null_correct": 2
    }
   },
   "layout": {
    "A": {
-    "precision": 0.9698,
-    "recall": 0.9579,
-    "f1": 0.9638,
-    "tp": 8541,
-    "fp": 266,
-    "fn": 375,
-    "exact_match_rate": 0.8817,
+    "precision": 0.9705,
+    "recall": 0.9584,
+    "f1": 0.9644,
+    "tp": 8545,
+    "fp": 260,
+    "fn": 371,
+    "exact_match_rate": 0.8821,
     "null_correct": 2284
    },
    "B": {
-    "precision": 0.974,
-    "recall": 0.9646,
-    "f1": 0.9693,
-    "tp": 11967,
-    "fp": 319,
-    "fn": 439,
-    "exact_match_rate": 0.8911,
+    "precision": 0.9753,
+    "recall": 0.9661,
+    "f1": 0.9707,
+    "tp": 11985,
+    "fp": 303,
+    "fn": 421,
+    "exact_match_rate": 0.8918,
     "null_correct": 4640
    },
    "C": {
-    "precision": 0.9657,
-    "recall": 0.9495,
-    "f1": 0.9576,
-    "tp": 10456,
-    "fp": 371,
-    "fn": 556,
-    "exact_match_rate": 0.8636,
+    "precision": 0.9659,
+    "recall": 0.95,
+    "f1": 0.9579,
+    "tp": 10461,
+    "fp": 369,
+    "fn": 551,
+    "exact_match_rate": 0.8641,
     "null_correct": 3700
    }
   },
   "unseen_layout": {
    "A/B": {
-    "precision": 0.9723,
-    "recall": 0.9618,
-    "f1": 0.967,
-    "tp": 20508,
-    "fp": 585,
-    "fn": 814,
-    "exact_match_rate": 0.8872,
+    "precision": 0.9733,
+    "recall": 0.9629,
+    "f1": 0.9681,
+    "tp": 20530,
+    "fp": 563,
+    "fn": 792,
+    "exact_match_rate": 0.8878,
     "null_correct": 6924
    },
    "C": {
-    "precision": 0.9657,
-    "recall": 0.9495,
-    "f1": 0.9576,
-    "tp": 10456,
-    "fp": 371,
-    "fn": 556,
-    "exact_match_rate": 0.8636,
+    "precision": 0.9659,
+    "recall": 0.95,
+    "f1": 0.9579,
+    "tp": 10461,
+    "fp": 369,
+    "fn": 551,
+    "exact_match_rate": 0.8641,
     "null_correct": 3700
    }
   },
   "content_tag": {
    "card": {
-    "precision": 0.9303,
-    "recall": 0.9209,
-    "f1": 0.9256,
-    "tp": 827,
-    "fp": 62,
-    "fn": 71,
-    "exact_match_rate": 0.912,
+    "precision": 0.9539,
+    "recall": 0.9443,
+    "f1": 0.9491,
+    "tp": 848,
+    "fp": 41,
+    "fn": 50,
+    "exact_match_rate": 0.9354,
     "null_correct": 0
    },
    "form": {
-    "precision": 0.9761,
-    "recall": 0.9495,
-    "f1": 0.9626,
-    "tp": 4609,
-    "fp": 113,
-    "fn": 245,
-    "exact_match_rate": 0.869,
+    "precision": 0.9763,
+    "recall": 0.9497,
+    "f1": 0.9628,
+    "tp": 4610,
+    "fp": 112,
+    "fn": 244,
+    "exact_match_rate": 0.8681,
     "null_correct": 8
    },
    "handwriting": {
-    "precision": 0.9751,
-    "recall": 0.9497,
-    "f1": 0.9622,
-    "tp": 1491,
-    "fp": 38,
-    "fn": 79,
-    "exact_match_rate": 0.7752,
+    "precision": 0.9745,
+    "recall": 0.949,
+    "f1": 0.9616,
+    "tp": 1490,
+    "fp": 39,
+    "fn": 80,
+    "exact_match_rate": 0.7732,
     "null_correct": 2
    },
    "multi_page": {
@@ -464,26 +464,26 @@
     "tp": 7692,
     "fp": 146,
     "fn": 148,
-    "exact_match_rate": 0.9796,
+    "exact_match_rate": 0.9791,
     "null_correct": 9540
    },
    "prose": {
-    "precision": 0.9664,
+    "precision": 0.9654,
     "recall": 0.9244,
-    "f1": 0.9449,
+    "f1": 0.9445,
     "tp": 978,
-    "fp": 34,
+    "fp": 35,
     "fn": 80,
     "exact_match_rate": 0.8894,
     "null_correct": 0
    },
    "table": {
-    "precision": 0.9712,
-    "recall": 0.9615,
-    "f1": 0.9664,
-    "tp": 28206,
-    "fp": 836,
-    "fn": 1128,
+    "precision": 0.9713,
+    "recall": 0.9618,
+    "f1": 0.9665,
+    "tp": 28212,
+    "fp": 834,
+    "fn": 1122,
     "exact_match_rate": 0.8799,
     "null_correct": 10620
    }
@@ -862,7 +862,7 @@
     "tp": 108,
     "fp": 2,
     "fn": 2,
-    "exact_match_rate": 0.9636,
+    "exact_match_rate": 0.9727,
     "null_correct": 0
    },
    "line_items[]/gross_weight_kg": {
@@ -1028,12 +1028,12 @@
     "null_correct": 0
    },
    "description_of_goods": {
-    "precision": 0.7917,
-    "recall": 0.6786,
-    "f1": 0.7308,
-    "tp": 19,
-    "fp": 5,
-    "fn": 9,
+    "precision": 0.8333,
+    "recall": 0.7143,
+    "f1": 0.7692,
+    "tp": 20,
+    "fp": 4,
+    "fn": 8,
     "exact_match_rate": 0.5,
     "null_correct": 0
    },
@@ -1676,11 +1676,11 @@
     "null_correct": 0
    },
    "provider_name": {
-    "precision": 0.9091,
+    "precision": 0.9375,
     "recall": 0.7895,
-    "f1": 0.8451,
+    "f1": 0.8571,
     "tp": 30,
-    "fp": 3,
+    "fp": 2,
     "fn": 8,
     "exact_match_rate": 0.7895,
     "null_correct": 0
@@ -1854,7 +1854,7 @@
     "tp": 2831,
     "fp": 3,
     "fn": 5,
-    "exact_match_rate": 0.9933,
+    "exact_match_rate": 0.9919,
     "null_correct": 1538
    }
   },
@@ -1910,23 +1910,23 @@
     "null_correct": 0
    },
    "mrz_line1": {
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "tp": 12,
-    "fp": 12,
-    "fn": 12,
-    "exact_match_rate": 0.5,
+    "precision": 0.9167,
+    "recall": 0.9167,
+    "f1": 0.9167,
+    "tp": 22,
+    "fp": 2,
+    "fn": 2,
+    "exact_match_rate": 0.9167,
     "null_correct": 0
    },
    "mrz_line2": {
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "tp": 12,
-    "fp": 12,
-    "fn": 12,
-    "exact_match_rate": 0.5,
+    "precision": 0.9583,
+    "recall": 0.9583,
+    "f1": 0.9583,
+    "tp": 23,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9583,
     "null_correct": 0
    },
    "nationality": {
@@ -2068,7 +2068,7 @@
     "tp": 69,
     "fp": 2,
     "fn": 11,
-    "exact_match_rate": 0.825,
+    "exact_match_rate": 0.8375,
     "null_correct": 0
    },
    "gross_pay": {
@@ -2092,33 +2092,33 @@
     "null_correct": 0
    },
    "pay_date": {
-    "precision": 1.0,
+    "precision": 0.9873,
     "recall": 0.975,
-    "f1": 0.9873,
+    "f1": 0.9811,
     "tp": 78,
-    "fp": 0,
+    "fp": 1,
     "fn": 2,
     "exact_match_rate": 0.975,
     "null_correct": 0
    },
    "pay_period_end": {
-    "precision": 0.9747,
-    "recall": 0.9625,
-    "f1": 0.9686,
-    "tp": 77,
-    "fp": 2,
-    "fn": 3,
-    "exact_match_rate": 0.9625,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 80,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
     "null_correct": 0
    },
    "pay_period_start": {
-    "precision": 0.8861,
-    "recall": 0.875,
-    "f1": 0.8805,
-    "tp": 70,
-    "fp": 9,
-    "fn": 10,
-    "exact_match_rate": 0.875,
+    "precision": 0.925,
+    "recall": 0.925,
+    "f1": 0.925,
+    "tp": 74,
+    "fp": 6,
+    "fn": 6,
+    "exact_match_rate": 0.925,
     "null_correct": 0
    },
    "total_deductions": {
@@ -2195,12 +2195,12 @@
    },
    "employment_start_date": {
     "precision": 1.0,
-    "recall": 0.9737,
-    "f1": 0.9867,
-    "tp": 37,
+    "recall": 0.9474,
+    "f1": 0.973,
+    "tp": 36,
     "fp": 0,
-    "fn": 1,
-    "exact_match_rate": 0.9737,
+    "fn": 2,
+    "exact_match_rate": 0.9474,
     "null_correct": 0
    },
    "employment_type": {
@@ -2322,7 +2322,7 @@
     "tp": 40,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 1.0,
+    "exact_match_rate": 0.975,
     "null_correct": 0
    },
    "employer_name": {
@@ -2402,7 +2402,7 @@
     "tp": 40,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 1.0,
+    "exact_match_rate": 0.975,
     "null_correct": 0
    }
   },
@@ -2648,7 +2648,7 @@
     "tp": 37,
     "fp": 3,
     "fn": 3,
-    "exact_match_rate": 0.8,
+    "exact_match_rate": 0.825,
     "null_correct": 0
    },
    "patient_date_of_birth": {
@@ -2718,7 +2718,7 @@
     "tp": 196,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 0.9847,
+    "exact_match_rate": 0.9694,
     "null_correct": 0
    },
    "services[]/service_code": {
@@ -2840,7 +2840,7 @@
     "tp": 196,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 1.0,
+    "exact_match_rate": 0.9949,
     "null_correct": 0
    },
    "line_items[]/quantity": {
@@ -2966,11 +2966,11 @@
     "null_correct": 0
    },
    "discharge_date": {
-    "precision": 1.0,
+    "precision": 0.9722,
     "recall": 0.9722,
-    "f1": 0.9859,
+    "f1": 0.9722,
     "tp": 35,
-    "fp": 0,
+    "fp": 1,
     "fn": 1,
     "exact_match_rate": 0.9722,
     "null_correct": 0
@@ -3066,13 +3066,13 @@
     "null_correct": 0
    },
    "primary_diagnosis_code": {
-    "precision": 0.5278,
-    "recall": 0.5278,
-    "f1": 0.5278,
-    "tp": 19,
-    "fp": 17,
-    "fn": 17,
-    "exact_match_rate": 0.5278,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "tp": 18,
+    "fp": 18,
+    "fn": 18,
+    "exact_match_rate": 0.5,
     "null_correct": 0
    },
    "procedures[]": {
@@ -3086,13 +3086,13 @@
     "null_correct": 0
    },
    "secondary_diagnosis_codes[]": {
-    "precision": 0.9697,
-    "recall": 0.9412,
-    "f1": 0.9552,
-    "tp": 32,
-    "fp": 1,
-    "fn": 2,
-    "exact_match_rate": 0.9412,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 34,
+    "fp": 0,
+    "fn": 0,
+    "exact_match_rate": 1.0,
     "null_correct": 0
    }
   },
@@ -3198,13 +3198,13 @@
     "null_correct": 0
    },
    "results[]/unit": {
-    "precision": 0.9663,
-    "recall": 0.86,
-    "f1": 0.9101,
-    "tp": 172,
-    "fp": 6,
-    "fn": 28,
-    "exact_match_rate": 0.85,
+    "precision": 0.9607,
+    "recall": 0.855,
+    "f1": 0.9048,
+    "tp": 171,
+    "fp": 7,
+    "fn": 29,
+    "exact_match_rate": 0.845,
     "null_correct": 0
    },
    "results[]/value": {
@@ -3236,7 +3236,7 @@
     "tp": 22,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 0.8182,
+    "exact_match_rate": 0.7727,
     "null_correct": 0
    },
    "medications[]/name": {
@@ -3246,7 +3246,7 @@
     "tp": 22,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 0.9545,
+    "exact_match_rate": 1.0,
     "null_correct": 0
    },
    "medications[]/quantity": {
@@ -3290,23 +3290,23 @@
     "null_correct": 0
    },
    "prescriber_id": {
-    "precision": 0.7857,
-    "recall": 0.7857,
-    "f1": 0.7857,
-    "tp": 11,
-    "fp": 3,
-    "fn": 3,
-    "exact_match_rate": 0.7857,
+    "precision": 0.7143,
+    "recall": 0.7143,
+    "f1": 0.7143,
+    "tp": 10,
+    "fp": 4,
+    "fn": 4,
+    "exact_match_rate": 0.7143,
     "null_correct": 0
    },
    "prescriber_name": {
-    "precision": 0.8571,
-    "recall": 0.8571,
-    "f1": 0.8571,
-    "tp": 12,
-    "fp": 2,
-    "fn": 2,
-    "exact_match_rate": 0.8571,
+    "precision": 0.9286,
+    "recall": 0.9286,
+    "f1": 0.9286,
+    "tp": 13,
+    "fp": 1,
+    "fn": 1,
+    "exact_match_rate": 0.9286,
     "null_correct": 0
    },
    "prescription_date": {
@@ -3590,7 +3590,7 @@
     "tp": 278,
     "fp": 0,
     "fn": 0,
-    "exact_match_rate": 0.9892,
+    "exact_match_rate": 0.9928,
     "null_correct": 0
    },
    "line_items[]/item_code": {
@@ -3686,13 +3686,13 @@
   },
   "invoice": {
    "bank_iban": {
-    "precision": 0.95,
-    "recall": 0.95,
-    "f1": 0.95,
-    "tp": 38,
-    "fp": 2,
-    "fn": 2,
-    "exact_match_rate": 0.95,
+    "precision": 0.925,
+    "recall": 0.925,
+    "f1": 0.925,
+    "tp": 37,
+    "fp": 3,
+    "fn": 3,
+    "exact_match_rate": 0.925,
     "null_correct": 0
    },
    "buyer_address": {
@@ -3802,7 +3802,7 @@
     "tp": 39,
     "fp": 0,
     "fn": 1,
-    "exact_match_rate": 0.925,
+    "exact_match_rate": 0.9,
     "null_correct": 0
    },
    "po_reference": {
@@ -4039,6 +4039,12 @@
    "pred": "ID:DE438905943"
   },
   {
+   "file": "data/documents/export_shipment/FRT-0004-02-packing_list__low_res.pdf",
+   "path": "container_numbers/0",
+   "gold": "SPCU4235463",
+   "pred": null
+  },
+  {
    "file": "data/documents/export_shipment/FRT-0004-03-bill_of_lading__noisy.pdf",
    "path": "port_of_discharge",
    "gold": "Felixstowe (GBFXT)",
@@ -4207,12 +4213,6 @@
    "pred": "146 Granary Row Unit 14C Germany"
   },
   {
-   "file": "data/documents/export_shipment/FRT-0014-03-bill_of_lading__noisy.pdf",
-   "path": "description_of_goods",
-   "gold": "200 PCS FOLDING CARTONS, CORRUGATED HS 481920",
-   "pred": "200 PCS FOLDING CARTONS. PACKAGES CORRUGATED HS481920"
-  },
-  {
    "file": "data/documents/export_shipment/FRT-0014-04-certificate_of_origin__skew.pdf",
    "path": "exporter_address",
    "gold": "146 Granary Row, Unit 14C, Freiburg 50424, Germany",
@@ -4333,12 +4333,6 @@
    "pred": "143 Juniper Lane Singapore (SGSIN) Singapore"
   },
   {
-   "file": "data/documents/export_shipment/FRT-0022-02-packing_list__skew.pdf",
-   "path": "container_numbers/0",
-   "gold": "SPCU5217551",
-   "pred": null
-  },
-  {
    "file": "data/documents/export_shipment/FRT-0022-03-bill_of_lading__skew.pdf",
    "path": "shipper_address",
    "gold": "174 Foundry Street, Norwich XY7 7NY, United Kingdom",
@@ -4456,7 +4450,7 @@
    "file": "data/documents/export_shipment/FRT-0025-03-bill_of_lading__low_res.pdf",
    "path": "description_of_goods",
    "gold": "50 PCS WOODEN OFFICE DESKS HS 940360; 500 PCS FOLDING CARTONS, CORRUGATED HS 481920; 120 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140; 50 PCS PLASTIC STORAGE CRATES HS 392690",
-   "pred": "42 CORRUGATED HS 481920; 120 PCS 940360; 500 PCS FOLDING CARTONS. LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140: 50 PCS PLASTIC STORAGE CRATES HS 392690"
+   "pred": "42 CORRUGATED HS 481920; 120 PCS 940360; 500 PCS FOLDING CARTONS. LAPTOP COMPUTERS, 14 INCH HS 847130; 50 PCS STEEL PADLOCKS HS 830140; 50 PCS PLASTIC STORAGE CRATES HS 392690"
   },
   {
    "file": "data/documents/export_shipment/FRT-0025-04-certificate_of_origin__noisy.pdf",
@@ -4486,7 +4480,7 @@
    "file": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif",
    "path": "description_of_goods",
    "gold": "50 PCS PLASTIC STORAGE CRATES HS 392690; 240 PCS LEATHER ANKLE BOOTS HS 640399; 1000 PCS FOLDING CARTONS, CORRUGATED HS 481920; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1200 PCS STEEL PADLOCKS HS 830140",
-   "pred": "PACKAGES 392690; 240 PCS LEATHER ANKLE CARTONS, CORRUGATED HS 481920: 1000 PCS LAPTOP COMPUTERS,14INCH HS 847130; 1200 PCS STEEL PADLOCKS HS830140"
+   "pred": "PACKAGES 392690; 240 PCS LEATHER ANKLE CARTONS, CORRUGATED HS 481920; 1000 PCS LAPTOP COMPUTERS, 14 INCH HS 847130; 1200 PCS STEEL PADLOCKS HS830140"
   },
   {
    "file": "data/documents/export_shipment/FRT-0026-03-bill_of_lading__fax.tif",
@@ -4855,18 +4849,6 @@
    "pred": "CIM Passport Office (specimen)"
   },
   {
-   "file": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf",
-   "path": "mrz_line1",
-   "gold": "P<UTOROSSI<<OLIVIA<DEVI<<<<<<<<<<<<<<<<<<<<<",
-   "pred": "P<UT0R0SSI<<0LIVIA<DEVI<<<<<<<<<<<<<<<<<<<<<"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0012-01-passport__skew.pdf",
-   "path": "mrz_line2",
-   "gold": "HD95573038UTO9002144<3509102<<<<<<<<<<<<<<04",
-   "pred": "HD95573038UT09002144<3509102<<<<<<<<<<<<<<04"
-  },
-  {
    "file": "data/documents/kyc_onboarding/KYC-0012-02-utility_bill__fax.tif",
    "path": "service_address",
    "gold": "70 Station Approach, Cardiff QX2 6NN, United Kingdom",
@@ -4883,18 +4865,6 @@
    "path": "account_holder_address",
    "gold": "70 Station Approach, Cardiff QX2 6NN, United Kingdom",
    "pred": "70 Station Approach United Kingdom"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0013-01-passport__noisy.pdf",
-   "path": "mrz_line1",
-   "gold": "P<UTOCASTELLANO<<TAMSIN<<<<<<<<<<<<<<<<<<<<<",
-   "pred": "P<UT0CASTELLAN0<<TAMSIN<<<<<<<<<<<<<<<<<<<<<"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0013-01-passport__noisy.pdf",
-   "path": "mrz_line2",
-   "gold": "BD20527406UTO6912060M3006117<<<<<<<<<<<<<<06",
-   "pred": "8D20527406UT06912060M3006117<<<<<<<<<<<<<<06"
   },
   {
    "file": "data/documents/kyc_onboarding/KYC-0013-02-utility_bill.pdf",
@@ -5059,18 +5029,6 @@
    "pred": "Passport Office (specimen)"
   },
   {
-   "file": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf",
-   "path": "mrz_line1",
-   "gold": "P<UTOGALLAGHER<<INES<<<<<<<<<<<<<<<<<<<<<<<<",
-   "pred": "P<UT0GALLAGHER<<INES<<<<<<<<<<<<<<<<<<<<<<<<"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0016-01-passport__low_res.pdf",
-   "path": "mrz_line2",
-   "gold": "BH57270119UTO6905152F3208209<<<<<<<<<<<<<<04",
-   "pred": "BH57270119UT06905152F3208209<<<<<<<<<<<<<<04"
-  },
-  {
    "file": "data/documents/kyc_onboarding/KYC-0016-03-bank_statement.pdf",
    "path": "account_holder_address",
    "gold": "41 Foundry Street, Singapore 161193, Singapore",
@@ -5107,16 +5065,10 @@
    "pred": "CIM City Passport Office (specimen)"
   },
   {
-   "file": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg",
-   "path": "mrz_line1",
-   "gold": "P<UTOAGARWAL<<YARA<MARIA<<<<<<<<<<<<<<<<<<<<",
-   "pred": "P<UT0AGARWAL<<YARA<MARIA<<<<<<<<<<<<<<<<<<<<"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0017-01-passport__photo.jpg",
-   "path": "mrz_line2",
-   "gold": "JE67163136UTO8304221M3203318<<<<<<<<<<<<<<08",
-   "pred": "JE67163136UT08304221M3203318<<<<<<<<<<<<<<08"
+   "file": "data/documents/kyc_onboarding/KYC-0017-02-utility_bill__low_res.pdf",
+   "path": "billing_period_end",
+   "gold": "2026-06-21",
+   "pred": "2026-06-24"
   },
   {
    "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
@@ -5129,24 +5081,6 @@
    "path": "issuing_authority",
    "gold": "Utopia Passport Office (specimen)",
    "pred": "CIM City Passport Office (specimen)"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
-   "path": "mrz_line1",
-   "gold": "P<UTOUNDERWOOD<<VERA<DEVI<<<<<<<<<<<<<<<<<<<",
-   "pred": "P<UT0UNDERW00D<<VERA<DEVI<<<<<<<<<<<<<<<<<<<"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0018-01-passport__clean_scan.pdf",
-   "path": "mrz_line2",
-   "gold": "BJ87374407UTO8009250<2804017<<<<<<<<<<<<<<06",
-   "pred": "BJ87374407UT08009250<2804017<<<<<<<<<<<<<<06"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0018-02-utility_bill__fax.tif",
-   "path": "provider_name",
-   "gold": "Redwood Power & Gas Limited",
-   "pred": "Redwood Power & Gas Station Limited"
   },
   {
    "file": "data/documents/kyc_onboarding/KYC-0018-02-utility_bill__fax.tif",
@@ -5164,13 +5098,7 @@
    "file": "data/documents/kyc_onboarding/KYC-0020-01-passport__noisy.pdf",
    "path": "mrz_line1",
    "gold": "P<UTOQUINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<",
-   "pred": "P<UT00UINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<"
-  },
-  {
-   "file": "data/documents/kyc_onboarding/KYC-0020-01-passport__noisy.pdf",
-   "path": "mrz_line2",
-   "gold": "GA40525639UTO8605180<2912143<<<<<<<<<<<<<<06",
-   "pred": "GA40525639UT08605180<2912143<<<<<<<<<<<<<<06"
+   "pred": "P<UTOOUINLAN<<WEI<LEE<<<<<<<<<<<<<<<<<<<<<<<"
   },
   {
    "file": "data/documents/kyc_onboarding/KYC-0020-03-bank_statement.pdf",
@@ -5189,6 +5117,78 @@
    "path": "given_names",
    "gold": "AMARA ROSE",
    "pred": "AMARA Date"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-01-passport__low_res.pdf",
+   "path": "place_of_birth",
+   "gold": "Port Meridian",
+   "pred": "Meridian"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-01-passport__low_res.pdf",
+   "path": "issuing_authority",
+   "gold": "Utopia Passport Office (specimen)",
+   "pred": "Meridian Passport Office (specimen)"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement.pdf",
+   "path": "account_holder_address",
+   "gold": "89 Granary Row, Unit 9A, Sharjah PO Box 9261, United Arab Emirates",
+   "pred": "Granary Row Unit 9A Sharjah PO Box 9261 Statement to United Arab Emirates"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "account_holder_address",
+   "gold": "89 Granary Row, Unit 9A, Sharjah PO Box 9261, United Arab Emirates",
+   "pred": "89 Unit Granary Row Sharjah PO Box 9261 United Arab Emirates"
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/41/balance",
+   "gold": -10376.72,
+   "pred": 1037672.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/40/balance",
+   "gold": -10353.04,
+   "pred": -1035304.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/39/balance",
+   "gold": -10029.88,
+   "pred": -1002988.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/35/balance",
+   "gold": -9902.97,
+   "pred": 990297.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/34/balance",
+   "gold": -9987.49,
+   "pred": -998749.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/32/balance",
+   "gold": -9967.89,
+   "pred": -996789.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/31/balance",
+   "gold": -9562.59,
+   "pred": -956259.0
+  },
+  {
+   "file": "data/documents/kyc_onboarding/KYC-0021-03-bank_statement__noisy.pdf",
+   "path": "transactions/28/balance",
+   "gold": -7393.49,
+   "pred": -739349.0
   }
  ]
 }

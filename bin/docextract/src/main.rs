@@ -174,6 +174,40 @@ enum EvalCmd {
         #[arg(long)]
         speed_out: Option<PathBuf>,
     },
+    /// Write every page's text, as the pipeline reads it, to JSON lines
+    /// (classifier training and scoring; bundles and look-alikes included).
+    PageText {
+        #[arg(long, default_value = "dataset")]
+        dataset: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        /// Comma-separated splits.
+        #[arg(long, default_value = "dev,test")]
+        split: String,
+        #[arg(long, default_value_t = 4)]
+        concurrency: usize,
+    },
+    /// Train the fast classifier on one split's page text (from `page-text`)
+    /// and write classification predictions for another, plus the
+    /// retrieval-only baseline. Score with dataset/eval/score_classification.py.
+    ClassifyFast {
+        #[arg(long, default_value = "dataset")]
+        dataset: PathBuf,
+        /// JSON lines from `docextract eval page-text`.
+        #[arg(long)]
+        pages: PathBuf,
+        #[arg(long, default_value = "dev")]
+        train: String,
+        #[arg(long, default_value = "test")]
+        test: String,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long)]
+        baseline_out: PathBuf,
+        /// Save the trained model (JSON) for DX_CLASSIFIER_MODEL.
+        #[arg(long)]
+        model_out: Option<PathBuf>,
+    },
     /// Fit confidence calibration from predictions on the dev split.
     Calibrate {
         #[arg(long, default_value = "dataset")]
@@ -596,6 +630,12 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
                     (k, j)
                 })
                 .collect();
+            let t_no_reader = s.seconds - s.reader_seconds / concurrency.max(1) as f64;
+            let pps_no_reader = if t_no_reader > 0.0 {
+                s.pages as f64 / t_no_reader
+            } else {
+                0.0
+            };
             let speed = serde_json::json!({
                 "documents_ok": s.ok,
                 "errors": s.errors,
@@ -603,6 +643,10 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
                 "seconds": s.seconds,
                 "concurrency": concurrency,
                 "pages_per_second": if s.seconds > 0.0 { s.pages as f64 / s.seconds } else { 0.0 },
+                // Without the stand-in reader's own time (exact at concurrency 1,
+                // an approximation above it).
+                "reader_seconds": s.reader_seconds,
+                "pages_per_second_without_reader": pps_no_reader,
                 "page_ms": {"p50": pct(&all, 0.5), "p90": pct(&all, 0.9), "p95": pct(&all, 0.95), "p99": pct(&all, 0.99)},
                 "by_variant": by_variant,
                 "ocr": report.ocr,
@@ -613,6 +657,70 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
             if let Some(p) = speed_out {
                 std::fs::write(&p, serde_json::to_vec_pretty(&speed)?)?;
             }
+        }
+        EvalCmd::PageText {
+            dataset,
+            out,
+            split,
+            concurrency,
+        } => {
+            let mut c = EngineConfig::load(Some(cfg)).map_err(|e| anyhow!(e))?;
+            if !c.catalog.exists() {
+                c.catalog = dataset.join("catalog/types.yaml");
+            }
+            c.cache_pages = 0;
+            let (e, report) = build_engine(c).await?;
+            eprintln!("ocr: {}, layout: {}", report.ocr, report.layout);
+            let sel = dx_eval::Selection {
+                split: Some(split),
+                variant: None,
+                workflow: None,
+                include_bundles: true,
+                limit: None,
+            };
+            let rows = dx_eval::page_texts(Arc::new(e), &dataset, &sel, concurrency)
+                .await
+                .map_err(|e| anyhow!(e))?;
+            let mut buf = String::new();
+            for r in &rows {
+                buf.push_str(&serde_json::to_string(r)?);
+                buf.push('\n');
+            }
+            std::fs::write(&out, buf)?;
+            eprintln!("{} pages -> {}", rows.len(), out.display());
+        }
+        EvalCmd::ClassifyFast {
+            dataset,
+            pages,
+            train,
+            test,
+            out,
+            baseline_out,
+            model_out,
+        } => {
+            let rows: Vec<dx_eval::PageTextRow> = std::fs::read_to_string(&pages)?
+                .lines()
+                .filter(|l| !l.trim().is_empty())
+                .map(serde_json::from_str)
+                .collect::<Result<_, _>>()?;
+            let catalog = dx_classify::Catalog::load(&dataset.join("catalog/types.yaml"))
+                .map_err(|e| anyhow!(e))?;
+            let (fast, base) = dx_eval::classify_fast(
+                &dataset,
+                &rows,
+                &catalog,
+                &train,
+                &test,
+                &out,
+                &baseline_out,
+                model_out.as_deref(),
+            )
+            .await
+            .map_err(|e| anyhow!(e))?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!([fast, base]))?
+            );
         }
         EvalCmd::Calibrate {
             dataset,

@@ -128,16 +128,25 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
 
     let classifier = if cfg.catalog.exists() {
         let catalog = Catalog::load(&cfg.catalog)?;
-        Some(Arc::new(
-            Classifier::new(
-                catalog,
-                embed.clone(),
-                Some(Arc::new(ThumbEmbedder)),
-                llm.clone(),
-                ClassifyConfig::default(),
-            )
-            .await?,
-        ))
+        let mut c = Classifier::new(
+            catalog,
+            embed.clone(),
+            Some(Arc::new(ThumbEmbedder)),
+            llm.clone(),
+            ClassifyConfig::default(),
+        )
+        .await?;
+        if let Some(path) = &cfg.classifier_model {
+            let text = std::fs::read_to_string(path).map_err(|e| {
+                StageError::ModelUnavailable(format!("classifier model {}: {e}", path.display()))
+            })?;
+            let m = dx_classify::fast::FastClassifier::from_json(&text).map_err(|e| {
+                StageError::ModelUnavailable(format!("classifier model {}: {e}", path.display()))
+            })?;
+            notes.push(format!("fast classifier: {} labelled pages", m.len()));
+            c = c.with_fast(m);
+        }
+        Some(Arc::new(c))
     } else {
         notes.push(format!(
             "no catalog at {}: classification is off; extraction needs an explicit schema",
@@ -186,7 +195,12 @@ fn make_ocr(
 ) -> StageResult<(Arc<dyn OcrEngine>, String)> {
     #[cfg(feature = "oar")]
     if let Some(dir) = &cfg.ocr_model_dir {
-        let e = dx_ocr::OarOcr::new(&dx_ocr::OarOcrConfig::from_dir(dir))?;
+        let mut oc = dx_ocr::OarOcrConfig::from_dir(dir);
+        oc.threads = cfg.ocr_threads;
+        oc.region_batch = cfg.ocr_batch;
+        oc.detection_max_side = cfg.ocr_det_max_side;
+        oc.width_bucketing = cfg.ocr_width_bucketing;
+        let e = dx_ocr::OarOcr::new(&oc)?;
         return Ok((Arc::new(e), "pp-ocr".into()));
     }
     notes.push("no OCR engine: scanned pages and images will fail (build with --features oar and set DX_OCR_MODEL_DIR)".into());

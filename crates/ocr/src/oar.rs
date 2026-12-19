@@ -10,6 +10,20 @@ pub struct OarOcrConfig {
     pub detection_model: PathBuf,
     pub recognition_model: PathBuf,
     pub dictionary: PathBuf,
+    /// Threads per inference (ONNX Runtime intra-op). `None`: all cores.
+    #[serde(default)]
+    pub threads: Option<usize>,
+    /// Text lines recognised per batch. `None`: the library's CPU default.
+    #[serde(default)]
+    pub region_batch: Option<usize>,
+    /// Longest side of the image given to detection, in pixels. `None`: as
+    /// rendered.
+    #[serde(default)]
+    pub detection_max_side: Option<u32>,
+    /// Group line crops by width so shapes are reused (faster; may change a
+    /// few low-confidence characters).
+    #[serde(default)]
+    pub width_bucketing: bool,
 }
 
 impl OarOcrConfig {
@@ -21,6 +35,10 @@ impl OarOcrConfig {
             detection_model: d.join("det.onnx"),
             recognition_model: d.join("rec.onnx"),
             dictionary: d.join("dict.txt"),
+            threads: None,
+            region_batch: None,
+            detection_max_side: None,
+            width_bucketing: false,
         }
     }
 }
@@ -44,14 +62,34 @@ impl OarOcr {
                 )));
             }
         }
-        let ocr = OAROCRBuilder::new(
+        let mut b = OAROCRBuilder::new(
             cfg.detection_model.clone(),
             cfg.recognition_model.clone(),
             cfg.dictionary.clone(),
         )
         .return_word_box(true)
-        .build()
-        .map_err(|e| StageError::ModelUnavailable(format!("OCR models: {e}")))?;
+        .with_recognition_width_bucketing(cfg.width_bucketing);
+        if let Some(t) = cfg.threads {
+            b = b.ort_session(
+                oar_ocr::core::config::OrtSessionConfig::new()
+                    .with_intra_threads(t.max(1))
+                    .with_inter_threads(1),
+            );
+        }
+        if let Some(n) = cfg.region_batch {
+            b = b.region_batch_size(n.max(1));
+        }
+        if let Some(side) = cfg.detection_max_side {
+            b = b.text_detection_config(oar_ocr::predictors::TextDetectionConfig {
+                limit_side_len: Some(side),
+                limit_type: Some(oar_ocr::processors::LimitType::Max),
+                max_side_len: Some(side),
+                ..Default::default()
+            });
+        }
+        let ocr = b
+            .build()
+            .map_err(|e| StageError::ModelUnavailable(format!("OCR models: {e}")))?;
         Ok(Self { ocr })
     }
 }

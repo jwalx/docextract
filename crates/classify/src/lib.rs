@@ -16,6 +16,7 @@
 
 mod bm25;
 mod catalog;
+pub mod fast;
 
 pub use bm25::Bm25;
 pub use catalog::{Catalog, DocType};
@@ -40,6 +41,11 @@ pub struct ClassifyConfig {
     pub min_fit: f32,
     /// Characters of page text the LLM sees.
     pub max_chars: usize,
+    /// Fast first pass (when a trained model is set): decide without the
+    /// LLM when the nearest example is at least this similar...
+    pub fast_accept: f32,
+    /// ...and at least this far ahead of the next type.
+    pub fast_margin: f32,
 }
 
 impl Default for ClassifyConfig {
@@ -51,6 +57,8 @@ impl Default for ClassifyConfig {
             review_below: 0.7,
             min_fit: 0.6,
             max_chars: 6000,
+            fast_accept: 0.35,
+            fast_margin: 0.08,
         }
     }
 }
@@ -67,6 +75,7 @@ pub struct Classifier {
     /// Per type: thumbnails of examples, if any were registered.
     look_vecs: Vec<Vec<Vec<f32>>>,
     bm25: Bm25,
+    fast: Option<fast::FastClassifier>,
 }
 
 /// What the classifier sees of a document.
@@ -117,6 +126,47 @@ impl Classifier {
             type_vecs,
             look_vecs,
             bm25,
+            fast: None,
+        })
+    }
+
+    /// Adds the fast first pass (see [`fast`]): confident pages are labelled
+    /// without the LLM; unsure ones go to the LLM as before.
+    pub fn with_fast(mut self, model: fast::FastClassifier) -> Self {
+        self.fast = Some(model);
+        self
+    }
+
+    /// The fast first pass alone: `Some` when it is sure.
+    pub fn fast_decision(&self, text: &str) -> Option<Classification> {
+        let model = self.fast.as_ref()?;
+        let plain = strip_ids(text);
+        let pr = model.predict(&plain, None);
+        let (label, sim) = pr.best()?;
+        // A title saying it is something else ("pro forma", "quotation").
+        let head: String = plain.chars().take(250).collect::<String>().to_lowercase();
+        let vetoed = self.catalog.get(label).is_some_and(|t| {
+            t.negative_keywords
+                .iter()
+                .any(|k| head.contains(&k.to_lowercase()))
+        });
+        if sim < self.cfg.fast_accept || pr.margin() < self.cfg.fast_margin || vetoed {
+            return None;
+        }
+        self.catalog.get(label)?;
+        Some(Classification {
+            label: label.to_string(),
+            confidence: (0.8 + pr.margin()).min(0.95),
+            method: ClassMethod::Signals,
+            evidence: vec![],
+            reason: format!(
+                "nearest labelled pages are this type (similarity {sim:.2}, {:.2} ahead of the next)",
+                pr.margin()
+            ),
+            runner_up: pr.ranked.get(1).map(|r| r.0.clone()),
+            candidates: vec![],
+            fit: None,
+            needs_review: false,
         })
     }
 
@@ -217,6 +267,9 @@ impl Classifier {
         input: &ClassifyInput,
         ctx: &StageCtx,
     ) -> StageResult<Classification> {
+        if let Some(c) = self.fast_decision(&input.text) {
+            return Ok(c);
+        }
         let all = self.candidates(input, ctx).await?;
         if all.is_empty() {
             return Ok(unknown("the catalog is empty", vec![]));

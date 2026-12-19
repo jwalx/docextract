@@ -191,10 +191,19 @@ fn tight_box(
         return None;
     }
     let n = words.len().min(64);
+    // A value spans about as many words as it has, give or take a label.
+    let vwords = match value {
+        Value::String(s) => s.split_whitespace().count().max(1),
+        _ => 1,
+    };
+    let max_len = vwords + 3;
+    if n <= vwords {
+        return None;
+    }
     let mut best: Option<(f32, usize, usize, usize)> = None;
     for i in 0..n {
         let mut text = String::new();
-        for (j, (w, _)) in words.iter().enumerate().take(n).skip(i) {
+        for (j, (w, _)) in words.iter().enumerate().take(n.min(i + max_len)).skip(i) {
             if j > i {
                 text.push(' ');
             }

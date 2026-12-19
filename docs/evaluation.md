@@ -70,31 +70,62 @@ Test split, 828 documents, 868 pages, 32,334 labelled values:
 
 | Measure | Result |
 |---|---|
-| Field F1 (precision / recall) | 0.964 (0.970 / 0.958) |
-| By scan quality (F1) | clean digital 0.978, clean scan 0.965, skew 0.966, low resolution 0.962, noisy 0.938, fax 0.927, phone photo 0.923 |
-| Layout family never seen in training (C) | 0.958, against 0.967 for A/B |
+| Field F1 (precision / recall) | 0.965 (0.971 / 0.959) |
+| By scan quality (F1) | clean digital 0.978, clean scan 0.968, skew 0.968, low resolution 0.964, noisy 0.940, fax 0.927, phone photo 0.924 |
+| Layout family never seen in training (C) | 0.958, against 0.968 for A/B |
 | Schema-valid outputs | 97.1% |
 | Value box overlaps the labelled box (IoU at least 0.5) | 46.9% |
-| Weakest types | passport 0.84 (MRZ lines), lab report 0.91 (values printed rounded), employment letter 0.92 |
+| Weakest types | passport 0.91, lab report 0.91 (values printed rounded), employment letter 0.92 |
 
-The first run scored 0.913. It found two pipeline bugs, now fixed: numbers like `1,003` on pages written with a
-decimal comma were read as 1003 (the page's own numbers now settle the decimal mark), and a value's box covered its
-whole line rather than its words. Grounding went from 3% to 47% overlap. The oracle was also allowed to read a
-value down a column across lines, as a model does, which lifted addresses.
+The first run scored 0.913. It found pipeline bugs, now fixed: numbers like `1,003` on pages written with a decimal
+comma were read as 1003 (the page's own numbers now settle the decimal mark); a value's box covered its whole line
+rather than its words (grounding went from 3% to 47% overlap); and passport machine-readable lines kept OCR's O/0 and
+B/8 mix-ups (now repaired by position and ICAO check digits: passports went from 0.84 to 0.91, the two MRZ lines
+from 0.50 to 0.92 and 0.96). The oracle was also allowed to read a value down a column across lines, as a model
+does, which lifted addresses.
 
-Speed without the language model, 37 to 39 pages per run, per-page latency from start of page to result:
+Speed without the language model, 37 to 39 pages per run. "Pages/s" leaves out the oracle's own time (exact with one
+document at a time, approximate above that); latency is per page:
 
 | Concurrent documents | Scanned: pages/s | Scanned: p50 / p95 ms | Digital: pages/s | Digital: p50 / p95 ms |
 |---|---|---|---|---|
-| 1 | 1.04 | 835 / 1,843 | 27.7 | 33 / 50 |
-| 2 | 0.99 | 1,762 / 3,795 | 37.1 | 49 / 81 |
-| 4 | 0.93 | 3,520 / 8,793 | 34.6 | 97 / 138 |
-| 8 | 0.94 | 6,680 / 13,525 | 34.4 | 169 / 251 |
+| 1 | 1.22 | 715 / 1,435 | 31.1 | 28 / 47 |
+| 2 | 1.10 | 1,643 / 2,725 | 26.7 | 57 / 136 |
+| 4 | 1.02 | 3,919 / 5,465 | 15.6 | 177 / 319 |
+| 8 | 0.99 | 6,729 / 12,068 | 13.4 | 398 / 614 |
 
-OCR already uses every core for one page, so on 4 cores more concurrent documents raise latency and not throughput.
-Peak memory of the DocExtract process was 0.83 GB at concurrency 1 and 0.99 GB at concurrency 4. The language
-model runs in its own process: Qwen3.5-4B Q4_K_M is a 2.7 GB file, so plan for about 4 to 5 GB with its vision
-projector and context (estimate, not measured). Nothing in the pipeline needs a GPU.
+OCR uses every core for one page, so on 4 cores more concurrent documents raise latency, not throughput. OCR is about
+0.9 s of a scanned page and rendering about 70 ms. Recognising 16 lines per batch with width bucketing (now the
+default) was 8% faster than the library default at the same accuracy (clean and noisy scans, same harness: 1.00 to
+1.08 pages/s, F1 0.950 both). One OCR thread per page with four pages at once was slower (0.63 pages/s), and a larger
+detection size was slower (0.83 pages/s) for a small accuracy gain (0.958).
+
+Peak memory of the DocExtract process was 0.83 GB at concurrency 1 and 0.99 GB at concurrency 4. The language model
+runs in its own process: Qwen3.5-4B Q4_K_M is a 2.7 GB file, so plan for about 4 to 5 GB with its vision projector
+and context (estimate, not measured). Nothing in the pipeline needs a GPU.
+
+### Classification
+
+Measured on the 1,186 test pages (828 single documents, 80 look-alike documents that must come back `unknown`, and
+48 merged PDFs holding 230 documents), from the page text the pipeline produced (real PDFium and PP-OCRv6). No
+language model, embedding model or image model ran:
+
+| Method | Page accuracy | Macro F1 | Look-alikes caught (precision / recall) | Merged PDFs split exactly | Time per page |
+|---|---|---|---|---|---|
+| Fast first pass, trained on the dev split (`crates/classify/src/fast.rs`) | 99.1% | 0.993 | 0.98 / 0.92 | 98.3% of documents (boundary F1 0.997) | 0.4 ms |
+| Retrieval only: hashing embeddings and BM25 over the catalog | 90.0% | 0.915 | never answers unknown | 80.0% | 0.3 ms |
+
+By scan quality the fast pass is 98.3% on clean digital pages and 99.3 to 100% on every degraded kind. Its 11
+errors: 8 look-alike pages called a commercial invoice, 2 goods received notes called unknown, 1 look-alike called an
+employment letter. It is sure about 85% of pages (1,008 of 1,186), and 99.2% of those are right; the other 15%
+would go to the LLM, which was not measured. The dev and test splits come from the same generator, so expect lower
+figures on real documents until it is trained on your own labelled pages.
+
+```bash
+docextract eval page-text --dataset dataset --out pages.jsonl --split dev,test
+docextract eval classify-fast --dataset dataset --pages pages.jsonl --out preds-cls --baseline-out preds-cls-base
+python dataset/eval/score_classification.py --pred preds-cls --split test --include-bundles
+```
 
 The language model's time per page has not been measured here and will dominate on CPU. Measure it with the full set:
 

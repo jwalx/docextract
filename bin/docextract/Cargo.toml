@@ -35,4 +35,5 @@ tracing-subscriber.workspace = true
 metrics-exporter-prometheus.workspace = true
 dx-extract.workspace = true
 dx-llm.workspace = true
+dx-classify.workspace = true
 serde.workspace = true

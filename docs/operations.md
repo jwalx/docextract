@@ -22,6 +22,8 @@ are command-line flags with environment equivalents.
 | `DX_OCRIA_URL`, `DX_OCRIA_MODEL` | unset | with `DX_MODEL_SET=ocria` |
 | `DX_EMBED_URL`, `DX_EMBED_MODEL`, `DX_EMBED_DIMS` | unset | embeddings; unset uses the built-in hashing embedder |
 | `DX_OCR_MODEL_DIR` | unset | `det.onnx`, `rec.onnx`, `dict.txt` |
+| `DX_OCR_BATCH`, `DX_OCR_WIDTH_BUCKETING`, `DX_OCR_THREADS`, `DX_OCR_DET_MAX_SIDE` | `16`, `true`, all cores, as rendered | OCR tuning; the defaults were the fastest at equal accuracy on the dataset's scans |
+| `DX_CLASSIFIER_MODEL` | unset | fast first-pass classifier (see classification.md); confident pages skip the LLM |
 | `DX_LAYOUT_MODEL` | unset | Heron ONNX file |
 | `DX_PDFIUM_PATH` | system | `libpdfium.so` or its directory |
 | `ORT_DYLIB_PATH` | | `libonnxruntime.so` (for OCR and layout) |

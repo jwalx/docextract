@@ -129,6 +129,36 @@ pub fn oracle_model(gold_fields: Value) -> Arc<dyn ChatModel> {
     Arc::new(m)
 }
 
+/// Wraps a model and adds the time spent in it to a counter, so a speed
+/// report can leave out the stand-in reader's own time.
+pub struct Timed {
+    pub inner: Arc<dyn ChatModel>,
+    pub spent_us: Arc<std::sync::atomic::AtomicU64>,
+}
+
+#[dx_contracts::async_trait]
+impl ChatModel for Timed {
+    fn name(&self) -> &str {
+        self.inner.name()
+    }
+    fn vision(&self) -> bool {
+        self.inner.vision()
+    }
+    async fn chat(
+        &self,
+        req: ChatRequest,
+        ctx: &dx_contracts::StageCtx,
+    ) -> dx_contracts::StageResult<dx_llm::ChatResponse> {
+        let t = std::time::Instant::now();
+        let r = self.inner.chat(req, ctx).await;
+        self.spent_us.fetch_add(
+            t.elapsed().as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        r
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

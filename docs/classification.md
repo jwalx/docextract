@@ -1,5 +1,27 @@
 # Classification with LLM knowledge
 
+## Step 0: the fast first pass (optional, recommended on CPU)
+
+A nearest-example classifier (`crates/classify/src/fast.rs`) labels most pages before any of the steps below. Pages
+become TF-IDF vectors of words and word pairs; a page takes the type of its most similar labelled pages (your
+labelled pages plus the catalog's own type profiles). It needs no model download and takes about 0.4 ms a page on
+one core. It decides alone only when it is sure: the nearest example at least 0.35 similar, 0.08 ahead of the next
+type, and no "not this type" word from the catalog (`negative_keywords`, such as "pro forma" or "quotation") in the
+page's heading area. Everything else goes through the steps below, LLM included. Each example also remembers
+whether it was a first page, which is how merged PDFs are cut into documents without the LLM.
+
+Train it on pages you have labelled, then point the service at the file:
+
+```bash
+docextract eval page-text --dataset dataset --out pages.jsonl --split dev,test
+docextract eval classify-fast --dataset dataset --pages pages.jsonl --train dev --test test \
+  --out preds-cls --baseline-out preds-cls-base --model-out models/classifier.json
+export DX_CLASSIFIER_MODEL=models/classifier.json
+```
+
+On the dataset's test split it labels 85% of pages on its own, 99.2% of those correctly (see
+[evaluation](evaluation.md)).
+
 ## Three steps
 
 **1. Candidates (cheap, independent signals).** Each catalog type has a profile: name, description, key fields,

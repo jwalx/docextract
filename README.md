@@ -138,7 +138,7 @@ What is verified, and what is not yet:
 | Real dataset PDFs through the full pipeline, language model replaced by an oracle | 755/762 gold values (99.1%) across 23 types; the misses are values not printed on the page |
 | Fax TIFF (CCITT G4) and image inputs decode and reach OCR | checked on dataset samples |
 | Case logic against the dataset's reference implementation, on gold data | 130/130 case statuses, 958/958 flags, 312/312 rules |
-| Test split (828 documents, all scan qualities) with real PDFium and PP-OCRv6 OCR, language model replaced by an oracle | field F1 0.964; about 1 scanned page/s and 30 digital pages/s on 4 CPU cores; under 1 GB RAM ([details](docs/evaluation.md#measured-results-19-december-2026)) |
+| Test split (828 documents, all scan qualities) with real PDFium and PP-OCRv6 OCR, language model replaced by an oracle | field F1 0.965; 1.2 scanned and 31 digital pages/s on 4 CPU cores; under 1 GB RAM. Classification without an LLM: 99.1% of pages ([details](docs/evaluation.md#measured-results-19-december-2026)) |
 | Accuracy and speed with Qwen3.5-4B, the vision reader and Heron | **not measured yet** (weights could not be downloaded in the build environment): run [the evaluation](docs/evaluation.md) on your hardware |
 | Heron ONNX export parity | script includes a PyTorch vs ONNX check; not run here |
 

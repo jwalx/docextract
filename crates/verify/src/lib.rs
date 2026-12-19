@@ -9,6 +9,7 @@
 
 pub mod confidence;
 pub mod ground;
+pub mod mrz;
 pub mod normalize;
 pub mod rules;
 
@@ -96,6 +97,13 @@ pub fn verify_page(
         if styled.is_some() && n.issue.is_none() {
             // Settled by the page's own numbers.
             n.ambiguous = false;
+        }
+        // Passport and visa lines: undo OCR letter/digit swaps by position
+        // and check digit.
+        if let Value::String(t) = &n.value
+            && mrz::looks_like_mrz(t)
+        {
+            n.value = Value::String(mrz::repair(t));
         }
         let mut issues = Vec::new();
         let value = if let Some(why) = &n.issue {

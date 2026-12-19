@@ -908,6 +908,7 @@ dependencies = [
  "anyhow",
  "clap",
  "dx-cases",
+ "dx-classify",
  "dx-contracts",
  "dx-crossdoc",
  "dx-eval",
@@ -1020,8 +1021,10 @@ name = "dx-eval"
 version = "0.1.0"
 dependencies = [
  "chrono",
+ "dx-classify",
  "dx-contracts",
  "dx-crossdoc",
+ "dx-embed",
  "dx-extract",
  "dx-layout",
  "dx-llm",

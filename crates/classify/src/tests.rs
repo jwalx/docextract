@@ -126,3 +126,51 @@ fn catalog_validation() {
     assert!(c.add_example("invoice", "TAX INVOICE No 5", 3));
     assert_eq!(c.get("invoice").unwrap().examples.len(), 1);
 }
+
+#[tokio::test]
+async fn fast_first_pass_skips_the_llm_only_when_sure() {
+    use crate::fast::{Example, FastClassifier};
+    let ex = |label: &str, text: &str| Example {
+        label: label.into(),
+        first: true,
+        text: text.into(),
+        group: String::new(),
+    };
+    let model = FastClassifier::train(&[
+        ex(
+            "invoice",
+            "Invoice invoice number bill to amount due total tax payment terms",
+        ),
+        ex(
+            "bill_of_lading",
+            "Bill of lading shipper consignee vessel port of loading notify party",
+        ),
+        ex(
+            "credit_note",
+            "Credit note original invoice refund credit memo",
+        ),
+    ]);
+    // A scripted model with no answers: any LLM call fails the test.
+    let c = classifier(ScriptedModel::new("none"))
+        .await
+        .with_fast(model);
+    let sure = "[B1.1] BILL OF LADING\n[B1.2] Shipper: Acme | Consignee: Beta\n[B1.3] Vessel MSC Aurora, port of loading Hamburg, notify party Beta";
+    let r = c
+        .classify(
+            &ClassifyInput {
+                text: sure.into(),
+                thumbnail: None,
+                mode: Mode::Accurate,
+            },
+            &StageCtx::new("t"),
+        )
+        .await
+        .unwrap();
+    assert_eq!(r.label, "bill_of_lading");
+    assert_eq!(r.method, ClassMethod::Signals);
+    // A title with a "not this type" word is never decided by the first pass.
+    assert!(
+        c.fast_decision("[B1.1] Invoice. Credit note for invoice 12, amount due total tax")
+            .is_none()
+    );
+}
