@@ -46,6 +46,8 @@ pub struct EngineConfig {
     pub workflows_dir: PathBuf,
     /// Page results are cached by content, schema and settings.
     pub cache_pages: u64,
+    /// Confidence calibration from `docextract eval calibrate` (JSON).
+    pub calibration: Option<PathBuf>,
 }
 
 impl Default for EngineConfig {
@@ -79,6 +81,7 @@ impl Default for EngineConfig {
             catalog: "catalog/types.yaml".into(),
             workflows_dir: "workflows".into(),
             cache_pages: 10_000,
+            calibration: None,
         }
     }
 }

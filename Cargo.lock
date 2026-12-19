@@ -891,20 +891,19 @@ dependencies = [
  "anyhow",
  "clap",
  "dx-cases",
- "dx-classify",
  "dx-contracts",
  "dx-crossdoc",
  "dx-eval",
- "dx-merge",
+ "dx-extract",
  "dx-orchestrator",
  "dx-pagemap",
  "dx-schema",
  "dx-server",
  "dx-verify",
+ "metrics-exporter-prometheus",
  "schemars",
  "serde",
  "serde_json",
- "serde_yaml",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -1004,10 +1003,17 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "dx-contracts",
+ "dx-crossdoc",
+ "dx-orchestrator",
+ "dx-schema",
  "dx-verify",
+ "futures",
  "serde",
  "serde_json",
  "strsim",
+ "tempfile",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -1267,15 +1273,10 @@ dependencies = [
 name = "dx-testkit"
 version = "0.1.0"
 dependencies = [
- "async-trait",
  "dx-contracts",
- "dx-embed",
- "dx-layout",
  "dx-llm",
  "dx-ocr",
- "parking_lot",
- "serde",
- "serde_json",
+ "image",
 ]
 
 [[package]]

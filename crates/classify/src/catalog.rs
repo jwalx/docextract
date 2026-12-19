@@ -68,7 +68,7 @@ impl Catalog {
         let types = match serde_yaml::from_str::<Form>(text).map_err(|e| StageError::InvalidInput(format!("catalog: {e}")))? {
             Form::Wrapped { types } | Form::List(types) => types,
         };
-        let c = Catalog { types, base_dir: PathBuf::new() };
+        let mut c = Catalog { types, base_dir: PathBuf::new() };
         c.check()?;
         Ok(c)
     }
@@ -80,7 +80,10 @@ impl Catalog {
         Ok(c)
     }
 
-    fn check(&self) -> StageResult<()> {
+    /// Rejects duplicate or reserved ids. Look-alikes that are not in the
+    /// catalog (types deliberately left out, which must come back as
+    /// `unknown`) are dropped with a warning.
+    fn check(&mut self) -> StageResult<()> {
         let mut ids = std::collections::HashSet::new();
         for t in &self.types {
             if t.id == dx_contracts::Classification::UNKNOWN {
@@ -90,12 +93,13 @@ impl Catalog {
                 return Err(StageError::InvalidInput(format!("duplicate type id {}", t.id)));
             }
         }
-        for t in &self.types {
-            for c in &t.confusable_with {
-                if !ids.contains(c.as_str()) {
-                    return Err(StageError::InvalidInput(format!("{} lists unknown look-alike {c}", t.id)));
-                }
+        let known: std::collections::HashSet<String> = ids.into_iter().map(str::to_string).collect();
+        for t in self.types.iter_mut() {
+            let (keep, drop): (Vec<String>, Vec<String>) = t.confusable_with.drain(..).partition(|c| known.contains(c));
+            if !drop.is_empty() {
+                tracing::debug!(type_id = %t.id, "look-alikes not in the catalog ignored: {}", drop.join(", "));
             }
+            t.confusable_with = keep;
         }
         Ok(())
     }

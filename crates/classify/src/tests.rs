@@ -91,7 +91,8 @@ fn fit_check_swaps_to_a_better_fitting_runner_up() {
 
 #[test]
 fn catalog_validation() {
-    assert!(Catalog::from_yaml("types:\n  - {id: a, name: A, description: x, confusable_with: [b]}").is_err());
+    let c = Catalog::from_yaml("- {id: a, name: A, description: x, confusable_with: [b]}").unwrap();
+    assert!(c.get("a").unwrap().confusable_with.is_empty());
     assert!(Catalog::from_yaml("types:\n  - {id: unknown, name: A, description: x}").is_err());
     let mut c = Catalog::from_yaml(CATALOG).unwrap();
     assert!(c.add_example("invoice", "TAX INVOICE No 5", 3));

@@ -119,6 +119,7 @@ pub struct Engine {
     schemas: parking_lot::RwLock<HashMap<String, Arc<CompiledSchema>>>,
     cache: PageCache,
     version: String,
+    calibrator: dx_verify::Calibrator,
 }
 
 fn ms(t: Instant) -> u64 {
@@ -129,7 +130,18 @@ impl Engine {
     pub fn new(cfg: EngineConfig, models: Models) -> Self {
         let cpu = Arc::new(Semaphore::new(cfg.cpu_threads()));
         let cache = PageCache::new(cfg.cache_pages);
-        Self { cfg, models, cpu, schemas: Default::default(), cache, version: env!("CARGO_PKG_VERSION").to_string() }
+        let calibrator = cfg
+            .calibration
+            .as_ref()
+            .and_then(|p| match std::fs::read_to_string(p).map_err(|e| e.to_string()).and_then(|t| serde_json::from_str(&t).map_err(|e| e.to_string())) {
+                Ok(c) => Some(c),
+                Err(e) => {
+                    tracing::warn!("calibration file {} not used: {e}", p.display());
+                    None
+                }
+            })
+            .unwrap_or_default();
+        Self { cfg, models, cpu, schemas: Default::default(), cache, version: env!("CARGO_PKG_VERSION").to_string(), calibrator }
     }
 
     pub fn version(&self) -> &str {
@@ -276,7 +288,7 @@ impl Engine {
         timings.insert("extract".into(), ms(t));
 
         let t = Instant::now();
-        let opts = VerifyOptions { review_threshold: self.cfg.review_threshold, ..Default::default() };
+        let opts = VerifyOptions { review_threshold: self.cfg.review_threshold, calibrator: self.calibrator.clone(), ..Default::default() };
         let (mut result, weak) = verify_page(&p.model, schema, &ex.drafts, &opts);
         for path in &ex.disagreements {
             for (k, f) in result.fields.iter_mut() {

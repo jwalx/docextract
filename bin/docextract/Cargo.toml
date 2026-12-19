@@ -1,6 +1,6 @@
 [package]
 name = "docextract"
-description = "DocExtract command line: serve, extract, classify, case, stage, eval"
+description = "DocExtract command line: serve, extract, classify, process, case, stage, eval"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,6 +8,12 @@ license.workspace = true
 [[bin]]
 name = "docextract"
 path = "src/main.rs"
+
+[features]
+default = ["pdfium", "oar", "onnx"]
+pdfium = ["dx-orchestrator/pdfium"]
+oar = ["dx-orchestrator/oar"]
+onnx = ["dx-orchestrator/onnx"]
 
 [dependencies]
 dx-contracts.workspace = true
@@ -17,16 +23,15 @@ dx-eval.workspace = true
 dx-schema.workspace = true
 dx-pagemap.workspace = true
 dx-verify.workspace = true
-dx-classify.workspace = true
-dx-cases.workspace = true
 dx-crossdoc.workspace = true
-dx-merge.workspace = true
+dx-cases.workspace = true
 anyhow.workspace = true
 clap.workspace = true
-serde.workspace = true
 serde_json.workspace = true
-serde_yaml.workspace = true
+schemars.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
-schemars.workspace = true
+metrics-exporter-prometheus.workspace = true
+dx-extract.workspace = true
+serde.workspace = true

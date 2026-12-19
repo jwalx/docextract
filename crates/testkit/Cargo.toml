@@ -1,6 +1,6 @@
 [package]
 name = "dx-testkit"
-description = "Fake engines, fixture loaders and golden-file helpers for tests"
+description = "Test helpers: blank pages, laid-out words and scripted models"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,9 +9,4 @@ license.workspace = true
 dx-contracts.workspace = true
 dx-llm.workspace = true
 dx-ocr.workspace = true
-dx-layout.workspace = true
-dx-embed.workspace = true
-serde.workspace = true
-serde_json.workspace = true
-async-trait.workspace = true
-parking_lot.workspace = true
+image.workspace = true
