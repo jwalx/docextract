@@ -102,6 +102,9 @@ pub struct ChatRequest {
     pub logprobs: bool,
     /// Free-form tag for logs and metrics (`extract`, `classify`, `reread`).
     pub purpose: String,
+    /// OpenAI `frequency_penalty`; 0 leaves it out. Used on a retry after a
+    /// reply that ran away (repeated itself up to the token limit).
+    pub frequency_penalty: f32,
 }
 
 impl ChatRequest {
@@ -113,6 +116,7 @@ impl ChatRequest {
             temperature: 0.0,
             logprobs: false,
             purpose: purpose.into(),
+            frequency_penalty: 0.0,
         }
     }
     pub fn with_schema(mut self, schema: serde_json::Value) -> Self {
@@ -125,6 +129,10 @@ impl ChatRequest {
     }
     pub fn with_max_tokens(mut self, n: u32) -> Self {
         self.max_tokens = n;
+        self
+    }
+    pub fn with_frequency_penalty(mut self, p: f32) -> Self {
+        self.frequency_penalty = p;
         self
     }
 }

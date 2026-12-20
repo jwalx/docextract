@@ -18,6 +18,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::sync::Arc;
 
+/// Frequency penalty on a retry: enough to break a loop, small enough to
+/// leave repeated values (the same date or code on several lines) alone.
+pub const RETRY_FREQUENCY_PENALTY: f32 = 0.3;
+
 /// What the document is, for the prompt.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
 pub struct TypeHint {
@@ -146,7 +150,15 @@ impl Extractor {
         .with_max_tokens(self.cfg.max_output_tokens);
         let mut last = None;
         for attempt in 0..=self.cfg.retries {
-            match self.model.chat(req.clone(), ctx).await {
+            // Decoding is greedy, so the same request would fail the same way:
+            // a retry discourages repeating itself, which is how a reply runs
+            // past the token limit.
+            let req = if attempt == 0 {
+                req.clone()
+            } else {
+                req.clone().with_frequency_penalty(RETRY_FREQUENCY_PENALTY)
+            };
+            match self.model.chat(req, ctx).await {
                 Ok(r) => match parse_json_reply(&r.content) {
                     Ok(v) if v.is_object() => {
                         return Ok((

@@ -92,6 +92,9 @@ impl LlamaServer {
                 "json_schema": {"name": "output", "strict": true, "schema": schema},
             });
         }
+        if req.frequency_penalty > 0.0 {
+            body["frequency_penalty"] = json!(req.frequency_penalty);
+        }
         if let Some(t) = self.cfg.thinking {
             body["chat_template_kwargs"] = json!({"enable_thinking": t});
         }
@@ -208,7 +211,16 @@ impl ChatModel for LlamaServer {
             .next()
             .ok_or_else(|| StageError::InvalidOutput("no choices".into()))?;
         if choice.finish_reason.as_deref() == Some("length") {
-            tracing::warn!(model = %self.cfg.model, purpose = %req.purpose, "reply hit max_tokens");
+            let content = choice.message.content.as_deref().unwrap_or_default();
+            let tail: String = content
+                .chars()
+                .rev()
+                .take(200)
+                .collect::<Vec<_>>()
+                .into_iter()
+                .rev()
+                .collect();
+            tracing::warn!(model = %self.cfg.model, purpose = %req.purpose, %tail, "reply hit max_tokens");
         }
         let logprobs = choice
             .logprobs
