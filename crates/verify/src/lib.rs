@@ -74,6 +74,10 @@ pub fn verify_page(
         .collect::<Vec<_>>()
         .join(" ");
     let comma_decimal = normalize::decimal_comma(&page_text);
+    // Dates like 07/01/1976 are read in the page's own order when other dates
+    // on the page settle it (25/03/2026), else in the configured order.
+    let page_order = normalize::page_date_order(&page_text);
+    let date_order = page_order.unwrap_or(opts.date_order);
 
     for d in &drafts.fields {
         let leaf = schema.leaf_for(&d.path);
@@ -92,8 +96,15 @@ pub fn verify_page(
             styled.as_ref().unwrap_or(&d.value),
             kind,
             format,
-            opts.date_order,
+            date_order,
         );
+        if let (Some(order), Some("date"), Value::String(iso)) = (page_order, format, &n.value)
+            && n.issue.is_none()
+            && let Some(fixed) = normalize::fix_date_order(iso, &page_text, order)
+        {
+            n.value = Value::String(fixed);
+            n.ambiguous = false;
+        }
         if styled.is_some() && n.issue.is_none() {
             // Settled by the page's own numbers.
             n.ambiguous = false;
@@ -113,9 +124,9 @@ pub fn verify_page(
             n.value.clone()
         };
         // Ground the normalised value, and the raw text when it differs.
-        let g1 = ground(page, &value, &d.src, opts.date_order);
+        let g1 = ground(page, &value, &d.src, date_order);
         let g = if g1.score < 0.9 && d.value != value && !d.value.is_null() {
-            let g2 = ground(page, &d.value, &d.src, opts.date_order);
+            let g2 = ground(page, &d.value, &d.src, date_order);
             if g2.score > g1.score { g2 } else { g1 }
         } else {
             g1

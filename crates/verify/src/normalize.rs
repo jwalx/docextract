@@ -1,6 +1,6 @@
 //! Normalisers: turn printed text into typed, canonical values.
 
-use chrono::NaiveDate;
+use chrono::{Datelike, NaiveDate};
 use serde_json::{Value, json};
 
 /// Locale hints for ambiguous text.
@@ -123,6 +123,84 @@ pub fn collapse(s: &str) -> String {
 
 /// Parses a printed amount: `1,234.56`, `1.234,56`, `(120.00)`, `120.00-`,
 /// `$ 1 234`, `₹1,20,000.00`, `12.5%`.
+/// Numeric dates on a page (`07/01/1976`, `25.03.2026`, `3-4-26`) as
+/// (first, second, year) number triples.
+fn numeric_dates(text: &str) -> Vec<(u32, u32, i32)> {
+    let mut out = Vec::new();
+    for tok in text.split(|c: char| c.is_whitespace() || c == '|' || c == ',' || c == ';') {
+        let t = tok.trim_matches(|c: char| !c.is_ascii_digit());
+        let parts: Vec<&str> = t.split(['/', '.', '-']).collect();
+        if parts.len() != 3
+            || parts
+                .iter()
+                .any(|p| p.is_empty() || !p.chars().all(|c| c.is_ascii_digit()))
+        {
+            continue;
+        }
+        // Year last only: ISO dates (year first) carry no order question.
+        if parts[0].len() > 2 || parts[1].len() > 2 || !matches!(parts[2].len(), 2 | 4) {
+            continue;
+        }
+        let (Ok(a), Ok(b), Ok(y)) = (
+            parts[0].parse::<u32>(),
+            parts[1].parse::<u32>(),
+            parts[2].parse::<i32>(),
+        ) else {
+            continue;
+        };
+        let y = if y < 100 { 2000 + y } else { y };
+        out.push((a, b, y));
+    }
+    out
+}
+
+/// The date order a page itself shows, from dates that can only be read one
+/// way (`25/03/2026` is day first, `03/25/2026` month first). `None` when the
+/// page shows neither or both.
+pub fn page_date_order(text: &str) -> Option<DateOrder> {
+    let (mut day, mut month) = (0u32, 0u32);
+    for (a, b, _) in numeric_dates(text) {
+        if (13..=31).contains(&a) && (1..=12).contains(&b) {
+            day += 1;
+        } else if (1..=12).contains(&a) && (13..=31).contains(&b) {
+            month += 1;
+        }
+    }
+    match (day, month) {
+        (d, 0) if d > 0 => Some(DateOrder::DayFirst),
+        (0, m) if m > 0 => Some(DateOrder::MonthFirst),
+        _ => None,
+    }
+}
+
+/// Corrects an ISO date the reader took in the wrong order: when the page is
+/// known to write `order` and shows this date only as the swapped reading
+/// (07/01/1976 on a day-first page read as 1 July), returns the page's
+/// reading. `None` when nothing needs changing.
+pub fn fix_date_order(iso: &str, text: &str, order: DateOrder) -> Option<String> {
+    let d = NaiveDate::parse_from_str(iso, "%Y-%m-%d").ok()?;
+    let (y, m, day) = (d.year(), d.month(), d.day());
+    if m == day || m > 12 || day > 12 {
+        return None;
+    }
+    let dates = numeric_dates(text);
+    let shown = |first: u32, second: u32| {
+        dates
+            .iter()
+            .any(|&(a, b, yy)| a == first && b == second && yy == y)
+    };
+    // As printed on the page, in the page's order, the model's value would be:
+    let (as_is, swapped) = match order {
+        DateOrder::DayFirst => (shown(day, m), shown(m, day)),
+        DateOrder::MonthFirst => (shown(m, day), shown(day, m)),
+    };
+    if swapped && !as_is {
+        NaiveDate::from_ymd_opt(y, day, m).map(|n| n.format("%Y-%m-%d").to_string())
+    } else {
+        None
+    }
+}
+
 /// Which decimal mark a page uses, judged from numbers that can only be read
 /// one way (`1.234,56`, `12,50`, `1,234.56`, `12.50`). `None` when the page
 /// gives no evidence either way.
@@ -494,6 +572,30 @@ mod tests {
         assert_eq!(parse_amount("₹17,75,000.00."), Some((1775000.0, false)));
         assert_eq!(parse_amount("Rs. 1,250.50"), Some((1250.5, false)));
         assert_eq!(parse_amount("120.00-"), Some((-120.0, false)));
+    }
+
+    #[test]
+    fn page_date_order_and_fix() {
+        let dmy = "Issued 25/03/2026. Date of birth 07/01/1976";
+        assert_eq!(page_date_order(dmy), Some(DateOrder::DayFirst));
+        // Read as 1 July: the page writes day first, so it is 7 January.
+        assert_eq!(
+            fix_date_order("1976-07-01", dmy, DateOrder::DayFirst).as_deref(),
+            Some("1976-01-07")
+        );
+        // Already right.
+        assert_eq!(fix_date_order("1976-01-07", dmy, DateOrder::DayFirst), None);
+        let mdy = "Issued 03/25/2026. Born 07/01/1976";
+        assert_eq!(page_date_order(mdy), Some(DateOrder::MonthFirst));
+        assert_eq!(
+            fix_date_order("1976-07-01", mdy, DateOrder::MonthFirst),
+            None
+        );
+        assert_eq!(page_date_order("Born 07/01/1976"), None);
+        // Both orders shown: no verdict.
+        assert_eq!(page_date_order("25/03/2026 and 03/25/2026"), None);
+        // ISO on the page carries no order.
+        assert_eq!(page_date_order("2026-03-25"), None);
     }
 
     #[test]
