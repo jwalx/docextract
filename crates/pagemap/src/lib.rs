@@ -59,6 +59,9 @@ pub const MIN_REGION_SCORE: f32 = 0.35;
 /// A word belongs to the region covering at least this share of its box.
 pub const MIN_WORD_COVER: f32 = 0.5;
 
+/// A table region this much inside a larger table region is dropped.
+pub const NESTED_TABLE_COVER: f32 = 0.7;
+
 /// Builds the page model and page text.
 pub fn build(input: PageMapInput) -> PageMapOutput {
     let PageMapInput {
@@ -74,23 +77,59 @@ pub fn build(input: PageMapInput) -> PageMapOutput {
         carry_in,
     } = input;
 
-    // 1. Keep confident regions.
-    let regions: Vec<(usize, Region)> = regions
+    // 1. Keep confident regions. A table region lying mostly inside a larger
+    // table region is the same table seen twice: keep the larger one, so no
+    // row is written twice.
+    let confident: Vec<(usize, Region)> = regions
         .into_iter()
         .enumerate()
         .filter(|(_, r)| r.score >= MIN_REGION_SCORE)
         .collect();
+    let regions: Vec<(usize, Region)> = confident
+        .iter()
+        .filter(|(i, r)| {
+            r.kind != BlockKind::Table
+                || !confident.iter().any(|(j, o)| {
+                    j != i
+                        && o.kind == BlockKind::Table
+                        && (o.bbox.area() > r.bbox.area()
+                            || (o.bbox.area() == r.bbox.area() && j < i))
+                        && r.bbox.covered_by(&o.bbox) >= NESTED_TABLE_COVER
+                })
+        })
+        .cloned()
+        .collect();
+    let region_table: Vec<Option<&Table>> = regions
+        .iter()
+        .map(|(orig, _)| tables.iter().find(|t| t.region == *orig).map(|t| &t.table))
+        .collect();
+    // Only a table that wrote the word may claim it; a word the table rebuild
+    // left out stays ordinary text, so it is never lost.
+    let table_wrote = |t: &Table, w: &Word| {
+        let (x, y) = w.bbox.center();
+        let text = w.text.trim();
+        t.cells.iter().any(|c| {
+            c.bbox.expand(1.0, f32::MAX, f32::MAX).contains_point(x, y) && c.text.contains(text)
+        })
+    };
 
     // 2. Assign words to regions; unclaimed words become orphans.
     let mut per_region: Vec<Vec<Word>> = vec![Vec::new(); regions.len()];
     let mut orphans: Vec<Word> = Vec::new();
     for w in words.into_iter().filter(|w| !w.text.trim().is_empty()) {
+        // A word inside a rebuilt table belongs to the table, whatever other
+        // region also covers it: the table already writes it.
         let best = regions
             .iter()
             .enumerate()
             .map(|(i, (_, r))| (i, w.bbox.covered_by(&r.bbox)))
             .filter(|(_, c)| *c >= MIN_WORD_COVER)
-            .max_by(|a, b| a.1.total_cmp(&b.1));
+            .filter(|(i, _)| region_table[*i].is_none_or(|t| table_wrote(t, &w)))
+            .max_by(|a, b| {
+                (region_table[a.0].is_some(), a.1)
+                    .partial_cmp(&(region_table[b.0].is_some(), b.1))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
         match best {
             Some((i, _)) => per_region[i].push(w),
             None => orphans.push(w),

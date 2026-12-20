@@ -62,6 +62,7 @@ impl OcrEngine for FixedOcr {
     }
     fn recognize(&self, _image: &[u8], _px_to_pt: f32) -> StageResult<OcrResult> {
         Ok(OcrResult {
+            lines: vec![],
             words: self.words.clone(),
             engine: "fixed".into(),
         })

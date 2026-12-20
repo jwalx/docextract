@@ -200,6 +200,7 @@ fn make_ocr(
         oc.region_batch = cfg.ocr_batch;
         oc.detection_max_side = cfg.ocr_det_max_side;
         oc.width_bucketing = cfg.ocr_width_bucketing;
+        oc.cuda_device = cfg.cuda_device();
         let e = dx_ocr::OarOcr::new(&oc)?;
         return Ok((Arc::new(e), "pp-ocr".into()));
     }
@@ -212,15 +213,49 @@ fn make_layout(
     cfg: &EngineConfig,
     notes: &mut Vec<String>,
 ) -> StageResult<(Arc<dyn LayoutEngine>, String)> {
-    #[cfg(feature = "onnx")]
     if let Some(m) = &cfg.layout_model {
-        let e = dx_layout::HeronOnnx::new(dx_layout::HeronConfig {
-            model: m.clone(),
-            input_size: 640,
-            threshold: 0.4,
-            threads: 2,
-        })?;
-        return Ok((Arc::new(e), "heron".into()));
+        let family = if cfg.layout_model_name.eq_ignore_ascii_case("auto") {
+            let f = m
+                .file_name()
+                .map(|f| f.to_string_lossy().to_lowercase())
+                .unwrap_or_default();
+            if f.contains("doclayoutv2") {
+                "PP-DocLayoutV2"
+            } else if f.contains("doclayoutv3") {
+                "PP-DocLayoutV3"
+            } else if f.contains("doclayout") {
+                "PP-DocLayoutV4"
+            } else {
+                "heron"
+            }
+            .to_string()
+        } else {
+            cfg.layout_model_name.clone()
+        };
+        #[cfg(feature = "oar")]
+        if family.to_lowercase().starts_with("pp-doclayout") {
+            let e = dx_layout::PpDocLayout::new(&dx_layout::PpDocLayoutConfig {
+                model: m.clone(),
+                model_name: family.clone(),
+                threshold: 0.3,
+                cuda_device: cfg.cuda_device(),
+                threads: None,
+            })?;
+            return Ok((Arc::new(e), family.to_lowercase()));
+        }
+        #[cfg(feature = "onnx")]
+        if family.eq_ignore_ascii_case("heron") {
+            let e = dx_layout::HeronOnnx::new(dx_layout::HeronConfig {
+                model: m.clone(),
+                input_size: 640,
+                threshold: 0.4,
+                threads: 2,
+            })?;
+            return Ok((Arc::new(e), "heron".into()));
+        }
+        notes.push(format!(
+            "layout model {family} needs a build with its feature (oar or onnx)"
+        ));
     }
     notes.push("no layout model: blocks come from text geometry".into());
     Ok((Arc::new(dx_layout::NoLayout), "none".into()))

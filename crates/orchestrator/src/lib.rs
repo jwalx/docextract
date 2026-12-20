@@ -11,6 +11,7 @@
 mod build;
 mod cache;
 mod config;
+pub mod crops;
 mod engine;
 mod queue;
 

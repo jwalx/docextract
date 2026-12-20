@@ -53,6 +53,11 @@ impl HeronOnnx {
                 cfg.model.display()
             )));
         }
+        // ONNX Runtime allows one environment per process; when the OCR
+        // engine (oar-ocr) is built in, share the one it owns.
+        #[cfg(feature = "oar")]
+        let env = oar_ocr::core::inference::initialize_ort_environment().map_err(ort_err)?;
+        #[cfg(not(feature = "oar"))]
         let env = ort::init()
             .with_name("docextract-layout")
             .build()
@@ -100,6 +105,22 @@ impl LayoutEngine for HeronOnnx {
             .iter()
             .map(|o| o.name().to_string())
             .collect();
+        // Docling's own ONNX export takes raw uint8 pixels named `images`
+        // (scaling happens inside the graph); `tools/export` takes floats.
+        let raw_u8 = input_names.first().is_some_and(|n| n == "images");
+        let images = if raw_u8 {
+            let mut px = vec![0u8; 3 * n];
+            for (i, p) in resized.pixels().enumerate() {
+                for c in 0..3 {
+                    px[c * n + i] = p.0[c];
+                }
+            }
+            Tensor::from_array(([1usize, 3, s as usize, s as usize], px))
+                .map_err(ort_err)?
+                .into_dyn()
+        } else {
+            images.into_dyn()
+        };
         let outputs = if input_names.len() >= 2 {
             let sizes =
                 Tensor::from_array(([1usize, 2], vec![s as i64, s as i64])).map_err(ort_err)?;

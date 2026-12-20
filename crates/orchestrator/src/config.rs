@@ -57,6 +57,19 @@ pub struct EngineConfig {
     pub ocr_batch: Option<usize>,
     pub ocr_det_max_side: Option<u32>,
     pub ocr_width_bucketing: bool,
+    /// With a layout model, read each text region of a scan from its own
+    /// crop at `crop_dpi` (plus a full-page pass for anything outside the
+    /// regions).
+    pub ocr_by_region: bool,
+    /// Without regions, read lines whose OCR score is below this again from
+    /// a crop at `crop_dpi`. 0 turns it off.
+    pub ocr_refine_below: f32,
+    /// `cpu`, or `cuda` / `cuda:N` to run OCR and layout on an NVIDIA GPU
+    /// (needs the onnxruntime-gpu library in `ORT_DYLIB_PATH`).
+    pub device: String,
+    /// Layout model family for `layout_model`: `auto` (from the file name),
+    /// `PP-DocLayoutV4`, `PP-DocLayoutV3`, `PP-DocLayoutV2` or `heron`.
+    pub layout_model_name: String,
     pub layout_model: Option<PathBuf>,
     pub pdfium_path: Option<String>,
     pub catalog: PathBuf,
@@ -101,6 +114,10 @@ impl Default for EngineConfig {
             ocr_batch: Some(16),
             ocr_det_max_side: None,
             ocr_width_bucketing: true,
+            ocr_by_region: true,
+            ocr_refine_below: 0.0,
+            device: "cpu".into(),
+            layout_model_name: "auto".into(),
             layout_model: None,
             pdfium_path: None,
             catalog: "catalog/types.yaml".into(),
@@ -112,6 +129,16 @@ impl Default for EngineConfig {
 }
 
 impl EngineConfig {
+    /// CUDA device id when `device` asks for a GPU.
+    pub fn cuda_device(&self) -> Option<i32> {
+        let d = self.device.trim().to_lowercase();
+        if d == "cuda" || d == "gpu" {
+            Some(0)
+        } else {
+            d.strip_prefix("cuda:").and_then(|n| n.parse().ok())
+        }
+    }
+
     /// Loads `path` (if it exists) then `DX_*` variables.
     pub fn load(path: Option<&std::path::Path>) -> Result<Self, String> {
         use figment::Figment;

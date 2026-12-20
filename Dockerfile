@@ -37,7 +37,7 @@ COPY workflows workflows
 ENV ORT_DYLIB_PATH=/usr/local/lib/docextract/libonnxruntime.so \
     DX_PDFIUM_PATH=/usr/local/lib/docextract/libpdfium.so \
     DX_OCR_MODEL_DIR=/models/ocr \
-    DX_LAYOUT_MODEL=/models/layout/heron.onnx \
+    DX_LAYOUT_MODEL=/models/layout/pp-doclayoutv4.onnx \
     DX_CATALOG=/app/catalog/types.yaml \
     DX_WORKFLOWS_DIR=/app/workflows \
     DX_DATABASE_URL=sqlite:///data/docextract.db?mode=rwc \

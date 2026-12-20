@@ -2,7 +2,9 @@
 //! areas, headers and footers) with reading order.
 //!
 //! [`LayoutEngine`] is implemented by [`HeronOnnx`] (feature `onnx`: the
-//! Docling Heron RT-DETRv2 layout model, Apache-2.0, run on ONNX Runtime)
+//! Docling Heron RT-DETRv2 layout model, Apache-2.0, run on ONNX Runtime),
+//! [`PpDocLayout`] (feature `oar`: PP-DocLayoutV4, Apache-2.0, the default
+//! when its file is present)
 //! and by [`NoLayout`], which returns no regions so the page model falls back
 //! to its rule-based blocks. Layout is a hint, never a gate: words outside
 //! every region are kept.
@@ -11,6 +13,10 @@
 mod heron;
 #[cfg(feature = "onnx")]
 pub use heron::{HeronConfig, HeronOnnx};
+#[cfg(feature = "oar")]
+mod ppdoc;
+#[cfg(feature = "oar")]
+pub use ppdoc::{PpDocLayout, PpDocLayoutConfig, ort_config};
 
 use dx_contracts::{BlockKind, LayoutResult, StageResult};
 
@@ -49,6 +55,25 @@ pub fn kind_for_label(label: &str) -> BlockKind {
         "page footer" => BlockKind::PageFooter,
         "formula" => BlockKind::Formula,
         "key value region" | "form" => BlockKind::KeyValue,
+        _ => BlockKind::Other,
+    }
+}
+
+/// PP-DocLayout (V2, V3, V4) class names to block kinds.
+pub fn ppdoc_kind(label: &str) -> BlockKind {
+    match label {
+        "doc_title" => BlockKind::Title,
+        "paragraph_title" => BlockKind::Heading,
+        "text" | "content" | "abstract" | "reference" | "reference_content" | "footnote"
+        | "vision_footnote" | "aside_text" | "vertical_text" | "number" | "algorithm" => {
+            BlockKind::Paragraph
+        }
+        "table" => BlockKind::Table,
+        "image" | "chart" | "seal" | "header_image" | "footer_image" => BlockKind::Figure,
+        "figure_title" => BlockKind::Caption,
+        "header" => BlockKind::PageHeader,
+        "footer" => BlockKind::PageFooter,
+        "display_formula" | "inline_formula" | "formula_number" => BlockKind::Formula,
         _ => BlockKind::Other,
     }
 }

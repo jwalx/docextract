@@ -53,6 +53,10 @@ pub struct PageRaster {
     pub bytes: Vec<u8>,
     /// Pixels per point (dpi / 72).
     pub scale: f32,
+    /// Layout regions of the page, in points. A weak field is read from the
+    /// whole region that holds it (so the reader sees its label and
+    /// neighbours), unless the region is too large to read well at once.
+    pub regions: Vec<BBox>,
 }
 
 /// What the second look did to one field.
@@ -93,7 +97,15 @@ impl Rereader {
             let Some(f) = result.fields.get(path) else {
                 continue;
             };
-            let Some(b) = f.bbox else { continue };
+            let Some(fb) = f.bbox else { continue };
+            let (cx, cy) = fb.center();
+            let b = raster
+                .regions
+                .iter()
+                .filter(|r| r.contains_point(cx, cy) && r.area() <= REGION_MAX_AREA_PT2)
+                .min_by(|a, b| a.area().total_cmp(&b.area()))
+                .copied()
+                .unwrap_or(fb);
             match groups.iter_mut().find(|(gb, _)| gb.iou(&b) > 0.5) {
                 Some((gb, ps)) => {
                     *gb = gb.union(&b);
@@ -278,6 +290,10 @@ fn values_equal(a: &Value, b: &Value) -> bool {
         _ => a == b,
     }
 }
+
+/// Regions larger than this (about a third of a letter page) are not used
+/// as crops for one field; the field's own box is.
+const REGION_MAX_AREA_PT2: f32 = 160_000.0;
 
 /// Crops a region (in points) from the page image, with a margin, upscaled
 /// so small print reaches the vision model at a readable size. Returns PNG.

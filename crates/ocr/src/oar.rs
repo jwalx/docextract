@@ -24,6 +24,9 @@ pub struct OarOcrConfig {
     /// few low-confidence characters).
     #[serde(default)]
     pub width_bucketing: bool,
+    /// CUDA device; `None` runs on the CPU.
+    #[serde(default)]
+    pub cuda_device: Option<i32>,
 }
 
 impl OarOcrConfig {
@@ -39,6 +42,7 @@ impl OarOcrConfig {
             region_batch: None,
             detection_max_side: None,
             width_bucketing: false,
+            cuda_device: None,
         }
     }
 }
@@ -69,12 +73,29 @@ impl OarOcr {
         )
         .return_word_box(true)
         .with_recognition_width_bucketing(cfg.width_bucketing);
-        if let Some(t) = cfg.threads {
-            b = b.ort_session(
-                oar_ocr::core::config::OrtSessionConfig::new()
-                    .with_intra_threads(t.max(1))
-                    .with_inter_threads(1),
-            );
+        if cfg.threads.is_some() || cfg.cuda_device.is_some() {
+            let mut c = oar_ocr::core::config::OrtSessionConfig::new();
+            if let Some(t) = cfg.threads {
+                c = c.with_intra_threads(t.max(1)).with_inter_threads(1);
+            }
+            if let Some(id) = cfg.cuda_device {
+                use oar_ocr::core::config::OrtExecutionProvider as Ep;
+                c = c.with_execution_providers(vec![
+                    Ep::CUDA {
+                        device_id: Some(id),
+                        gpu_mem_limit: None,
+                        arena_extend_strategy: Some("SameAsRequested".into()),
+                        cudnn_conv_algo_search: Some("Heuristic".into()),
+                        cudnn_conv_use_max_workspace: Some(false),
+                    },
+                    Ep::CPU,
+                ]);
+                // Batch more lines per call on a GPU.
+                if cfg.region_batch.is_none() {
+                    b = b.region_batch_size(64);
+                }
+            }
+            b = b.ort_session(c);
         }
         if let Some(n) = cfg.region_batch {
             b = b.region_batch_size(n.max(1));
@@ -119,6 +140,7 @@ impl OcrEngine for OarOcr {
             )
         };
         let mut words = Vec::new();
+        let mut lines = Vec::new();
         for r in &page.text_regions {
             let (Some(text), Some(conf)) = (&r.text, r.confidence) else {
                 continue;
@@ -126,10 +148,18 @@ impl OcrEngine for OarOcr {
             let line = to_pt(&r.bounding_box);
             let wb: Option<Vec<BBox>> =
                 r.word_boxes.as_ref().map(|v| v.iter().map(to_pt).collect());
-            words.extend(line_to_words(text, line, conf, wb.as_deref()));
+            let w = line_to_words(text, line, conf, wb.as_deref());
+            lines.push(dx_contracts::OcrLine {
+                bbox: line,
+                confidence: conf,
+                first_word: words.len(),
+                word_count: w.len(),
+            });
+            words.extend(w);
         }
         Ok(OcrResult {
             words,
+            lines,
             engine: "pp-ocr".into(),
         })
     }

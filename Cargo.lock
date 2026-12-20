@@ -1078,6 +1078,7 @@ dependencies = [
  "dx-contracts",
  "image",
  "ndarray",
+ "oar-ocr",
  "ort",
  "schemars",
  "serde",

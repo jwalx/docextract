@@ -48,6 +48,44 @@ seen only in test), content (tables, handwriting, multi-page) and field.
   currently 755/762 values right (99.1%) across 23 types. The 7 misses are values not printed on the page (a currency
   implied by a symbol, a lab value printed rounded) and an empty list given as null.
 
+## Layout models and region crops (20 December 2026)
+
+Same machine (4 cores, CPU only). Sample: 154 single-page test documents, every one of the 23 types in each of the
+7 scan qualities where the dataset has it (`clean_digital` 23, `skew` 23, `clean_scan` 23, `noisy` 23, `low_res` 21,
+`photo` 21, `fax` 20). Multi-page documents are not in the sample.
+
+**Measure.** Share of the labelled values (4,636 strings, dates and numbers) whose text is present in the page text a
+configuration produces: what the language model *can* read, independent of how a reader parses tables
+(`tools/eval/coverage.py`). The rule-based stand-in reader used before cannot read the table blocks a layout model
+produces (it scored 0.31 with any layout model and 0.95 without), so it is not used to compare layouts.
+
+| Layout | Values in the text | Photo | Fax | Noisy | Clean scan | Pages/s (2 at once) |
+|---|---|---|---|---|---|---|
+| None (text geometry only) | 96.4% | 94.1% | 94.8% | 94.7% | 97.9% | 1.25 |
+| PP-DocLayoutV4, no crops | 96.2% | 94.1% | 94.7% | 94.6% | 97.6% | 0.72 |
+| **PP-DocLayoutV4 + region crops (default)** | 96.4% | **95.9%** | 94.4% | 95.1% | 97.5% | 0.39 |
+| PP-DocLayoutV3 + region crops | **96.6%** | 95.6% | 94.8% | 95.3% | 97.9% | 0.35 |
+| PP-DocLayoutV2 + region crops | 96.5% | 94.7% | 94.8% | 95.0% | 97.8% | 0.39 |
+| Docling Heron + region crops | 96.2% | 95.9% | 93.5% | 94.2% | 97.6% | 0.28 |
+
+What this shows:
+
+- **Every model finds the same text** (within 0.4 points, about 18 of 4,636 values). Layout does not add text; it adds
+  structure: regions, reading order and table cells, which the language model uses to pair labels with values.
+- **Region crops help most on phone photos** (94.1% to 95.9%), where text is small and uneven across the page.
+- **PP-DocLayoutV4 is the default**: tied on text, best on photos with Heron, and the newest PaddleOCR layout model
+  (deformation-aware, reading order built in, Apache-2.0). PP-DocLayoutV2 scores higher on the public OmniDocBench
+  layout benchmark (83.9 against 82.1, vendor figures); V2 and V3 stay one setting away
+  (`DX_LAYOUT_MODEL=.../pp-doclayoutv2.onnx`).
+- Not tested: DocLayout-YOLO (AGPL-3.0 code, unsuitable for a closed commercial product), Surya (non-commercial
+  weights), RT-DocLayout (no weights published).
+
+Three pipeline bugs found by this run, now fixed: the page header (often the sender's name and address on business
+documents) was dropped as page furniture; a table found twice (one region inside another) was written twice; and on
+photos and faxes the crops were cut at the wrong scale (images are never upscaled, so the crop scale now comes from
+the render). A crop now replaces the full-page reading of its region only when it reads at least 90% as many
+characters and is at least as sure, so crops can only add.
+
 ## Measured results (19 December 2026)
 
 Machine: 4-core Intel Xeon at 2.1 GHz, 15 GB RAM, CPU only. Raw reports are in `docs/results/`.

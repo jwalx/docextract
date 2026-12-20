@@ -1,0 +1,59 @@
+# One 12 GB NVIDIA GPU: DocExtract (OCR and layout on CUDA) plus Qwen3.5-4B
+# (8-bit, with its vision projector) in llama.cpp, and embeddings on the CPU.
+#   OCR_SIZE=medium scripts/pull_models.sh ./models   # once (Qwen Q8_0 is the default)
+#   DX_API_KEYS=me:change-me docker compose -f docker-compose.gpu.yml up -d
+# Memory plan and tuning: docs/gpu.md.
+services:
+  api:
+    build: { context: ., dockerfile: Dockerfile.gpu }
+    image: docextract:gpu
+    ports: ["8000:8000"]
+    environment:
+      DX_API_KEYS: ${DX_API_KEYS:?set DX_API_KEYS, e.g. me:a-long-random-key}
+      DX_DEVICE: cuda:0
+      DX_LLM_URL: http://llm:8080
+      DX_LLM_MODEL: qwen3.5-4b
+      DX_LLM_SLOTS: "6"
+      DX_LLM_VISION: "true"
+      DX_VLM_SLOTS: "2"
+      DX_EMBED_URL: http://embed:8080
+      DX_WORKERS: "8"
+      DX_CPU_WORKERS: "4"
+      DX_OCR_BATCH: "64"
+    volumes:
+      - ./models:/models:ro
+      - dx-data:/data
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    depends_on: [llm, embed]
+    restart: unless-stopped
+
+  # Qwen3.5-4B Q8_0 + vision projector, all layers on the GPU, 8 parallel
+  # sequences with continuous batching (6 for extraction, 2 for second looks).
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    command: >
+      -m /models/llm/model.gguf --mmproj /models/llm/mmproj.gguf
+      --host 0.0.0.0 --port 8080 --jinja
+      -ngl 99 --parallel 8 --ctx-size 65536 --batch-size 2048 --ubatch-size 512
+      --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
+    volumes: ["./models:/models:ro"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+    restart: unless-stopped
+
+  # Embeddings for classification retrieval are small; they stay on the CPU.
+  embed:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: >
+      -m /models/embed/model.gguf --host 0.0.0.0 --port 8080 --embedding --pooling last
+      --ctx-size 4096 --threads 2
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+
+volumes:
+  dx-data:

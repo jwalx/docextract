@@ -26,11 +26,12 @@ workflows that need several documents to agree.
 
 ```
 file ─▶ ingest ─▶ for each page, in order:
-                    render (PDFium) ─▶ native text if trustworthy, else OCR (PP-OCRv6)
-                    ─▶ layout (Docling Heron, optional) ─▶ tables ─▶ page model + page text with line ids
+                    render (PDFium) ─▶ layout (PP-DocLayoutV4: regions, reading order)
+                    ─▶ native text if trustworthy, else OCR (PP-OCRv6) of each region's crop
+                    ─▶ tables ─▶ page model + page text with line ids
                     ─▶ extract (Qwen3.5-4B, grammar-forced cited JSON)
                     ─▶ verify (normalise, ground, schema, rules, confidence)
-                    ─▶ second look at weak fields (Qwen3.5-4B on a crop)       [accurate mode]
+                    ─▶ second look at weak fields (Qwen3.5-4B on the region's crop) [accurate mode]
                ─▶ merge pages ─▶ document result ─▶ (cases) cross-document checks
 ```
 
@@ -140,7 +141,8 @@ What is verified, and what is not yet:
 | Case logic against the dataset's reference implementation, on gold data | 130/130 case statuses, 958/958 flags, 312/312 rules |
 | Test split (828 documents, all scan qualities) with real PDFium and PP-OCRv6 OCR, language model replaced by an oracle | field F1 0.965; 1.2 scanned and 31 digital pages/s on 4 CPU cores; under 1 GB RAM. Classification without an LLM: 99.1% of pages ([details](docs/evaluation.md#measured-results-19-december-2026)) |
 | Accuracy and speed with Qwen3.5-4B, the vision reader and Heron | **not measured yet** (weights could not be downloaded in the build environment): run [the evaluation](docs/evaluation.md) on your hardware |
-| Heron ONNX export parity | script includes a PyTorch vs ONNX check; not run here |
+| Layout models (PP-DocLayoutV4, V3, V2, Heron) and region crops, 154-page sample of every type and scan quality | all find the same text (96.2 to 96.6% of labelled values); crops lift phone photos from 94.1% to 95.9% ([details](docs/evaluation.md#layout-models-and-region-crops-20-december-2026)) |
+| One 12 GB GPU | memory plan and compose file ready ([docs/gpu.md](docs/gpu.md)); not run on a GPU yet |
 
 ## Documentation
 

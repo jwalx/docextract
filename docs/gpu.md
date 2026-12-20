@@ -1,0 +1,86 @@
+# Running on one 12 GB GPU
+
+This is the deployment plan for a client with a single 12 GB NVIDIA card
+(RTX 3060 12 GB, RTX 4070, RTX 5070, A2000 12 GB and similar). Everything that
+benefits from the GPU runs on it; embeddings stay on the CPU.
+
+```
+OCR_SIZE=medium scripts/pull_models.sh ./models
+DX_API_KEYS=me:change-me docker compose -f docker-compose.gpu.yml up -d
+```
+
+`Dockerfile.gpu` builds DocExtract against the CUDA build of ONNX Runtime and
+sets `DX_DEVICE=cuda:0`, so the layout model and PP-OCRv6 run on the card.
+`docker-compose.gpu.yml` starts Qwen3.5-4B in llama.cpp with every layer on the
+card.
+
+## What runs where
+
+| Step | Model | Device | Why |
+|---|---|---|---|
+| Layout | PP-DocLayoutV4 (ONNX, ~137 MB) | GPU | finds regions and reading order; regions are cropped and read one by one |
+| OCR | PP-OCRv6 small or medium (ONNX) | GPU | each layout region is cropped at 300 dpi and read on its own |
+| Extraction, classification | Qwen3.5-4B, Q8_0 GGUF | GPU (llama.cpp) | strict JSON through a grammar built from the schema |
+| Second look at weak fields | Qwen3.5-4B vision projector (F16) | GPU (same server) | sees the crop of the layout region that holds the field |
+| Embeddings | small embedding GGUF | CPU | tiny, keeps the card free |
+
+## Why Q8_0
+
+Q8_0 is the 8-bit build of Qwen3.5-4B. It stays within measurement noise of
+the full 16-bit model on published benchmarks, while Q4_K_M loses a little on
+exact copying of numbers and names, which is what extraction depends on. At
+4.5 GB it still leaves room on a 12 GB card for eight parallel requests, so
+there is no reason to give up accuracy. `LLM_QUANT=Q4_K_M` is the option for
+8 GB cards.
+
+## Memory budget (estimate, not measured: no GPU was available while writing)
+
+| Item | GB |
+|---|---|
+| Qwen3.5-4B Q8_0 weights | 4.5 |
+| Vision projector, F16 | 0.7 |
+| KV cache, 65,536 tokens shared by 8 sequences, q8_0 (only 8 of the 32 layers keep a KV cache; the rest are linear-attention layers with a small fixed state) | ~1.1 |
+| llama.cpp compute buffers (batch 2048, ubatch 512) | ~1.0 |
+| CUDA context, two processes | ~0.8 |
+| PP-DocLayoutV4 + PP-OCRv6 medium, weights and activations at batch 64 | ~1.5 |
+| **Total** | **~9.6** |
+
+That leaves about 2 GB of headroom. If the card runs out, lower
+`DX_OCR_BATCH` first (64 → 32), then `--parallel` and `--ctx-size` together
+(8 → 6 and 65536 → 49152).
+
+## Concurrency
+
+- llama.cpp runs 8 sequences with continuous batching. DocExtract uses 6 for
+  extraction (`DX_LLM_SLOTS`) and 2 for second looks (`DX_VLM_SLOTS`), so a
+  burst of weak fields never starves extraction.
+- Each page prompt is about 1,500 to 3,000 tokens and the JSON answer 300 to
+  800, so 8 sequences of 8,192 tokens each cover the largest pages.
+- `DX_WORKERS=8` pages are prepared at once; layout and OCR batch regions
+  across them on the card.
+
+## Expected speed (estimate)
+
+Measured on this project's CPU-only machine (4 cores, no GPU): layout plus
+region OCR takes about 1.5 to 7 s per scanned page, and Qwen3.5-4B generates
+about 7 tokens a second, so a page in accurate mode takes 2 to 3 minutes. That
+is too slow for production and is only used for testing.
+
+On a 12 GB card, from published llama.cpp numbers for 4B models at 8 bits,
+one sequence generates roughly 60 to 90 tokens a second and 8 sequences
+together roughly 250 to 400. With layout and OCR on the card (tens of
+milliseconds per page), a page should take about 5 to 10 s on its own and the
+server should sustain roughly 1 to 2 pages a second. Measure on the client's
+card with `docextract eval predict --concurrency 8 --speed-out speed.json`
+before promising numbers.
+
+## Settings
+
+| Variable | GPU default | Meaning |
+|---|---|---|
+| `DX_DEVICE` | `cuda:0` | `cpu`, `cuda` or `cuda:N` for layout and OCR |
+| `DX_LAYOUT_MODEL` | `/models/layout/pp-doclayoutv4.onnx` | PP-DocLayoutV2/V3/V4 or Docling Heron ONNX |
+| `DX_LAYOUT_MODEL_NAME` | `auto` | picks the family from the file name; set `PP-DocLayoutV4`, `PP-DocLayoutV2` or `heron` to force it |
+| `DX_OCR_BY_REGION` | `true` | crop each text region and read it on its own |
+| `DX_OCR_BATCH` | `64` | text lines recognised per batch |
+| `DX_LLM_SLOTS` / `DX_VLM_SLOTS` | `6` / `2` | parallel requests to llama.cpp |

@@ -50,6 +50,7 @@ async fn agreement_raises_and_corrections_replace() {
     let raster = PageRaster {
         bytes: png(1240, 1754),
         scale: 150.0 / 72.0,
+        regions: vec![],
     };
     let out = r
         .reread(

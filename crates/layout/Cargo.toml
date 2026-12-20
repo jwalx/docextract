@@ -15,6 +15,8 @@ image.workspace = true
 schemars.workspace = true
 ort = { workspace = true, optional = true }
 ndarray = { workspace = true, optional = true }
+oar-ocr = { workspace = true, optional = true }
 
 [features]
 onnx = ["dep:ort", "dep:ndarray"]
+oar = ["dep:oar-ocr"]

@@ -183,7 +183,11 @@ fn table_cells_get_ids_and_open_tables_carry_over() {
     inp.tables = vec![RegionTable { region: 0, table }];
     let out = build(inp);
     assert!(out.text.text.contains("[B1.r1c1] 4"));
-    let open = out.carry_out.open_table.expect("open table");
+    let open = out
+        .carry_out
+        .open_table
+        .clone()
+        .unwrap_or_else(|| panic!("{}", out.text.text));
     assert_eq!(open.header, vec!["Item".to_string(), "Qty".to_string()]);
 }
 
@@ -197,4 +201,145 @@ fn carry_in_is_written_as_context() {
     let out = build(inp);
     assert!(out.text.text.starts_with("<context from previous page"));
     assert!(out.text.text.contains("Section: Line items"));
+}
+
+#[test]
+fn page_header_text_is_kept_and_page_numbers_are_not() {
+    let words = vec![
+        w("Acme", 50.0, 20.0, 100.0, 30.0),
+        w("Ltd", 105.0, 20.0, 130.0, 30.0),
+        w("Total", 50.0, 300.0, 90.0, 310.0),
+        w("Page", 270.0, 780.0, 300.0, 790.0),
+        w("1", 305.0, 780.0, 310.0, 790.0),
+    ];
+    let regions = vec![
+        Region {
+            kind: BlockKind::PageHeader,
+            bbox: BBox::new(40.0, 10.0, 200.0, 40.0),
+            score: 0.9,
+            order: Some(0),
+        },
+        Region {
+            kind: BlockKind::Paragraph,
+            bbox: BBox::new(40.0, 290.0, 200.0, 320.0),
+            score: 0.9,
+            order: Some(1),
+        },
+        Region {
+            kind: BlockKind::PageFooter,
+            bbox: BBox::new(260.0, 770.0, 320.0, 795.0),
+            score: 0.9,
+            order: Some(2),
+        },
+    ];
+    let text = build(input(words, regions)).text.text;
+    let acme = text.find("Acme Ltd").expect("header written");
+    assert!(acme < text.find("Total").unwrap(), "header comes first");
+    assert!(!text.contains("] Page 1"), "{text}");
+}
+
+#[test]
+fn nested_table_regions_are_written_once() {
+    let words = vec![
+        w("Tax", 55.0, 102.0, 80.0, 112.0),
+        w("6.00", 205.0, 102.0, 230.0, 112.0),
+    ];
+    let cell = |col: u32, text: &str, x0: f32, x1: f32| Cell {
+        id: String::new(),
+        row: 0,
+        col,
+        rowspan: 1,
+        colspan: 1,
+        text: text.into(),
+        bbox: BBox::new(x0, 100.0, x1, 115.0),
+        header: false,
+    };
+    let table = |rows: u32| Table {
+        rows,
+        cols: 2,
+        cells: vec![cell(0, "Tax", 50.0, 200.0), cell(1, "6.00", 200.0, 300.0)],
+        open_at_bottom: false,
+    };
+    let mut inp = input(
+        words,
+        vec![
+            Region {
+                kind: BlockKind::Table,
+                bbox: BBox::new(50.0, 100.0, 300.0, 120.0),
+                score: 0.95,
+                order: None,
+            },
+            Region {
+                kind: BlockKind::Table,
+                bbox: BBox::new(50.0, 100.0, 300.0, 200.0),
+                score: 0.9,
+                order: None,
+            },
+            Region {
+                kind: BlockKind::Paragraph,
+                bbox: BBox::new(50.0, 100.0, 300.0, 115.0),
+                score: 0.9,
+                order: None,
+            },
+        ],
+    );
+    inp.tables = vec![
+        RegionTable {
+            region: 0,
+            table: table(1),
+        },
+        RegionTable {
+            region: 1,
+            table: table(4),
+        },
+    ];
+    let out = build(inp);
+    let tables: Vec<_> = out
+        .page
+        .blocks
+        .iter()
+        .filter(|b| b.table.is_some())
+        .collect();
+    assert_eq!(tables.len(), 1, "the inner table is dropped");
+    assert_eq!(tables[0].table.as_ref().unwrap().rows, 4);
+    // The words sit in the table, not in a second text block.
+    assert_eq!(out.page.blocks.len(), 1);
+}
+
+#[test]
+fn words_a_table_left_out_stay_as_text() {
+    let words = vec![
+        w("Tax", 55.0, 102.0, 80.0, 112.0),
+        w("Note", 55.0, 150.0, 90.0, 160.0),
+    ];
+    let mut inp = input(
+        words,
+        vec![Region {
+            kind: BlockKind::Table,
+            bbox: BBox::new(50.0, 100.0, 300.0, 200.0),
+            score: 0.9,
+            order: None,
+        }],
+    );
+    inp.tables = vec![RegionTable {
+        region: 0,
+        table: Table {
+            rows: 1,
+            cols: 1,
+            cells: vec![Cell {
+                id: String::new(),
+                row: 0,
+                col: 0,
+                rowspan: 1,
+                colspan: 1,
+                text: "Tax".into(),
+                bbox: BBox::new(50.0, 100.0, 300.0, 115.0),
+                header: false,
+            }],
+            open_at_bottom: false,
+        },
+    }];
+    let text = build(inp).text.text;
+    assert!(text.contains("Tax"));
+    assert!(text.contains("] Note"), "{text}");
 }

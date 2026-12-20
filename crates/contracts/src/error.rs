@@ -8,7 +8,7 @@ pub enum StageError {
     InvalidInput(String),
     #[error("model unavailable: {0}")]
     ModelUnavailable(String),
-    #[error("timed out after {0} ms")]
+    #[error("timed out after {0} ms (0: the page or document deadline had already passed)")]
     Timeout(u64),
     #[error("invalid model output: {0}")]
     InvalidOutput(String),

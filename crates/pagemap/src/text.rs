@@ -27,7 +27,22 @@ pub fn write_page_text(page: &PageModel, carry_in: Option<&CarryOver>) -> PageTe
         out.push_str("</context>\n\n");
     }
     let _ = writeln!(out, "# Page {}", page.number);
-    for b in page.blocks.iter().filter(|b| !b.kind.is_furniture()) {
+    // Page headers first and footers last. On business documents the "header"
+    // often holds the sender's name and address, so it is never dropped.
+    let headers = page
+        .blocks
+        .iter()
+        .filter(|b| b.kind == BlockKind::PageHeader);
+    let content = page.blocks.iter().filter(|b| !b.kind.is_furniture());
+    let footers = page
+        .blocks
+        .iter()
+        .filter(|b| b.kind == BlockKind::PageFooter);
+    for b in headers
+        .chain(content)
+        .chain(footers)
+        .filter(|b| !(b.kind.is_furniture() && is_page_number(&b.text())))
+    {
         out.push('\n');
         match (&b.kind, &b.table) {
             (_, Some(t)) => write_table(&mut out, &b.id, t),
@@ -114,4 +129,22 @@ pub fn carry_out(page: &PageModel) -> CarryOver {
         open_table,
         last_heading,
     }
+}
+
+/// "3", "- 3 -", "Page 3", "Page 3 of 7", "3/7": page furniture with nothing
+/// to extract.
+fn is_page_number(text: &str) -> bool {
+    let t = text.trim().to_lowercase();
+    let t = t.trim_start_matches("page").trim();
+    let mut digits = 0;
+    for w in t.split(|c: char| c.is_whitespace() || c == '/' || c == '-') {
+        if w.is_empty() || w == "of" {
+            continue;
+        }
+        if !w.chars().all(|c| c.is_ascii_digit()) {
+            return false;
+        }
+        digits += 1;
+    }
+    (1..=2).contains(&digits)
 }

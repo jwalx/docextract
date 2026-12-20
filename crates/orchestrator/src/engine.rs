@@ -281,19 +281,7 @@ impl Engine {
             .map(|i| i.px_to_pt())
             .unwrap_or(72.0 / dpi);
 
-        let t = Instant::now();
-        let (words, source) = if page.text_layer_ok {
-            (page.native_words.clone(), TextSourceMix::Native)
-        } else {
-            let ocr = self.models.ocr.clone();
-            let img = png.clone();
-            let r = self
-                .blocking(ctx, move || ocr.recognize(&img, px_to_pt))
-                .await?;
-            timings.insert("ocr".into(), ms(t));
-            (r.words, TextSourceMix::Ocr)
-        };
-
+        // Layout first: on scans its regions decide what is read from crops.
         let t = Instant::now();
         let layout = self.models.layout.clone();
         let img = png.clone();
@@ -302,6 +290,52 @@ impl Engine {
             .await?
             .regions;
         timings.insert("layout".into(), ms(t));
+
+        let t = Instant::now();
+        let (words, source) = if page.text_layer_ok {
+            (page.native_words.clone(), TextSourceMix::Native)
+        } else {
+            let text_regions: Vec<Region> = regions
+                .iter()
+                .filter(|r| {
+                    crate::crops::has_text(r.kind) && r.score >= dx_pagemap::MIN_REGION_SCORE
+                })
+                .cloned()
+                .collect();
+            let by_region = self.cfg.ocr_by_region && !text_regions.is_empty();
+            let refine = self.cfg.ocr_refine_below;
+            let crop_dpi = self.cfg.crop_dpi;
+            let ocr = self.models.ocr.clone();
+            let img = png.clone();
+            let s3 = src.clone();
+            let words = self
+                .blocking(ctx, move || {
+                    let mut first = ocr.recognize(&img, px_to_pt)?;
+                    if by_region {
+                        let hi = s3.render(number, crop_dpi)?;
+                        // Images are never upscaled: use the dpi actually rendered.
+                        let dpi = hi.page.image.as_ref().map_or(crop_dpi, |i| i.dpi);
+                        let hi = crate::crops::HiRes::new(&hi.png, dpi)?;
+                        return crate::crops::read_regions(
+                            ocr.as_ref(),
+                            &hi,
+                            &text_regions,
+                            first.words,
+                        );
+                    }
+                    if refine > 0.0 && first.lines.iter().any(|l| l.confidence < refine) {
+                        let hi = s3.render(number, crop_dpi)?;
+                        // Images are never upscaled: use the dpi actually rendered.
+                        let dpi = hi.page.image.as_ref().map_or(crop_dpi, |i| i.dpi);
+                        let hi = crate::crops::HiRes::new(&hi.png, dpi)?;
+                        crate::crops::refine_lines(ocr.as_ref(), &hi, &mut first, refine)?;
+                    }
+                    Ok(first.words)
+                })
+                .await?;
+            timings.insert("ocr".into(), ms(t));
+            (words, TextSourceMix::Ocr)
+        };
 
         let t = Instant::now();
         let tables: Vec<RegionTable> = regions
@@ -411,6 +445,7 @@ impl Engine {
             let raster = PageRaster {
                 bytes: p.png.clone(),
                 scale: 1.0 / p.px_to_pt,
+                regions: p.model.blocks.iter().map(|b| b.bbox).collect(),
             };
             match rr.reread(&mut result, &weak, &raster, schema, ctx).await {
                 Ok(_) => revalidate(schema, &mut result),

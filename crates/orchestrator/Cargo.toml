@@ -43,7 +43,7 @@ base64.workspace = true
 
 [features]
 pdfium = ["dx-render/pdfium"]
-oar = ["dx-ocr/oar"]
+oar = ["dx-ocr/oar", "dx-layout/oar"]
 onnx = ["dx-layout/onnx"]
 
 [dev-dependencies]

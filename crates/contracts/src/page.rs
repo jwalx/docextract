@@ -286,6 +286,20 @@ pub struct RenderedPage {
 pub struct OcrResult {
     pub words: Vec<Word>,
     pub engine: String,
+    /// The recognised lines, when the engine reports them: each line's box,
+    /// score and its words as a range of `words`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lines: Vec<OcrLine>,
+}
+
+/// One recognised text line.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct OcrLine {
+    pub bbox: BBox,
+    pub confidence: f32,
+    /// First word of the line in `OcrResult::words`.
+    pub first_word: usize,
+    pub word_count: usize,
 }
 
 /// Output of the layout stage.
