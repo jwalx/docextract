@@ -41,6 +41,9 @@ pub struct ExtractConfig {
     pub max_output_tokens: u32,
     /// Retries when the model is unavailable or the reply is unusable.
     pub retries: u32,
+    /// Ask again when a list stops well before the end of the table it cites.
+    #[serde(default = "yes")]
+    pub list_check: bool,
 }
 
 impl Default for ExtractConfig {
@@ -49,6 +52,7 @@ impl Default for ExtractConfig {
             max_window_tokens: 6000,
             max_output_tokens: 3072,
             retries: 2,
+            list_check: true,
         }
     }
 }
@@ -93,6 +97,7 @@ impl Extractor {
     ) -> StageResult<ExtractOutput> {
         let windows = split_windows(&text.text, self.cfg.max_window_tokens);
         let mut replies = Vec::with_capacity(windows.len());
+        let mut replies_extra: Vec<(String, Vec<dx_llm::TokenLogprob>)> = Vec::new();
         let mut out = ExtractOutput {
             windows: windows.len() as u32,
             ..Default::default()
@@ -106,6 +111,47 @@ impl Extractor {
             out.prompt_tokens += pt;
             out.completion_tokens += ct;
             replies.push((reply, content, logprobs));
+        }
+        // A small model sometimes closes a long list early (one transaction of
+        // a statement's twenty-seven). When the cited table goes on well past
+        // the last row it used, ask once more for the whole list and keep the
+        // longer one.
+        if self.cfg.list_check && windows.len() == 1 {
+            let gaps = list_gaps(&replies[0].0, &table_rows(&windows[0]));
+            if !gaps.is_empty() {
+                ctx.check()?;
+                let note = gaps
+                    .iter()
+                    .map(|g| {
+                        format!(
+                            "Your previous answer listed {} entries in `{}`, but table {} continues to row r{}. Give one entry for every row of that table (skip header, subtotal and total rows).",
+                            g.count,
+                            g.field,
+                            g.table,
+                            g.rows - 1
+                        )
+                    })
+                    .collect::<Vec<_>>()
+                    .join("\n");
+                let (again, content, logprobs, pt, ct) = self
+                    .call(&windows[0], schema, hint, Some(&note), ctx)
+                    .await?;
+                out.prompt_tokens += pt;
+                out.completion_tokens += ct;
+                for g in &gaps {
+                    let longer = again
+                        .get(&g.field)
+                        .and_then(Value::as_array)
+                        .is_some_and(|a| a.len() > g.count);
+                    if longer && let Some(obj) = replies[0].0.as_object_mut() {
+                        obj.insert(g.field.clone(), again[&g.field].clone());
+                        out.disagreements
+                            .push(format!("{}: list completed on a second ask", g.field));
+                    }
+                }
+                // Kept for token probabilities of the new entries; not merged.
+                replies_extra.push((content, logprobs));
+            }
         }
         let mut merged = Value::Null;
         for (r, _, _) in &replies {
@@ -123,7 +169,9 @@ impl Extractor {
             };
             f.token_prob = replies
                 .iter()
-                .find_map(|(_, c, lp)| span_probability(c, lp, &needle));
+                .map(|(_, c, lp)| (c, lp))
+                .chain(replies_extra.iter().map(|(c, lp)| (c, lp)))
+                .find_map(|(c, lp)| span_probability(c, lp, &needle));
         }
         out.drafts = DraftFields {
             page: text.page,
@@ -321,3 +369,123 @@ impl Stage for ExtractStage {
 
 #[cfg(test)]
 mod tests;
+
+fn yes() -> bool {
+    true
+}
+
+/// Rows of each table in a page text (`[B6] table 27x5`).
+pub fn table_rows(page_text: &str) -> std::collections::HashMap<String, u32> {
+    let mut out = std::collections::HashMap::new();
+    for line in page_text.lines() {
+        let Some(rest) = line.strip_prefix('[') else {
+            continue;
+        };
+        let Some((id, tail)) = rest.split_once("] table ") else {
+            continue;
+        };
+        if let Some((r, _)) = tail.split_once('x')
+            && let Ok(r) = r.trim().parse::<u32>()
+        {
+            out.insert(id.to_string(), r);
+        }
+    }
+    out
+}
+
+/// A list that ends well before the table it was read from.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ListGap {
+    pub field: String,
+    pub count: usize,
+    pub table: String,
+    pub last_row: u32,
+    pub rows: u32,
+}
+
+/// Rows a list may leave out at the bottom of its table (subtotals, tax,
+/// totals) before it counts as cut short.
+pub const LIST_GAP_ROWS: u32 = 4;
+
+/// Top-level lists in a cited reply whose cells stop at least
+/// `LIST_GAP_ROWS` rows before the end of the table they cite.
+pub fn list_gaps(reply: &Value, rows: &std::collections::HashMap<String, u32>) -> Vec<ListGap> {
+    fn srcs<'a>(v: &'a Value, out: &mut Vec<&'a str>) {
+        match v {
+            Value::Object(m) => {
+                if let Some(Value::Array(s)) = m.get("src") {
+                    out.extend(s.iter().filter_map(Value::as_str));
+                }
+                m.values().for_each(|x| srcs(x, out));
+            }
+            Value::Array(a) => a.iter().for_each(|x| srcs(x, out)),
+            _ => {}
+        }
+    }
+    let mut gaps = Vec::new();
+    let Some(obj) = reply.as_object() else {
+        return gaps;
+    };
+    for (field, v) in obj {
+        let Some(items) = v.as_array() else {
+            continue;
+        };
+        if items.is_empty() {
+            continue;
+        }
+        let mut ids = Vec::new();
+        srcs(v, &mut ids);
+        // Per table: the last row cited.
+        let mut last: std::collections::HashMap<&str, u32> = std::collections::HashMap::new();
+        for id in ids {
+            let Some((table, cell)) = id.split_once(".r") else {
+                continue;
+            };
+            let Some((r, _)) = cell.split_once('c') else {
+                continue;
+            };
+            if let Ok(r) = r.parse::<u32>() {
+                let e = last.entry(table).or_insert(r);
+                *e = (*e).max(r);
+            }
+        }
+        if let Some((table, &last_row)) = last.iter().max_by_key(|(_, r)| **r)
+            && let Some(&n) = rows.get(*table)
+            && n > last_row + LIST_GAP_ROWS
+        {
+            gaps.push(ListGap {
+                field: field.clone(),
+                count: items.len(),
+                table: table.to_string(),
+                last_row,
+                rows: n,
+            });
+        }
+    }
+    gaps
+}
+
+#[cfg(test)]
+mod list_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_list_cut_short_is_found() {
+        let text = "[B5] table 2x4\n[B6] table 27x5\n| [B6.r2c0] 2026-01-06 |";
+        let rows = table_rows(text);
+        assert_eq!(rows.get("B6"), Some(&27));
+        let reply = json!({
+            "account": {"value": "GB16", "src": ["B4.r0c1"]},
+            "transactions": [{"date": {"value": "2026-01-06", "src": ["B6.r2c0"]},
+                              "debit": {"value": 312.25, "src": ["B6.r2c2"]}}]
+        });
+        let gaps = list_gaps(&reply, &rows);
+        assert_eq!(gaps.len(), 1);
+        assert_eq!(gaps[0].field, "transactions");
+        assert_eq!((gaps[0].count, gaps[0].last_row, gaps[0].rows), (1, 2, 27));
+        // A list that reaches the totals at the bottom is complete.
+        let done = json!({"transactions": [{"date": {"value": "x", "src": ["B6.r24c0"]}}]});
+        assert!(list_gaps(&done, &rows).is_empty());
+    }
+}
