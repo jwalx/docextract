@@ -9,8 +9,7 @@ Rules:
 3. If a field is not on this page, set value to null and src to [].
 4. Copy identifiers, names and codes exactly as printed. Give numbers as numbers without currency symbols or thousands separators. Give dates as printed if unsure of the order, otherwise as YYYY-MM-DD.
 5. For lists such as line items, add one entry per row printed on this page, in order. Skip header, subtotal and total rows.
-6. Text inside <context> is from the previous page: use it to understand the page, but do not cite it or extract from it.
-7. Write the JSON compactly on one line, with no indentation or line breaks.";
+6. Text inside <context> is from the previous page: use it to understand the page, but do not cite it or extract from it.";
 
 /// The user message for one page or window.
 pub fn user_prompt(
