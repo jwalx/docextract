@@ -275,6 +275,18 @@ impl Engine {
         let s2 = src.clone();
         let PageRender { page, png } = self.blocking(ctx, move || s2.render(number, dpi)).await?;
         timings.insert("render".into(), ms(t));
+        // A scan fed in at a slant is straightened first, so table rows stay
+        // rows for layout, OCR and the crops.
+        let (png, skew) = if !page.text_layer_ok && self.cfg.deskew {
+            let t = Instant::now();
+            let r = self
+                .blocking(ctx, move || crate::deskew::deskew_png(png))
+                .await?;
+            timings.insert("deskew".into(), ms(t));
+            r
+        } else {
+            (png, 0.0)
+        };
         let px_to_pt = page
             .image
             .as_ref()
@@ -315,7 +327,8 @@ impl Engine {
                         let hi = s3.render(number, crop_dpi)?;
                         // Images are never upscaled: use the dpi actually rendered.
                         let dpi = hi.page.image.as_ref().map_or(crop_dpi, |i| i.dpi);
-                        let hi = crate::crops::HiRes::new(&hi.png, dpi)?;
+                        let hi_png = crate::deskew::rotate_png(hi.png, skew)?;
+                        let hi = crate::crops::HiRes::new(&hi_png, dpi)?;
                         return crate::crops::read_regions(
                             ocr.as_ref(),
                             &hi,
@@ -327,7 +340,8 @@ impl Engine {
                         let hi = s3.render(number, crop_dpi)?;
                         // Images are never upscaled: use the dpi actually rendered.
                         let dpi = hi.page.image.as_ref().map_or(crop_dpi, |i| i.dpi);
-                        let hi = crate::crops::HiRes::new(&hi.png, dpi)?;
+                        let hi_png = crate::deskew::rotate_png(hi.png, skew)?;
+                        let hi = crate::crops::HiRes::new(&hi_png, dpi)?;
                         crate::crops::refine_lines(ocr.as_ref(), &hi, &mut first, refine)?;
                     }
                     Ok(first.words)

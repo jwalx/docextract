@@ -12,6 +12,7 @@ mod build;
 mod cache;
 mod config;
 pub mod crops;
+pub mod deskew;
 mod engine;
 mod queue;
 
