@@ -24,21 +24,25 @@ services:
 
   # Extraction, classification and the second look (Qwen3.5-4B, natively multimodal, Apache-2.0).
   llm:
+    environment:
+      MALLOC_ARENA_MAX: "2"   # keeps llama-server memory flat in long runs
     image: ghcr.io/ggml-org/llama.cpp:server
     command: >
       -m /models/llm/model.gguf --mmproj /models/llm/mmproj.gguf --host 0.0.0.0 --port 8080
-      --ctx-size 16384 --parallel 3 --threads ${LLM_THREADS:-6} --jinja
+      --ctx-size 16384 --parallel 3 --threads ${LLM_THREADS:-6} --jinja --cache-ram 1024
     volumes: ["./models:/models:ro"]
     restart: unless-stopped
 
   # Optional separate reader for the second look (PaddleOCR-VL-1.6, 0.9B, Apache-2.0):
   #   VLM=paddleocr-vl scripts/pull_models.sh ./models && docker compose --profile reader up -d
   vlm:
+    environment:
+      MALLOC_ARENA_MAX: "2"   # keeps llama-server memory flat in long runs
     profiles: [reader]
     image: ghcr.io/ggml-org/llama.cpp:server
     command: >
       -m /models/vlm/model.gguf --mmproj /models/vlm/mmproj.gguf --host 0.0.0.0 --port 8080
-      --ctx-size 8192 --parallel 1 --threads ${VLM_THREADS:-4} --jinja
+      --ctx-size 8192 --parallel 1 --threads ${VLM_THREADS:-4} --jinja --cache-ram 512
     volumes: ["./models:/models:ro"]
     restart: unless-stopped
 

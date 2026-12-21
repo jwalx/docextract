@@ -45,7 +45,10 @@ there is no reason to give up accuracy. `LLM_QUANT=Q4_K_M` is the option for
 | PP-DocLayoutV4 + PP-OCRv6 medium, weights and activations at batch 64 | ~1.5 |
 | **Total** | **~9.6** |
 
-That leaves about 2 GB of headroom. If the card runs out, lower
+That leaves about 2 GB of headroom. On the host side, llama.cpp keeps a prompt cache
+in RAM of up to 8 GB by default; the compose file caps it at 2 GB (`--cache-ram 2048`),
+and sets `MALLOC_ARENA_MAX=2`: in our CPU test the server's memory grew past 12 GB
+and it was killed; with both settings it stayed flat at about 7.6 GB. If the card runs out, lower
 `DX_OCR_BATCH` first (64 → 32), then `--parallel` and `--ctx-size` together
 (8 → 6 and 65536 → 49152).
 

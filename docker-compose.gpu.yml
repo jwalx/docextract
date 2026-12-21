@@ -33,10 +33,12 @@ services:
   # Qwen3.5-4B Q8_0 + vision projector, all layers on the GPU, 8 parallel
   # sequences with continuous batching (6 for extraction, 2 for second looks).
   llm:
+    environment:
+      MALLOC_ARENA_MAX: "2"   # keeps llama-server memory flat in long runs
     image: ghcr.io/ggml-org/llama.cpp:server-cuda
     command: >
       -m /models/llm/model.gguf --mmproj /models/llm/mmproj.gguf
-      --host 0.0.0.0 --port 8080 --jinja
+      --host 0.0.0.0 --port 8080 --jinja --cache-ram 2048
       -ngl 99 --parallel 8 --ctx-size 65536 --batch-size 2048 --ubatch-size 512
       --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
     volumes: ["./models:/models:ro"]
