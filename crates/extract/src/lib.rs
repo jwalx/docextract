@@ -50,7 +50,7 @@ impl Default for ExtractConfig {
     fn default() -> Self {
         Self {
             max_window_tokens: 6000,
-            max_output_tokens: 3072,
+            max_output_tokens: 6144,
             retries: 2,
             list_check: true,
         }

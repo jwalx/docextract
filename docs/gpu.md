@@ -58,7 +58,7 @@ and it was killed; with both settings it stayed flat at about 7.6 GB. If the car
   extraction (`DX_LLM_SLOTS`) and 2 for second looks (`DX_VLM_SLOTS`), so a
   burst of weak fields never starves extraction.
 - Each page prompt is about 1,500 to 3,000 tokens and the JSON answer 300 to
-  800, so 8 sequences of 10,240 tokens each cover the largest pages; a reply cut at the limit is retried with up to 6,144 output tokens.
+  800, so 8 sequences of 10,240 tokens each cover the largest pages; a page may use up to 6,144 output tokens (long statements need them).
 - `DX_WORKERS=8` pages are prepared at once; layout and OCR batch regions
   across them on the card.
 
