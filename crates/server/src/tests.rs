@@ -34,6 +34,7 @@ async fn app(dir: &std::path::Path) -> (axum::Router, Arc<AppState>) {
         rereader: None,
         classifier: None,
         splitter: None,
+        unwarp: None,
     };
     let wf_dir = dir.join("wf");
     std::fs::create_dir_all(&wf_dir).unwrap();

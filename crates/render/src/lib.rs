@@ -12,7 +12,7 @@ mod image_source;
 mod pdf;
 mod tiff_source;
 
-pub use image_source::ImageSource;
+pub use image_source::{IMAGE_INPUT, ImageSource};
 #[cfg(feature = "pdfium")]
 pub use pdf::{PdfSource, PdfiumLib};
 pub use tiff_source::TiffSource;

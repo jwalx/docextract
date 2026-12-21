@@ -63,6 +63,8 @@ pub struct EngineConfig {
     pub ocr_by_region: bool,
     /// Straighten tilted scans before layout and OCR.
     pub deskew: bool,
+    /// UVDoc model that flattens photographed pages (curl, perspective).
+    pub unwarp_model: Option<std::path::PathBuf>,
     /// Without regions, read lines whose OCR score is below this again from
     /// a crop at `crop_dpi`. 0 turns it off.
     pub ocr_refine_below: f32,
@@ -118,6 +120,7 @@ impl Default for EngineConfig {
             ocr_width_bucketing: true,
             ocr_by_region: true,
             deskew: true,
+            unwarp_model: None,
             ocr_refine_below: 0.0,
             device: "cpu".into(),
             layout_model_name: "auto".into(),

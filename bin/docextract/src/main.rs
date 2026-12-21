@@ -596,6 +596,7 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
                     rereader: None,
                     classifier: None,
                     splitter: None,
+                    unwarp: None,
                 };
                 dx_orchestrator::Engine::new(c.clone(), models)
             };

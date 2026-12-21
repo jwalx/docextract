@@ -126,7 +126,7 @@ impl PageSource for TiffSource {
                 height: img.height() as f32 * 72.0 / native_dpi,
                 native_words: vec![],
                 text_layer_ok: false,
-                text_layer_reasons: vec!["image input has no text layer".into()],
+                text_layer_reasons: vec!["scanned TIFF input has no text layer".into()],
                 image: Some(PageImage {
                     width_px: out.width(),
                     height_px: out.height(),

@@ -166,6 +166,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
     let rereader = vision.map(|v| Arc::new(Rereader::new(v, llm.clone(), RereadConfig::default())));
     let extractor = Extractor::new(llm, ExtractConfig::default());
 
+    let unwarp = make_unwarp(&cfg, &mut notes)?;
     let report = BuildReport {
         ocr: ocr_name,
         layout: layout_name,
@@ -184,6 +185,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
         rereader,
         classifier,
         splitter,
+        unwarp,
     };
     Ok((Engine::new(cfg, models), report))
 }
@@ -259,4 +261,30 @@ fn make_layout(
     }
     notes.push("no layout model: blocks come from text geometry".into());
     Ok((Arc::new(dx_layout::NoLayout), "none".into()))
+}
+
+/// UVDoc page flattening for photographed pages, when `unwarp_model` is set.
+#[allow(unused_variables)]
+fn make_unwarp(
+    cfg: &EngineConfig,
+    notes: &mut Vec<String>,
+) -> StageResult<Option<crate::engine::UnwarpFn>> {
+    let Some(path) = &cfg.unwarp_model else {
+        return Ok(None);
+    };
+    #[cfg(feature = "oar")]
+    {
+        let u = Arc::new(dx_ocr::Unwarper::new(
+            path,
+            cfg.cuda_device(),
+            cfg.ocr_threads,
+        )?);
+        notes.push("photographed pages are flattened (UVDoc) before layout and OCR".into());
+        Ok(Some(Arc::new(move |png: &[u8]| u.unwarp_png(png))))
+    }
+    #[cfg(not(feature = "oar"))]
+    {
+        notes.push("unwarp_model ignored: built without the oar feature".into());
+        Ok(None)
+    }
 }

@@ -106,7 +106,7 @@ impl PageSource for ImageSource {
                 height: h_pt,
                 native_words: vec![],
                 text_layer_ok: false,
-                text_layer_reasons: vec!["image input has no text layer".into()],
+                text_layer_reasons: vec![IMAGE_INPUT.into()],
                 image: Some(PageImage {
                     width_px: img.width(),
                     height_px: img.height(),
@@ -118,6 +118,10 @@ impl PageSource for ImageSource {
         })
     }
 }
+
+/// The text-layer reason an image input (a photo or picture, not a TIFF scan)
+/// carries; the engine flattens such pages when an unwarp model is set.
+pub const IMAGE_INPUT: &str = "image input has no text layer";
 
 #[cfg(test)]
 mod tests {

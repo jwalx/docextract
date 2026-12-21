@@ -9,6 +9,10 @@
 mod oar;
 #[cfg(feature = "oar")]
 pub use oar::{OarOcr, OarOcrConfig};
+#[cfg(feature = "oar")]
+mod unwarp;
+#[cfg(feature = "oar")]
+pub use unwarp::Unwarper;
 
 use dx_contracts::{BBox, OcrResult, StageError, StageResult, Word};
 

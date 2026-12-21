@@ -19,6 +19,9 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tokio::sync::Semaphore;
 
+/// Flattens a page image (PNG in, PNG out).
+pub type UnwarpFn = Arc<dyn Fn(&[u8]) -> StageResult<Vec<u8>> + Send + Sync>;
+
 /// The models and engines the pipeline uses.
 #[derive(Clone)]
 pub struct Models {
@@ -28,6 +31,8 @@ pub struct Models {
     pub rereader: Option<Arc<Rereader>>,
     pub classifier: Option<Arc<Classifier>>,
     pub splitter: Option<Arc<Splitter>>,
+    /// Flattens photographed pages (UVDoc) before layout and OCR.
+    pub unwarp: Option<UnwarpFn>,
 }
 
 /// What to extract.
@@ -275,6 +280,22 @@ impl Engine {
         let s2 = src.clone();
         let PageRender { page, png } = self.blocking(ctx, move || s2.render(number, dpi)).await?;
         timings.insert("render".into(), ms(t));
+        // A photographed page is flattened first (curl, perspective).
+        let png = match &self.models.unwarp {
+            Some(f)
+                if page
+                    .text_layer_reasons
+                    .iter()
+                    .any(|r| r == dx_render::IMAGE_INPUT) =>
+            {
+                let t = Instant::now();
+                let f = f.clone();
+                let r = self.blocking(ctx, move || f(&png)).await?;
+                timings.insert("unwarp".into(), ms(t));
+                r
+            }
+            _ => png,
+        };
         // A scan fed in at a slant is straightened first, so table rows stay
         // rows for layout, OCR and the crops.
         let (png, skew) = if !page.text_layer_ok && self.cfg.deskew {
