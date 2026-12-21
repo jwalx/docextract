@@ -22,6 +22,9 @@ use std::sync::Arc;
 /// leave repeated values (the same date or code on several lines) alone.
 pub const RETRY_FREQUENCY_PENALTY: f32 = 0.3;
 
+/// Most output tokens a retry may ask for after a reply was cut short.
+pub const MAX_OUTPUT_TOKENS_CEILING: u32 = 6144;
+
 /// What the document is, for the prompt.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
 pub struct TypeHint {
@@ -45,7 +48,7 @@ impl Default for ExtractConfig {
         Self {
             max_window_tokens: 6000,
             max_output_tokens: 3072,
-            retries: 1,
+            retries: 2,
         }
     }
 }
@@ -149,35 +152,48 @@ impl Extractor {
         .with_logprobs()
         .with_max_tokens(self.cfg.max_output_tokens);
         let mut last = None;
+        let mut req = req;
+        let mut truncated = false;
         for attempt in 0..=self.cfg.retries {
-            // Decoding is greedy, so the same request would fail the same way:
-            // a retry discourages repeating itself, which is how a reply runs
-            // past the token limit.
-            let req = if attempt == 0 {
-                req.clone()
-            } else {
-                req.clone().with_frequency_penalty(RETRY_FREQUENCY_PENALTY)
-            };
-            match self.model.chat(req, ctx).await {
-                Ok(r) => match parse_json_reply(&r.content) {
-                    Ok(v) if v.is_object() => {
-                        return Ok((
-                            v,
-                            r.content,
-                            r.logprobs,
-                            r.prompt_tokens,
-                            r.completion_tokens,
-                        ));
+            // Decoding is greedy, so the same request would fail the same way.
+            // A reply cut at the token limit gets more room (long statements
+            // and item lists need it); once at the ceiling, or after any other
+            // failure, the retry discourages repeating itself.
+            if attempt > 0 {
+                if truncated && req.max_tokens < MAX_OUTPUT_TOKENS_CEILING {
+                    req = req
+                        .clone()
+                        .with_max_tokens((req.max_tokens * 2).min(MAX_OUTPUT_TOKENS_CEILING));
+                } else {
+                    req = req.clone().with_frequency_penalty(RETRY_FREQUENCY_PENALTY);
+                }
+            }
+            match self.model.chat(req.clone(), ctx).await {
+                Ok(r) => {
+                    truncated = r.completion_tokens >= req.max_tokens;
+                    match parse_json_reply(&r.content) {
+                        Ok(v) if v.is_object() => {
+                            return Ok((
+                                v,
+                                r.content,
+                                r.logprobs,
+                                r.prompt_tokens,
+                                r.completion_tokens,
+                            ));
+                        }
+                        Ok(_) => {
+                            last = Some(StageError::InvalidOutput("reply is not an object".into()))
+                        }
+                        Err(e) => last = Some(e),
                     }
-                    Ok(_) => {
-                        last = Some(StageError::InvalidOutput("reply is not an object".into()))
-                    }
-                    Err(e) => last = Some(e),
-                },
-                Err(e) if e.is_retryable() => last = Some(e),
+                }
+                Err(e) if e.is_retryable() => {
+                    truncated = false;
+                    last = Some(e)
+                }
                 Err(e) => return Err(e),
             }
-            tracing::warn!(attempt, "extraction call failed; retrying");
+            tracing::warn!(attempt, truncated, "extraction call failed; retrying");
         }
         Err(last.unwrap_or_else(|| StageError::Internal("no attempt made".into())))
     }

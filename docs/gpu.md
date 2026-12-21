@@ -39,18 +39,18 @@ there is no reason to give up accuracy. `LLM_QUANT=Q4_K_M` is the option for
 |---|---|
 | Qwen3.5-4B Q8_0 weights | 4.5 |
 | Vision projector, F16 | 0.7 |
-| KV cache, 65,536 tokens shared by 8 sequences, q8_0 (only 8 of the 32 layers keep a KV cache; the rest are linear-attention layers with a small fixed state) | ~1.1 |
+| KV cache, 81,920 tokens shared by 8 sequences (10,240 each, so a long bank statement fits), q8_0 (only 8 of the 32 layers keep a KV cache; the rest are linear-attention layers with a small fixed state) | ~1.4 |
 | llama.cpp compute buffers (batch 2048, ubatch 512) | ~1.0 |
 | CUDA context, two processes | ~0.8 |
 | PP-DocLayoutV4 + PP-OCRv6 medium, weights and activations at batch 64 | ~1.5 |
-| **Total** | **~9.6** |
+| **Total** | **~9.9** |
 
 That leaves about 2 GB of headroom. On the host side, llama.cpp keeps a prompt cache
 in RAM of up to 8 GB by default; the compose file caps it at 2 GB (`--cache-ram 2048`),
 and sets `MALLOC_ARENA_MAX=2`: in our CPU test the server's memory grew past 12 GB
 and it was killed; with both settings it stayed flat at about 7.6 GB. If the card runs out, lower
 `DX_OCR_BATCH` first (64 → 32), then `--parallel` and `--ctx-size` together
-(8 → 6 and 65536 → 49152).
+(8 → 6 and 81920 → 61440).
 
 ## Concurrency
 
@@ -58,7 +58,7 @@ and it was killed; with both settings it stayed flat at about 7.6 GB. If the car
   extraction (`DX_LLM_SLOTS`) and 2 for second looks (`DX_VLM_SLOTS`), so a
   burst of weak fields never starves extraction.
 - Each page prompt is about 1,500 to 3,000 tokens and the JSON answer 300 to
-  800, so 8 sequences of 8,192 tokens each cover the largest pages.
+  800, so 8 sequences of 10,240 tokens each cover the largest pages; a reply cut at the limit is retried with up to 6,144 output tokens.
 - `DX_WORKERS=8` pages are prepared at once; layout and OCR batch regions
   across them on the card.
 
