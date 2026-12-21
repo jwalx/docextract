@@ -28,6 +28,7 @@ wants the answer directly.
 | Second look | PaddleOCR-VL-1.6 (0.9B, May 2026, `VLM=paddleocr-vl`, compose profile `reader`) | dedicated document reader with an official GGUF for llama.cpp, OmniDocBench v1.6 96.33 (vendor figure). PaddleOCR-VL-1.8 (December 2026) reports 97.44; its own server needs an NVIDIA GPU, so use it only once a CPU build (GGUF) is available | Apache-2.0 |
 | Second look | GLM-OCR (0.9B) | dedicated reader, OmniDocBench v1.5 94.62 (vendor figure); served by vLLM, SGLang or Ollama | MIT weights, Apache-2.0 code |
 | Layout | PP-DocLayoutV2 / V3 (`DX_LAYOUT_MODEL`), Docling Heron (official ONNX, `DX_LAYOUT_MODEL_NAME=heron`) | measured side by side in docs/evaluation.md: same text found, V4 best on photos | Apache-2.0 |
+| Photo flattening | UVDoc (`DX_UNWARP_MODEL`, from oar-ocr's model registry) | off by default: on our phone photos it lowered the share of values found in the text from 95.9% to 90.2% | check the model card before shipping |
 | Text model size | Qwen3.5-4B Q4_K_M (`LLM_QUANT=Q4_K_M`) | 2.7 GB instead of 4.5 GB, for 8 GB cards; Q8_0 is the default because it stays closest to the full model on exact numbers and names | Apache-2.0 |
 
 Which reader is best on crops, and at what CPU cost, is measured with `docextract eval predict` on the dataset;

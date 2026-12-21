@@ -48,6 +48,53 @@ seen only in test), content (tables, handwriting, multi-page) and field.
   currently 755/762 values right (99.1%) across 23 types. The 7 misses are values not printed on the page (a currency
   implied by a symbol, a lab value printed rounded) and an empty list given as null.
 
+## Qwen3.5-4B, real model, layout-first flow (21 December 2026)
+
+Same 154-page sample and machine as above (4 CPU cores, no GPU). Every step ran for real: PDFium, deskew,
+PP-DocLayoutV4, region crops read by PP-OCRv6, table rebuild, Qwen3.5-4B Q8_0 in llama.cpp (thinking off, JSON
+schema grammar, 4 pages at once), verification and the vision second look. Accurate mode, document type given.
+Scored with `dataset/eval/score_extraction.py`; raw scores in `docs/results/qwen35-4b-q8-layout-sample.json`.
+
+| Measure | Result |
+|---|---|
+| Field F1 (precision / recall) | **0.969** (0.972 / 0.966), 4,670 labelled values |
+| Exact string match | 84.5% of values match the label character for character |
+| Schema-valid outputs | 99.4% (153 of 154) |
+
+| Scan quality | F1 |
+|---|---|
+| Clean scan | 0.978 |
+| Clean digital | 0.977 |
+| Fax | 0.976 |
+| Noisy | 0.976 |
+| Low resolution | 0.974 |
+| Tilted | 0.972 |
+| Phone photo | 0.922 |
+
+Weakest types: lab report 0.88 (results tables), bill of lading 0.90, prescription 0.90, ID card 0.91, certificate of origin 0.91. Strongest: passport 1.00, medical invoice 0.99, invoice 0.99.
+
+How it got there. The first real-model run scored 0.92 on its first 97 pages and showed five problems, now fixed:
+
+- **Tilted scans** mixed values from neighbouring table rows: pages are now deskewed before layout and OCR (tilted
+  pages 0.81 → 0.97 on the pages run).
+- **Photos**: table rows slope across a photographed page, shifting amounts by one row. The table rebuild now levels
+  rows by their own slope (the 21 photos went from 0.89 to 0.92 once the 9 read before the fix ran again). UVDoc page flattening made photos worse
+  (95.9% → 90.2% of values in the text) and is off by default (`DX_UNWARP_MODEL`).
+- **Long lists ended early**: asked for one-line JSON, Qwen3.5-4B often closed a list after its first item (a
+  delivery note gave 1 of 12). That instruction is gone, and a list that stops well before the end of its table is
+  asked for again.
+- **Long replies were cut**: a 29-row bank statement needs over 6,000 output tokens. Pages now get 6,144 and a cut
+  reply is asked again with 8,192 (the old retry repeated the same greedy reply).
+- **Dates** like 07/01/1976 are read in the order the page's other dates show.
+
+There is no Qwen3.5-4B run of the old flow (no layout, no crops) on this sample, so the earlier oracle figures are
+not a before/after for the model: they measure how much of each value survives OCR, not what the model extracts.
+
+**Speed on this CPU** (4 pages at once): layout 1.5 s and region OCR 5.4 s per scanned page (median), extraction
+5.5 minutes per page (median, 18 at the 90th percentile, longest for 25 to 30-row statements): about 0.4 pages a
+minute in all. Generation runs at about 13 tokens a second across the 4 pages. This is a test setup; a 12 GB GPU
+is the target (docs/gpu.md), not measured here.
+
 ## Layout models and region crops (20 December 2026)
 
 Same machine (4 cores, CPU only). Sample: 154 single-page test documents, every one of the 23 types in each of the
