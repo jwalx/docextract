@@ -39,7 +39,7 @@ services:
     command: >
       -m /models/llm/model.gguf --mmproj /models/llm/mmproj.gguf
       --host 0.0.0.0 --port 8080 --jinja --cache-ram 2048
-      -ngl 99 --parallel 8 --ctx-size 81920 --batch-size 2048 --ubatch-size 512
+      -ngl 99 --parallel 8 --ctx-size 98304 --batch-size 2048 --ubatch-size 512
       --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0
     volumes: ["./models:/models:ro"]
     deploy:

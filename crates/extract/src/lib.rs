@@ -23,7 +23,7 @@ use std::sync::Arc;
 pub const RETRY_FREQUENCY_PENALTY: f32 = 0.3;
 
 /// Most output tokens a retry may ask for after a reply was cut short.
-pub const MAX_OUTPUT_TOKENS_CEILING: u32 = 6144;
+pub const MAX_OUTPUT_TOKENS_CEILING: u32 = 8192;
 
 /// What the document is, for the prompt.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, JsonSchema)]
