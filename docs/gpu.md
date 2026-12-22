@@ -58,13 +58,24 @@ and it was killed; with both settings it stayed flat at about 7.6 GB. If the car
   extraction (`DX_LLM_SLOTS`) and 2 for second looks (`DX_VLM_SLOTS`), so a
   burst of weak fields never starves extraction.
 - Each page prompt is about 1,500 to 3,000 tokens and the JSON answer 300 to
-  800, so 8 sequences of 12,288 tokens each cover the largest pages. A page may write up to 6,144 tokens, and a reply cut there is asked again with 8,192: a 29-row bank statement needed more than 6,144 in our test.
+  800 for an ordinary page, but about 5,250 for a group of 25 statement rows
+  (about 210 tokens a row, because every value carries its citation), so 8
+  sequences of 12,288 tokens each cover the largest pages. A page may write up to 6,144 tokens, and a reply cut there is asked again with 8,192: a 29-row bank statement needed more than 6,144 in our test.
 - `DX_WORKERS=8` pages are prepared at once; layout and OCR batch regions
   across them on the card.
 - Long documents: pages are prepared in order (each needs the previous page's
   table columns), but up to `DX_PAGE_PARALLELISM=6` pages of one document are
   read by the model at once. A table of more than 25 rows is read in groups of
   25 rows (`max_rows_per_call`), so no reply runs past its output limit.
+  Values that an early group cites only from the table's rows (a running
+  balance read as the closing balance) are dropped; totals come from the
+  summary lines or the last group.
+- A 50-page statement of about 45 rows a page is about 90 groups of rows and
+  roughly 470,000 output tokens. At the 250 to 400 tokens a second estimated
+  below, that is about 20 to 30 minutes on a 12 GB card, inside the one-hour
+  document limit. This is an estimate from the CPU run in
+  [evaluation.md](evaluation.md#long-bank-statement-22-december-2026), not a
+  measurement on a GPU.
 
 ## Expected speed (estimate)
 

@@ -104,8 +104,10 @@ impl Extractor {
         // A table with many rows is read in groups of rows, so each reply
         // stays well inside the output limit; otherwise long pages are cut
         // into windows by size.
-        let (windows, row_notes) = match split_table_rows(&text.text, self.cfg.max_rows_per_call) {
-            Some(parts) => parts.into_iter().map(|(w, n)| (w, Some(n))).unzip(),
+        let split = split_table_rows(&text.text, self.cfg.max_rows_per_call);
+        let split_table = split.as_ref().map(|(id, _)| id.clone());
+        let (windows, row_notes) = match split {
+            Some((_, parts)) => parts.into_iter().map(|(w, n)| (w, Some(n))).unzip(),
             None => {
                 let w = split_windows(&text.text, self.cfg.max_window_tokens);
                 let n = vec![None; w.len()];
@@ -119,14 +121,26 @@ impl Extractor {
             windows: windows.len() as u32,
             ..Default::default()
         };
-        for (i, w) in windows.iter().enumerate() {
-            ctx.check()?;
-            let note = row_notes[i].clone().or_else(|| {
-                (windows.len() > 1)
-                    .then(|| format!("This is part {} of {} of the page.", i + 1, windows.len()))
-            });
-            let (reply, content, logprobs, pt, ct) =
-                self.call(w, schema, hint, note.as_deref(), ctx).await?;
+        ctx.check()?;
+        // The parts are independent, so they are asked at once; the model
+        // client's slots decide how many run together.
+        let notes: Vec<Option<String>> = (0..windows.len())
+            .map(|i| {
+                row_notes[i].clone().or_else(|| {
+                    (windows.len() > 1).then(|| {
+                        format!("This is part {} of {} of the page.", i + 1, windows.len())
+                    })
+                })
+            })
+            .collect();
+        let answers = futures::future::try_join_all(
+            windows
+                .iter()
+                .zip(&notes)
+                .map(|(w, note)| self.call(w, schema, hint, note.as_deref(), ctx)),
+        )
+        .await?;
+        for (reply, content, logprobs, pt, ct) in answers {
             out.prompt_tokens += pt;
             out.completion_tokens += ct;
             replies.push((reply, content, logprobs));
@@ -170,6 +184,12 @@ impl Extractor {
                 }
                 // Kept for token probabilities of the new entries; not merged.
                 replies_extra.push((content, logprobs));
+            }
+        }
+        if let Some(table) = &split_table {
+            let last = replies.len().saturating_sub(1);
+            for (r, _, _) in replies.iter_mut().take(last) {
+                drop_values_cited_from_partial_table(r, table);
             }
         }
         let mut merged = Value::Null;
@@ -517,7 +537,7 @@ fn default_rows_per_call() -> usize {
 /// part per group of rows. Every part keeps the rest of the page and the
 /// table's header row; the table shows only its group. Returns each part with
 /// a note naming the rows it covers, or `None` when no table is that long.
-pub fn split_table_rows(text: &str, max_rows: usize) -> Option<Vec<(String, String)>> {
+pub fn split_table_rows(text: &str, max_rows: usize) -> Option<(String, Vec<(String, String)>)> {
     if max_rows == 0 {
         return None;
     }
@@ -582,12 +602,41 @@ pub fn split_table_rows(text: &str, max_rows: usize) -> Option<Vec<(String, Stri
             (page, note)
         })
         .collect();
-    Some(parts)
+    Some((id, parts))
+}
+
+/// In a part that is not the last group of a long table's rows, a single
+/// value cited only from that table is the model reading the last row it was
+/// shown as the end of the table (a running balance taken for the closing
+/// balance). Those values are dropped, so the totals come from the summary
+/// lines or from the last group, which does see the end of the table.
+fn drop_values_cited_from_partial_table(reply: &mut Value, table: &str) {
+    let prefix = format!("{table}.");
+    let Some(obj) = reply.as_object_mut() else {
+        return;
+    };
+    for v in obj.values_mut() {
+        let Some(o) = v.as_object_mut() else { continue };
+        if !o.contains_key("value") {
+            continue;
+        }
+        let only_table = o.get("src").and_then(Value::as_array).is_some_and(|src| {
+            !src.is_empty()
+                && src
+                    .iter()
+                    .all(|s| s.as_str().is_some_and(|s| s.starts_with(&prefix)))
+        });
+        if only_table {
+            o.insert("value".into(), Value::Null);
+            o.insert("src".into(), Value::Array(vec![]));
+        }
+    }
 }
 
 #[cfg(test)]
 mod row_split_tests {
     use super::*;
+    use serde_json::json;
 
     #[test]
     fn a_long_table_is_read_in_groups_of_rows() {
@@ -601,7 +650,8 @@ mod row_split_tests {
             ));
         }
         t.push_str("\n[B3.1] Closing balance | 100.00");
-        let parts = split_table_rows(&t, 25).expect("split");
+        let (id, parts) = split_table_rows(&t, 25).expect("split");
+        assert_eq!(id, "B2");
         assert_eq!(parts.len(), 3);
         for (p, _) in &parts {
             assert!(p.contains("Harbourline Bank"));
@@ -613,5 +663,27 @@ mod row_split_tests {
         assert!(parts[1].1.contains("rows r26 to r50"), "{}", parts[1].1);
         assert!(split_table_rows(&t, 0).is_none());
         assert!(split_table_rows(&t, 100).is_none());
+    }
+
+    #[test]
+    fn an_early_group_does_not_set_totals_from_its_last_row() {
+        let mut reply = json!({
+            "closing_balance": {"value": -5383.89, "src": ["B5.r25c4"]},
+            "total_debits": {"value": 93345.0, "src": ["B4.r1c2"]},
+            "bank_name": {"value": "Harbourline", "src": ["B1.1", "B5.r3c1"]},
+            "transactions": [{"date": {"value": "2026-01-02", "src": ["B5.r1c0"]}}]
+        });
+        drop_values_cited_from_partial_table(&mut reply, "B5");
+        assert!(reply["closing_balance"]["value"].is_null());
+        assert_eq!(reply["total_debits"]["value"], json!(93345.0));
+        assert_eq!(reply["bank_name"]["value"], json!("Harbourline"));
+        assert_eq!(
+            reply["transactions"][0]["date"]["value"],
+            json!("2026-01-02")
+        );
+        // Another table whose id starts the same way is left alone.
+        let mut other = json!({"closing_balance": {"value": 1.0, "src": ["B50.r1c1"]}});
+        drop_values_cited_from_partial_table(&mut other, "B5");
+        assert_eq!(other["closing_balance"]["value"], json!(1.0));
     }
 }

@@ -60,28 +60,28 @@
         "number",
         "null"
       ],
-      "description": "Opening balance"
+      "description": "Opening balance for the statement period, as printed in the statement's summary"
     },
     "closing_balance": {
       "type": [
         "number",
         "null"
       ],
-      "description": "Closing balance"
+      "description": "Closing balance for the whole statement period, as printed in the statement's summary; not the running balance of a transaction row unless no summary is printed"
     },
     "total_credits": {
       "type": [
         "number",
         "null"
       ],
-      "description": "Sum of money in"
+      "description": "Total money in (credits, paid in) for the period, as printed in the statement's summary; do not add up the rows yourself"
     },
     "total_debits": {
       "type": [
         "number",
         "null"
       ],
-      "description": "Sum of money out"
+      "description": "Total money out (debits, paid out) for the period, as printed in the statement's summary; do not add up the rows yourself"
     },
     "transactions": {
       "type": "array",

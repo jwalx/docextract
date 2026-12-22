@@ -48,6 +48,54 @@ seen only in test), content (tables, handwriting, multi-page) and field.
   currently 755/762 values right (99.1%) across 23 types. The 7 misses are values not printed on the page (a currency
   implied by a symbol, a lab value printed rounded) and an empty list given as null.
 
+## Long bank statement (22 December 2026)
+
+The dataset's statements have 1 or 2 pages, so a long one was made with the
+dataset's own generator: 10 pages, 440 transactions, layout A, scanned
+(`clean_scan`). It ran through the full flow (PP-DocLayoutV4, region OCR,
+Qwen3.5-4B Q8_0 in llama.cpp) on the 4-core CPU, with 4 model slots and
+`DX_PAGE_PARALLELISM=4`.
+
+| | Result |
+|---|---|
+| Transactions found | 440 of 440 (row recall 1.0, row precision 1.0) |
+| Field P / R / F1 | 0.9989 / 0.9983 / 0.9986 (1,771 values) |
+| Rows exactly right | 439 of 440 (one description left empty, flagged for review) |
+| Schema-valid | yes |
+| Replies cut at the token limit | 0 of 21 calls |
+| Time | 10,638 s (2 h 57 min), 4 pages read at once at about 2.5 tokens/s each |
+
+Each group of 25 rows needed about 5,250 output tokens (about 210 a row) and
+2,500 prompt tokens. Layout, OCR and the rest took under 2.5 minutes of the
+total; the model's writing took the rest.
+
+Two single values were wrong: the closing balance and the money-in total.
+The first group of page 1 took the running balance on the last row it was
+shown (row 25) as the closing balance, and its answer won because the first
+group's value is kept. Values that a group other than the last cites only
+from the split table's rows are now dropped, and the bank statement schema
+now says that the four totals come from the printed summary and are not to be
+added up from the rows. Page 1 alone, run again with real Qwen: closing
+balance right (it had been row 25's balance, then row 39's), money in still
+wrong, cited from a transaction row and flagged for review. The full 10-page
+run was not repeated.
+
+The same wording, run on the 7 bank statements of the 154-page sample:
+
+| | Before | After |
+|---|---|---|
+| Statement totals right (opening, closing, in, out) | 20 of 28 | 25 of 28 |
+| Money in right | 2 of 7 | 6 of 7 |
+| Field F1, bank statements | 0.985 | 0.992 |
+| Whole document exactly right | 1 of 7 | 3 of 7 |
+
+The rows of a dense page's groups are now asked at the same time. On this
+CPU that does not save time (page 1 took 1,597 s either way, because the
+cores are already busy); on a GPU, llama.cpp batches the groups.
+
+Not covered: one layout, scanned only, synthetic data, and no GPU. The GPU
+time for 50 pages in [gpu.md](gpu.md) is an estimate from these token counts.
+
 ## Qwen3.5-4B, real model, layout-first flow (21 December 2026)
 
 Same 154-page sample and machine as above (4 CPU cores, no GPU). Every step ran for real: PDFium, deskew,
