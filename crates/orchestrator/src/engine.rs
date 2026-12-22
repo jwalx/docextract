@@ -569,6 +569,17 @@ impl Engine {
         let mut timings: BTreeMap<String, u64> = BTreeMap::new();
         let mut carry: Option<CarryOver> = None;
         let mut partial = false;
+        // Pages are prepared in order, because each needs the previous
+        // page's layout (an open table's columns). Extraction only needs the
+        // prepared page, so up to `page_parallelism` pages of one document
+        // are read by the model at once, and results are kept in page order.
+        type PageOutcome = (u32, Option<PreparedPage>, StageResult<PageResult>);
+        let parallel = self.cfg.page_parallelism.max(1);
+        let mut inflight: futures::stream::FuturesOrdered<
+            std::pin::Pin<Box<dyn std::future::Future<Output = PageOutcome> + Send + '_>>,
+        > = futures::stream::FuturesOrdered::new();
+        let mut outcomes: Vec<PageOutcome> = Vec::with_capacity(pages.len());
+        let hint = &hint;
         for &n in pages {
             ctx.check()?;
             if Instant::now() >= doc_deadline {
@@ -583,18 +594,37 @@ impl Engine {
                         .min(doc_deadline),
                 ),
             };
-            let outcome = async {
-                let prepared = self
-                    .prepare_page(src.clone(), doc_id, n, carry.clone(), &page_ctx)
-                    .await?;
-                let r = self
-                    .extract_page(&prepared, schema, &hint, mode, &page_ctx)
-                    .await?;
-                Ok::<_, StageError>((prepared, r))
+            match self
+                .prepare_page(src.clone(), doc_id, n, carry.clone(), &page_ctx)
+                .await
+            {
+                Ok(prepared) => {
+                    carry = Some(prepared.carry_out.clone());
+                    inflight.push_back(Box::pin(async move {
+                        let r = self
+                            .extract_page(&prepared, schema, hint, mode, &page_ctx)
+                            .await;
+                        (n, Some(prepared), r)
+                    }));
+                }
+                Err(StageError::Cancelled) => return Err(StageError::Cancelled),
+                Err(e) => {
+                    carry = None;
+                    inflight.push_back(Box::pin(async move { (n, None, Err(e)) }));
+                }
             }
-            .await;
-            match outcome {
-                Ok((prepared, r)) => {
+            while inflight.len() >= parallel {
+                if let Some(o) = futures::StreamExt::next(&mut inflight).await {
+                    outcomes.push(o);
+                }
+            }
+        }
+        while let Some(o) = futures::StreamExt::next(&mut inflight).await {
+            outcomes.push(o);
+        }
+        for (n, prepared, outcome) in outcomes {
+            match (prepared, outcome) {
+                (Some(prepared), Ok(r)) => {
                     for (k, v) in &r.timings_ms {
                         *timings.entry(k.clone()).or_default() += v;
                     }
@@ -605,11 +635,10 @@ impl Engine {
                         rereads: r.rereads,
                         warnings: r.warnings.clone(),
                     });
-                    carry = Some(prepared.carry_out);
                     results.push(r);
                 }
-                Err(StageError::Cancelled) => return Err(StageError::Cancelled),
-                Err(e) => {
+                (_, Err(StageError::Cancelled)) => return Err(StageError::Cancelled),
+                (_, Err(e)) => {
                     tracing::warn!(page = n, error = %e, "page failed");
                     summaries.push(PageSummary {
                         number: n,
@@ -617,8 +646,8 @@ impl Engine {
                         ..Default::default()
                     });
                     partial = true;
-                    carry = None;
                 }
+                (None, Ok(_)) => unreachable!("a page without preparation has no result"),
             }
         }
         if results.is_empty()

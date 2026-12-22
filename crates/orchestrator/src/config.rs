@@ -26,6 +26,9 @@ pub struct EngineConfig {
     pub llm_url: String,
     pub llm_model: String,
     pub llm_slots: usize,
+    /// Pages of one document read by the language model at once (pages are
+    /// still prepared in order). Set it to the model server's free slots.
+    pub page_parallelism: usize,
     pub llm_api_key: Option<String>,
     /// Sent as `chat_template_kwargs.enable_thinking`. Qwen3.5 thinks by
     /// default; extraction wants direct, grammar-forced answers, so false.
@@ -100,6 +103,7 @@ impl Default for EngineConfig {
             llm_url: "http://127.0.0.1:8081".into(),
             llm_model: "qwen3.5-4b".into(),
             llm_slots: 2,
+            page_parallelism: 2,
             llm_api_key: None,
             llm_thinking: false,
             llm_vision: true,

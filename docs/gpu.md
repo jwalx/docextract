@@ -61,6 +61,10 @@ and it was killed; with both settings it stayed flat at about 7.6 GB. If the car
   800, so 8 sequences of 12,288 tokens each cover the largest pages. A page may write up to 6,144 tokens, and a reply cut there is asked again with 8,192: a 29-row bank statement needed more than 6,144 in our test.
 - `DX_WORKERS=8` pages are prepared at once; layout and OCR batch regions
   across them on the card.
+- Long documents: pages are prepared in order (each needs the previous page's
+  table columns), but up to `DX_PAGE_PARALLELISM=6` pages of one document are
+  read by the model at once. A table of more than 25 rows is read in groups of
+  25 rows (`max_rows_per_call`), so no reply runs past its output limit.
 
 ## Expected speed (estimate)
 
@@ -87,3 +91,4 @@ before promising numbers.
 | `DX_OCR_BY_REGION` | `true` | crop each text region and read it on its own |
 | `DX_OCR_BATCH` | `64` | text lines recognised per batch |
 | `DX_LLM_SLOTS` / `DX_VLM_SLOTS` | `6` / `2` | parallel requests to llama.cpp |
+| `DX_PAGE_PARALLELISM` | `6` | pages of one document read by the model at once |

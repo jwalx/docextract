@@ -37,6 +37,11 @@ pub struct TypeHint {
 pub struct ExtractConfig {
     /// Page text above this many tokens is split into windows.
     pub max_window_tokens: usize,
+    /// A table with more rows than this is read in groups of this many rows
+    /// (0 turns it off). About 25 rows of cited JSON fit well inside the
+    /// output limit.
+    #[serde(default = "default_rows_per_call")]
+    pub max_rows_per_call: usize,
     /// Upper bound on the reply length.
     pub max_output_tokens: u32,
     /// Retries when the model is unavailable or the reply is unusable.
@@ -50,6 +55,7 @@ impl Default for ExtractConfig {
     fn default() -> Self {
         Self {
             max_window_tokens: 6000,
+            max_rows_per_call: default_rows_per_call(),
             max_output_tokens: 6144,
             retries: 2,
             list_check: true,
@@ -95,7 +101,18 @@ impl Extractor {
         hint: &TypeHint,
         ctx: &StageCtx,
     ) -> StageResult<ExtractOutput> {
-        let windows = split_windows(&text.text, self.cfg.max_window_tokens);
+        // A table with many rows is read in groups of rows, so each reply
+        // stays well inside the output limit; otherwise long pages are cut
+        // into windows by size.
+        let (windows, row_notes) = match split_table_rows(&text.text, self.cfg.max_rows_per_call) {
+            Some(parts) => parts.into_iter().map(|(w, n)| (w, Some(n))).unzip(),
+            None => {
+                let w = split_windows(&text.text, self.cfg.max_window_tokens);
+                let n = vec![None; w.len()];
+                (w, n)
+            }
+        };
+        let row_notes: Vec<Option<String>> = row_notes;
         let mut replies = Vec::with_capacity(windows.len());
         let mut replies_extra: Vec<(String, Vec<dx_llm::TokenLogprob>)> = Vec::new();
         let mut out = ExtractOutput {
@@ -104,8 +121,10 @@ impl Extractor {
         };
         for (i, w) in windows.iter().enumerate() {
             ctx.check()?;
-            let note = (windows.len() > 1)
-                .then(|| format!("This is part {} of {} of the page.", i + 1, windows.len()));
+            let note = row_notes[i].clone().or_else(|| {
+                (windows.len() > 1)
+                    .then(|| format!("This is part {} of {} of the page.", i + 1, windows.len()))
+            });
             let (reply, content, logprobs, pt, ct) =
                 self.call(w, schema, hint, note.as_deref(), ctx).await?;
             out.prompt_tokens += pt;
@@ -487,5 +506,112 @@ mod list_tests {
         // A list that reaches the totals at the bottom is complete.
         let done = json!({"transactions": [{"date": {"value": "x", "src": ["B6.r24c0"]}}]});
         assert!(list_gaps(&done, &rows).is_empty());
+    }
+}
+
+fn default_rows_per_call() -> usize {
+    25
+}
+
+/// Splits a page whose largest table has more than `max_rows` rows into one
+/// part per group of rows. Every part keeps the rest of the page and the
+/// table's header row; the table shows only its group. Returns each part with
+/// a note naming the rows it covers, or `None` when no table is that long.
+pub fn split_table_rows(text: &str, max_rows: usize) -> Option<Vec<(String, String)>> {
+    if max_rows == 0 {
+        return None;
+    }
+    let blocks: Vec<&str> = text.split("\n\n").collect();
+    // The longest table: (block index, id, header lines, row lines).
+    let mut best: Option<(usize, String, Vec<&str>, Vec<&str>)> = None;
+    for (i, b) in blocks.iter().enumerate() {
+        let mut lines = b.lines();
+        let Some(first) = lines.next() else { continue };
+        let Some(id) = first
+            .strip_prefix('[')
+            .and_then(|r| r.split_once("] table "))
+            .map(|(id, _)| id.to_string())
+        else {
+            continue;
+        };
+        let rows: Vec<&str> = lines.filter(|l| l.starts_with('|')).collect();
+        // A header row is followed by the |---| separator.
+        let (head, body): (Vec<&str>, Vec<&str>) =
+            if rows.len() > 1 && rows[1].trim_start_matches('|').starts_with("---") {
+                (vec![first, rows[0], rows[1]], rows[2..].to_vec())
+            } else {
+                (vec![first], rows)
+            };
+        if body.len() > max_rows && best.as_ref().is_none_or(|b| body.len() > b.3.len()) {
+            best = Some((i, id, head, body));
+        }
+    }
+    let (idx, id, head, body) = best?;
+    let groups: Vec<&[&str]> = body.chunks(max_rows).collect();
+    let n = groups.len();
+    let row_id = |line: &str| -> String {
+        line.split("[")
+            .nth(1)
+            .and_then(|s| s.split(']').next())
+            .and_then(|c| c.split_once(".r"))
+            .and_then(|(_, rc)| rc.split('c').next())
+            .map(|r| format!("r{r}"))
+            .unwrap_or_default()
+    };
+    let parts = groups
+        .iter()
+        .enumerate()
+        .map(|(k, rows)| {
+            let table = head
+                .iter()
+                .chain(rows.iter())
+                .copied()
+                .collect::<Vec<_>>()
+                .join("\n");
+            let page = blocks
+                .iter()
+                .enumerate()
+                .map(|(i, b)| if i == idx { table.as_str() } else { b })
+                .collect::<Vec<_>>()
+                .join("\n\n");
+            let (a, b) = (row_id(rows[0]), row_id(rows[rows.len() - 1]));
+            let note = format!(
+                "Table {id} is long, so this is part {} of {n}: it shows only rows {a} to {b}. List one entry for each of those rows; the other rows are read in the other parts.",
+                k + 1
+            );
+            (page, note)
+        })
+        .collect();
+    Some(parts)
+}
+
+#[cfg(test)]
+mod row_split_tests {
+    use super::*;
+
+    #[test]
+    fn a_long_table_is_read_in_groups_of_rows() {
+        let mut t = String::from(
+            "# Page 1\n\n[B1.1] Harbourline Bank\n\n[B2] table 61x3\n| [B2.r0c0] Date | [B2.r0c1] Description | [B2.r0c2] Amount |\n|---|---|---|\n",
+        );
+        for r in 1..=60 {
+            t.push_str(&format!(
+                "| [B2.r{r}c0] 2026-01-{:02} | [B2.r{r}c1] CARD | [B2.r{r}c2] {r}.00 |\n",
+                r % 28 + 1
+            ));
+        }
+        t.push_str("\n[B3.1] Closing balance | 100.00");
+        let parts = split_table_rows(&t, 25).expect("split");
+        assert_eq!(parts.len(), 3);
+        for (p, _) in &parts {
+            assert!(p.contains("Harbourline Bank"));
+            assert!(p.contains("Closing balance"));
+            assert!(p.contains("[B2.r0c0] Date"), "header kept");
+        }
+        assert!(parts[0].0.contains("[B2.r25c2]") && !parts[0].0.contains("[B2.r26c2]"));
+        assert!(parts[2].0.contains("[B2.r60c2]") && !parts[2].0.contains("[B2.r50c2]"));
+        assert!(parts[1].1.contains("rows r26 to r50"), "{}", parts[1].1);
+        assert!(split_table_rows(&t, 0).is_none());
+        assert!(split_table_rows(&t, 100).is_none());
     }
 }
