@@ -113,7 +113,11 @@ pub(crate) fn grid_with_slope(
             }
             let gap = (i - st) as f32;
             if st > 0 && i < width && gap >= cfg.min_gap * mh {
-                cuts.push(x0 as f32 + (st + i) as f32 / 2.0);
+                cuts.extend(
+                    sparse_column_cuts(&covered[st..i], cfg.min_gap * mh)
+                        .into_iter()
+                        .map(|c| x0 as f32 + (st + c) as f32),
+                );
             }
         } else {
             i += 1;
@@ -196,6 +200,39 @@ pub(crate) fn grid_with_slope(
         cells,
         open_at_bottom: page_height > 0.0 && bottom > page_height * 0.9,
     })
+}
+
+/// Cut positions (offsets into `covered`) for one gap. A column that only
+/// some rows fill (money in on a statement where most rows are money out) is
+/// covered in too few rows to stop the gap, so the gap runs right across it.
+/// When stretches no word touches, each at least `min_gap` wide, have words
+/// of at least two rows between them, every such stretch gets a cut and the
+/// sparse column keeps its place; otherwise the gap gets one cut, in its
+/// middle.
+fn sparse_column_cuts(covered: &[u32], min_gap: f32) -> Vec<usize> {
+    let mut free: Vec<(usize, usize)> = Vec::new();
+    let mut i = 0;
+    while i < covered.len() {
+        if covered[i] == 0 {
+            let st = i;
+            while i < covered.len() && covered[i] == 0 {
+                i += 1;
+            }
+            if (i - st) as f32 >= min_gap {
+                free.push((st, i));
+            }
+        } else {
+            i += 1;
+        }
+    }
+    let columns_between = free
+        .windows(2)
+        .all(|w| covered[w[0].1..w[1].0].iter().copied().max().unwrap_or(0) >= 2);
+    if free.len() >= 2 && columns_between {
+        free.iter().map(|(a, b)| (a + b) / 2).collect()
+    } else {
+        vec![covered.len() / 2]
+    }
 }
 
 /// Smallest row slope (rise over run) worth levelling: about 0.3 degrees.
@@ -520,5 +557,36 @@ mod tests {
             )
             .is_none()
         );
+    }
+
+    #[test]
+    fn a_column_few_rows_fill_keeps_its_place() {
+        // Date | Paid out | Paid in | Balance, with money in on 1 row of 12.
+        let mut words = vec![
+            Word::new("Date", BBox::new(40.0, 90.0, 70.0, 100.0)),
+            Word::new("Out", BBox::new(200.0, 90.0, 230.0, 100.0)),
+            Word::new("In", BBox::new(300.0, 90.0, 320.0, 100.0)),
+            Word::new("Balance", BBox::new(400.0, 90.0, 450.0, 100.0)),
+        ];
+        for r in 0..12 {
+            let y = 110.0 + r as f32 * 14.0;
+            words.push(Word::new("01/02/2026", BBox::new(40.0, y, 90.0, y + 10.0)));
+            if r == 3 {
+                words.push(Word::new("89.72", BBox::new(295.0, y, 325.0, y + 10.0)));
+            } else {
+                words.push(Word::new("12.50", BBox::new(200.0, y, 230.0, y + 10.0)));
+            }
+            words.push(Word::new(
+                "-34,840.10",
+                BBox::new(400.0, y, 455.0, y + 10.0),
+            ));
+        }
+        let region = BBox::new(35.0, 85.0, 470.0, 290.0);
+        let t = grid_table(&words, &region, 800.0, &GridConfig::default()).expect("table");
+        assert_eq!(t.cols, 4);
+        let col_of = |text: &str| t.cells.iter().find(|c| c.text == text).map(|c| c.col);
+        assert_eq!(col_of("89.72"), Some(2));
+        assert_eq!(col_of("-34,840.10"), Some(3));
+        assert_eq!(col_of("12.50"), Some(1));
     }
 }
