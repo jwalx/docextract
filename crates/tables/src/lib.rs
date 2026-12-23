@@ -7,6 +7,10 @@
 //! their position and text. A table touching the bottom of the page is marked
 //! open, so the next page knows its columns.
 
+mod ruled;
+
+pub use ruled::{Gray, ruled_table};
+
 use dx_contracts::{BBox, Cell, Table, Word};
 use dx_pagemap::group_lines;
 
@@ -40,13 +44,25 @@ pub fn grid_table(
         .filter(|w| w.bbox.covered_by(region) >= 0.5)
         .cloned()
         .collect();
+    let slope = row_slope(&inside);
+    grid_with_slope(&inside, region, page_height, cfg, slope)
+}
+
+/// [`grid_table`] for words already chosen, with a known row slope.
+pub(crate) fn grid_with_slope(
+    inside: &[Word],
+    region: &BBox,
+    page_height: f32,
+    cfg: &GridConfig,
+    slope: f32,
+) -> Option<Table> {
     if inside.len() < 4 {
         return None;
     }
+    let inside = inside.to_vec();
     // On a photographed or tilted page a table's rows slope; level them first
     // so a row is not read together with its neighbour.
     let mid_x = (region.x0 + region.x1) / 2.0;
-    let slope = row_slope(&inside);
     let inside: Vec<Word> = if slope == 0.0 {
         inside
     } else {
@@ -222,6 +238,62 @@ pub fn row_slope(words: &[Word]) -> f32 {
     }
 }
 
+/// Splits one printed row into its item lines. Many invoices rule only the
+/// columns, so all items share one tall row. A new item starts at each line
+/// that fills at least half of the filled columns, two of them with numbers; other
+/// lines are wrapped text of the item above. `cells` are the words of each
+/// cell; the result has the same order, each with one entry per item.
+pub(crate) fn rows_of_lines(cells: &[&[Word]]) -> Vec<Vec<Vec<Word>>> {
+    let whole = || cells.iter().map(|c| vec![c.to_vec()]).collect();
+    if cells.len() < 3 {
+        return whole();
+    }
+    let all: Vec<Word> = cells.iter().flat_map(|c| c.iter().cloned()).collect();
+    let mid = BBox::union_all(all.iter().map(|w| &w.bbox)).map_or(0.0, |b| b.center().0);
+    let slope = row_slope(&all);
+    let y = |w: &Word| w.bbox.center().1 - (w.bbox.center().0 - mid) * slope;
+    let mut hs: Vec<f32> = all.iter().map(|w| w.bbox.height()).collect();
+    hs.sort_by(f32::total_cmp);
+    let tol = hs[hs.len() / 2] * 0.5;
+    let mut ys: Vec<f32> = all.iter().map(y).collect();
+    ys.sort_by(f32::total_cmp);
+    let mut lines: Vec<(f32, f32)> = Vec::new();
+    for v in ys {
+        match lines.last_mut() {
+            Some((first, last)) if v - *last <= tol && v - *first <= 1.5 * tol => *last = v,
+            _ => lines.push((v, v)),
+        }
+    }
+    let starts: Vec<f32> = lines
+        .iter()
+        .filter(|(a, b)| {
+            let on = |w: &&Word| (*a..=*b).contains(&y(w));
+            let full = cells.iter().filter(|c| c.iter().any(|w| on(&w))).count();
+            let number = |c: &&&[Word]| {
+                let t: String = c.iter().filter(on).map(|w| w.text.as_str()).collect();
+                let d = t.chars().filter(char::is_ascii_digit).count();
+                d > 0 && d * 2 >= t.chars().count()
+            };
+            full * 2 >= cells.len() && cells.iter().filter(number).count() >= 2
+        })
+        .map(|(a, _)| *a)
+        .collect();
+    if starts.len() < 2 {
+        return whole();
+    }
+    cells
+        .iter()
+        .map(|c| {
+            let mut parts = vec![Vec::new(); starts.len()];
+            for w in c.iter() {
+                let i = starts.iter().filter(|s| y(w) >= **s).count();
+                parts[i.saturating_sub(1)].push(w.clone());
+            }
+            parts
+        })
+        .collect()
+}
+
 /// A header row has text in most columns and few numbers.
 fn looks_like_header(row: &[Vec<&Word>]) -> bool {
     let texts: Vec<String> = row
@@ -291,6 +363,112 @@ mod tests {
 
     fn w(t: &str, x: f32, y: f32) -> Word {
         Word::new(t, BBox::new(x, y, x + 8.0 * t.len() as f32 * 0.6, y + 10.0))
+    }
+
+    /// A page with lines drawn at the given pixel positions (1 px = 1 pt).
+    fn page(h: &[(usize, usize, usize)], v: &[(usize, usize, usize)]) -> Vec<u8> {
+        let mut p = vec![230u8; 400 * 300];
+        for &(y, a, b) in h {
+            for x in a..b {
+                p[y * 400 + x] = 40;
+            }
+        }
+        for &(x, a, b) in v {
+            for y in a..b {
+                p[y * 400 + x] = 40;
+            }
+        }
+        p
+    }
+
+    fn ruled(p: &[u8], words: &[Word]) -> Option<Table> {
+        let img = Gray {
+            data: p,
+            width: 400,
+            height: 300,
+        };
+        ruled_table(img, 1.0, words, &BBox::new(20.0, 20.0, 380.0, 200.0), 300.0)
+    }
+
+    #[test]
+    fn text_wrapped_in_a_printed_cell_stays_in_it() {
+        // Two label/value pairs whose labels wrap at different heights.
+        let p = page(
+            &[(20, 20, 380), (60, 20, 380), (90, 20, 380)],
+            &[
+                (20, 20, 90),
+                (110, 20, 90),
+                (200, 20, 90),
+                (290, 20, 90),
+                (379, 20, 90),
+            ],
+        );
+        let t = ruled(
+            &p,
+            &[
+                w("Consignee", 25.0, 28.0),
+                w("GST", 25.0, 42.0),
+                w("AAA", 120.0, 34.0),
+                w("Consigner", 205.0, 26.0),
+                w("GST", 205.0, 40.0),
+                w("BBB", 300.0, 33.0),
+                w("Date", 25.0, 70.0),
+                w("1", 120.0, 70.0),
+                w("Code", 205.0, 70.0),
+                w("2", 300.0, 70.0),
+            ],
+        )
+        .unwrap();
+        assert_eq!((t.rows, t.cols), (2, 4));
+        assert_eq!(t.text_at(0, 0), "Consignee GST");
+        assert_eq!(t.text_at(0, 1), "AAA");
+        assert_eq!(t.text_at(0, 2), "Consigner GST");
+        assert_eq!(t.text_at(0, 3), "BBB");
+        assert_eq!(t.text_at(1, 3), "2");
+    }
+
+    #[test]
+    fn items_sharing_one_printed_row_become_rows() {
+        let p = page(
+            &[(20, 20, 380), (45, 20, 380), (150, 20, 380)],
+            &[
+                (20, 20, 150),
+                (150, 20, 150),
+                (260, 20, 150),
+                (379, 20, 150),
+            ],
+        );
+        let t = ruled(
+            &p,
+            &[
+                w("Item", 25.0, 28.0),
+                w("Qty", 160.0, 28.0),
+                w("Price", 270.0, 28.0),
+                w("Coil", 25.0, 55.0),
+                w("10", 160.0, 55.0),
+                w("99", 270.0, 55.0),
+                w("wide", 25.0, 69.0),
+                w("Sheet", 25.0, 90.0),
+                w("20", 160.0, 90.0),
+                w("88", 270.0, 90.0),
+            ],
+        )
+        .unwrap();
+        assert_eq!((t.rows, t.cols), (3, 3));
+        assert_eq!(t.text_at(1, 0), "Coil wide");
+        assert_eq!(t.text_at(2, 0), "Sheet");
+        assert_eq!(t.text_at(2, 2), "88");
+    }
+
+    #[test]
+    fn no_printed_lines_no_ruled_table() {
+        let words = [
+            w("a", 30.0, 30.0),
+            w("1", 200.0, 30.0),
+            w("b", 30.0, 60.0),
+            w("2", 200.0, 60.0),
+        ];
+        assert!(ruled(&page(&[], &[]), &words).is_none());
     }
 
     #[test]

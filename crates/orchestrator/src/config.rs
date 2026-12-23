@@ -64,6 +64,11 @@ pub struct EngineConfig {
     /// crop at `crop_dpi` (plus a full-page pass for anything outside the
     /// regions).
     pub ocr_by_region: bool,
+    /// Report stamps, signatures, logos, photos, charts and barcodes in
+    /// `graphics`. The vision model reads them in accurate mode.
+    pub graphics: bool,
+    /// Read table cells from printed grid lines where a table has them.
+    pub ruled_tables: bool,
     /// Straighten tilted scans before layout and OCR.
     pub deskew: bool,
     /// UVDoc model that flattens photographed pages (curl, perspective).
@@ -123,6 +128,8 @@ impl Default for EngineConfig {
             ocr_det_max_side: None,
             ocr_width_bucketing: true,
             ocr_by_region: true,
+            graphics: true,
+            ruled_tables: true,
             deskew: true,
             unwarp_model: None,
             ocr_refine_below: 0.0,

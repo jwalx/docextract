@@ -134,6 +134,45 @@ pub struct ValidationReport {
     pub checks: Vec<RuleCheck>,
 }
 
+/// What a graphic on a page is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum GraphicKind {
+    Stamp,
+    Signature,
+    Logo,
+    Photo,
+    Chart,
+    Barcode,
+    Diagram,
+    /// Found by the layout model but not looked at closely.
+    Other,
+}
+
+/// A stamp, signature, logo, photo, chart or barcode found on a page.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct Graphic {
+    /// `G1`, unique within the page.
+    pub id: String,
+    pub page: u32,
+    pub kind: GraphicKind,
+    pub bbox: BBox,
+    pub confidence: f32,
+    /// Words in the graphic, or a barcode's decoded content. Null for a
+    /// barcode that was seen but could not be decoded.
+    #[serde(default)]
+    pub text: Option<String>,
+    /// For stamps and signatures: whether there is handwriting that signs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signed: Option<bool>,
+    /// Barcode symbology, when decoded.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub code_format: Option<String>,
+    /// A chart's title, axes and data points.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chart: Option<Value>,
+}
+
 /// One page's result, streamed as it finishes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, Default)]
 pub struct PageResult {
@@ -147,6 +186,8 @@ pub struct PageResult {
     pub timings_ms: BTreeMap<String, u64>,
     #[serde(default)]
     pub rereads: u32,
+    #[serde(default)]
+    pub graphics: Vec<Graphic>,
     #[serde(default)]
     pub warnings: Vec<String>,
 }
@@ -174,6 +215,9 @@ pub struct ExtractionResult {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub classification: Option<Classification>,
     pub pages: Vec<PageSummary>,
+    /// Stamps, signatures, logos, photos, charts and barcodes, page by page.
+    #[serde(default)]
+    pub graphics: Vec<Graphic>,
     pub timings_ms: BTreeMap<String, u64>,
     pub mode: Mode,
     pub model_set: ModelSet,

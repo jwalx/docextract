@@ -174,3 +174,22 @@ async fn fast_first_pass_skips_the_llm_only_when_sure() {
             .is_none()
     );
 }
+
+#[tokio::test]
+async fn a_title_line_ranks_its_type_first() {
+    let c = classifier(ScriptedModel::new("none")).await;
+    // Mostly invoice words, but the page's title says what it is.
+    let text = "[B1.1] BILL OF LADING\n[B2.1] Invoice number 12 | amount due 5 | total | tax";
+    let r = c
+        .candidates(
+            &ClassifyInput {
+                text: text.into(),
+                thumbnail: None,
+                mode: Mode::Accurate,
+            },
+            &StageCtx::new("t"),
+        )
+        .await
+        .unwrap();
+    assert_eq!(r[0].type_id, "bill_of_lading");
+}

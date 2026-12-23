@@ -189,6 +189,7 @@ impl LayoutEngine for HeronOnnx {
                 bbox,
                 score,
                 order: None,
+                label: HERON_LABELS.get(cls).map(|l| l.to_lowercase()),
             })
             .collect();
         Ok(LayoutResult {

@@ -123,7 +123,7 @@ docextract info                              # which models are configured, what
 | `crates/server` | The HTTP API |
 | `crates/eval`, `testkit` | Evaluation runner and calibration; test helpers |
 | `bin/docextract` | The command line |
-| `catalog/`, `schemas/`, `workflows/` | 23 document types, their schemas, 5 workflows |
+| `catalog/`, `schemas/`, `workflows/` | 44 document types (26 with their own schema; the others are recognised and get the generic fields), 5 workflows |
 | `dataset/` | Test dataset: gold data, cases, generator, scorers, public-dataset download scripts |
 | `deploy/`, `Dockerfile`, `docker-compose*.yml` | Deployment |
 | `tools/export`, `tools/report`, `scripts/` | Model export, report formatting, model download |

@@ -22,6 +22,13 @@ use tokio::sync::Semaphore;
 /// Flattens a page image (PNG in, PNG out).
 pub type UnwarpFn = Arc<dyn Fn(&[u8]) -> StageResult<Vec<u8>> + Send + Sync>;
 
+/// Counter-clockwise quarter turns that bring a page image (PNG) upright, and
+/// how sure the model is.
+pub type OrientFn = Arc<dyn Fn(&[u8]) -> StageResult<(u8, f32)> + Send + Sync>;
+
+/// Surer than this before a page is turned: turning an upright page loses it.
+const MIN_ORIENTATION_SCORE: f32 = 0.6;
+
 /// The models and engines the pipeline uses.
 #[derive(Clone)]
 pub struct Models {
@@ -33,6 +40,10 @@ pub struct Models {
     pub splitter: Option<Arc<Splitter>>,
     /// Flattens photographed pages (UVDoc) before layout and OCR.
     pub unwarp: Option<UnwarpFn>,
+    /// Turns sideways and upside-down scans upright.
+    pub orient: Option<OrientFn>,
+    /// Reads stamps, signatures, logos and charts from their crops.
+    pub vision: Option<Arc<dyn dx_llm::ChatModel>>,
 }
 
 /// What to extract.
@@ -112,6 +123,8 @@ pub struct PreparedPage {
     /// PNG at `render_dpi`.
     pub png: Vec<u8>,
     pub px_to_pt: f32,
+    /// Pictures, stamps, charts and signature areas to read.
+    pub graphics: Vec<dx_graphics::Candidate>,
     pub timings: BTreeMap<String, u64>,
 }
 
@@ -224,12 +237,20 @@ impl Engine {
                 .classifier
                 .as_ref()
                 .ok_or_else(|| StageError::InvalidInput("no catalog loaded".into()))?;
-            let path = cls.catalog().schema_path(type_id).ok_or_else(|| {
-                StageError::InvalidInput(format!("unknown document type {type_id}"))
-            })?;
-            let text = std::fs::read_to_string(&path)
-                .map_err(|e| StageError::Internal(format!("{}: {e}", path.display())))?;
-            CompiledSchema::from_text(&text)?
+            if cls.catalog().get(type_id).is_none() {
+                return Err(StageError::InvalidInput(format!(
+                    "unknown document type {type_id}"
+                )));
+            }
+            match cls.catalog().schema_path(type_id) {
+                Some(path) => {
+                    let text = std::fs::read_to_string(&path)
+                        .map_err(|e| StageError::Internal(format!("{}: {e}", path.display())))?;
+                    CompiledSchema::from_text(&text)?
+                }
+                // A type that is only recognised so far: the generic facts.
+                None => CompiledSchema::compile(&generic_schema())?,
+            }
         };
         let a = Arc::new(compiled);
         self.schemas.write().insert(type_id.to_string(), a.clone());
@@ -280,6 +301,31 @@ impl Engine {
         let s2 = src.clone();
         let PageRender { page, png } = self.blocking(ctx, move || s2.render(number, dpi)).await?;
         timings.insert("render".into(), ms(t));
+        // A page scanned or photographed sideways is turned first; every later
+        // render of it comes from the turned source.
+        let mut turned = 0;
+        let (src, page, png) = match &self.models.orient {
+            Some(f) if !page.text_layer_ok => {
+                let t = Instant::now();
+                let f = f.clone();
+                let r = self
+                    .blocking(ctx, move || {
+                        let (turns, score) = f(&png)?;
+                        if turns == 0 || score < MIN_ORIENTATION_SCORE {
+                            return Ok((0, src, page, png));
+                        }
+                        let src: Arc<dyn PageSource> =
+                            Arc::new(dx_render::RotatedSource::new(src, turns));
+                        let PageRender { page, png } = src.render(number, dpi)?;
+                        Ok((turns, src, page, png))
+                    })
+                    .await?;
+                timings.insert("orient".into(), ms(t));
+                turned = r.0;
+                (r.1, r.2, r.3)
+            }
+            _ => (src, page, png),
+        };
         // A photographed page is flattened first (curl, perspective).
         let png = match &self.models.unwarp {
             Some(f)
@@ -373,18 +419,45 @@ impl Engine {
         };
 
         let t = Instant::now();
+        let is_table =
+            |r: &Region| r.kind == BlockKind::Table && r.score >= dx_pagemap::MIN_REGION_SCORE;
+        // Printed grid lines first; the gaps between words when there are none.
+        let grey = if self.cfg.ruled_tables && regions.iter().any(is_table) {
+            let img = png.clone();
+            self.blocking(ctx, move || Ok(image::load_from_memory(&img).ok()))
+                .await?
+                .map(|i| i.into_luma8())
+        } else {
+            None
+        };
         let tables: Vec<RegionTable> = regions
             .iter()
             .enumerate()
-            .filter(|(_, r)| r.kind == BlockKind::Table && r.score >= dx_pagemap::MIN_REGION_SCORE)
+            .filter(|(_, r)| is_table(r))
             .filter_map(|(i, r)| {
-                dx_tables::grid_table(&words, &r.bbox, page.height, &Default::default())
+                grey.as_ref()
+                    .and_then(|g| {
+                        let img = dx_tables::Gray {
+                            data: g.as_raw(),
+                            width: g.width() as usize,
+                            height: g.height() as usize,
+                        };
+                        dx_tables::ruled_table(img, px_to_pt, &words, &r.bbox, page.height)
+                    })
+                    .or_else(|| {
+                        dx_tables::grid_table(&words, &r.bbox, page.height, &Default::default())
+                    })
                     .map(|table| RegionTable { region: i, table })
             })
             .collect();
         timings.insert("tables".into(), ms(t));
 
         let t = Instant::now();
+        let graphic_regions = if self.cfg.graphics {
+            regions.clone()
+        } else {
+            vec![]
+        };
         let out = dx_pagemap::build(PageMapInput {
             document_id: doc_id.to_string(),
             number,
@@ -404,10 +477,22 @@ impl Engine {
                 .warnings
                 .push(format!("OCR used: {}", page.text_layer_reasons.join("; ")));
         }
+        if turned != 0 {
+            model.warnings.push(format!(
+                "page turned {} degrees counter-clockwise to read it; boxes refer to the turned page",
+                turned as u32 * 90
+            ));
+        }
         if model.word_count() == 0 {
             model.warnings.push("no text found on the page".into());
         }
+        let graphics = if self.cfg.graphics {
+            dx_graphics::candidates(&graphic_regions, &model, dx_pagemap::MIN_REGION_SCORE)
+        } else {
+            vec![]
+        };
         Ok(PreparedPage {
+            graphics,
             model,
             text: out.text,
             carry_out: out.carry_out,
@@ -415,6 +500,44 @@ impl Engine {
             px_to_pt,
             timings,
         })
+    }
+
+    /// Reads the page's graphics. Kept out of the page cache, whose key is the
+    /// page's text: two pages can carry the same text and different stamps.
+    async fn read_graphics(
+        &self,
+        p: &PreparedPage,
+        mode: Mode,
+        r: &mut PageResult,
+        ctx: &StageCtx,
+    ) -> StageResult<()> {
+        if p.graphics.is_empty() {
+            return Ok(());
+        }
+        let t = Instant::now();
+        let vision = (mode == Mode::Accurate)
+            .then_some(self.models.vision.as_ref())
+            .flatten();
+        match dx_graphics::read_graphics(
+            p.model.number,
+            &p.png,
+            1.0 / p.px_to_pt,
+            p.graphics.clone(),
+            vision,
+            ctx,
+        )
+        .await
+        {
+            Ok((g, warnings)) => {
+                r.graphics = g;
+                r.warnings.extend(warnings);
+            }
+            Err(StageError::Cancelled) => return Err(StageError::Cancelled),
+            // Values matter more than pictures: keep the page.
+            Err(e) => r.warnings.push(format!("graphics skipped: {e}")),
+        }
+        r.timings_ms.insert("graphics".into(), ms(t));
+        Ok(())
     }
 
     /// Extract → verify → (second look) for one prepared page.
@@ -566,6 +689,7 @@ impl Engine {
         let hint = self.type_hint(type_id);
         let mut results = Vec::new();
         let mut summaries = Vec::new();
+        let mut graphics = Vec::new();
         let mut timings: BTreeMap<String, u64> = BTreeMap::new();
         let mut carry: Option<CarryOver> = None;
         let mut partial = false;
@@ -601,9 +725,15 @@ impl Engine {
                 Ok(prepared) => {
                     carry = Some(prepared.carry_out.clone());
                     inflight.push_back(Box::pin(async move {
-                        let r = self
+                        let mut r = self
                             .extract_page(&prepared, schema, hint, mode, &page_ctx)
                             .await;
+                        if let Ok(page) = &mut r
+                            && let Err(e) =
+                                self.read_graphics(&prepared, mode, page, &page_ctx).await
+                        {
+                            r = Err(e);
+                        }
                         (n, Some(prepared), r)
                     }));
                 }
@@ -624,7 +754,8 @@ impl Engine {
         }
         for (n, prepared, outcome) in outcomes {
             match (prepared, outcome) {
-                (Some(prepared), Ok(r)) => {
+                (Some(prepared), Ok(mut r)) => {
+                    graphics.append(&mut r.graphics);
                     for (k, v) in &r.timings_ms {
                         *timings.entry(k.clone()).or_default() += v;
                     }
@@ -678,6 +809,7 @@ impl Engine {
             validation: merged.validation,
             classification: None,
             pages: summaries,
+            graphics,
             timings_ms: timings,
             mode,
             model_set: self.cfg.model_set,

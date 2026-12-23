@@ -1,0 +1,20 @@
+[package]
+name = "dx-graphics"
+description = "Stamps, signatures, logos, photos, charts and barcodes as structured JSON"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dx-contracts.workspace = true
+dx-llm.workspace = true
+dx-reread.workspace = true
+image.workspace = true
+rxing.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

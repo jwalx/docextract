@@ -25,11 +25,12 @@ On the dataset's test split it labels 85% of pages on its own, 99.2% of those co
 ## Three steps
 
 **1. Candidates (cheap, independent signals).** Each catalog type has a profile: name, description, key fields,
-keywords, and examples (added from corrections). Three signals rank every type:
+keywords, and examples (added from corrections). These signals rank every type:
 - *text*: cosine similarity between the page text's embedding and each type's profile and examples
   (Qwen3-Embedding-0.6B through llama.cpp; a built-in hashing embedder when none is configured);
 - *keywords*: BM25 over keywords and key-field names, minus a penalty for each negative keyword present
   ("credit note" argues against "invoice");
+- *title*: a line or table cell near the top that names the type, weighted by how much of the line the name fills;
 - *look*: similarity of the page thumbnail's ink layout to example thumbnails, when you register some.
 
 Ranks are fused with reciprocal rank fusion (k = 60), which needs no score calibration between signals. The top 5

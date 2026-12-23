@@ -101,6 +101,8 @@ async fn oracle_extraction_matches_gold_on_digital_pdfs() {
             classifier: None,
             splitter: None,
             unwarp: None,
+            orient: None,
+            vision: None,
         };
         let cfg = EngineConfig {
             pdfium_path: std::env::var("DX_PDFIUM_PATH").ok(),

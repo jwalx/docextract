@@ -10,6 +10,10 @@ mod oar;
 #[cfg(feature = "oar")]
 pub use oar::{OarOcr, OarOcrConfig};
 #[cfg(feature = "oar")]
+mod orient;
+#[cfg(feature = "oar")]
+pub use orient::Orienter;
+#[cfg(feature = "oar")]
 mod unwarp;
 #[cfg(feature = "oar")]
 pub use unwarp::Unwarper;

@@ -20,6 +20,7 @@ fn result(label: &str, data: serde_json::Value) -> ExtractionResult {
             needs_review: false,
         }),
         pages: vec![],
+        graphics: vec![],
         timings_ms: Default::default(),
         mode: Mode::Accurate,
         model_set: ModelSet::Open,

@@ -21,6 +21,7 @@ dx-classify.workspace = true
 dx-extract.workspace = true
 dx-verify.workspace = true
 dx-reread.workspace = true
+dx-graphics.workspace = true
 dx-merge.workspace = true
 dx-crossdoc.workspace = true
 dx-cases.workspace = true

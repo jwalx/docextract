@@ -1,8 +1,9 @@
 //! Classification with LLM knowledge, in three steps:
 //!
-//! 1. **Candidates.** Three cheap, independent signals rank the catalog: text
+//! 1. **Candidates.** Cheap, independent signals rank the catalog: text
 //!    embedding similarity to each type's profile and examples, BM25 over
-//!    keywords, and (optionally) page-look similarity. Ranks are fused with
+//!    keywords, a title line that names the type, and (optionally) page-look
+//!    similarity. Ranks are fused with
 //!    reciprocal rank fusion; the top 5 plus their known look-alikes go on.
 //! 2. **Decision.** The LLM reads the page and the candidates' descriptions
 //!    and must answer, under a grammar, with one candidate id or `unknown`,
@@ -238,6 +239,8 @@ impl Classifier {
             }
             _ => None,
         };
+        let titles = title_scores(&self.catalog.types, &plain);
+        let hr = ranks(&titles);
         let tr = ranks(&text_scores);
         let kr = ranks(&kw_scores);
         let lr = look_scores.as_ref().map(|s| ranks(s));
@@ -245,6 +248,9 @@ impl Classifier {
         let mut c: Vec<Candidate> = (0..n)
             .map(|i| {
                 let mut score = 1.0 / (k + tr[i] as f32) + 1.0 / (k + kr[i] as f32);
+                // By strength, not only rank: a full title is worth as much as
+                // two signals, a passing mention next to nothing.
+                score += 2.0 * titles[i] / (k + hr[i] as f32);
                 if let Some(lr) = &lr {
                     score += 1.0 / (k + lr[i] as f32);
                 }
@@ -494,6 +500,61 @@ pub fn unknown(reason: &str, candidates: Vec<Candidate>) -> Classification {
         fit: None,
         needs_review: true,
     }
+}
+
+/// Lines at the top of the page searched for a title.
+const TITLE_LINES: usize = 40;
+
+/// How clearly a line near the top names each type: 1 for a line that is only
+/// the type's name, less when it holds other words too or sits lower. A line
+/// that merely mentions the name ("Bill of lading no. 123 dated ...") scores
+/// little, and nothing when most of it is something else.
+fn title_scores(types: &[DocType], plain: &str) -> Vec<f32> {
+    let words = |s: &str| -> Vec<String> {
+        s.to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|w| !w.is_empty())
+            .map(str::to_string)
+            .collect()
+    };
+    let lines: Vec<Vec<String>> = plain
+        .lines()
+        .take(TITLE_LINES)
+        // Titles also stand in a table cell or beside a logo.
+        .flat_map(|l| l.split(" | "))
+        .map(|c| match c.trim_start_matches("| ").strip_prefix('[') {
+            Some(rest) => rest.split_once("] ").map_or("", |(_, t)| t),
+            None => c,
+        })
+        .map(words)
+        .filter(|l| !l.is_empty())
+        .collect();
+    types
+        .iter()
+        .map(|t| {
+            let name = t.name.split('(').next().unwrap_or_default();
+            // Keywords are often other names of the type, often just labels.
+            let phrases: Vec<(Vec<String>, f32)> = std::iter::once((name, 1.0))
+                .chain(t.keywords.iter().map(|k| (k.as_str(), 0.7)))
+                .map(|(p, weight)| (words(p), weight))
+                // One common word ("vessel") is not a title.
+                .filter(|p| p.0.len() > 1)
+                .collect();
+            let mut best = 0.0f32;
+            for (i, l) in lines.iter().enumerate() {
+                for (p, weight) in &phrases {
+                    if l.windows(p.len()).any(|w| w == p.as_slice()) {
+                        let share = p.len() as f32 / l.len() as f32;
+                        if share >= 0.4 {
+                            best = best
+                                .max(weight * share * (1.0 - 0.5 * i as f32 / lines.len() as f32));
+                        }
+                    }
+                }
+            }
+            best
+        })
+        .collect()
 }
 
 /// 1-based ranks, highest score first; ties share the better rank.

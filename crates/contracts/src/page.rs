@@ -246,6 +246,10 @@ pub struct Region {
     /// Reading order from the model, when it provides one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub order: Option<u32>,
+    /// The model's own class name (`seal`, `chart`, `header_image`...), finer
+    /// than `kind`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub label: Option<String>,
 }
 
 /// A rendered page image, referenced by cache key or held inline as PNG bytes.

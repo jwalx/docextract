@@ -86,12 +86,14 @@ fn ids_follow_reading_order_and_are_stable() {
             bbox: BBox::new(300.0, 100.0, 550.0, 400.0),
             score: 0.9,
             order: None,
+            label: None,
         },
         Region {
             kind: BlockKind::Paragraph,
             bbox: BBox::new(50.0, 100.0, 280.0, 400.0),
             score: 0.9,
             order: None,
+            label: None,
         },
     ];
     let a = build(input(words.clone(), regions.clone()));
@@ -112,6 +114,7 @@ fn low_score_regions_are_ignored() {
         bbox: BBox::new(50.0, 100.0, 280.0, 400.0),
         score: 0.1,
         order: None,
+        label: None,
     }];
     let out = build(input(words, regions));
     assert_eq!(out.page.blocks.len(), 1);
@@ -178,6 +181,7 @@ fn table_cells_get_ids_and_open_tables_carry_over() {
             bbox: BBox::new(50.0, 600.0, 300.0, 760.0),
             score: 0.9,
             order: None,
+            label: None,
         }],
     );
     inp.tables = vec![RegionTable { region: 0, table }];
@@ -218,18 +222,21 @@ fn page_header_text_is_kept_and_page_numbers_are_not() {
             bbox: BBox::new(40.0, 10.0, 200.0, 40.0),
             score: 0.9,
             order: Some(0),
+            label: None,
         },
         Region {
             kind: BlockKind::Paragraph,
             bbox: BBox::new(40.0, 290.0, 200.0, 320.0),
             score: 0.9,
             order: Some(1),
+            label: None,
         },
         Region {
             kind: BlockKind::PageFooter,
             bbox: BBox::new(260.0, 770.0, 320.0, 795.0),
             score: 0.9,
             order: Some(2),
+            label: None,
         },
     ];
     let text = build(input(words, regions)).text.text;
@@ -268,18 +275,21 @@ fn nested_table_regions_are_written_once() {
                 bbox: BBox::new(50.0, 100.0, 300.0, 120.0),
                 score: 0.95,
                 order: None,
+                label: None,
             },
             Region {
                 kind: BlockKind::Table,
                 bbox: BBox::new(50.0, 100.0, 300.0, 200.0),
                 score: 0.9,
                 order: None,
+                label: None,
             },
             Region {
                 kind: BlockKind::Paragraph,
                 bbox: BBox::new(50.0, 100.0, 300.0, 115.0),
                 score: 0.9,
                 order: None,
+                label: None,
             },
         ],
     );
@@ -319,6 +329,7 @@ fn words_a_table_left_out_stay_as_text() {
             bbox: BBox::new(50.0, 100.0, 300.0, 200.0),
             score: 0.9,
             order: None,
+            label: None,
         }],
     );
     inp.tables = vec![RegionTable {

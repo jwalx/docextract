@@ -16,7 +16,8 @@ How a field counts as correct (DocExtract design, Evaluation method):
 Arrays of objects (line items, transactions) are paired row by row by best match
 before cells are compared; unpaired gold rows are misses, unpaired predicted rows
 false positives. Null in gold means "not on the document": predicting a value there
-is a false positive.
+is a false positive. Paths in the gold's optional "ignore" list (printed but unreadable:
+blurred or covered) are left out of the score.
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ from common import ROOT, load_gold, load_index, load_prediction, load_schema, pr
 from normalize import norm_identifier, norm_text, sim, to_date, to_number  # noqa: E402
 
 ID_HINTS = ("number", "_id", "id_", "code", "iban", "mrz", "reference", "account", "_no", "awb", "bl_", "member", "group",
-            "grn", "po_", "certificate", "passport", "container", "seal", "tax", "voyage", "flight", "hs_", "mrn", "medical_record")
+            "grn", "po_", "certificate", "passport", "container", "seal", "tax", "gstin", "irn", "voyage", "flight", "hs_", "mrn", "medical_record")
 
 
 def field_kind(name, schema_node):
@@ -77,7 +78,9 @@ class Tally:
         return r
 
 
-def compare_leaf(name, node, g, p, path, out, per_field):
+def compare_leaf(name, node, g, p, path, out, per_field, ignore=()):
+    if path in ignore:
+        return Tally()
     kind = field_kind(name, node)
     t = Tally()
     if empty(g) and empty(p):
@@ -110,7 +113,7 @@ def row_similarity(item_schema, g, p):
     return ok / len(keys)
 
 
-def compare_obj(schema, gold, pred, prefix, errors, per_field, rows_tally):
+def compare_obj(schema, gold, pred, prefix, errors, per_field, rows_tally, ignore=()):
     total = Tally()
     pred = pred if isinstance(pred, dict) else {}
     for name, node in schema.get("properties", {}).items():
@@ -136,17 +139,17 @@ def compare_obj(schema, gold, pred, prefix, errors, per_field, rows_tally):
                 rt["pred_rows"] += len(p)
                 rt["matched_rows"] += len(pairs)
                 for i, j in pairs:
-                    t = compare_obj(items, g[i], p[j], f"{path}/{i}/", errors, per_field, rows_tally)
+                    t = compare_obj(items, g[i], p[j], f"{path}/{i}/", errors, per_field, rows_tally, ignore)
                     total.add(t)
                     if t.fp == 0 and t.fn == 0:
                         rt["exact_rows"] += 1
                 for i in range(len(g)):
                     if i not in gi_used:
-                        t = compare_obj(items, g[i], {}, f"{path}/{i}/", errors, per_field, rows_tally)
+                        t = compare_obj(items, g[i], {}, f"{path}/{i}/", errors, per_field, rows_tally, ignore)
                         total.add(t)
                 for j in range(len(p)):
                     if j not in used and isinstance(p[j], dict):
-                        t = compare_obj(items, {}, p[j], f"{path}/x{j}/", errors, per_field, rows_tally)
+                        t = compare_obj(items, {}, p[j], f"{path}/x{j}/", errors, per_field, rows_tally, ignore)
                         total.add(t)
             else:
                 rest = list(p)
@@ -169,9 +172,9 @@ def compare_obj(schema, gold, pred, prefix, errors, per_field, rows_tally):
                     per_field[name + "[]"].add(t)
                     total.add(t)
         elif node.get("type") == "object":
-            total.add(compare_obj(node, g or {}, p or {}, path + "/", errors, per_field, rows_tally))
+            total.add(compare_obj(node, g or {}, p or {}, path + "/", errors, per_field, rows_tally, ignore))
         else:
-            total.add(compare_leaf(name, node, g, p, path, errors, per_field))
+            total.add(compare_leaf(name, node, g, p, path, errors, per_field, ignore))
     return total
 
 
@@ -239,7 +242,7 @@ def main():
         data = pred_data(pred) or {}
         pf = defaultdict(Tally)
         errs = []
-        t = compare_obj(schema, gold["data"], data, "", errs, pf, rows_tally_all)
+        t = compare_obj(schema, gold["data"], data, "", errs, pf, rows_tally_all, tuple(gold.get("ignore") or ()))
         overall.add(t)
         for gk, gv in (("doc_type", gold["doc_type"]), ("variant", r["variant"]), ("workflow", r["workflow"]),
                        ("layout", r["layout"]), ("unseen_layout", "C" if r["layout"] == "C" else "A/B")):

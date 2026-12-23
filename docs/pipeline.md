@@ -12,6 +12,10 @@ PDF pages are rendered by PDFium at `DX_RENDER_DPI` (200). The PDF's own text la
 points, which come from fonts without a Unicode map), and text spread over the page rather than a thin strip (a
 scanned page with an OCR'd stamp). Otherwise the page goes to OCR. Images always go to OCR.
 
+Images much taller than a sheet (long screenshots, photos joined together) are cut into pages at blank bands. A page
+lying on its side or upside down is turned upright when `doc_ori.onnx` is in the OCR model folder; boxes then refer to
+the turned page and a page warning says so.
+
 ## 3. OCR
 PP-OCRv6 (detection + recognition; small by default, medium for the most accuracy) through `oar-ocr` on ONNX Runtime. Each recognised line becomes words with boxes in
 page points and the line's confidence; word boxes come from the engine when available.
@@ -25,6 +29,10 @@ a layout model, blocks come from text geometry alone, which works well on clean 
 Inside table regions, rows are visual lines (a wrapped description joins the row above) and columns are vertical
 gaps present in at least 80% of rows. A header row is detected from text. A table touching the page bottom is
 marked open and its header carries over to the next page.
+
+Tables with printed grid lines are read from those lines first (`DX_RULED_TABLES`, on by default): each area the lines
+enclose is a cell, so merged cells and text wrapped inside a cell stay together, also on tilted photos. Side-by-side
+address boxes are read one box at a time. When the lines hold too few of the words, the word-gap method is used.
 
 ## 6. Page model and page text
 Blocks get ids in reading order (`B7`), lines `B7.2`, cells `B9.r3c2`. Reading order is the model's when it gives
@@ -75,6 +83,9 @@ For every value:
   schema error; not-found values are capped at 0.3. A calibration map fitted on labelled data
   (`docextract eval calibrate`) turns this into a probability.
 
+`"x-format": "gstin"` checks Indian GST numbers by layout and check character; look-alike characters are repaired only
+where the position allows one reading, and a number that fails is kept but flagged.
+
 ## 9. Second look (accurate mode)
 Fields below `review_threshold` (0.75) with a location, at most 6 crops per page, are cropped from the page image
 with a margin, upscaled so small print is readable, and transcribed by a vision model (by default Qwen3.5-4B itself, which is natively multimodal; PaddleOCR-VL-1.6 can be set as a separate reader). The text
@@ -84,6 +95,10 @@ model then re-extracts just those fields from the transcription. Reconciliation:
   method `reread_override`, with the old value in `issues`;
 - otherwise → the first value is kept, confidence lowered, and the disagreement noted.
 Rules and schema are checked again afterwards.
+
+### Pictures on the page
+Stamps, signatures, logos, charts, photos and barcodes are returned in `graphics` (`DX_GRAPHICS`, on by default). Barcodes
+are decoded in code; the vision model describes the rest in accurate mode, at most 8 per page.
 
 ## 10. Merge pages
 Single values take the most confident non-null reading across pages (other pages' different values are flagged);

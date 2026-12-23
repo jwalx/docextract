@@ -10,11 +10,13 @@
 mod image_source;
 #[cfg(feature = "pdfium")]
 mod pdf;
+mod rotated;
 mod tiff_source;
 
 pub use image_source::{IMAGE_INPUT, ImageSource};
 #[cfg(feature = "pdfium")]
 pub use pdf::{PdfSource, PdfiumLib};
+pub use rotated::RotatedSource;
 pub use tiff_source::TiffSource;
 
 use dx_contracts::{BBox, RenderedPage, StageResult, Word};

@@ -17,7 +17,7 @@ LLM_SIZE="${LLM_SIZE:-4B}"
 LLM_REPO="${LLM_REPO:-unsloth/Qwen3.5-${LLM_SIZE}-GGUF}"
 LLM_QUANT="${LLM_QUANT:-Q8_0}"   # Q8_0: near the full model's accuracy, 4.5 GB; Q4_K_M: 2.7 GB, faster
 LLM_FILE="${LLM_FILE:-*-${LLM_QUANT}.gguf}"
-LLM_MMPROJ="${LLM_MMPROJ:-mmproj*F16.gguf}"
+LLM_MMPROJ="${LLM_MMPROJ:-mmproj-F16.gguf}"
 EMBED_REPO="${EMBED_REPO:-Qwen/Qwen3-Embedding-0.6B-GGUF}"
 EMBED_FILE="${EMBED_FILE:-*Q8_0.gguf}"
 VLM="${VLM:-}"
@@ -61,6 +61,7 @@ case "$OCR_SIZE" in
     ;;
   *) echo "OCR_SIZE must be small or medium" >&2; exit 1 ;;
 esac
+fetch_checked "${OAR_MIRROR}pp-lcnet_x1_0_doc_ori.onnx" bbcd6c2b43ab15d2e605455aef2cd280ab87b570824522d24a69e9298875a1ac "$OUT/ocr/doc_ori.onnx"  # turns sideways pages
 fetch_checked "${OAR_MIRROR}ppocrv6_dict.txt" b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d "$OUT/ocr/dict.txt"
 
 if [[ "$VLM" == "paddleocr-vl" ]]; then

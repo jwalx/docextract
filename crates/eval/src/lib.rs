@@ -547,6 +547,7 @@ pub async fn page_texts(
     root: &Path,
     sel: &Selection,
     concurrency: usize,
+    max_pages: Option<u32>,
 ) -> Result<Vec<PageTextRow>, String> {
     let rows = load_index(root, sel)?;
     let out: Vec<Vec<PageTextRow>> = futures::stream::iter(rows)
@@ -563,7 +564,7 @@ pub async fn page_texts(
                 let n = src.page_count();
                 let mut v = Vec::new();
                 let mut carry = None;
-                for page in 1..=n {
+                for page in 1..=n.min(max_pages.unwrap_or(n)) {
                     let t0 = Instant::now();
                     let ctx = dx_contracts::StageCtx::new(&r.doc_id);
                     match engine
@@ -593,6 +594,71 @@ pub async fn page_texts(
         .collect()
         .await;
     Ok(out.into_iter().flatten().collect())
+}
+
+/// Classifies documents from saved page text, so no image or OCR work is
+/// repeated. One JSON line per file goes to `out` as soon as it is decided;
+/// files already there are skipped. Without `llm` only the candidate ranking
+/// is written.
+pub async fn classify_text(
+    classifier: &dx_classify::Classifier,
+    rows: &[PageTextRow],
+    llm: bool,
+    out: &Path,
+) -> Result<usize, String> {
+    use std::io::Write;
+    let done: std::collections::HashSet<String> = std::fs::read_to_string(out)
+        .unwrap_or_default()
+        .lines()
+        .filter_map(|l| serde_json::from_str::<Value>(l).ok())
+        .filter_map(|v| v["file"].as_str().map(str::to_string))
+        .collect();
+    let mut docs: Vec<(&PageTextRow, String)> = Vec::new();
+    for r in rows.iter().filter(|r| r.page <= 2) {
+        match docs.last_mut() {
+            Some((first, text)) if first.file == r.file => {
+                text.push_str("\n\n");
+                text.push_str(&r.text);
+            }
+            _ => docs.push((r, r.text.clone())),
+        }
+    }
+    let mut f = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(out)
+        .map_err(|e| e.to_string())?;
+    let mut n = 0;
+    for (row, text) in docs {
+        if done.contains(&row.file) {
+            continue;
+        }
+        let ctx = StageCtx::new(row.file.clone());
+        let input = dx_classify::ClassifyInput {
+            text,
+            thumbnail: None,
+            mode: Mode::Accurate,
+        };
+        let t = Instant::now();
+        let ranked = classifier
+            .candidates(&input, &ctx)
+            .await
+            .map_err(|e| e.to_string())?;
+        let ranked: Vec<&str> = ranked.iter().map(|c| c.type_id.as_str()).collect();
+        let mut v = serde_json::json!({
+            "file": row.file, "gold": row.label, "ranked": ranked,
+        });
+        if llm {
+            match classifier.classify(&input, &ctx).await {
+                Ok(c) => v["result"] = serde_json::to_value(c).unwrap_or_default(),
+                Err(e) => v["error"] = e.to_string().into(),
+            }
+        }
+        v["ms"] = (t.elapsed().as_millis() as u64).into();
+        writeln!(f, "{v}").map_err(|e| e.to_string())?;
+        n += 1;
+    }
+    Ok(n)
 }
 
 /// Classification report for one method.

@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/delivery_challan.json",
+  "title": "Delivery challan (India)",
+  "type": "object",
+  "properties": {
+    "challan_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery challan number"
+    },
+    "challan_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery challan date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "consignor_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignor name"
+    },
+    "consignor_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignor address: every Address line, in order"
+    },
+    "consignor_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignor GSTIN (15 characters)",
+      "x-format": "gstin"
+    },
+    "consignee_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee (Ship To) code"
+    },
+    "consignee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee (Ship To) name (the Name line only)"
+    },
+    "consignee_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee (Ship To) address: every Address line, in order"
+    },
+    "consignee_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee (Ship To) GSTIN (15 characters)",
+      "x-format": "gstin"
+    },
+    "stock_transfer_request_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "STR number"
+    },
+    "stock_transfer_order_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "STO number"
+    },
+    "delivery_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery number"
+    },
+    "destination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Destination"
+    },
+    "transporter_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transporter name, without the code"
+    },
+    "transporter_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transporter code"
+    },
+    "eway_bill_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e-Way bill number"
+    },
+    "eway_bill_valid_till": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e-Way bill valid till (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "vehicle_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Printed vehicle number"
+    },
+    "handwritten_vehicle_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vehicle number written by hand on the page (pen), when someone corrected or added it. Null when there is no handwritten vehicle number"
+    },
+    "lr_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "LR / RR number"
+    },
+    "lr_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "LR / RR date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "items": {
+      "type": "array",
+      "description": "Goods rows",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Goods description (without the size line)"
+          },
+          "material_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Goods / material code"
+          },
+          "hsn_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "HSN code"
+          },
+          "pieces": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pieces"
+          },
+          "gross_weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Gross weight, TO"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity, TO"
+          },
+          "rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Rate, Rs per TO"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Total, Rs"
+          },
+          "batch_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Batch / lot number, from the packaging details"
+          },
+          "cast_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cast / challan number, from the packaging details"
+          }
+        },
+        "required": [
+          "description",
+          "material_code",
+          "hsn_code",
+          "pieces",
+          "gross_weight",
+          "quantity",
+          "rate",
+          "amount",
+          "batch_number",
+          "cast_number"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total challan value"
+    }
+  },
+  "required": [
+    "challan_number",
+    "challan_date",
+    "consignor_name",
+    "consignor_address",
+    "consignor_gstin",
+    "consignee_code",
+    "consignee_name",
+    "consignee_address",
+    "consignee_gstin",
+    "stock_transfer_request_number",
+    "stock_transfer_order_number",
+    "delivery_number",
+    "destination",
+    "transporter_name",
+    "transporter_code",
+    "eway_bill_number",
+    "eway_bill_valid_till",
+    "vehicle_number",
+    "handwritten_vehicle_number",
+    "lr_number",
+    "lr_date",
+    "items",
+    "total_value"
+  ],
+  "additionalProperties": false
+}

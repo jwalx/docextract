@@ -128,6 +128,7 @@ impl LayoutEngine for PpDocLayout {
                 ),
                 score: e.score,
                 order: ordered.then_some(i as u32),
+                label: Some(e.element_type.clone()),
             })
             .collect();
         Ok(LayoutResult {

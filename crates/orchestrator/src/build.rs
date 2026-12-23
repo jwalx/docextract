@@ -32,6 +32,7 @@ fn llama(
     vision: bool,
     slots: usize,
     thinking: Option<bool>,
+    page_timeout_secs: u64,
 ) -> StageResult<Arc<dyn ChatModel>> {
     let m = LlamaServer::new(LlamaServerConfig {
         url: url.into(),
@@ -39,7 +40,8 @@ fn llama(
         api_key: key,
         vision,
         thinking,
-        timeout_secs: 600,
+        // A slow machine may be given longer pages; one call may use them.
+        timeout_secs: page_timeout_secs.max(600),
     })?;
     Ok(Arc::new(Limited::new(m, slots)))
 }
@@ -56,6 +58,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
         cfg.llm_vision,
         cfg.llm_slots,
         Some(cfg.llm_thinking),
+        cfg.page_timeout_secs,
     )?;
 
     let (vision, vision_name) = match cfg.model_set {
@@ -72,6 +75,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
                     true,
                     cfg.vlm_slots,
                     None,
+                    cfg.page_timeout_secs,
                 )?),
                 Some(cfg.ocria_model.clone()),
             )
@@ -85,6 +89,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
                     true,
                     cfg.vlm_slots,
                     Some(false),
+                    cfg.page_timeout_secs,
                 )?),
                 Some(cfg.vlm_model.clone()),
             ),
@@ -99,6 +104,7 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
                     true,
                     cfg.vlm_slots,
                     Some(cfg.llm_thinking),
+                    cfg.page_timeout_secs,
                 )?),
                 Some(format!("{} (text model, vision)", cfg.llm_model)),
             ),
@@ -163,10 +169,13 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
         Some(llm.clone()),
         SplitConfig::default(),
     )));
-    let rereader = vision.map(|v| Arc::new(Rereader::new(v, llm.clone(), RereadConfig::default())));
+    let rereader = vision
+        .clone()
+        .map(|v| Arc::new(Rereader::new(v, llm.clone(), RereadConfig::default())));
     let extractor = Extractor::new(llm, ExtractConfig::default());
 
     let unwarp = make_unwarp(&cfg, &mut notes)?;
+    let orient = make_orient(&cfg, &mut notes)?;
     let report = BuildReport {
         ocr: ocr_name,
         layout: layout_name,
@@ -186,6 +195,8 @@ pub async fn build_engine(cfg: EngineConfig) -> StageResult<(Engine, BuildReport
         classifier,
         splitter,
         unwarp,
+        orient,
+        vision,
     };
     Ok((Engine::new(cfg, models), report))
 }
@@ -287,4 +298,23 @@ fn make_unwarp(
         notes.push("unwarp_model ignored: built without the oar feature".into());
         Ok(None)
     }
+}
+
+/// Page orientation: `doc_ori.onnx` next to the OCR models. Without it pages
+/// are read as they come.
+#[allow(unused_variables)]
+fn make_orient(
+    cfg: &EngineConfig,
+    notes: &mut Vec<String>,
+) -> StageResult<Option<crate::engine::OrientFn>> {
+    #[cfg(feature = "oar")]
+    if let Some(dir) = &cfg.ocr_model_dir {
+        let path = dir.join("doc_ori.onnx");
+        if path.exists() {
+            let o = Arc::new(dx_ocr::Orienter::new(&path)?);
+            return Ok(Some(Arc::new(move |png: &[u8]| o.quarter_turns(png))));
+        }
+        notes.push("no doc_ori.onnx with the OCR models: sideways pages are not turned".into());
+    }
+    Ok(None)
 }

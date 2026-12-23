@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/gst_invoice.json",
+  "title": "GST tax invoice (India)",
+  "type": "object",
+  "properties": {
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "GST invoice number"
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "GST invoice date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Company that issued the invoice (heading)"
+    },
+    "supplier_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Supplier GSTIN, printed near CIN and PAN (15 characters)",
+      "x-format": "gstin"
+    },
+    "bill_to_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill To code"
+    },
+    "bill_to_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill To name (the Name line only)"
+    },
+    "bill_to_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill To address: every Address line, in order"
+    },
+    "bill_to_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill To GSTIN (15 characters)",
+      "x-format": "gstin"
+    },
+    "ship_to_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To code"
+    },
+    "ship_to_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To name (the Name line only)"
+    },
+    "ship_to_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To address: every Address line, in order"
+    },
+    "ship_to_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Ship To GSTIN (15 characters)",
+      "x-format": "gstin"
+    },
+    "sales_order_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SO number"
+    },
+    "delivery_order_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "DO number"
+    },
+    "stock_transfer_request_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "STR number"
+    },
+    "stock_transfer_order_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "STO number"
+    },
+    "po_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "PO number / customer order reference"
+    },
+    "delivery_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery number"
+    },
+    "destination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Destination"
+    },
+    "transporter_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transporter name, without the code"
+    },
+    "transporter_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transporter code"
+    },
+    "irn": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice reference number: 64 hexadecimal characters, may wrap over two lines"
+    },
+    "eway_bill_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e-Way bill number"
+    },
+    "eway_bill_valid_till": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e-Way bill valid till (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "vehicle_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Printed vehicle number"
+    },
+    "handwritten_vehicle_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vehicle number written by hand on the page (pen), when someone corrected or added it. Null when there is no handwritten vehicle number"
+    },
+    "lr_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "LR / RR number"
+    },
+    "lr_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "LR / RR date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "items": {
+      "type": "array",
+      "description": "Product rows",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Product description (without the size line)"
+          },
+          "material_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Product / material code"
+          },
+          "hsn_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "HSN code"
+          },
+          "pieces": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pieces"
+          },
+          "gross_weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Gross weight, TO"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity, TO"
+          },
+          "rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Material value rate, Rs per TO"
+          },
+          "batch_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Batch / lot number, from the packaging details"
+          },
+          "cast_number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cast / challan number, from the packaging details"
+          }
+        },
+        "required": [
+          "description",
+          "material_code",
+          "hsn_code",
+          "pieces",
+          "gross_weight",
+          "quantity",
+          "rate",
+          "batch_number",
+          "cast_number"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "material_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Material value total"
+    },
+    "discount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Less discount total"
+    },
+    "freight_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Freight value / freight amount"
+    },
+    "taxable_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Taxable value"
+    },
+    "cgst_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "CGST amount"
+    },
+    "sgst_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "SGST amount"
+    },
+    "igst_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "IGST amount"
+    },
+    "total": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total invoice value including tax"
+    }
+  },
+  "required": [
+    "invoice_number",
+    "invoice_date",
+    "supplier_name",
+    "supplier_gstin",
+    "bill_to_code",
+    "bill_to_name",
+    "bill_to_address",
+    "bill_to_gstin",
+    "ship_to_code",
+    "ship_to_name",
+    "ship_to_address",
+    "ship_to_gstin",
+    "sales_order_number",
+    "delivery_order_number",
+    "stock_transfer_request_number",
+    "stock_transfer_order_number",
+    "po_reference",
+    "delivery_number",
+    "destination",
+    "transporter_name",
+    "transporter_code",
+    "irn",
+    "eway_bill_number",
+    "eway_bill_valid_till",
+    "vehicle_number",
+    "handwritten_vehicle_number",
+    "lr_number",
+    "lr_date",
+    "items",
+    "material_value",
+    "discount",
+    "freight_amount",
+    "taxable_value",
+    "cgst_amount",
+    "sgst_amount",
+    "igst_amount",
+    "total"
+  ],
+  "additionalProperties": false
+}

@@ -186,6 +186,22 @@ enum EvalCmd {
         split: String,
         #[arg(long, default_value_t = 4)]
         concurrency: usize,
+        /// Read only the first pages of each file.
+        #[arg(long)]
+        max_pages: Option<u32>,
+    },
+    /// Classify files from their saved page text (`page-text`), so the
+    /// classifier can be tuned without reading the pages again.
+    ClassifyText {
+        /// JSON lines from `docextract eval page-text`.
+        #[arg(long)]
+        pages: PathBuf,
+        /// Results as JSON lines; an interrupted run continues.
+        #[arg(long)]
+        out: PathBuf,
+        /// Only rank the catalog types, without the language model.
+        #[arg(long)]
+        rank_only: bool,
     },
     /// Train the fast classifier on one split's page text (from `page-text`)
     /// and write classification predictions for another, plus the
@@ -597,6 +613,8 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
                     classifier: None,
                     splitter: None,
                     unwarp: None,
+                    orient: None,
+                    vision: None,
                 };
                 dx_orchestrator::Engine::new(c.clone(), models)
             };
@@ -664,6 +682,7 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
             out,
             split,
             concurrency,
+            max_pages,
         } => {
             let mut c = EngineConfig::load(Some(cfg)).map_err(|e| anyhow!(e))?;
             if !c.catalog.exists() {
@@ -679,7 +698,7 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
                 include_bundles: true,
                 limit: None,
             };
-            let rows = dx_eval::page_texts(Arc::new(e), &dataset, &sel, concurrency)
+            let rows = dx_eval::page_texts(Arc::new(e), &dataset, &sel, concurrency, max_pages)
                 .await
                 .map_err(|e| anyhow!(e))?;
             let mut buf = String::new();
@@ -689,6 +708,31 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
             }
             std::fs::write(&out, buf)?;
             eprintln!("{} pages -> {}", rows.len(), out.display());
+        }
+        EvalCmd::ClassifyText {
+            pages,
+            out,
+            rank_only,
+        } => {
+            let mut c = EngineConfig::load(Some(cfg)).map_err(|e| anyhow!(e))?;
+            // The text is already read.
+            c.ocr_model_dir = None;
+            c.layout_model = None;
+            let (e, _) = build_engine(c).await?;
+            let rows: Vec<dx_eval::PageTextRow> = std::fs::read_to_string(&pages)?
+                .lines()
+                .filter(|l| !l.trim().is_empty())
+                .map(serde_json::from_str)
+                .collect::<Result<_, _>>()?;
+            let cls = e
+                .models
+                .classifier
+                .clone()
+                .ok_or_else(|| anyhow!("no catalog"))?;
+            let n = dx_eval::classify_text(&cls, &rows, !rank_only, &out)
+                .await
+                .map_err(|e| anyhow!(e))?;
+            eprintln!("{n} files -> {}", out.display());
         }
         EvalCmd::ClassifyFast {
             dataset,

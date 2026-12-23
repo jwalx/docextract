@@ -16,6 +16,7 @@ members = [
     "crates/extract",
     "crates/verify",
     "crates/reread",
+    "crates/graphics",
     "crates/merge",
     "crates/crossdoc",
     "crates/cases",
@@ -51,6 +52,7 @@ dx-classify = { path = "crates/classify" }
 dx-extract = { path = "crates/extract" }
 dx-verify = { path = "crates/verify" }
 dx-reread = { path = "crates/reread" }
+dx-graphics = { path = "crates/graphics" }
 dx-merge = { path = "crates/merge" }
 dx-crossdoc = { path = "crates/crossdoc" }
 dx-cases = { path = "crates/cases" }
@@ -102,6 +104,8 @@ pdfium-render = "0.9"
 ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
 ndarray = "0.17"
 tiff = "0.11"
+# Barcodes and QR codes, pure Rust, Apache-2.0.
+rxing = { version = "0.9", default-features = false, features = ["decoders", "qrcode", "pdf417", "datamatrix", "oned", "encoding_rs"] }
 # dev
 insta = { version = "1", features = ["json", "yaml"] }
 proptest = "1"

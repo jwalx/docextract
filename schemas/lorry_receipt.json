@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docextract.local/schemas/lorry_receipt.json",
+  "title": "Lorry receipt (LR / consignment note)",
+  "type": "object",
+  "properties": {
+    "lr_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignment note number / LR number"
+    },
+    "lr_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignment note date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "carrier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transport company that issued the receipt (heading)"
+    },
+    "carrier_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transport company's address"
+    },
+    "vehicle_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Printed registration number of the vehicle, without the vehicle kind (TRAILER)"
+    },
+    "transhipped_vehicle_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Transhipped vehicle number, often written by hand"
+    },
+    "carrying_capacity_tons": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Carrying capacity in tons"
+    },
+    "loading_point": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Loading point"
+    },
+    "plant_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Plant code"
+    },
+    "vendor_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Vendor code"
+    },
+    "delivery_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Delivery number"
+    },
+    "consignor_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignor (consigner) name"
+    },
+    "consignor_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignor GST registration number (15 characters)",
+      "x-format": "gstin"
+    },
+    "consignee_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee code"
+    },
+    "consignee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee name"
+    },
+    "consignee_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee address / place of delivery"
+    },
+    "consignee_gstin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consignee GST registration number (15 characters)",
+      "x-format": "gstin"
+    },
+    "bill_to_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill to party code"
+    },
+    "bill_to_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill to party name"
+    },
+    "bill_to_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bill to party address"
+    },
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "GST invoice number"
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice date (ISO 8601 date, YYYY-MM-DD)",
+      "format": "date"
+    },
+    "invoice_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "GST invoice value"
+    },
+    "items": {
+      "type": "array",
+      "description": "Material rows (not the total row)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Material description"
+          },
+          "material_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Material code"
+          },
+          "pieces": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Despatched pieces / bundles, as printed"
+          },
+          "gross_weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Despatched gross weight, MT"
+          },
+          "net_weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Despatched net weight, MT"
+          },
+          "received_pieces": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Received pieces / bundles, as printed"
+          },
+          "received_gross_weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Received gross weight, MT"
+          }
+        },
+        "required": [
+          "description",
+          "material_code",
+          "pieces",
+          "gross_weight",
+          "net_weight",
+          "received_pieces",
+          "received_gross_weight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total_net_weight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total despatched net weight, MT"
+    }
+  },
+  "required": [
+    "lr_number",
+    "lr_date",
+    "carrier_name",
+    "carrier_address",
+    "vehicle_number",
+    "transhipped_vehicle_number",
+    "carrying_capacity_tons",
+    "loading_point",
+    "plant_code",
+    "vendor_code",
+    "delivery_number",
+    "consignor_name",
+    "consignor_gstin",
+    "consignee_code",
+    "consignee_name",
+    "consignee_address",
+    "consignee_gstin",
+    "bill_to_code",
+    "bill_to_name",
+    "bill_to_address",
+    "invoice_number",
+    "invoice_date",
+    "invoice_value",
+    "items",
+    "total_net_weight"
+  ],
+  "additionalProperties": false
+}

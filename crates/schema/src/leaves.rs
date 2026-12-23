@@ -33,7 +33,7 @@ pub struct Leaf {
     pub kind: LeafKind,
     pub description: Option<String>,
     /// JSON Schema `format` (`date`, `email`...) or DocExtract's own
-    /// `x-format` (`amount`, `currency`, `iban`, `phone`, `percent`...).
+    /// `x-format` (`amount`, `currency`, `iban`, `gstin`, `phone`, `percent`...).
     pub format: Option<String>,
     pub required: bool,
     pub enum_values: Vec<Value>,

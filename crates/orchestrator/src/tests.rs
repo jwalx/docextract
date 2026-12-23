@@ -47,6 +47,8 @@ fn engine(llm: ScriptedModel, vlm: Option<ScriptedModel>) -> Engine {
         classifier: None,
         splitter: None,
         unwarp: None,
+        orient: None,
+        vision: None,
     };
     Engine::new(
         EngineConfig {

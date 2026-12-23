@@ -75,6 +75,16 @@ pub fn normalize(raw: &Value, kind: &str, format: Option<&str>, order: DateOrder
             .map(|s| s.to_lowercase())
             .map_or_else(not_text, |s| email(&s)),
         ("string", Some("iban")) => text(raw).map_or_else(not_text, |s| iban(&s)),
+        // Kept when the check character fails, but marked: it gets a second
+        // look and goes to review.
+        ("string", Some("gstin")) => text(raw).map_or_else(not_text, |s| {
+            let (v, ok) = crate::gstin::repair(&s);
+            if ok {
+                Normalized::ok(json!(v))
+            } else {
+                Normalized::ambiguous(json!(v))
+            }
+        }),
         ("string", Some("phone")) => text(raw).map_or_else(not_text, |s| phone(&s)),
         ("string", _) => match raw {
             Value::String(s) => Normalized::ok(Value::String(collapse(s))),

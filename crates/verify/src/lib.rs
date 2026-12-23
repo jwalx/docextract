@@ -9,6 +9,7 @@
 
 pub mod confidence;
 pub mod ground;
+pub mod gstin;
 pub mod mrz;
 pub mod normalize;
 pub mod rules;
@@ -133,7 +134,7 @@ pub fn verify_page(
         };
         if n.ambiguous {
             issues
-                .push("ambiguous as printed (date order, decimal mark or currency symbol)".into());
+                .push("ambiguous as printed (date order, decimal mark, currency symbol or a check digit that does not match)".into());
         }
         if !value.is_null() && g.score < 0.5 {
             issues.push("value not found in the page text".into());

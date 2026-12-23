@@ -19,7 +19,7 @@ fn catalog_schemas_compile_and_gold_validates() {
         assert!(serde_json::to_string(&s.cited).unwrap().len() < 200_000);
         compiled.insert(p.file_stem().unwrap().to_string_lossy().to_string(), s);
     }
-    assert_eq!(compiled.len(), 23);
+    assert_eq!(compiled.len(), 26);
     let gold_dir = repo().join("dataset/data/gold");
     let mut checked = 0;
     for e in std::fs::read_dir(&gold_dir).unwrap() {
