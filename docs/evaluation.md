@@ -73,14 +73,26 @@ document.
 |---|---|---|---|---|
 | Clean scan, layout A | 111 of 111 | 111 | 0.996 | 137 min |
 | Fax, layout B | 111 of 111 | 111 | 0.998 | 58 min |
-| Noisy scan, layout A | 111 of 111 | 64 | 0.886 | 92 min |
+| Noisy scan, layout A | 111 of 111 | 64 (109 after the fix below) | 0.886 (0.991) | 92 min |
 
 All three together took 8,194 s (2 h 17 min). The clean scan's only real miss
 was money in (the address differs only in commas). The noisy scan's misses
-are descriptions cut to their first words and one sign flip. They come from
-the ruled-table reader added in commit 7cec9ee (on by default): on these
-noisy pages it reads 2 or 3 columns. With `DX_RULED_TABLES=false` the same
-pages read as 5 columns. That setting was not run through the model.
+were descriptions cut to their first words: the ruled-table reader added in
+commit 7cec9ee took the rules between rows as cell borders and read these
+pages as 2 or 3 columns. The table step now falls back to word gaps when
+lined cells run across the gap columns. Noisy sample run again with real
+Qwen:
+
+| Noisy scan | Before | After |
+|---|---|---|
+| Columns on the 3 pages | 3, 3, 2 | 5, 5, 5 |
+| Rows exactly right | 64 of 111 | 109 of 111 |
+| Field F1 | 0.886 | 0.991 |
+| Time (alone) | 92 min (with the other two) | 52 min |
+
+The remaining misses are money in, one balance sign and one month. On the
+154-page sample this changes 6 tables, all on noisy scans, each back to the
+columns it had before 7cec9ee; lined forms keep their lines.
 
 ## Long bank statement (22 December 2026)
 
