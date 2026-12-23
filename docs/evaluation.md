@@ -48,6 +48,40 @@ seen only in test), content (tables, handwriting, multi-page) and field.
   currently 755/762 values right (99.1%) across 23 types. The 7 misses are values not printed on the page (a currency
   implied by a symbol, a lab value printed rounded) and an empty list given as null.
 
+## Three 50-page statements at once (23 December 2026)
+
+Three 50-page statements were made with the dataset's generator, 2,320
+transactions each: layout A clean scan, layout B fax (TIFF) and layout A
+noisy scan. Everything ran on the 4-core CPU.
+
+**Layout, OCR and tables, all 150 pages, three documents at once.** 18
+minutes (1,052 to 1,095 s each), 4.7 GB peak memory for the three processes,
+steady from first page to last. Every transaction row was found on every page.
+On 47 of the 150 pages the money-in column ran into the balance column (money
+in is on fewer than a fifth of the rows, so its column counted as a gap). The
+table builder now keeps such a column: afterwards the clean and noisy scans
+had all five columns on all 50 pages, and the fax on 39 of 50 (the other 11
+only join date and description). The 154-page sample's tables did not change.
+
+**Real Qwen3.5-4B, 3 pages of each document, all three at once.** Writing all
+150 pages would take about 37 hours on this CPU, so pages 1 (with the
+summary), one middle page (one whose columns had run together, where
+possible) and 50 of each were read as one 3-page document each, 111 rows per
+document.
+
+| Document | Rows found | Rows exactly right | Field F1 | Time |
+|---|---|---|---|---|
+| Clean scan, layout A | 111 of 111 | 111 | 0.996 | 137 min |
+| Fax, layout B | 111 of 111 | 111 | 0.998 | 58 min |
+| Noisy scan, layout A | 111 of 111 | 64 | 0.886 | 92 min |
+
+All three together took 8,194 s (2 h 17 min). The clean scan's only real miss
+was money in (the address differs only in commas). The noisy scan's misses
+are descriptions cut to their first words and one sign flip. They come from
+the ruled-table reader added in commit 7cec9ee (on by default): on these
+noisy pages it reads 2 or 3 columns. With `DX_RULED_TABLES=false` the same
+pages read as 5 columns. That setting was not run through the model.
+
 ## Long bank statement (22 December 2026)
 
 The dataset's statements have 1 or 2 pages, so a long one was made with the

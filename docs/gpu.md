@@ -76,6 +76,9 @@ and it was killed; with both settings it stayed flat at about 7.6 GB. If the car
   document limit. This is an estimate from the CPU run in
   [evaluation.md](evaluation.md#long-bank-statement-22-december-2026), not a
   measurement on a GPU.
+- 500 to 1000 pages: see [long-documents.md](long-documents.md). Today such a
+  document is refused (200-page and 50 MB limits) and would run past the
+  one-hour limit.
 
 ## Expected speed (estimate)
 
