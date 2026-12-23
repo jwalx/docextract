@@ -1060,6 +1060,7 @@ dependencies = [
  "dx-ocr",
  "dx-orchestrator",
  "dx-schema",
+ "dx-split",
  "dx-verify",
  "futures",
  "serde",

@@ -853,6 +853,20 @@ impl Engine {
                 vec![],
             ),
         };
+        // Starts of documents the fast first pass is sure of, which text
+        // similarity alone can miss.
+        let hints: Vec<Option<(String, bool)>> = prepared
+            .iter()
+            .map(|p| cls.fast_page(&p.text.text))
+            .collect();
+        let segments: Vec<Segment> =
+            dx_classify::add_sure_breaks(segments.into_iter().map(|s| s.pages).collect(), &hints)
+                .into_iter()
+                .map(|pages| Segment {
+                    pages,
+                    classification: None,
+                })
+                .collect();
         let mut labels = Vec::new();
         for seg in segments {
             let first = &prepared[(seg.pages[0] - 1) as usize];

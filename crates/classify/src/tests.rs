@@ -193,3 +193,81 @@ async fn a_title_line_ranks_its_type_first() {
         .unwrap();
     assert_eq!(r[0].type_id, "bill_of_lading");
 }
+
+async fn decide_page(answer: &str, page: &str) -> Classification {
+    let llm = ScriptedModel::new("llm");
+    llm.push(answer);
+    let c = classifier(llm).await;
+    c.classify(
+        &ClassifyInput {
+            text: page.into(),
+            ..Default::default()
+        },
+        &StageCtx::new("t"),
+    )
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn a_title_naming_another_kind_turns_the_answer_into_unknown() {
+    // The title is split across table cells, as OCR of a ruled header gives.
+    let page = "# Page 1\n| [B1.r0c0] CREDIT | [B1.r0c1] NOTE |\n[B2.1] Invoice Number: INV-001\n[B3.1] Total amount due 1,200.00";
+    let r = decide_page(
+        r#"{"label":"invoice","evidence":["B2.1"],"runner_up":"credit_note","why_not_runner_up":"","certainty":"high"}"#,
+        page,
+    )
+    .await;
+    assert_eq!(r.label, "unknown");
+    assert_eq!(r.runner_up.as_deref(), Some("invoice"));
+}
+
+#[tokio::test]
+async fn an_unsure_answer_without_the_types_words_is_unknown() {
+    let page = "# Page 1\n[B1.1] QUOTATION\n[B2.1] Kestrel Wholesale\n[B3.1] Valid for 30 days";
+    let unsure = r#"{"label":"bill_of_lading","evidence":["B1.1"],"runner_up":null,"why_not_runner_up":"","certainty":"medium"}"#;
+    assert_eq!(decide_page(unsure, page).await.label, "unknown");
+    // A sure answer stands, and so does an unsure one with the type's words.
+    let sure = unsure.replace("medium", "high");
+    assert_eq!(decide_page(&sure, page).await.label, "bill_of_lading");
+    let with_words = format!("{page}\n[B4.1] Shipper: Acme  Consignee: Beta");
+    assert_eq!(
+        decide_page(unsure, &with_words).await.label,
+        "bill_of_lading"
+    );
+}
+
+#[test]
+fn sure_page_types_add_document_starts() {
+    let h = |l: &str, first: bool| Some((l.to_string(), first));
+    // Text similarity joined an invoice and the goods received note after it,
+    // and two payslips in a row.
+    let segs = add_sure_breaks(
+        vec![vec![1], vec![2, 3], vec![4, 5]],
+        &[
+            h("purchase_order", true),
+            h("invoice", true),
+            h("goods_received_note", true),
+            h("payslip", true),
+            h("payslip", true),
+        ],
+    );
+    assert_eq!(segs, vec![vec![1], vec![2], vec![3], vec![4], vec![5]]);
+    // A statement's second page is not a first page; an unsure page adds nothing.
+    let segs = add_sure_breaks(
+        vec![vec![1, 2, 3]],
+        &[h("bank_statement", true), h("bank_statement", false), None],
+    );
+    assert_eq!(segs, vec![vec![1, 2, 3]]);
+}
+
+#[tokio::test]
+async fn the_previous_pages_context_is_not_this_pages_title() {
+    let page = "<context from previous page, do not cite>\nsection: credit note\n</context>\n# Page 1\n[B1.1] TAX INVOICE\n[B2.1] Invoice Number: INV-001\n[B3.1] Total amount due 1,200.00";
+    let r = decide_page(
+        r#"{"label":"invoice","evidence":["B1.1"],"runner_up":"credit_note","why_not_runner_up":"","certainty":"high"}"#,
+        page,
+    )
+    .await;
+    assert_eq!(r.label, "invoice");
+}

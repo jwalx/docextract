@@ -203,6 +203,21 @@ enum EvalCmd {
         #[arg(long)]
         rank_only: bool,
     },
+    /// The deployed classify path (split, fast first pass, language model)
+    /// on saved page text (`page-text`): one prediction per file, for
+    /// dataset/eval/score_classification.py. An interrupted run continues.
+    ClassifySaved {
+        /// JSON lines from `docextract eval page-text`.
+        #[arg(long)]
+        pages: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        /// Only files of this split.
+        #[arg(long)]
+        split: Option<String>,
+        #[arg(long, default_value_t = 4)]
+        concurrency: usize,
+    },
     /// Train the fast classifier on one split's page text (from `page-text`)
     /// and write classification predictions for another, plus the
     /// retrieval-only baseline. Score with dataset/eval/score_classification.py.
@@ -732,6 +747,42 @@ async fn run_eval(cfg: &Path, cmd: EvalCmd) -> Result<()> {
             let n = dx_eval::classify_text(&cls, &rows, !rank_only, &out)
                 .await
                 .map_err(|e| anyhow!(e))?;
+            eprintln!("{n} files -> {}", out.display());
+        }
+        EvalCmd::ClassifySaved {
+            pages,
+            out,
+            split,
+            concurrency,
+        } => {
+            let mut c = EngineConfig::load(Some(cfg)).map_err(|e| anyhow!(e))?;
+            // The text is already read.
+            c.ocr_model_dir = None;
+            c.layout_model = None;
+            let (e, _) = build_engine(c).await?;
+            let rows: Vec<dx_eval::PageTextRow> = std::fs::read_to_string(&pages)?
+                .lines()
+                .filter(|l| !l.trim().is_empty())
+                .map(serde_json::from_str::<dx_eval::PageTextRow>)
+                .filter(|r| {
+                    r.as_ref()
+                        .map_or(true, |r| split.as_deref().is_none_or(|s| r.split == s))
+                })
+                .collect::<Result<_, _>>()?;
+            let cls = e
+                .models
+                .classifier
+                .clone()
+                .ok_or_else(|| anyhow!("no catalog"))?;
+            let n = dx_eval::classify_saved(
+                &cls,
+                e.models.splitter.as_deref(),
+                &rows,
+                &out,
+                concurrency,
+            )
+            .await
+            .map_err(|e| anyhow!(e))?;
             eprintln!("{n} files -> {}", out.display());
         }
         EvalCmd::ClassifyFast {

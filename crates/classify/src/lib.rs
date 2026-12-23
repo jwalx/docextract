@@ -145,12 +145,7 @@ impl Classifier {
         let pr = model.predict(&plain, None);
         let (label, sim) = pr.best()?;
         // A title saying it is something else ("pro forma", "quotation").
-        let head: String = plain.chars().take(250).collect::<String>().to_lowercase();
-        let vetoed = self.catalog.get(label).is_some_and(|t| {
-            t.negative_keywords
-                .iter()
-                .any(|k| head.contains(&k.to_lowercase()))
-        });
+        let vetoed = self.names_another_kind(label, &plain);
         if sim < self.cfg.fast_accept || pr.margin() < self.cfg.fast_margin || vetoed {
             return None;
         }
@@ -169,6 +164,45 @@ impl Classifier {
             fit: None,
             needs_review: false,
         })
+    }
+
+    /// The page's title area says it is something this type is not ("pro
+    /// forma", "quotation"): one of the type's negative keywords in the first
+    /// lines, with table bars and headings marks removed so a title split
+    /// across cells ("PRO | FORMA") still reads as one.
+    fn names_another_kind(&self, label: &str, text: &str) -> bool {
+        let head: String = plain_words(text).chars().take(HEAD_CHARS).collect();
+        self.catalog.get(label).is_some_and(|t| {
+            t.negative_keywords
+                .iter()
+                .any(|k| head.contains(&k.to_lowercase()))
+        })
+    }
+
+    /// The page holds at least one of the type's catalog keywords.
+    fn has_keyword(&self, label: &str, text: &str) -> bool {
+        let words = plain_words(text);
+        self.catalog.get(label).is_none_or(|t| {
+            t.keywords.is_empty() || t.keywords.iter().any(|k| words.contains(&k.to_lowercase()))
+        })
+    }
+
+    /// What the fast first pass is sure of for one page: its type, and
+    /// whether it reads as a document's first page. `None` when no fast model
+    /// is loaded or it is unsure.
+    pub fn fast_page(&self, text: &str) -> Option<(String, bool)> {
+        let model = self.fast.as_ref()?;
+        let plain = strip_ids(text);
+        let pr = model.predict(&plain, None);
+        let (label, sim) = pr.best()?;
+        if sim < self.cfg.fast_accept
+            || pr.margin() < self.cfg.fast_margin
+            || self.names_another_kind(label, &plain)
+        {
+            return None;
+        }
+        self.catalog.get(label)?;
+        Some((label.to_string(), pr.first_page))
     }
 
     pub fn catalog(&self) -> &Catalog {
@@ -351,9 +385,11 @@ impl Classifier {
             "type": "object",
             "properties": {
                 "label": {"enum": labels},
-                "evidence": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+                // Short strings: without a limit a small model can loop
+                // inside one until the token limit cuts the reply.
+                "evidence": {"type": "array", "items": {"type": "string", "maxLength": 16}, "maxItems": 4},
                 "runner_up": {"enum": runner},
-                "why_not_runner_up": {"type": "string"},
+                "why_not_runner_up": {"type": "string", "maxLength": 200},
                 "certainty": {"enum": ["high", "medium", "low"]}
             },
             "required": ["label", "evidence", "runner_up", "why_not_runner_up", "certainty"],
@@ -384,15 +420,6 @@ Decide from what the document is for and what it contains, not from single words
             )));
         }
         let certainty = v["certainty"].as_str().unwrap_or("low");
-        let mut confidence: f32 = match certainty {
-            "high" => 0.92,
-            "medium" => 0.75,
-            _ => 0.5,
-        };
-        // The LLM picking retrieval's first choice is extra support.
-        if shortlist.first().is_some_and(|c| c.type_id == label) {
-            confidence = (confidence + 0.05).min(0.98);
-        }
         let evidence: Vec<String> = v["evidence"]
             .as_array()
             .map(|a| {
@@ -403,6 +430,40 @@ Decide from what the document is for and what it contains, not from single words
                     .collect()
             })
             .unwrap_or_default();
+        // A small model picks the nearest listed type for a page that is
+        // none of them (a quotation for goods called a freight quotation, a
+        // pro forma called a commercial invoice). Two checks from the catalog
+        // turn such an answer into unknown: the title names a kind the type
+        // is not, or the page holds none of the type's keywords and the model
+        // was not sure or could not point to a line that proves it.
+        if label != Classification::UNKNOWN {
+            let why = if self.names_another_kind(&label, &input.text) {
+                Some(format!(
+                    "the title names a kind of document that {label} is not"
+                ))
+            } else if (certainty != "high" || evidence.is_empty())
+                && !self.has_keyword(&label, &input.text)
+            {
+                Some(format!("the page has none of the words that mark {label}"))
+            } else {
+                None
+            };
+            if let Some(why) = why {
+                let mut u = unknown(&why, shortlist);
+                u.runner_up = Some(label);
+                return Ok(u);
+            }
+        }
+        let mut confidence: f32 = match certainty {
+            "high" => 0.92,
+            "medium" => 0.75,
+            _ => 0.5,
+        };
+        // The LLM picking retrieval's first choice is extra support.
+        if shortlist.first().is_some_and(|c| c.type_id == label) {
+            confidence = (confidence + 0.05).min(0.98);
+        }
+
         if evidence.is_empty() && label != Classification::UNKNOWN {
             confidence *= 0.85;
         }
@@ -486,6 +547,65 @@ pub fn key_field_fit(
         })
         .count();
     hit as f32 / key_fields.len() as f32
+}
+
+/// Adds to a split the document starts the fast first pass is sure of. A
+/// page starts a new document when it and the page before are both sure and
+/// either their types differ or the page reads as a first page (two payslips
+/// in a row). `hints` holds one entry per page, in the order of the pages in
+/// `segments`. Splitting by text similarity alone joins neighbours that look
+/// alike, such as an invoice and the goods received note after it.
+pub fn add_sure_breaks(segments: Vec<Vec<u32>>, hints: &[Option<(String, bool)>]) -> Vec<Vec<u32>> {
+    let pages: Vec<u32> = segments.iter().flatten().copied().collect();
+    if pages.len() != hints.len() {
+        return segments;
+    }
+    let mut starts: std::collections::HashSet<u32> =
+        segments.iter().filter_map(|s| s.first().copied()).collect();
+    for i in 1..pages.len() {
+        if let (Some((a, _)), Some((b, first))) = (&hints[i - 1], &hints[i])
+            && (a != b || *first)
+        {
+            starts.insert(pages[i]);
+        }
+    }
+    let mut out: Vec<Vec<u32>> = Vec::new();
+    for p in pages {
+        match out.last_mut() {
+            Some(seg) if !starts.contains(&p) => seg.push(p),
+            _ => out.push(vec![p]),
+        }
+    }
+    out
+}
+
+/// Characters of a page's start that count as its title area.
+const HEAD_CHARS: usize = 300;
+
+/// Lower-case words of page text: line ids, table bars and heading marks
+/// removed, spaces collapsed.
+fn plain_words(text: &str) -> String {
+    // The note carried over from the previous page ("section: claim form")
+    // is not this page's title.
+    let mut own = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(a) = rest.find("<context") {
+        own.push_str(&rest[..a]);
+        match rest[a..].find("</context>") {
+            Some(b) => rest = &rest[a + b + "</context>".len()..],
+            None => {
+                rest = "";
+            }
+        }
+    }
+    own.push_str(rest);
+    strip_ids(&own)
+        .replace(['|', '#'], " ")
+        .split_whitespace()
+        .filter(|w| !(w.starts_with('[') && w.ends_with(']')))
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
 }
 
 pub fn unknown(reason: &str, candidates: Vec<Candidate>) -> Classification {

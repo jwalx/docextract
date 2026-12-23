@@ -661,6 +661,95 @@ pub async fn classify_text(
     Ok(n)
 }
 
+/// The deployed classify path on saved page text (`page-text`): each file's
+/// pages are split into documents, and each document is classified from its
+/// first two pages (fast first pass, then the language model when it is
+/// unsure), as `Engine::classify` does. Writes one prediction per file in the
+/// format `score_classification.py` reads; files already written are kept.
+pub async fn classify_saved(
+    classifier: &dx_classify::Classifier,
+    splitter: Option<&dx_split::Splitter>,
+    rows: &[PageTextRow],
+    out: &Path,
+    concurrency: usize,
+) -> Result<usize, String> {
+    std::fs::create_dir_all(out).map_err(|e| e.to_string())?;
+    let mut files: Vec<Vec<&PageTextRow>> = Vec::new();
+    for r in rows {
+        match files.last_mut() {
+            Some(f) if f[0].file == r.file => f.push(r),
+            _ => files.push(vec![r]),
+        }
+    }
+    let todo: Vec<Vec<&PageTextRow>> = files
+        .into_iter()
+        .filter(|f| !out.join(format!("{}.json", stem(&f[0].file))).exists())
+        .collect();
+    let n = todo.len();
+    let results: Vec<Result<(), String>> = futures::stream::iter(todo)
+        .map(|mut pages| async move {
+            pages.sort_by_key(|p| p.page);
+            let ctx = StageCtx::new(pages[0].file.clone());
+            let t = Instant::now();
+            let split_pages: Vec<dx_split::SplitPage> = pages
+                .iter()
+                .map(|p| dx_split::SplitPage {
+                    number: p.page,
+                    text: dx_classify::strip_ids(&p.text),
+                })
+                .collect();
+            let segments: Vec<Vec<u32>> = match splitter {
+                Some(s) => s
+                    .split(&split_pages, &ctx)
+                    .await
+                    .map_err(|e| e.to_string())?
+                    .0
+                    .into_iter()
+                    .map(|s| s.pages)
+                    .collect(),
+                None => vec![pages.iter().map(|p| p.page).collect()],
+            };
+            let hints: Vec<Option<(String, bool)>> =
+                pages.iter().map(|p| classifier.fast_page(&p.text)).collect();
+            let segments = dx_classify::add_sure_breaks(segments, &hints);
+            let mut segs = Vec::new();
+            for seg in segments {
+                let text = pages
+                    .iter()
+                    .filter(|p| seg.iter().take(2).any(|n| *n == p.page))
+                    .map(|p| p.text.as_str())
+                    .collect::<Vec<_>>()
+                    .join("\n\n");
+                let input = dx_classify::ClassifyInput {
+                    text,
+                    thumbnail: None,
+                    mode: Mode::Accurate,
+                };
+                // A failed call writes nothing, so the next run tries the
+                // file again instead of scoring it as unknown.
+                let c = classifier
+                    .classify(&input, &ctx)
+                    .await
+                    .map_err(|e| format!("{}: {e}", pages[0].file))?;
+                segs.push(serde_json::json!({"pages": seg, "label": c.label.clone(), "classification": c}));
+            }
+            let v = serde_json::json!({"segments": segs, "ms": t.elapsed().as_millis() as u64});
+            std::fs::write(
+                out.join(format!("{}.json", stem(&pages[0].file))),
+                serde_json::to_vec(&v).map_err(|e| e.to_string())?,
+            )
+            .map_err(|e| e.to_string())
+        })
+        .buffer_unordered(concurrency.max(1))
+        .collect()
+        .await;
+    let failed: Vec<String> = results.into_iter().filter_map(Result::err).collect();
+    for e in failed.iter().take(5) {
+        eprintln!("not written: {e}");
+    }
+    Ok(n - failed.len())
+}
+
 /// Classification report for one method.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ClassifyRun {

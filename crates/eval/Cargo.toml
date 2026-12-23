@@ -22,6 +22,7 @@ chrono.workspace = true
 dx-llm.workspace = true
 dx-extract.workspace = true
 dx-classify.workspace = true
+dx-split.workspace = true
 dx-embed.workspace = true
 
 [dev-dependencies]
