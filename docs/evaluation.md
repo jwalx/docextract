@@ -48,6 +48,41 @@ seen only in test), content (tables, handwriting, multi-page) and field.
   currently 755/762 values right (99.1%) across 23 types. The 7 misses are values not printed on the page (a currency
   implied by a symbol, a lab value printed rounded) and an empty list given as null.
 
+## Classification with the real model (23 December 2026)
+
+The test split's 1,186 pages (828 single documents, 80 look-alikes that must
+come back `unknown`, 48 merged PDFs holding 230 documents), read with the
+current flow (PP-DocLayoutV4, region OCR), then classified by the deployed
+path: split, fast first pass (trained on the dev split), and Qwen3.5-4B Q8_0
+for whatever the fast pass is unsure of. The catalog now holds 44 types,
+including the 21 added in 7cec9ee that the dataset has no documents for.
+`docextract eval classify-saved` runs that path on saved page text.
+
+| | Fast pass alone | Real path, before | Real path, after |
+|---|---|---|---|
+| Pages right | 99.1% | 95.9% | 100% (1,186 of 1,186) |
+| Look-alikes caught (precision / recall) | 0.94 / 0.96 | 1.00 / 0.65 | 1.00 / 1.00 |
+| Merged documents split exactly | 95.7% | 85.2% | 100% |
+| Lowest scan quality | 98.4% (photo) | 91.4% (noisy) | 100% on all seven |
+
+Before, the model gave look-alikes the nearest listed type (20 pages of goods
+quotations called freight quotations, 16 pro formas called commercial
+invoices), and splitting by text similarity joined neighbours that look
+alike (an invoice and the goods received note after it). Now a type whose
+catalog negative keyword is in the page's title area, or with none of its
+keywords and no sure answer that points to a line, becomes `unknown`; the
+note carried over from the previous page is not read as the title; and the
+split also starts a document wherever the fast pass is sure the type
+changes. The model decided 150 of the 1,139 documents (110 of them
+`unknown`).
+
+The fast pass learned from documents made by the same generator, so the
+model was also run alone (no fast pass) on 4 files of every label, 96 in
+all: 94 right, every look-alike `unknown`. Both misses are invoices from an
+Indian supplier with a GSTIN-shaped tax ID, called GST invoices (a type the
+dataset's labels do not have). On this CPU a classification call takes about
+75 s with four at once; the fast pass takes under 1 ms a page.
+
 ## Three 50-page statements at once (23 December 2026)
 
 Three 50-page statements were made with the dataset's generator, 2,320
