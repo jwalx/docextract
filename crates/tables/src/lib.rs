@@ -202,6 +202,66 @@ pub(crate) fn grid_with_slope(
     })
 }
 
+/// Picks between the table read from printed lines and the one read from
+/// the gaps between words. Lines win, except where the gaps find more
+/// columns over about the same rows and at least a third of the lined rows
+/// hold a cell that runs across one of those columns. Then the lines are only
+/// rules between rows (or broken by scan noise), and keeping them would put
+/// money out, money in and balance in one cell.
+pub fn pick_table(ruled: Option<Table>, grid: Option<Table>) -> Option<Table> {
+    match (ruled, grid) {
+        (Some(r), Some(g))
+            if r.rows >= MIN_ROWS_TO_PREFER_GAPS
+                && g.cols > r.cols
+                && (g.rows as f32 - r.rows as f32).abs() <= 0.15 * r.rows as f32
+                && rows_across_columns(&r, &g) * 3 >= r.rows =>
+        {
+            Some(g)
+        }
+        (Some(r), _) => Some(r),
+        (None, g) => g,
+    }
+}
+
+/// Tables with fewer rows always keep their lines.
+const MIN_ROWS_TO_PREFER_GAPS: u32 = 4;
+
+/// How many rows of `ruled` hold a cell whose words run across a column
+/// boundary of `grid`.
+fn rows_across_columns(ruled: &Table, grid: &Table) -> u32 {
+    // Each grid column's extent, then the free middle between neighbours.
+    let mut spans: Vec<Option<(f32, f32)>> = vec![None; grid.cols as usize];
+    for c in &grid.cells {
+        let e = &mut spans[c.col as usize];
+        *e = Some(match *e {
+            None => (c.bbox.x0, c.bbox.x1),
+            Some((a, b)) => (a.min(c.bbox.x0), b.max(c.bbox.x1)),
+        });
+    }
+    let spans: Vec<(f32, f32)> = spans.into_iter().flatten().collect();
+    let bounds: Vec<f32> = spans
+        .windows(2)
+        .filter(|w| w[0].1 < w[1].0)
+        .map(|w| (w[0].1 + w[1].0) / 2.0)
+        .collect();
+    let mut rows: Vec<u32> = ruled
+        .cells
+        .iter()
+        .filter(|c| {
+            bounds
+                .iter()
+                .any(|b| c.bbox.x0 < b - BOUNDARY_SLACK && c.bbox.x1 > b + BOUNDARY_SLACK)
+        })
+        .map(|c| c.row)
+        .collect();
+    rows.sort_unstable();
+    rows.dedup();
+    rows.len() as u32
+}
+
+/// Points a cell must reach past a column boundary to count as crossing it.
+const BOUNDARY_SLACK: f32 = 2.0;
+
 /// Cut positions (offsets into `covered`) for one gap. A column that only
 /// some rows fill (money in on a statement where most rows are money out) is
 /// covered in too few rows to stop the gap, so the gap runs right across it.
@@ -588,5 +648,73 @@ mod tests {
         assert_eq!(col_of("89.72"), Some(2));
         assert_eq!(col_of("-34,840.10"), Some(3));
         assert_eq!(col_of("12.50"), Some(1));
+    }
+
+    fn cell(row: u32, col: u32, x0: f32, x1: f32) -> Cell {
+        Cell {
+            id: String::new(),
+            row,
+            col,
+            rowspan: 1,
+            colspan: 1,
+            text: "x".into(),
+            bbox: BBox::new(x0, 100.0 + row as f32 * 14.0, x1, 110.0 + row as f32 * 14.0),
+            header: false,
+        }
+    }
+
+    fn table(rows: u32, cols: u32, cells: Vec<Cell>) -> Table {
+        Table {
+            rows,
+            cols,
+            cells,
+            open_at_bottom: false,
+        }
+    }
+
+    #[test]
+    fn row_rules_give_way_to_word_gaps_when_cells_run_across_columns() {
+        // Word gaps: date | description | out | in | balance over 10 rows.
+        let cols = [
+            (40.0, 90.0),
+            (110.0, 220.0),
+            (360.0, 400.0),
+            (440.0, 475.0),
+            (505.0, 555.0),
+        ];
+        let grid_cells = (0..10)
+            .flat_map(|r| {
+                cols.iter()
+                    .enumerate()
+                    .map(move |(c, (a, b))| cell(r, c as u32, *a, *b))
+            })
+            .collect();
+        let grid = table(10, 5, grid_cells);
+        // Lines between rows only: date and description in one cell, the three
+        // amounts in another.
+        let merged = (0..10)
+            .flat_map(|r| [cell(r, 0, 40.0, 220.0), cell(r, 1, 360.0, 555.0)])
+            .collect();
+        let p = pick_table(Some(table(10, 2, merged)), Some(grid.clone())).unwrap();
+        assert_eq!(p.cols, 5);
+        // A lined form whose cells stay inside the gap columns keeps its lines.
+        let form = (0..10)
+            .flat_map(|r| [cell(r, 0, 40.0, 90.0), cell(r, 1, 110.0, 220.0)])
+            .collect();
+        assert_eq!(
+            pick_table(Some(table(10, 2, form)), Some(grid.clone()))
+                .unwrap()
+                .cols,
+            2
+        );
+        // A short table keeps its lines; no lines means the gaps.
+        let short = vec![cell(0, 0, 40.0, 555.0)];
+        assert_eq!(
+            pick_table(Some(table(2, 1, short)), Some(grid.clone()))
+                .unwrap()
+                .cols,
+            1
+        );
+        assert_eq!(pick_table(None, Some(grid)).unwrap().cols, 5);
     }
 }

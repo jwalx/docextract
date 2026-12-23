@@ -435,19 +435,16 @@ impl Engine {
             .enumerate()
             .filter(|(_, r)| is_table(r))
             .filter_map(|(i, r)| {
-                grey.as_ref()
-                    .and_then(|g| {
-                        let img = dx_tables::Gray {
-                            data: g.as_raw(),
-                            width: g.width() as usize,
-                            height: g.height() as usize,
-                        };
-                        dx_tables::ruled_table(img, px_to_pt, &words, &r.bbox, page.height)
-                    })
-                    .or_else(|| {
-                        dx_tables::grid_table(&words, &r.bbox, page.height, &Default::default())
-                    })
-                    .map(|table| RegionTable { region: i, table })
+                let ruled = grey.as_ref().and_then(|g| {
+                    let img = dx_tables::Gray {
+                        data: g.as_raw(),
+                        width: g.width() as usize,
+                        height: g.height() as usize,
+                    };
+                    dx_tables::ruled_table(img, px_to_pt, &words, &r.bbox, page.height)
+                });
+                let grid = dx_tables::grid_table(&words, &r.bbox, page.height, &Default::default());
+                dx_tables::pick_table(ruled, grid).map(|table| RegionTable { region: i, table })
             })
             .collect();
         timings.insert("tables".into(), ms(t));
