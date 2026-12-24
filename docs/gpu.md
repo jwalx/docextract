@@ -14,6 +14,29 @@ sets `DX_DEVICE=cuda:0`, so the layout model and PP-OCRv6 run on the card.
 `docker-compose.gpu.yml` starts Qwen3.5-4B in llama.cpp with every layer on the
 card.
 
+## Measure it on your card
+
+One command starts the stack, then measures accuracy and speed and writes
+`bench-report/summary.md`:
+
+```bash
+export DX_API_KEYS=me:a-long-random-key
+scripts/gpu_bench.sh                        # test split: accuracy, speed at 1, 4 and 8 at once, card memory
+scripts/gpu_bench.sh --public --own ~/samples
+```
+
+| Part | What it measures | Needs |
+|---|---|---|
+| always | extraction accuracy (field F1 by scan quality), classification and splitting accuracy on the 956 test files, speed at 1, 4 and 8 requests at once, peak card memory | `pip install -r dataset/requirements.txt` and poppler-utils, to render the test documents the first time |
+| `--public` | field F1 on CORD v2 receipts, real phone photos (CC BY 4.0) | `pip install pyarrow` |
+| `--own DIR` | your files through `/v1/process`: pages a minute, how many came back unknown or with fields for review, and every result to check by eye | nothing; no answers are needed |
+
+`--api URL` uses a server that is already running, and `--no-synthetic` skips
+the test split. Nothing is sent anywhere except the model and dataset
+downloads. Without a trained fast classifier (`DX_CLASSIFIER_MODEL`) the
+language model classifies every document; on this project's CPU that path got
+94 of 96 test files right.
+
 ## What runs where
 
 | Step | Model | Device | Why |
@@ -92,7 +115,7 @@ one sequence generates roughly 60 to 90 tokens a second and 8 sequences
 together roughly 250 to 400. With layout and OCR on the card (tens of
 milliseconds per page), a page should take about 5 to 10 s on its own and the
 server should sustain roughly 1 to 2 pages a second. Measure on the client's
-card with `docextract eval predict --concurrency 8 --speed-out speed.json`
+card with `scripts/gpu_bench.sh` (above)
 before promising numbers.
 
 ## Settings

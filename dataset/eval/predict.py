@@ -46,6 +46,9 @@ def main():
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--api-key")
     ap.add_argument("--skip-existing", action="store_true")
+    ap.add_argument("--send-schema", action="store_true",
+                    help="extract: send <root>/schemas/<doc_type>.json as the schema instead of the type id "
+                         "(for public datasets whose types are not in the server's catalog)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     hdr = {"X-API-Key": a.api_key} if a.api_key else {}
@@ -61,7 +64,9 @@ def main():
         if a.skip_existing and os.path.exists(dest):
             return 0
         fields = {FORM_MODE: a.mode}
-        if a.task == "extract":
+        if a.task == "extract" and a.send_schema:
+            fields["schema"] = open(os.path.join(a.root, "schemas", r["doc_type"] + ".json")).read()
+        elif a.task == "extract":
             fields[FORM_TYPE] = r["doc_type"]
         t0 = time.perf_counter()
         code, body = post_multipart(f"{api}/v1/{a.task}", os.path.join(a.root, r["file"]), fields, hdr)

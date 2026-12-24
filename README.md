@@ -142,7 +142,7 @@ What is verified, and what is not yet:
 | Test split (828 documents, all scan qualities) with real PDFium and PP-OCRv6 OCR, language model replaced by an oracle | field F1 0.965; 1.2 scanned and 31 digital pages/s on 4 CPU cores; under 1 GB RAM. Classification without an LLM: 99.1% of pages ([details](docs/evaluation.md#measured-results-19-december-2026)) |
 | Real Qwen3.5-4B (8-bit) with PP-DocLayoutV4, region crops and the vision second look, 154-page sample of all 23 types and 7 scan qualities | field F1 0.969 (precision 0.972, recall 0.966); photos 0.92, every other scan quality 0.97 to 0.98 ([details](docs/evaluation.md#qwen35-4b-real-model-layout-first-flow-21-december-2026)). On 4 CPU cores about 0.4 pages a minute; GPU not measured |
 | Layout models (PP-DocLayoutV4, V3, V2, Heron) and region crops, 154-page sample of every type and scan quality | all find the same text (96.2 to 96.6% of labelled values); crops lift phone photos from 94.1% to 95.9% ([details](docs/evaluation.md#layout-models-and-region-crops-20-december-2026)) |
-| One 12 GB GPU | memory plan and compose file ready ([docs/gpu.md](docs/gpu.md)); not run on a GPU yet |
+| One 12 GB GPU | memory plan and compose file ready ([docs/gpu.md](docs/gpu.md)); not run on a GPU yet: `scripts/gpu_bench.sh` measures accuracy and speed on the card in one run |
 
 ## Documentation
 
